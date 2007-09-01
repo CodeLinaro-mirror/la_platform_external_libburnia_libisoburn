@@ -2,7 +2,7 @@
 /*
   API definition of libisoburn.
 
-  Copyright 2007 Vreixo Formoso Lopez <metalpain2002@yahoo.es>
+  Copyright 2007 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
              and Thomas Schmitt <scdbackup@gmx.net>
 */
 

@@ -1,4 +1,11 @@
 
+/*
+  Class struct of libisoburn.
+
+  Copyright 2007 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
+             and Thomas Schmitt <scdbackup@gmx.net>
+*/
+
 #ifndef Isoburn_includeD
 #define Isoburn_includeD
 
