@@ -49,12 +49,7 @@ int isoburn_new(struct isoburn **objpt, int flag)
  o->emulation_mode= 0;
  o->min_start_byte= 0;
  o->nwa= 0;
-
-#ifdef NIX
- o->stdio_path= NULL;
- o->stdio_fd= -1;
-#endif /* NIX */
-
+ o->treatment= 1;
  o->target_ropts= NULL;
  o->new_wopts= NULL;
  for(i=0;i<65536;i++)

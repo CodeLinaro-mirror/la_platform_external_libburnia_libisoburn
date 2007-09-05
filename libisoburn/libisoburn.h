@@ -104,7 +104,7 @@ int isoburn_disc_track_lba_nwa(struct burn_drive *d, struct burn_write_opts *o,
     BURN_DRIVE_IDLE is returned.
     Wrapper for: burn_disc_write()
 */
-int isoburn_disc_write(struct burn_write_opts *o, struct burn_disc *disc);
+void isoburn_disc_write(struct burn_write_opts *o, struct burn_disc *disc);
 
 
 /** Call this after isoburn_disc_write has finished and burn_drive_wrote_well()
@@ -112,7 +112,7 @@ int isoburn_disc_write(struct burn_write_opts *o, struct burn_disc *disc);
     multi-session functionality, if needed at all. Let libisoburn decide.
     Not a wrapper, but peculiar to libburn.
 */
-int isoburn_update_iso_descriptors(struct burn_drive *drive);
+int isoburn_activate_session(struct burn_drive *drive);
 
 
 /** Release an aquired drive.
