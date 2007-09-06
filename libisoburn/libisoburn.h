@@ -56,7 +56,7 @@ int isoburn_drive_scan_and_grab(struct burn_drive_info *drive_infos[],
 
 
 /** Aquire a drive from the burn_drive_info[] array which was obtained by
-    a previous call of burn_drive_scan().
+    a previous call of burn_drive_scan(). 
     Wrapper for: burn_drive_grab()
 */
 int isoburn_drive_grab(struct burn_drive *drive, int load);
@@ -77,6 +77,18 @@ enum burn_disc_status isoburn_disc_get_status(struct burn_drive *drive);
     Wrapper for: burn_disc_erase()
 */
 void isoburn_disc_erase(struct burn_drive *drive, int fast);
+
+
+/** Load the ISO filesystem directory tree from the media in the given drive.
+    This will give libisoburn the base on which it can let libisofs perform
+    image growing or image modification. The loaded volset gets attached
+    to the drive object and is not publicly available.
+    Not a wrapper, but peculiar to libisoburn.
+    @param d The drive which holds an existing IOS filesystem
+    @read_opts The read options which can be chosen by the application
+               >>> data type and attributes not defined yet
+*/
+int isoburn_read_volset(struct burn_drive *d, void *read_opts);
 
 
 /** Obtain the start block number of the most recent session on media. In
@@ -108,7 +120,7 @@ void isoburn_disc_write(struct burn_write_opts *o, struct burn_disc *disc);
 /** Call this after isoburn_disc_write has finished and burn_drive_wrote_well()
     indicates success. It will eventually complete the emulation of
     multi-session functionality, if needed at all. Let libisoburn decide.
-    Not a wrapper, but peculiar to libburn.
+    Not a wrapper, but peculiar to libisoburn.
 */
 int isoburn_activate_session(struct burn_drive *drive);
 
