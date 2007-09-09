@@ -213,6 +213,19 @@ enum burn_disc_status isoburn_disc_get_status(struct burn_drive *drive)
 }
 
 
+int isoburn_disc_erasable(struct burn_drive *d)
+{
+ int ret;
+ struct isoburn *o;
+
+ ret= isoburn_find_emulator(&o, d, 0);
+ if(ret>0)
+   if(o->emulation_mode==1)
+     return(1);
+ return burn_disc_erasable(d);
+}
+
+
 void isoburn_disc_erase(struct burn_drive *drive, int fast)
 {
  int ret;
