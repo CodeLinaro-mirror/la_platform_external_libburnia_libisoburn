@@ -259,10 +259,11 @@ int isoburn_disc_get_msc1(struct burn_drive *d, int *start_lba)
  ret= isoburn_find_emulator(&o, d, 0);
  if(ret<0)
    return(0);
- if(ret==0)
-   return(burn_disc_get_msc1(d, start_lba));
- *start_lba= 0;
- return(1);
+ if(ret>0) if(o->emulation_mode>0) {
+   *start_lba= 0;
+   return(1);
+ }
+ return(burn_disc_get_msc1(d, start_lba));
 }
 
 
@@ -276,11 +277,12 @@ int isoburn_disc_track_lba_nwa(struct burn_drive *d,
  ret= isoburn_find_emulator(&o, d, 0);
  if(ret<0)
    return(0);
- if(ret==0)
-   return(burn_disc_track_lba_nwa(d, opts, trackno, lba, nwa));
- *lba= 0;
- *nwa= o->nwa;
- return(1);
+ if(ret>0) if(o->emulation_mode>0) {
+   *lba= 0;
+   *nwa= o->nwa;
+   return(1);
+ }
+ return(burn_disc_track_lba_nwa(d, opts, trackno, lba, nwa));
 }
 
 
@@ -343,29 +345,44 @@ int isoburn_needs_emulation(struct burn_drive *drive)
 }
 
 
+int isoburn_set_start_byte(struct isoburn *o, off_t value, int flag)
+{
+ int ret;
+ struct burn_drive *drive = o->drive;
+ struct burn_multi_caps *caps= NULL;
+ 
+ ret= burn_disc_get_multi_caps(drive, BURN_WRITE_NONE, &caps, 0);
+ if(ret<=0)
+   goto ex;
+ if(!caps->start_adr)
+   {ret= 0; goto ex;}
+ o->min_start_byte= value;
+ if(value % caps->start_alignment)
+   value+= caps->start_alignment - (value % caps->start_alignment);
+ o->nwa= value/2048;
+ ret= 1;
+ex:
+ if(caps!=NULL)
+   burn_disc_free_multi_caps(&caps);
+ return(ret);
+}
+
+
 void isoburn_write_opts_set_start_byte(struct burn_write_opts *opts,
                                       off_t value)
 {
  int ret;
  struct isoburn *o;
  struct burn_drive *drive;
- struct burn_multi_caps *caps= NULL;
  
  drive= burn_write_opts_get_drive(opts);
  ret= isoburn_find_emulator(&o, drive, 0);
  if(ret<=0) /* no emulation, no burn_write_opts_set_start_byte() */
-   goto ex;
- ret= burn_disc_get_multi_caps(drive, BURN_WRITE_NONE, &caps, 0);
+   return;
+ ret = isoburn_set_start_byte(o, value, 0);
  if(ret<=0)
-   goto ex;
- o->min_start_byte= value;
- if(value % caps->start_alignment)
-   value+= caps->start_alignment - (value % caps->start_alignment);
- o->nwa= value/2048;
- burn_write_opts_set_start_byte(opts, value);
-ex:
- if(caps!=NULL)
-   burn_disc_free_multi_caps(&caps);
+   return;
+ burn_write_opts_set_start_byte(opts, ((off_t) o->nwa) * (off_t) 2048);
 }
 
 
