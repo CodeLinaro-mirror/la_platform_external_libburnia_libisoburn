@@ -112,7 +112,7 @@ struct isoburn_read_opts {
     image growing or image modification. The loaded volset gets attached
     to the drive object and is not publicly available.
     Not a wrapper, but peculiar to libisoburn.
-    @param d The drive which holds an existing IOS filesystem
+    @param d The drive which holds an existing ISO filesystem
     @param read_opts The read options which can be chosen by the application
     @param volset the volset that represents the image, or NULL if the image is 
                   empty.
