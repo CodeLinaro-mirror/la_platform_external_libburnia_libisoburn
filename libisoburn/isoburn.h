@@ -41,6 +41,10 @@ struct isoburn {
  /* Aligned start address to be used for processing (counted in blocks) */
  int nwa;
 
+ /* Eventual freely fabricated isoburn_disc_get_status().
+    BURN_DISC_UNREADY means that normally emulated status is in effect.
+ */
+ enum burn_disc_status fabricated_disc_status;
 
  /* --- Vreixo's part --- */
 

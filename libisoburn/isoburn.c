@@ -52,6 +52,7 @@ int isoburn_new(struct isoburn **objpt, int flag)
  o->treatment= 1;
  o->target_ropts= NULL;
  o->new_wopts= NULL;
+ o->fabricated_disc_status= BURN_DISC_UNREADY;
  for(i=0;i<65536;i++)
    o->target_iso_head[i]= 0;
  o->target_volset= NULL;
