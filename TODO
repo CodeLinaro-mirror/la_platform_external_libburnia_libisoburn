@@ -3,5 +3,8 @@
 [Task] Improve build system 
 [Task] Investigate build system, so other libburnia components can benefit
 [Task] Write Doxygen files
+[Task] Explain to Thomas & Vreixo about NEWS importance (all libburnia components
+       will benefit
+[Task] Write a document about ABI & API
 
 All those tasks are currently assigned to Mario.
