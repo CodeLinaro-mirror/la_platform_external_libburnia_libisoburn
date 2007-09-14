@@ -6,5 +6,6 @@
 [Task] Explain to Thomas & Vreixo about NEWS importance (all libburnia components
        will benefit
 [Task] Write a document about ABI & API
+[Task] Create following targets for make: Src, Indent, Docs, Test, All [Any other suggestions?)
 
 All those tasks are currently assigned to Mario.

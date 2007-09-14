@@ -1,4 +1,4 @@
-AC_INIT([libburn], [0.3.9], [http://libburnia-project.org])
+AC_INIT([libisoburn], [0.0.1], [http://libburnia-project.org])
 AC_PREREQ([2.50])
 dnl AC_CONFIG_HEADER([config.h])	
 
@@ -18,8 +18,8 @@ dnl
 dnl if MAJOR or MINOR version changes, be sure to change AC_INIT above to match
 dnl
 BURN_MAJOR_VERSION=0
-BURN_MINOR_VERSION=3
-BURN_MICRO_VERSION=9
+BURN_MINOR_VERSION=0
+BURN_MICRO_VERSION=1
 BURN_INTERFACE_AGE=0
 BURN_BINARY_AGE=0
 BURN_VERSION=$BURN_MAJOR_VERSION.$BURN_MINOR_VERSION.$BURN_MICRO_VERSION
@@ -100,6 +100,6 @@ AC_CONFIG_FILES([
 	Makefile
 	doc/doxygen.conf
 	version.h
-	libburn-5.pc
+	libisoburn.pc
 	])
 AC_OUTPUT

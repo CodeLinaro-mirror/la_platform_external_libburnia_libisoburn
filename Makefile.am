@@ -1,21 +1,20 @@
 pkgconfigdir=$(libdir)/pkgconfig
-libincludedir=$(includedir)/libburn
+libincludedir=$(includedir)/libisoburn
 
-lib_LTLIBRARIES = libburn/libburn.la 
+lib_LTLIBRARIES = src/libisoburn.la 
 
 ## ========================================================================= ##
 
 # Build libraries
-libburn_libburn_la_LDFLAGS = \
+src_libisoburn_la_LDFLAGS = \
 	-version-info $(LT_CURRENT):$(LT_REVISION):$(LT_AGE)
-libburn_libburn_la_LIBADD = $(LIBBURN_ARCH_LIBS) $(THREAD_LIBS)
-libburn_libburn_la_SOURCES = \
-	libburn/async.c \
-	libburn/async.h \
-	libburn/back_hacks.h \
-	libburn/cleanup.c \
-	libburn/cleanup.h \
-	libburn/crc.c \
+src_libisoburn_la_SOURCES = \
+	src/burn_wrap.c \
+	src/data_source.c \
+	src/isoburn.c \
+	src/isoburn.h \
+	src/isofs_wrap.c \
+	src/libisoburn.h \
 	libburn/crc.h \
 	libburn/debug.c \
 	libburn/debug.h \
@@ -163,13 +162,11 @@ indent: $(indent_files)
 
 # Extra things
 nodist_pkgconfig_DATA = \
-	libburn-5.pc
+	libisoburn.pc
 
-# http://www.nada.kth.se/cgi-bin/info?(automake.info)Man%20pages
-man_MANS = cdrskin/cdrskin.1
 
 EXTRA_DIST = \
-	libburn-5.pc.in \
+	libisoburn.pc.in \
 	version.h.in \
 	doc/comments \
 	doc/doxygen.conf.in \
@@ -177,22 +174,8 @@ EXTRA_DIST = \
 	AUTHORS \
 	CONTRIBUTORS \
 	COPYRIGHT \
-	cdrskin/README \
-	cdrskin/cdrecord_spy.sh \
-	cdrskin/compile_cdrskin.sh \
-	cdrskin/convert_man_to_html.sh \
-	cdrskin/changelog.txt \
-	cdrskin/cdrskin_eng.html \
-	cdrskin/wiki_plain.txt \
-	cdrskin/cleanup.h \
-	cdrskin/cleanup.c \
-	libburn/os-freebsd.h \
-	libburn/os-linux.h \
-	libburn/sg-freebsd.c \
-	libburn/sg-linux.c \
 	COPYING \
 	NEWS \
 	ChangeLog \
-	INSTALL \
-	$(man_MANS)
+	INSTALL
 
