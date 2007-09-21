@@ -19,8 +19,8 @@
 #include <errno.h>
 #include <unistd.h>
 
-#include "../libisofs/libisofs.h"
-#include "../libburn/libburn.h"
+#include <libburn.h>
+#include <libisofs.h>
 #include "isoburn.h"
 
 
