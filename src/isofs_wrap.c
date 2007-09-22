@@ -146,17 +146,21 @@ int isoburn_activate_session(struct burn_drive *drive)
 */
 int isoburn_new_rwopts(struct isoburn *o)
 {
- struct ecma119_source_opts *wopts;
 
- /* create and initialize new_wopts write options for new image */
- wopts = calloc(1, sizeof(struct ecma119_source_opts));
- if (!wopts)
-   return -1;
+ // FIXME
+ /* <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+  * This should call isoburn_data_source_new(), that now is in
+  * isoburn_start_emulation(). That is wrong, as for true ms discs 
+  * isoburn_start_emulation() is never called, and thus we haven't a
+  * source for read previous session volset.
+  * >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+  */
 
- wopts->overwrite = o->target_iso_head;
-
- o->new_wopts = wopts;
-
+ /* create and initialize the data source */
+// o->src = isoburn_data_source_new(o->drive);
+// if (!o->src)
+//   return -1;
+ 
  return 1;
 }
 
@@ -168,11 +172,8 @@ int isoburn_new_rwopts(struct isoburn *o)
 */
 int isoburn_free_rwopts(struct isoburn *o)
 {
- // FIXME I really don't like the data_source_free here. 
- // isoburn_drive_release() seems a better place
  if (o->src)
    data_source_free(o->src);
- free(o->new_wopts);
  return 1;
 }
 
@@ -205,10 +206,12 @@ int isoburn_start_emulation(struct isoburn *o, int flag)
    return 1;
  }
 
+ // TODO remove >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
  /* create and initialize the data source */
  o->src = isoburn_data_source_new(o->drive);
  if (!o->src)
    return -1;
+ // <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
  /* check first 64K. If 0's, the disc is treated as a blank disc, and thus
     overwritten without extra check. */
