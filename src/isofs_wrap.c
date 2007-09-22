@@ -13,21 +13,10 @@
 #include <string.h>
 #include <assert.h>
 
-#include <libburn.h>
-#include <libisofs.h>
+#include <libburn/libburn.h>
+#include <libisofs/libisofs.h>
 #include "isoburn.h"
-
-/* Vreixo:
-
-   This is now all yours. My text here is only a snapshot
-   of what i think we discussed in the last days.
-
-   If you change the prototypes of the functions listed
-   in this initial stub, then you have to change isoburn.h
-   and eventually libisoburn.h. And you have to tell me so
-   i can adjust burn_wrap.c .
-
-*/
+#include "libisoburn.h"
 
 #define BP(a,b) [(b) - (a) + 1]
 
@@ -87,7 +76,6 @@ int isoburn_read_volset(struct burn_drive *d, struct isoburn_read_opts *read_opt
 {
  int ret;
  struct ecma119_read_opts ropts;
- struct data_source *src;
  struct isoburn *o;
 
  assert(d && read_opts && volset);
@@ -96,15 +84,19 @@ int isoburn_read_volset(struct burn_drive *d, struct isoburn_read_opts *read_opt
  if (ret < 0)
    return 0;
 
+ if (!o) {
+ 	return -1;
+ }
+
  if (o->fabricated_disc_status == BURN_DISC_BLANK) {
    // FIXME construct an empty volset!!
    *volset = NULL;
    return 1;
  }
 
- ret = isoburn_disc_get_msc1(d, &ropts.block);
+ ret = isoburn_disc_get_msc1(d, (int*) &ropts.block);
  if (ret < 0)
-   return -1;
+   return -2;
 	
  ropts.norock = read_opts->norock;
  ropts.nojoliet = read_opts->nojoliet;
@@ -113,13 +105,8 @@ int isoburn_read_volset(struct burn_drive *d, struct isoburn_read_opts *read_opt
  ropts.uid = read_opts->uid;
  ropts.gid = read_opts->gid;
 
- src = isoburn_data_source_new(d);
- if (!src)
-   return -2;
-
- *volset = iso_volset_read(src, &ropts);
-
- data_source_free(src);
+ assert(o->src);
+ *volset = iso_volset_read(o->src, &ropts);
 
  if (!(*volset))
    return -3;
@@ -146,7 +133,7 @@ int isoburn_activate_session(struct burn_drive *drive)
  if (o->emulation_mode != 1)
    return 1; /* don't need to activate session */
  
- ret = burn_random_access_write(drive, 0, o->target_iso_head, 64*2048, 0);
+ ret = burn_random_access_write(drive, 0, (char*)o->target_iso_head, 64*2048, 0);
 
  return ret;
 }
@@ -160,13 +147,6 @@ int isoburn_activate_session(struct burn_drive *drive)
 int isoburn_new_rwopts(struct isoburn *o)
 {
  struct ecma119_source_opts *wopts;
-
- /* create and initialize target_ropts read options */
- o->target_ropts = calloc(1, sizeof(struct ecma119_read_opts));
- if (!p->target_ropts)
-   return -1;
-
- /* TODO mmm, maybe we don't need struct ecma119_read_opts in libisoburn */
 
  /* create and initialize new_wopts write options for new image */
  wopts = calloc(1, sizeof(struct ecma119_source_opts));
@@ -188,7 +168,10 @@ int isoburn_new_rwopts(struct isoburn *o)
 */
 int isoburn_free_rwopts(struct isoburn *o)
 {
- free(o->target_ropts);
+ // FIXME I really don't like the data_source_free here. 
+ // isoburn_drive_release() seems a better place
+ if (o->src)
+   data_source_free(o->src);
  free(o->new_wopts);
  return 1;
 }
@@ -203,18 +186,28 @@ int isoburn_free_rwopts(struct isoburn *o)
 int isoburn_start_emulation(struct isoburn *o, int flag)
 {
  int ret, i;
- off_t *data_count;
+ off_t data_count;
  struct burn_drive *drive;
  struct ecma119_pri_vol_desc *pvm;
+ 
+ assert(o);
 
  drive= o->drive;
 
  /* we can assume 0 as start block for image */
  // TODO what about ms? where we validate valid iso image in ms disc?
- ret = burn_read_data(drive, (off_t) 0, o->target_iso_head, 
+ ret = burn_read_data(drive, (off_t) 0, (char*)o->target_iso_head, 
                       sizeof(o->target_iso_head), &data_count, 0);
- // TODO mmm, can a read error mean an empty disc (e.g. CD-R)?
- if (ret <= 0)
+
+ /* an error means an empty disc */
+ if (ret <= 0) {
+   o->fabricated_disc_status= BURN_DISC_BLANK;
+   return 1;
+ }
+
+ /* create and initialize the data source */
+ o->src = isoburn_data_source_new(o->drive);
+ if (!o->src)
    return -1;
 
  /* check first 64K. If 0's, the disc is treated as a blank disc, and thus
@@ -273,7 +266,7 @@ int isoburn_invalidate_iso(struct isoburn *o, int flag)
   * replace CD001 with CDXX1 in PVM.
   * I think this is enought for invalidating an iso image
   */
- strncpy(o->target_iso_head + 16 * 2048 + 1, "CDXX1", 5);
+ strncpy((char*)o->target_iso_head + 16 * 2048 + 1, "CDXX1", 5);
  return isoburn_activate_session(o->drive);
 }
 

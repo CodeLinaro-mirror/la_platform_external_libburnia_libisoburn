@@ -20,8 +20,8 @@
 #include <fcntl.h>
 
 
-#include <libburn.h>
-#include <libisofs.h>
+#include <libburn/libburn.h>
+#include <libisofs/libisofs.h>
 #include "libisoburn.h"
 #include "isoburn.h"
 
