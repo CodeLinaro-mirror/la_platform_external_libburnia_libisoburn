@@ -148,7 +148,21 @@ int isoburn_disc_track_lba_nwa(struct burn_drive *d, struct burn_write_opts *o,
     @param disc A burn_disc suitable to pass to isoburn_disc_write.
     @return <=0 error , 1 = success
 */
+// TODO we need to pass reduced ecma119_source_opts
 int isoburn_prepare_disc(struct burn_drive *d, struct burn_disc **disc);
+
+
+/** Prepare a disc for creating a new image from the contents of a previous
+    image volset plus the changes made by user. The generated burn_disc is
+    suitable to be written to any libburn drive. You shouldn't use the same
+    drive you're using as source.
+    @param d The source drive, grabbed with isoburn_drive_scan_and_grab().
+    @param disc A burn_disc suitable to pass to burn_disc_write.
+    @return <=0 error , 1 = success
+*/
+// TODO we need to pass reduced ecma119_source_opts
+int isoburn_prepare_new_image(struct burn_drive *d, struct burn_disc **disc);
+
 
 /** Start writing of the new session.
     This call is asynchrounous. I.e. it returns quite soon and the progress has
@@ -172,6 +186,7 @@ int isoburn_activate_session(struct burn_drive *drive);
     @param pacifier_func If not NULL: a function to produce appeasing messages.
                          See burn_abort_pacifier() in libburn.h for an example.
 */
+// TODO implement this
 int isoburn_perform_write(struct burn_write_opts *o,
                           int (*pacifier_func)(void *handle, int patience, 
                                                int elapsed));

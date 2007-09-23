@@ -47,9 +47,6 @@ struct isoburn {
  enum burn_disc_status fabricated_disc_status;
 
  /* --- Vreixo's part --- */
-
- /* Expansion treatment strategy: 1= grow, 2= modify, (any use for 0 ?) */
- int treatment;
  
  /* The data source for reading the old image */
  struct data_source *src;
