@@ -84,8 +84,8 @@ int isoburn_find_by_drive(struct isoburn **pt, struct burn_drive *d, int flag);
 /* Calls from burn_wrap.c into isofs_wrap.c */ 
 
 int isoburn_start_emulation(struct isoburn *o, int flag);
-int isoburn_new_rwopts(struct isoburn *o);
-int isoburn_free_rwopts(struct isoburn *o);
+int isoburn_create_data_source(struct isoburn *o);
+int isoburn_free_data_source(struct isoburn *o);
 int isoburn_invalidate_iso(struct isoburn *o, int flag);
 
 
