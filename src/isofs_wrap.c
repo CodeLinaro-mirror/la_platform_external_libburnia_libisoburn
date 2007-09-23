@@ -76,6 +76,7 @@ int isoburn_read_volset(struct burn_drive *d, struct isoburn_read_opts *read_opt
 {
  int ret;
  struct ecma119_read_opts ropts;
+ enum burn_disc_status status;
  struct isoburn *o;
 
  assert(d && read_opts && volset);
@@ -88,15 +89,34 @@ int isoburn_read_volset(struct burn_drive *d, struct isoburn_read_opts *read_opt
  	return -1;
  }
 
- // TODO replace with isoburn_disc_get_status()
- // Check for suitable FULL or APPENDABLE status. Full only useful for image
- // modification
- if (o->fabricated_disc_status == BURN_DISC_BLANK) {
-   // FIXME construct an empty volset!!
-   *volset = NULL;
+ status = isoburn_disc_get_status(d);
+ if (status == BURN_DISC_BLANK) {
+   struct iso_volume *volume;
+   struct iso_tree_node_dir *root;
+   
+   /*
+    * Blank disc, we create a new volset without files.
+    */
+   
+   root = iso_tree_new_root();
+   if (!root)
+     return -1;
+   
+   volume = iso_volume_new_with_root("NEW DISC", "", "LIBISOBURN", root);
+   if (!volume)
+     return -1;
+   
+   *volset = iso_volset_new(volume, "NEW VOLSET");
+   if (!*volset)
+     return -1;
    return 1;
  }
-
+ 
+ if (status != BURN_DISC_APPENDABLE && status != BURN_DISC_FULL) {
+   /* incorrect disc status */
+   return -4;	
+ }
+ 
  ret = isoburn_disc_get_msc1(d, (int*) &ropts.block);
  if (ret < 0)
    return -2;
