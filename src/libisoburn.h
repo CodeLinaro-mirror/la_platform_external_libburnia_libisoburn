@@ -233,6 +233,35 @@ int isoburn_prepare_new_image(struct burn_drive *d, struct burn_disc **disc,
 void isoburn_disc_write(struct burn_write_opts *o, struct burn_disc *disc);
 
 
+/** Inquire state and fill parameters of the fifo which is attached to
+    the emerging track. This should be done in the pacifier loop while
+    isoburn_disc_write() or burn_disc_write() are active.
+    Hint: If only burn_write_opts and not burn_drive is known, then the drive
+          can be obtained by burn_write_opts_get_drive().
+    @parm d      The drive to which the track with the fifo gets burned.
+    @param size  The total size of the fifo
+    @param free_bytes  The current free capacity of the fifo
+    @param status_text  Returns a pointer to a constant text, see below
+    @return  <0 reply invalid, >=0 fifo status code:
+             bit0+1=input status, bit2=consumption status, i.e:
+             0="standby"   : data processing not started yet
+             1="active"    : input and consumption are active
+             2="ending"    : input has ended without error
+             3="failing"   : input had error and ended,
+             4="unused"    : ( consumption has ended before processing start )
+             5="abandoned" : consumption has ended prematurely
+             6="ended"     : consumption has ended without input error
+             7="aborted"   : consumption has ended after input error
+*/
+int isoburn_get_fifo_status(struct burn_drive *d, int *size, int *free_bytes,
+                            char **status_text);
+
+
+/** Inquire whether the most recent write run was successful.
+    Wrapper for: burn_drive_wrote_well()
+*/
+int isoburn_drive_wrote_well(struct burn_drive *d);
+
 /** Call this after isoburn_disc_write has finished and burn_drive_wrote_well()
     indicates success. It will eventually complete the emulation of
     multi-session functionality, if needed at all. Let libisoburn decide.
@@ -246,7 +275,7 @@ int isoburn_activate_session(struct burn_drive *drive);
     @param pacifier_func If not NULL: a function to produce appeasing messages.
                          See burn_abort_pacifier() in libburn.h for an example.
 */
-// TODO implement this
+/* TODO implement this */
 int isoburn_perform_write(struct burn_write_opts *o,
                           int (*pacifier_func)(void *handle, int patience, 
                                                int elapsed));

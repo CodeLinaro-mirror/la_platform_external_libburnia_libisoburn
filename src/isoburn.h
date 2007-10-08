@@ -46,6 +46,17 @@ struct isoburn {
  */
  enum burn_disc_status fabricated_disc_status;
 
+ /* The fifo which is installed between track and libisofs burn_source
+ */
+ struct burn_source *fifo;
+
+ /* Indicator wether the most recent burn run worked :
+    -1 = undetermined, ask libburn , 0 = failure , 1 = success
+    To be inquired by isoburn_drive_wrote_well()
+ */
+ int wrote_well;
+
+
  /* --- Vreixo's part --- */
  
  /* The data source for reading the old image */

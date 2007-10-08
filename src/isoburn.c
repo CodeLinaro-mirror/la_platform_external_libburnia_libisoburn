@@ -49,6 +49,8 @@ int isoburn_new(struct isoburn **objpt, int flag)
  o->emulation_mode= 0;
  o->min_start_byte= 0;
  o->nwa= 0;
+ o->fifo= NULL;
+ o->wrote_well= -1;
  o->src= NULL;
  o->fabricated_disc_status= BURN_DISC_UNREADY;
  for(i=0;i<65536;i++)
@@ -83,6 +85,8 @@ int isoburn_destroy(struct isoburn **objpt, int flag)
 
  if(o->target_volset!=NULL)
    iso_volset_free(o->target_volset);
+ if(o->fifo!=NULL)
+   burn_source_free(o->fifo);
 
  free((char *) o);
  *objpt= NULL;
@@ -228,7 +232,7 @@ static
 int isoburn_prepare_disc_aux(struct burn_drive *d, struct burn_disc **disc,
                              struct isoburn_source_opts *opts, int new_img)
 {
- struct burn_source *wsrc, *fifo_src;
+ struct burn_source *wsrc;
  struct burn_session *session;
  struct burn_track *track;
  struct isoburn *o;
@@ -237,8 +241,10 @@ int isoburn_prepare_disc_aux(struct burn_drive *d, struct burn_disc **disc,
  int ret;
 
  ret= isoburn_find_emulator(&o, d, 0);
- if(ret<0)
+ if(ret<0 || o==NULL)
    return -1;
+ o->wrote_well= 0; /* early end will be registered as failure */
+
 
  state = isoburn_disc_get_status(d);
  if (state != BURN_DISC_BLANK && state != BURN_DISC_APPENDABLE
@@ -287,10 +293,11 @@ int isoburn_prepare_disc_aux(struct burn_drive *d, struct burn_disc **disc,
  if (wsrc == NULL)
    return -1;
  
- // TODO check return values for failure. propertly clean-up on error
+ /* TODO check return values for failure. propertly clean-up on error */
 
- fifo_src = burn_fifo_source_new(wsrc, 2048, 2000, 0);
- if (fifo_src == NULL) {
+ o->fifo = burn_fifo_source_new(wsrc, 2048, 2000, 0);
+ burn_source_free(wsrc);
+ if (o->fifo == NULL) {
    fprintf(stderr, "Cannot attach fifo\n");
    return -1;
  }
@@ -298,9 +305,10 @@ int isoburn_prepare_disc_aux(struct burn_drive *d, struct burn_disc **disc,
  session = burn_session_create();
  burn_disc_add_session(*disc, session, BURN_POS_END);
  track = burn_track_create();
- burn_track_set_source(track, fifo_src);
+ burn_track_set_source(track, o->fifo);
  burn_session_add_track(session, track, BURN_POS_END);
- 
+
+ o->wrote_well= -1; /* neutral */
  return 1;
 }
 
