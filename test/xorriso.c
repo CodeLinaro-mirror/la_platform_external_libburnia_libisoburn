@@ -58,6 +58,8 @@ or
 #include <dirent.h>
 #include <time.h>
 #include <utime.h>
+#include <pwd.h>
+#include <grp.h>
 
 #ifdef Xorriso_with_regeX
 #include <regex.h>
@@ -1712,6 +1714,7 @@ struct XorrisO { /* the global context of askme */
  int do_dummy;
  int do_close;
  int speed;     /* in libburn units : 1000 bytes/second , 0 = Max, -1 = Min */
+ int fs;        /* fifo size in 2048 byte chunks : at most 1 GB */
 
  /* XORRISO options */
  int allow_graft_points;
@@ -1823,6 +1826,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->do_dummy= 0;
  m->do_close= 0;
  m->speed= 0;
+ m->fs= 4*512; /* 4 MiB */
  m->allow_graft_points= 0;
  m->dialog= 0;
  m->search_mode= 0;
@@ -2885,6 +2889,14 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
+ is_default= (xorriso->fs==4*512);
+ if((xorriso->fs/512)*512==xorriso->fs)
+   sprintf(line,"-fs %dm\n", xorriso->fs/512);
+ else
+   sprintf(line,"-fs %dk\n", xorriso->fs*2);
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
 /* >>> BAUSTELLE */
 
  if(xorriso->status_history_max!=Xorriso_status_history_maX || !no_defaults) {
@@ -3370,7 +3382,16 @@ int Xorriso_option_findx(struct XorrisO *xorriso, char *pattern, int flag)
 /* Option -fs */
 int Xorriso_option_fs(struct XorrisO *xorriso, char *size, int flag)
 {
- fprintf(stderr, ">>> LIBISOBURN: -fs %s\n", size);
+ double num;
+
+ num= Scanf_io_size(size, 0);
+ if(num < 4096 || num > 1024.0 * 1024.0 * 1024.0) {
+
+   /* >>> wrong size */;
+
+   return(0);
+ }
+ xorriso->fs= num / 2048.0;
  return(1);
 }
 
@@ -3378,7 +3399,29 @@ int Xorriso_option_fs(struct XorrisO *xorriso, char *size, int flag)
 /* Option -gid */
 int Xorriso_option_gid(struct XorrisO *xorriso, char *gid, int flag)
 {
- fprintf(stderr, ">>> LIBISOFS : -gid %s\n", gid);
+ double num;
+ char text[80];
+ struct group *grp;
+
+ if(gid[0]==0 || strcmp(gid,"-")==0)
+   xorriso->do_global_gid= 0;
+
+ sscanf(gid, "%lf", &num);
+ sprintf(text,"%.f",num);
+ if(strcmp(text,gid)==0) {
+   xorriso->global_gid= num;
+   xorriso->do_global_gid= 1;
+   return(1);
+ }
+ grp= getgrnam(gid);
+ if(grp==NULL) {
+
+   /* >>> unknown group */;
+
+   return(0);
+ }
+ xorriso->global_gid= grp->gr_gid;
+ xorriso->do_global_gid= 1;
  return(1);
 }
 
@@ -4132,7 +4175,30 @@ int Xorriso_option_toc(struct XorrisO *xorriso, int flag)
 /* Option -uid */
 int Xorriso_option_uid(struct XorrisO *xorriso, char *uid, int flag)
 {
- fprintf(stderr, ">>> LIBISOFS : -uid %s\n", uid);
+ double num;
+ char text[80];
+ struct passwd *pwd;
+
+ if(uid[0]==0 || strcmp(uid,"-")==0)
+   xorriso->do_global_uid= 0;
+
+ sscanf(uid, "%lf", &num);
+ sprintf(text,"%.f",num);
+ if(strcmp(text,uid)==0) {
+   xorriso->global_uid= num;
+   xorriso->do_global_uid= 1;
+   return(1);
+ }
+
+ pwd= getpwnam(uid);
+ if(pwd==NULL) {
+
+   /* >>> unknown user */;
+
+   return(0);
+ }
+ xorriso->global_uid= pwd->pw_uid;
+ xorriso->do_global_uid= 1;
  return(1);
 }
 

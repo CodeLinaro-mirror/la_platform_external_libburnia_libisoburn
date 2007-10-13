@@ -355,10 +355,14 @@ Settings for result writing:
 
 -V volid        Specifies the volume ID. (I assume libisofs can do that)
 
--speed number[k|m]  Set the burn speed. Default is maximum speed.
+-speed number[k|m|c|d]  Set the burn speed. Default is 0 = maximum speed.
                 Speed can be given in media dependent numbers or as a
-                desired throughput per second in kiB (= 1024) or MiB
-                (= 1024 kiB).
+                desired throughput per second in MMC compliant kB (= 1000)
+                or MB (= 1000 kB). Media x-speed factor can be set explicity
+                by "c" for CD and "d" for "DVD". Example speeds:
+                 706k = 706kB/s = 4c = 4xCD  ,  5540k = 5540kB/s = 4d = 4xDVD
+                If there is no hint about the speed unit attached, then the
+                media in the outdrive will decide. Default unit is CD = 176.4k.
 
 -dummy "on"|"off"  If "on" simulate burning or refuse with SORRY event if
                 no simulation is possible.
