@@ -3655,11 +3655,10 @@ return:
  <=0 error , 1 = success , 3 = end program run
 */
 {
- int ret,linecount= 0;
+ int ret,linecount= 0, argc;
  FILE *fp= NULL;
  char line[4*SfileadrL], shellsafe[5*SfileadrL];
-
- char *argv[3]; /* <<< must become dynamic */
+ char **argv= NULL;
 
  if(adr[0]==0) {
    sprintf(xorriso->info_text,"--- Empty file name with -options_from_file\n");
@@ -3667,7 +3666,11 @@ return:
    return(0);
  }
  Text_shellsafe(adr,shellsafe,0);
- argv[0]= xorriso->progname;
+ if(xorriso->is_dialog) {
+   sprintf(xorriso->info_text,"+ performing command lines from file %s :\n",
+           shellsafe);
+   Xorriso_info(xorriso,1);
+ }
  fp= Afile_fopen(adr,"rb",((!!xorriso->packet_output)<<6));
  if(fp==NULL)
    return(0);
@@ -3682,20 +3685,19 @@ return:
    if(line[0]==0 || line[0]=='#')
  continue;
 
-   /* >>> parse line into args */
-   fprintf(stderr, "XORRISO: parse line into args:\n%s\n", line);
- continue;
-
    if(flag&1) {
-     ret= Xorriso_prescan_args(xorriso,3,argv,1);
+     ret= Sfile_make_argv(xorriso->progname, line, &argc, &argv, 4);
+     if(ret<=0)
+       goto ex;
+     ret= Xorriso_prescan_args(xorriso,argc,argv,1);
+     Sfile_make_argv("", "", &argc, &argv, 2); /* release memory */
      if(ret==0)
        {ret= 3; goto ex;}
      if(ret<0)
        goto ex;
    } else {
      if(xorriso->is_dialog) {
-       sprintf(xorriso->info_text,"+ line %d of file %s :\n+ %s\n",
-                                linecount,shellsafe,line);
+       sprintf(xorriso->info_text,"+ %d:  %s\n",linecount,line);
        Xorriso_info(xorriso,1);
      }
      ret= Xorriso_execute_option(xorriso,line,1|(1<<16));
@@ -4213,7 +4215,7 @@ next_command:;
  } else if(strcmp(cmd,"-pwd")==0 || strcmp(cmd,"-pwdi")==0) {
    Xorriso_option_pwdi(xorriso, 0);
 
- } else if(strcmp(cmd,"-pwdix")==0) { 
+ } else if(strcmp(cmd,"-pwdx")==0) { 
    Xorriso_option_pwdx(xorriso, 0);
 
  } else if(strcmp(cmd,"-reassure")==0) {
@@ -4248,6 +4250,27 @@ next_command:;
  } else if(strcmp(cmd,"-tell_media_space")==0) {
    Xorriso_option_tell_media_space(xorriso, 0);
 
+ } else if(strcmp(cmd,"-test")==0) {
+   char line[4096],**hargv= NULL;
+   int hargc, i;
+
+   printf("XORRISO: -test : enter a line for test parsing\n");
+   ret= Xorriso_dialog_input(xorriso,line,sizeof(line),4);
+   if(ret<=0)
+     goto ex;
+   ret= Sfile_make_argv(xorriso->progname, line, &hargc, &hargv, 4);
+   if(ret<=0) {
+     fprintf(stderr, "--- Malformed quotation marking encountered\n");
+     goto ex;
+   }
+   for(i=0; i<hargc; i++) {
+     sprintf(xorriso->result_line,"%d : |%s|\n", i, hargv[i]);
+     ret= Xorriso_result(xorriso,0);
+     if(ret<=0)
+       goto ex;
+   }
+   Sfile_make_argv(xorriso->progname, line, &hargc, &hargv, 2);
+
  } else if(strcmp(cmd,"-toc")==0) {
    Xorriso_option_toc(xorriso, 0);
 
@@ -4263,8 +4286,11 @@ next_command:;
    (*idx)++;
    ret= Xorriso_option_use_readline(xorriso, arg1, 0);
 
- }else if(strcmp(cmd,"-version")==0){
+ } else if(strcmp(cmd,"-version")==0){
    ret= Xorriso_option_version(xorriso, 0);
+
+ } else if(strcmp(cmd,"--")==0){
+   /* tis ok */;
 
  } else if(cmd[0]=='-') {
    sprintf(xorriso->info_text,
@@ -4313,13 +4339,14 @@ int Xorriso_execute_option(struct XorrisO *xorriso, char *line, int flag)
  xorriso->idle_time= 0.0;
  tdiff= tv.tv_sec+(1.e-6*(double) tv.tv_usec);
 
- /* >>> parse line into args */
- fprintf(stderr, "XORRISO: parse line into args:\n%s\n", line);
- return(1);
+ /* parse line into args */
+ ret= Sfile_make_argv(xorriso->progname, line, &argc, &argv, 4);
+ if(ret<=0)
+   goto ex;
 
  ret= Xorriso_interpreter(xorriso, argc, argv, &idx, flag&0xffff);
  if(ret<0)
-   return(ret);
+   goto ex;
  gettimeofday(&tv,&tz);
  tdiff= tv.tv_sec+(1.e-6*(double) tv.tv_usec)-tdiff-xorriso->idle_time;
  if(tdiff<0.001)
@@ -4331,11 +4358,13 @@ int Xorriso_execute_option(struct XorrisO *xorriso, char *line, int flag)
    Xorriso_info(xorriso,!(flag&(1<<16)));
  }
  if((flag&(1<<17)) && !xorriso->bar_is_fresh) {
-   sprintf(xorriso->info_text,"===========================\n");
+   sprintf(xorriso->info_text,"============================\n");
    Xorriso_info(xorriso,0);
    xorriso->bar_is_fresh= 1;
  }
  Xorriso_reset_counters(xorriso,1);
+ex:;
+ Sfile_make_argv("", "", &argc, &argv, 2); /* release memory */
  return(ret);
 }
 
@@ -4353,7 +4382,7 @@ int Xorriso_dialog(struct XorrisO *xorriso, int flag)
      xorriso->pending_option[0]= 0;
    } else {
      if(!xorriso->bar_is_fresh) {
-       sprintf(xorriso->info_text,"===========================\n");
+       sprintf(xorriso->info_text,"============================\n");
        Xorriso_info(xorriso,0);
        xorriso->bar_is_fresh= 1;
      }
@@ -4457,6 +4486,8 @@ int main(int argc, char **argv)
    goto end_sucessfully;
  if(ret<0)
    exit(5);
+
+ /* >>> startup file */
 
  i= 1;
  ret= Xorriso_interpreter(xorriso,argc,argv,&i,0);

@@ -1,0 +1,162 @@
+------------------------------------------------------------------------------
+          libburnia-project.org     libisoburn , xorriso
+------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------
+                                  Changelog
+------------------------------------------------------------------------------
+
+
+1 Sep 2007  [983]
+libisoburn/libisoburn.h
+libisoburn/isoburn.h
+libisoburn/isoburn.c
+libisoburn/burn_wrap.c
+libisoburn/isofs_wrap.c
+Initial content of libisoburn
+
+1 Sep 2007  [985]
+libisoburn/libisoburn.h
+libisoburn/isoburn.h
+libisoburn/isoburn.c
+libisoburn/isofs_wrap.c
+Should have used copy+paste when writing Vreixos name
+
+5 Sep 2007  [990]
+libisoburn/isoburn.h
+libisoburn/isoburn.c
+libisoburn/burn_wrap.c
+Implemented use of stdio-pseudo-drives
+
+5 Sep 2007  [993]
+libisoburn/libisoburn.h
+libisoburn/isoburn.h
+libisoburn/isoburn.c
+libisoburn/burn_wrap.c
+Changes in plans as discussed up to Sep 5 2007
+
+5 Sep 2007  [994]
+libisoburn/libisoburn.h
+Updated explanations about the usage principles of libisoburn
+
+6 Sep 2007  [998]
+libisoburn/libisoburn.h
+libisoburn/isoburn.h
+libisoburn/isoburn.c
+libisoburn/burn_wrap.c
+Updated to state of discussion
+
+9 Sep 2007  [1025]
+libisoburn/burn_wrap.c
+New wrapper isoburn_disc_erasable() declares ISO DVD-RAM, DVD+RW erasable
+
+10 Sep 2007  [1027]
+libisoburn/libisoburn.h
+New wrapper isoburn_disc_erasable() declares ISO DVD-RAM, DVD+RW erasable
+
+11 Sep 2007  [1029]
+libisoburn/burn_wrap.c
+libisoburn/isoburn.h
+New inner function isoburn_set_start_byte()
+
+12 Sep 2007  [1031]
+libisoburn/libisoburn.h
+libisoburn/burn_wrap.c
+Removed isoburn_write_opts_set_start_byte()
+
+13 Sep 2007  [1043] 
+libisoburn/burn_wrap.c
+Took into respect fabricated_disc_status
+
+21 Sep 2007  [1092]
+Makefile.am
+Removed libburn file addresses
+
+22 Sep 2007  [1093]
++ doc/doxygen.conf.in
+Added file demanded by build system
+
+22 Sep 2007  [1094]
+src/burn_wrap.c
+Prevented SIGSEGV in isoburn_drive_scan_and_grab()
+
+22 Sep 2007  [1095]
+src/burn_wrap.c
+Enabled treatment==2 in isoburn_drive_scan_and_grab()
+
+22 Sep 2007  [1099]
+src/burn_wrap.c
+Made use of burn_msgs_submit() for error messages
+
+23 Sep 2007  [1102]
+src/burn_wrap.c
+Removed all references to isoburn.treatment from burn_wrap.c
+
+23 Sep 2007  [1105]
+src/burn_wrap.c
+Called isoburn_create_data_source() and isoburn_free_data_source()
+
+28 Sep 2007  [1129] libisofs
+libisofs/libiso_msgs.h
+Removed apostrophes which my compiler does not like
+
+29 Sep 2007  [1133]
+src/burn_wrap.c
+Added optional code for a pseudo CD-RW to test the code for MMC multi-session
+
+29 Sep 2007  [1134]
+src/burn_wrap.c
+Released drive in case welcome_media fails
+
+1 Oct 2007  [1141]
+src/burn_wrap.c
+Allowed isoburn_disc_get_msc1() for closed media
+
+2 Oct 2007  [1149]
+test/test.c
+Function graft_point(),some general polishing, call of iso_volset_free disabled 
+
+8 Oct 2007  [1169]
+src/libisoburn.h
+src/isoburn.h
+src/isoburn.c
+src/burn_wrap.c
+Introduced fifo reference into isoburn object
+
+8 Oct 2007  [1170]
+test/test.c
+Several directories and files in one session, added display of fifo
+
+12 Oct 2007  [1171]
++ test/xorriso.h
++ test/xorriso.c
++ test/xorriso.txt
+The stub of new application xorriso
+
+12 Oct 2007  [1172]
++ test/compile_xorriso.sh
++ test/make_timestamp.sh
++ test/xorriso_timestamp.h
+A build facility to circumvent autotools during development
+
+12 Oct 2007  [1173]
+test/xorriso.c
+Introduced version and build timestamps, library headers
+
+13 Oct 2007  []
+test/xorriso.c
++ test/changelog.txt
+Made -dialog and -options_from_file work
+
+
+
+===============================================================================
+                                    TODO
+===============================================================================
+
+
+
+===============================================================================
+                   This is the dirty end of the todo list.
+          The recent changelog entries are above the headline "TODO".
+===============================================================================
