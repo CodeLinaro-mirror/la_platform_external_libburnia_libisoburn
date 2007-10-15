@@ -15,8 +15,22 @@
 #define Xorrisoburn_includeD yes
 
 struct XorrisO;
+struct burn_drive;
 
 int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag);
+
+int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, int flag);
+
+int Xorriso_give_up_drive(struct XorrisO *xorriso, int flag);
+
+int Xorriso_write_growing(struct XorrisO *xorriso, int flag);
+
+int Xorriso_pacifier_loop(struct XorrisO *xorriso, struct burn_drive *drive,
+                          int flag);
+
+int Xorriso_graft_in(struct XorrisO *xorriso, char *disk_path, char *img_path,
+                     int flag);
+
 
 
 #endif /* Xorrisoburn_includeD */

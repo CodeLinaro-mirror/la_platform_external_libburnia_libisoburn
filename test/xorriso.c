@@ -1692,7 +1692,11 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->do_reassure= 0;
  m->global_gid= 0;
  m->indev[0]= 0;
+ m->in_drive_handle= NULL;
+ m->in_volset_handle= NULL;
+ m->volset_change_pending= 0;
  m->outdev[0]= 0;
+ m->out_drive_handle= NULL;
  m->ban_stdio_write= 0;
  m->do_dummy= 0;
  m->do_close= 0;
@@ -1780,33 +1784,6 @@ int Xorriso_destroy(struct XorrisO **xorriso, int flag)
 
  free((char *) m);
  *xorriso= NULL;
- return(1);
-}
-
-
-int Xorriso_clone_options(struct XorrisO *target, struct XorrisO *source,
-                          int flag)
-{
- int ret;
-
- target->dialog= source->dialog;
- target->search_mode= source->search_mode;
- target->use_stdin= source->use_stdin;
- target->result_page_length= source->result_page_length;
- target->result_page_width= source->result_page_width;
- strcpy(target->mark_text,source->mark_text);
- target->packet_output= source->packet_output;
- target->status_history_max= source->status_history_max;
- ret= Xorriso_prepare_regex(target,source->reg_expr,0);
- if(ret<=0)
-   return(ret);
- target->is_dialog= source->is_dialog;
- target->bar_is_fresh= source->bar_is_fresh;
- target->request_to_abort= source->request_to_abort;
- target->error_count= source->error_count;
- target->insert_count= source->insert_count;
- target->insert_bytes= source->insert_bytes;
- target->prepended_wd= source->prepended_wd;
  return(1);
 }
 
@@ -2911,17 +2888,37 @@ int Xorriso_option_abort_on(struct XorrisO *xorriso, char *severity, int flag)
 int Xorriso_option_add(struct XorrisO *xorriso, int argc, char **argv,
                        int *idx, int flag)
 {
- int i, end_idx;
+ int i, end_idx, ret;
+ char *target, *source, *ept, *path= NULL;
 
  end_idx= Xorriso__end_idx(argc, argv, *idx, 0);
 
- fprintf(stderr, ">>> LIBISOFS : -add  ");
- for(i= *idx; i<end_idx; i++)
-   fprintf(stderr, "%s ", argv[i]);
- fprintf(stderr, "\n");
- 
+ for(i= *idx; i<end_idx; i++) {
+   target= source= argv[i];
+   if(xorriso->allow_graft_points) {
+     if(Sregex_string(&path,argv[i],0)<=0) {
+
+       /* >>> out of memory */;
+
+       {ret= -1; goto ex;}
+     }
+     ret= Fileliste__target_source_limit(path, '=', &ept, 0);
+     if(ret>0) {
+       *ept= 0;
+       source= ept+1;
+     }
+   }
+   ret= Xorriso_graft_in(xorriso, source, target, 0);
+   if(path!=NULL)
+     Sregex_string(&path,NULL,0);
+   path= NULL;
+   if(ret<=0)
+     goto ex;
+ } 
+ ret= 1;
+ex:;
  (*idx)= end_idx;
- return(1);
+ return(ret);
 }
 
 
@@ -3115,12 +3112,31 @@ int Xorriso_option_close(struct XorrisO *xorriso, char *mode, int flag)
 
 
 /* Option -commit */
+/* @param flag bit0= do not aquire outdrive as new indrive */
 int Xorriso_option_commit(struct XorrisO *xorriso, int flag)
 {
+ int ret;
+ char newdev[SfileadrL];
 
- fprintf(stderr, ">>> LIBISOBURN : -commit\n");
+ if(!xorriso->volset_change_pending) {
+   /* >>> */
+   fprintf(stderr, "--- No image modifications pending on -commit\n");
 
- return(1);
+   return(2);
+ }
+
+ /* >>> care for modifying */
+
+ ret= Xorriso_write_growing(xorriso, 0);
+ if(ret<=0)
+   return(ret);
+ xorriso->volset_change_pending= 0;
+
+ if(flag&1)
+   return(1);
+ strcpy(newdev, xorriso->outdev);
+ ret= Xorriso_option_dev(xorriso, newdev, 3);
+ return(ret);
 }
 
 
@@ -3163,22 +3179,25 @@ int Xorriso_option_dev(struct XorrisO *xorriso, char *adr, int flag)
 {
  int ret;
 
- if(xorriso->indev[0]==0 && xorriso->outdev==0) {
-   ret= Xorriso_startup_libraries(xorriso, 0);
-   if(ret<=0)
-     return(ret);
- }
  if((flag&3)==0)
    flag|= 3;
- else {
+ if((flag&3)!=3) {
    /* <<< for now only -dev */;
    fprintf(stderr, ">>> XORRISO : would execute -%sdev %s\n",
            ((flag&3)==1 ? "in" : ((flag&3)==2 ? "out" : "")), adr);
  }
- 
 
- fprintf(stderr, ">>> XORRISO : would execute -dev %s\n", adr);
+ if(xorriso->volset_change_pending) {
+   ret= Xorriso_option_commit(xorriso, 1);
+   if(ret<=0)
+     return(ret);
+ }
 
+ ret= Xorriso_aquire_drive(xorriso, adr, flag&3); 
+ if(ret<=0)
+   return(ret);
+ strcpy(xorriso->indev, adr);
+ strcpy(xorriso->outdev, adr);
  return(1);
 }
 
@@ -3210,6 +3229,7 @@ int Xorriso_option_dummy(struct XorrisO *xorriso, char *mode, int flag)
 /* Option -eject */
 int Xorriso_option_eject(struct XorrisO *xorriso, char *which, int flag)
 {
+ /* <<< should become handles */
  char *drive1="", *drive2="";
 
  if(strncmp(which,"in",2)==0)
@@ -3220,8 +3240,17 @@ int Xorriso_option_eject(struct XorrisO *xorriso, char *which, int flag)
    drive1= xorriso->indev;
    drive2= xorriso->outdev;
  }
+ if(drive1== xorriso->indev && xorriso->volset_change_pending) {
+
+   /* >>> */
+   fprintf(stderr, "--- Image changes pending. -commit or -rollback first\n");
+
+   return(0);
+ }
+
  fprintf(stderr, ">>> LIBBURN : eject media in drive%s %s %s\n",
         (drive2[0]!=0 ? "s" : ""), drive1, drive2);
+
  return(1);
 }
 
@@ -3229,9 +3258,13 @@ int Xorriso_option_eject(struct XorrisO *xorriso, char *which, int flag)
 /* Option -end */
 int Xorriso_option_end(struct XorrisO *xorriso, int flag)
 {
+ int ret;
 
- fprintf(stderr, ">>> XORRISO : -end\n");
-
+ if(xorriso->volset_change_pending) {
+   ret= Xorriso_option_commit(xorriso, 1);
+   if(ret<=0)
+     return(ret);
+ }
  return(1);
 }
 
@@ -4662,6 +4695,10 @@ int main(int argc, char **argv)
    goto end_sucessfully;
  if(ret<0)
    exit(5);
+
+ ret= Xorriso_startup_libraries(xorriso, 0);
+ if(ret<=0)
+   exit(4);
 
  /* Interpret startup file */
  if(!xorriso->no_rc) {

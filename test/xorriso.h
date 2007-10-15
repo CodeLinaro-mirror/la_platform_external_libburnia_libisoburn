@@ -59,6 +59,7 @@ int Xorriso_option_chowni(struct XorrisO *xorriso, char *uid, char *path,
 int Xorriso_option_close(struct XorrisO *xorriso, char *mode, int flag);
 
 /* Option -commit */
+/* @param flag bit0= do not aquire outdrive as new indrive */
 int Xorriso_option_commit(struct XorrisO *xorriso, int flag);
 
 /* Option -cp_r alias -cp_ri */
