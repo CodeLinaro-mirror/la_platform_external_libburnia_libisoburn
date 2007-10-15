@@ -3265,6 +3265,7 @@ int Xorriso_option_end(struct XorrisO *xorriso, int flag)
    if(ret<=0)
      return(ret);
  }
+ Xorriso_give_up_drive(xorriso, 3);
  return(1);
 }
 
