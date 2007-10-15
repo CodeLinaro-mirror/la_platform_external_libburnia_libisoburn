@@ -174,6 +174,7 @@ int Xorriso_give_up_drive(struct XorrisO *xorriso, int flag)
           struct isoburn. Then to be processed by: iso_volset_free(volset);
    */
    xorriso->in_volset_handle= NULL; /* destroyed by isoburn_drive_release() */
+   xorriso->volset_change_pending= 0;
 
    burn_drive_info_free(dinfo);
    xorriso->in_drive_handle= NULL;
@@ -190,6 +191,7 @@ int Xorriso_give_up_drive(struct XorrisO *xorriso, int flag)
  }
  return(1);
 }
+
 
 int Xorriso_write_growing(struct XorrisO *xorriso, int flag)
 {
