@@ -13,6 +13,13 @@ or
           test/xorriso.c test/xorrisoburn.c \
           -lpthread -lreadline -lburn -lisofs -lisoburn 
 
+or
+
+    cc -g -DXorriso_with_regeX -DXorriso_with_readlinE \
+          -Wall -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE \
+          -c \
+          test/xorriso.c test/xorrisoburn.c
+
 */
 
 /* Command line oriented batch and dialog tool which creates, loads,
@@ -217,10 +224,13 @@ int Sfile_prepend_path(char *prefix, char path[SfileadrL], int flag)
  l= strlen(path)+strlen(prefix)+1;
  if(l>=SfileadrL) {
 
-   /* >>> */
-   fprintf(stderr,
-           "--- Combination of wd and relative address too long (%d > %d)\n",
+#ifdef Not_yeT
+   /* >>> ??? how to transport messages to xorriso ? */
+   sprintf(xorriso->info_text,
+           "Combination of wd and relative address too long (%d > %d)",
            l,SfileadrL-1);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+#endif
 
    return(-1);
  }
@@ -1762,7 +1772,10 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  for(i=0; i<4; i++)
    m->logfile[i][0]= 0;
  m->status_history_max= Xorriso_status_history_maX;
- strcpy(m->abort_on_severity,"SORRY");
+ strcpy(m->abort_on_text,"FATAL");
+ Xorriso__text_to_sev(m->abort_on_text, &m->abort_on_severity, 0);
+ m->problem_status= 0;
+ m->problem_status_text[0]= 0;
 #ifdef Xorriso_with_regeX
  m->re= NULL;
  /* >>> ??? how to initialize m->match[0] ? */
@@ -2798,8 +2811,8 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
- is_default= (strcmp(xorriso->abort_on_severity,"SORRY")==0);
- sprintf(line,"-abort_on %s\n",xorriso->abort_on_severity);
+ is_default= (strcmp(xorriso->abort_on_text,"FATAL")==0);
+ sprintf(line,"-abort_on %s\n",xorriso->abort_on_text);
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
  
@@ -2917,27 +2930,90 @@ int Xorriso__end_idx(int argc, char **argv, int idx, int flag)
 }
 
 
+int Xorriso_get_problem_status(struct XorrisO *xorriso, char severity[80],
+                               int flag)
+{
+ strcpy(severity, xorriso->problem_status_text);
+ return(xorriso->problem_status);
+}
+
+
+int Xorriso_set_problem_status(struct XorrisO *xorriso, char *severity, 
+                               int flag)
+{
+ char *sev_text= "FATAL";
+ int sev, ret;
+
+ ret= Xorriso__text_to_sev(severity, &sev, 0);
+ if(ret<=0)
+   return(0);
+ xorriso->problem_status= sev;
+ strcpy(xorriso->problem_status_text, sev_text);
+ return(1);
+}
+
+
+/* Note: It is ok to submit xorriso->info_text as msg_text here. */
+int Xorriso_msgs_submit(struct XorrisO *xorriso, 
+                        int error_code, char msg_text[], int os_errno,
+                        char severity[], int flag)
+{
+ int ret, lt, li, sev, i;
+ char *sev_text= "FATAL", prefix[80];
+
+ /* Set problem status */
+ ret= Xorriso__text_to_sev(severity, &sev, 0);
+ if(ret<=0)
+   Xorriso__text_to_sev(sev_text, &sev, 0);
+ else
+   sev_text= severity;
+ if(xorriso->problem_status<sev) {
+   xorriso->problem_status= sev;
+   strcpy(xorriso->problem_status_text, sev_text);
+ }
+
+ /* Report problem event */
+ sprintf(prefix,"xorriso : %s : ", sev_text);
+ li= strlen(prefix);
+ lt= strlen(msg_text);
+ if(lt>sizeof(xorriso->info_text)-li-2)
+   lt= sizeof(xorriso->info_text)-li-2;
+ if(msg_text==xorriso->info_text) {
+   for(i= lt; i>=0; i--)
+     msg_text[i+li]= msg_text[i];
+   for(i=0; i<li; i++)
+     msg_text[i]= prefix[i];
+ } else {
+   strcpy(xorriso->info_text, prefix);
+   strncpy(xorriso->info_text+li, msg_text, lt);
+ }
+ xorriso->info_text[li+lt]= '\n';
+ xorriso->info_text[li+lt+1]= 0;
+ Xorriso_info(xorriso,0);
+ if(os_errno>0) {
+   /* >>> report errno and strerror */;
+
+/* (errno > 0 ? strerror(errno) : "unknown error"), errno); */
+
+ }
+ return(1);   
+}
+
+
 /* ---------------------------- Options API ------------------------ */
 
 
 /* Option -abort_on */
 int Xorriso_option_abort_on(struct XorrisO *xorriso, char *severity, int flag)
 {
- int i;
- static char svt[][20]= {"NEVER", "ABORT", "FATAL", "SORRY", "WARNING", "HINT",
-                         "NOTE", "UPDATE", "DEBUG", "ALL", ""};
- 
- for(i= 0; svt[i][0]!=0; i++)
-   if(strcmp(svt[i],severity)==0)
- break;
- if(svt[i][0]==0) {
+ int ret, sev;
 
-   /* >>> unknown severity class */;
-
-   return(0);
- }
- if(Sfile_str(xorriso->abort_on_severity,severity,0)<=0)
+ ret= Xorriso__text_to_sev(severity, &sev, 0);
+ if(ret<=0)
+   return(ret);
+ if(Sfile_str(xorriso->abort_on_text,severity,0)<=0)
    return(-1);
+ xorriso->abort_on_severity= sev;
  return(1);
 }
 
@@ -3048,8 +3124,8 @@ int Xorriso_option_cdi(struct XorrisO *xorriso, char *iso_rr_path, int flag)
 
  if(ret<=0) {
    sprintf(xorriso->info_text,
-           "-cdi: not found or not a directory :\n%s\n",iso_rr_path);
-   Xorriso_info(xorriso,0);
+           "-cdi: not found or not a directory :\n%s",iso_rr_path);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
    return(0);
  }
  if(Sfile_str(xorriso->wdi,iso_rr_path,0)<=0)
@@ -3182,9 +3258,8 @@ int Xorriso_option_commit(struct XorrisO *xorriso, int flag)
  char newdev[SfileadrL];
 
  if(!xorriso->volset_change_pending) {
-   /* >>> */
-   fprintf(stderr, "--- No image modifications pending on -commit\n");
-
+   sprintf(xorriso->info_text,"-commit: No image modifications pending");
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
    return(2);
  }
 
@@ -3306,10 +3381,9 @@ int Xorriso_option_eject(struct XorrisO *xorriso, char *which, int flag)
    drive2= xorriso->outdev;
  }
  if(drive1== xorriso->indev && xorriso->volset_change_pending) {
-
-   /* >>> */
-   fprintf(stderr, "--- Image changes pending. -commit or -rollback first\n");
-
+   sprintf(xorriso->info_text,
+           "-eject: Image changes pending. -commit or -rollback first");
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
    return(0);
  }
 
@@ -3382,9 +3456,9 @@ int Xorriso_option_fs(struct XorrisO *xorriso, char *size, int flag)
 
  num= Scanf_io_size(size, 0);
  if(num < 4096 || num > 1024.0 * 1024.0 * 1024.0) {
-
-   /* >>> wrong size */;
-
+   sprintf(xorriso->info_text, "-fs: wrong size %.f (allowed: %.f - %.f)",
+           num, 4096.0, 1024.0 * 1024.0 * 1024.0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
    return(0);
  }
  xorriso->fs= num / 2048.0;
@@ -3411,9 +3485,8 @@ int Xorriso_option_gid(struct XorrisO *xorriso, char *gid, int flag)
  }
  grp= getgrnam(gid);
  if(grp==NULL) {
-
-   /* >>> unknown group */;
-
+   sprintf(xorriso->info_text, "-gid: Not a known group: '%s'", gid);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
    return(0);
  }
  xorriso->global_gid= grp->gr_gid;
@@ -4123,9 +4196,9 @@ dvd_speed:;
  }
 
  if(num> 2.0e9) {
-
-   /* >>> too large */;
-
+   sprintf(xorriso->info_text,
+           "-speed: Value too large or not recognizable: '%s'", speed);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
    return(0);
  }
  xorriso->speed= num;
@@ -4198,9 +4271,8 @@ int Xorriso_option_uid(struct XorrisO *xorriso, char *uid, int flag)
 
  pwd= getpwnam(uid);
  if(pwd==NULL) {
-
-   /* >>> unknown user */;
-
+   sprintf(xorriso->info_text, "-gid: Not a known user: '%s'", uid);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
    return(0);
  }
  xorriso->global_uid= pwd->pw_uid;
@@ -4250,7 +4322,7 @@ int Xorriso_interpreter(struct XorrisO *xorriso,
                         int argc, char **argv, int *idx, int flag)
 /*
 return:
- <=0 error , 1 = success , ( 2 = nothing found ) , 3 = end program run
+ <=0 error , 1 = success , 2 = problem event ignored , 3 = end program run
 */
 /*
  bit0= recursion
@@ -4268,10 +4340,11 @@ return:
    if(xorriso->result_page_length<0)
      xorriso->result_page_length= -xorriso->result_page_length;
  }
- xorriso->request_to_abort= 0;
- xorriso->prepended_wd= 0;
 
 next_command:;
+ xorriso->prepended_wd= 0;
+ xorriso->request_to_abort= 0;
+ Xorriso_set_problem_status(xorriso, "", 0);
  cmd= argv[*idx];
  (*idx)++;
 
@@ -4568,11 +4641,22 @@ next_command:;
 
    /* >>> ??? pathspecs for option -add */;
 
-   fprintf(stderr, "--- Ignored : %s\n", cmd);
-
+   sprintf(xorriso->info_text, "Ignored argument : '%s'", cmd);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
  }
- if(ret<=0)
-   goto ex;
+ if(ret<=0) {
+   if(xorriso->problem_status < xorriso->abort_on_severity &&
+      xorriso->problem_status > 0) {
+     sprintf(xorriso->info_text,
+             "xorriso: NOTE : Tolerated problem event of severity '%s'",
+             xorriso->problem_status_text);
+     Xorriso_info(xorriso, 0);/* submit as info output, not as problem event */
+     ret= 2;
+   } else if(xorriso->problem_status > 0) {
+     ret= -1; goto ex;
+   } else
+     goto ex;
+ }
  if(*idx<argc)
    goto next_command;
 
@@ -4621,6 +4705,9 @@ int Xorriso_execute_option(struct XorrisO *xorriso, char *line, int flag)
            xorriso->error_count);
    Xorriso_info(xorriso,!(flag&(1<<16)));
  }
+
+ /* ??? >>> print elapsed time  tdiff ? */;
+
  if((flag&(1<<17)) && !xorriso->bar_is_fresh) {
    sprintf(xorriso->info_text,"============================\n");
    Xorriso_info(xorriso,0);
@@ -4746,6 +4833,15 @@ int Xorriso_read_rc(struct XorrisO *xorriso, int flag)
 
 int main(int argc, char **argv)
 {
+
+#else
+
+int Xorriso_main(int argc, char **argv)
+{
+
+#endif /* Xorriso_with_maiN */
+
+
  int ret,i;
  struct XorrisO *xorriso= NULL;
 
@@ -4804,6 +4900,4 @@ end_sucessfully:;
  Xorriso_destroy(&xorriso,0);
  exit(0);
 }
-
-#endif /* Xorriso_with_maiN */
 
