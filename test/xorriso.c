@@ -4305,8 +4305,10 @@ int Xorriso_option_tell_media_space(struct XorrisO *xorriso, int flag)
 /* Option -toc */
 int Xorriso_option_toc(struct XorrisO *xorriso, int flag)
 {
- fprintf(stderr, ">>> LIBISOBURN : -toc\n");
- return(1);
+ int ret;
+
+ ret= Xorriso_toc(xorriso, 0);
+ return(ret);
 }
 
 

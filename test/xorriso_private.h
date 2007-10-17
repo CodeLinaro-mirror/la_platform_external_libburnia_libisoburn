@@ -167,8 +167,13 @@ struct XorrisO { /* the global context of xorriso */
 
 
 int Xorriso_destroy(struct XorrisO **xorriso, int flag);
+
 int Xorriso_prepare_regex(struct XorrisO *xorriso, char *adr, int flag);
+
+int Xorriso_result(struct XorrisO *xorriso, int flag);
+
 int Xorriso_info(struct XorrisO *xorriso, int flag);
+
 int Xorriso_prescan_args(struct XorrisO *xorriso, int argc, char **argv,
                          int flag);
 
