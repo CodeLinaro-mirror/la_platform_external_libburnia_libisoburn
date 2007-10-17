@@ -205,8 +205,21 @@ int isoburn_disc_track_lba_nwa(struct burn_drive *d, struct burn_write_opts *o,
                                int trackno, int *lba, int *nwa);
 
 
-/** Prepare a disc for writting the new session.
-    @param disc A burn_disc suitable to pass to isoburn_disc_write.
+/** Obtain the size which was attributed to an emulated appendable on actually
+    overwriteable media. This value is supposed to be <= 2048 * nwa as of
+    isoburn_disc_track_lba_nwa().
+    @param drive The drive holding the media.
+    @param start_byte The reply value counted in bytes, not in sectors.
+    @param flag  Unused yet. Submit 0.
+    @return 1=stat_byte is valid, 0=not an emulated appendable, -1=error 
+*/
+int isoburn_get_min_start_byte(struct burn_drive *d, off_t *start_byte,
+                               int flag);
+
+
+/** Prepare a disc for writing the new session.
+    @param drive The target drive
+    @param disc A burn_disc suitable to pass to isoburn_disc_write().
     @return <=0 error , 1 = success
 */
 int isoburn_prepare_disc(struct burn_drive *d, struct burn_disc **disc,

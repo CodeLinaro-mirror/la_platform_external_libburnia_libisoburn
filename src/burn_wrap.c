@@ -393,11 +393,32 @@ int isoburn_set_start_byte(struct isoburn *o, off_t value, int flag)
  if(value % caps->start_alignment)
    value+= caps->start_alignment - (value % caps->start_alignment);
  o->nwa= value/2048;
+ /* If suitable for alignment, round up to full 16 sector addresses */
+ if((o->nwa%16) && ((16*2048) % caps->start_alignment)==0 )
+   o->nwa+= 16 - (o->nwa%16);
  ret= 1;
 ex:
  if(caps!=NULL)
    burn_disc_free_multi_caps(&caps);
  return(ret);
+}
+
+
+int isoburn_get_min_start_byte(struct burn_drive *d, off_t *start_byte,
+                               int flag)
+{
+ int ret;
+ struct isoburn *o;
+
+ ret= isoburn_find_emulator(&o, d, 0);
+ if(ret<0)
+   return(-1);
+ if(ret==0)
+   return(0);
+ *start_byte= o->min_start_byte;
+ if(o->min_start_byte<=0)
+   return(0);
+ return(1);
 }
 
 
