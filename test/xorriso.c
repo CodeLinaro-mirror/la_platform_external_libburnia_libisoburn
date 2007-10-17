@@ -2963,6 +2963,12 @@ int Xorriso_set_problem_status(struct XorrisO *xorriso, char *severity,
 /* flag: 
      bit0= for Xorriso_info() : use pager (as with result)
      bit1= for Xorriso_info() : permission to suppress output
+     bit2..5= name prefix
+       0="xorriso"
+       1="libisofs"
+       2="libburn"
+       3="libisoburn"
+       else: ""
 */
 int Xorriso_msgs_submit(struct XorrisO *xorriso, 
                         int error_code, char msg_text[], int os_errno,
@@ -2970,6 +2976,9 @@ int Xorriso_msgs_submit(struct XorrisO *xorriso,
 {
  int ret, lt, li, sev, i;
  char *sev_text= "FATAL", prefix[80];
+ static char pfx_list[20][16]= {
+                   "xorriso : ", "libisofs: ", "libburn : ", "libisoburn: ",
+                    "", "", "", "", "", "", "", "", "", "", "", "" };
 
  /* Set problem status */
  ret= Xorriso__text_to_sev(severity, &sev, 0);
@@ -2986,7 +2995,7 @@ int Xorriso_msgs_submit(struct XorrisO *xorriso,
 
  /* >>> need option with threshhold for message reporting */
 
- sprintf(prefix,"xorriso : %s : ", sev_text);
+ sprintf(prefix,"%s%s : ", pfx_list[(flag>>2)&15], sev_text);
  li= strlen(prefix);
  lt= strlen(msg_text);
  if(lt>sizeof(xorriso->info_text)-li-2)
@@ -3004,8 +3013,8 @@ int Xorriso_msgs_submit(struct XorrisO *xorriso,
  xorriso->info_text[li+lt+1]= 0;
  Xorriso_info(xorriso,flag&3);
  if(os_errno>0) {
-   sprintf(xorriso->info_text, "xorriso : system: %s  (%d)\n", 
-           strerror(os_errno), os_errno);
+   sprintf(xorriso->info_text, "%ssys   : %s\n",
+           pfx_list[(flag>>2)&15], strerror(os_errno));
    Xorriso_info(xorriso,flag&3);
  }
  return(1);   
@@ -4388,7 +4397,10 @@ next_command:;
  xorriso->prepended_wd= 0;
  xorriso->request_to_abort= 0;
  Xorriso_set_problem_status(xorriso, "", 0);
- cmd= argv[*idx];
+ if((*idx)<argc)
+   cmd= argv[*idx];
+ else
+   cmd= "";
  (*idx)++;
 
  if((*idx)<argc)
@@ -4726,6 +4738,10 @@ int Xorriso_execute_option(struct XorrisO *xorriso, char *line, int flag)
  ret= Sfile_make_argv(xorriso->progname, line, &argc, &argv, 4);
  if(ret<=0)
    goto ex;
+ if(argc<2)
+   {ret= 1; goto ex;}
+ if(argv[1][0]=='#')
+   {ret= 1; goto ex;}
 
  ret= Xorriso_interpreter(xorriso, argc, argv, &idx, flag&0xffff);
  if(ret<0)
