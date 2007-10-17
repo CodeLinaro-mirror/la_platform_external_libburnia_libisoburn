@@ -213,7 +213,7 @@ int isoburn_start_emulation(struct isoburn *o, int flag)
  /* we can assume 0 as start block for image */
  // TODO what about ms? where we validate valid iso image in ms disc?
  ret = burn_read_data(drive, (off_t) 0, (char*)o->target_iso_head, 
-                      sizeof(o->target_iso_head), &data_count, 0);
+                      sizeof(o->target_iso_head), &data_count, 1);
 
  /* an error means an empty disc */
  if (ret <= 0) {
