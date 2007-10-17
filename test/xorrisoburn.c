@@ -234,7 +234,7 @@ int Xorriso_write_growing(struct XorrisO *xorriso, int flag)
  sopts.level= 2;
  sopts.flags= ECMA119_ROCKRIDGE;
  if(xorriso->do_joliet)
-   sopts.flags|= ECMA119_ROCKRIDGE;
+   sopts.flags|= ECMA119_JOLIET;
  sopts.relaxed_constraints= 0;
  sopts.copy_eltorito= 1;
  sopts.no_cache_inodes= 0;
