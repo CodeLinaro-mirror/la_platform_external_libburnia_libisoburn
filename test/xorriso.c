@@ -3378,12 +3378,21 @@ int Xorriso_option_dev(struct XorrisO *xorriso, char *adr, int flag)
 {
  int ret;
 
+ if(xorriso->ban_stdio_write && strncmp(adr, "stdio:", 6)==0) {
+   sprintf(xorriso->info_text,
+           "Drive address banned by -ban_stdio_write : '%s'",
+           adr);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   return(0);
+ }
+
  if((flag&3)==0)
    flag|= 3;
  if((flag&3)!=3) {
    /* <<< for now only -dev */;
    fprintf(stderr, ">>> XORRISO : would execute -%sdev %s\n",
            ((flag&3)==1 ? "in" : ((flag&3)==2 ? "out" : "")), adr);
+   return(1);
  }
 
  if(xorriso->volset_change_pending) {
