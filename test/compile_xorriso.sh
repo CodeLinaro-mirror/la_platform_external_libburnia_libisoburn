@@ -56,12 +56,15 @@ cc -I. -DXorriso_with_maiN -DXorriso_with_regeX -DXorriso_with_readlinE \
   $static_opts \
   $debug_opts \
   $def_opts \
+  $largefile_opts \
   \
   -DXorriso_build_timestamP='"'"$timestamp"'"' \
   \
   -o "$xorr"/xorriso \
   \
   "$xorr"/xorriso.c \
+  \
+  "$xorr"/xorrisoburn.c \
   \
   "$burn"/async.o \
   "$burn"/debug.o \
