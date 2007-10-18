@@ -63,12 +63,12 @@ int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag)
  }
  ret= isoburn_initialize();
  if(ret==0) {
-   Xorriso_process_msg_queues(xorriso,0);
    sprintf(xorriso->info_text, "Cannot initialize libraries");
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FATAL", 0);
    free(handler_prefix);
    return(0);
  }
+ xorriso->libs_are_started= 1;
 
  queue_sev= "DEBUG";
  if(xorriso->library_msg_direct_print) {
@@ -505,6 +505,8 @@ int Xorriso_process_msg_queues(struct XorrisO *xorriso, int flag)
  int ret, error_code= 0, os_errno= 0, count= 0, pass;
  char severity[80];
 
+ if(!xorriso->libs_are_started)
+   return(1);
  for(pass= 0; pass< 2; pass++) {
    while(1) {
      if(pass==0)
