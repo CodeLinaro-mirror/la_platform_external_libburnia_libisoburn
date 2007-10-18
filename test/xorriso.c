@@ -3409,7 +3409,7 @@ int Xorriso_option_dev(struct XorrisO *xorriso, char *adr, int flag)
    ret= Xorriso_give_up_drive(xorriso, flag&3);
  else
    ret= Xorriso_aquire_drive(xorriso, adr, flag&3); 
- if(ret<=0)
+ if(ret<0)
    return(ret);
  if(Sfile_str(xorriso->indev, adr, 0)<=0)
    return(-1);
