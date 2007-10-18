@@ -37,6 +37,8 @@ int Xorriso_toc(struct XorrisO *xorriso, int flag);
 
 int Xorriso_show_devices(struct XorrisO *xorriso, int flag);
 
+int Xorriso_tell_media_space(struct XorrisO *xorriso, int flag);
+
 
 #endif /* Xorrisoburn_includeD */
 

@@ -4342,7 +4342,16 @@ int Xorriso_option_status_history_max(struct XorrisO *xorriso, int num,
 /* Option -tell_media_space */
 int Xorriso_option_tell_media_space(struct XorrisO *xorriso, int flag)
 {
- fprintf(stderr, ">>> LIBISOBURN : -tell_media_space\n");
+ int ret;
+
+ ret= Xorriso_tell_media_space(xorriso, 0);
+ if(ret<0) {
+   sprintf(xorriso->info_text, "Cannot -tell_media_space");
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   return(0);
+ }
+ sprintf(xorriso->result_line, "%d\n", ret);
+ Xorriso_result(xorriso, 0);
  return(1);
 }
 
