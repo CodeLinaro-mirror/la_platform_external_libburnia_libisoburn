@@ -630,13 +630,13 @@ int Sfile_make_argv(char *progname, char *line, int *argc, char ***argv,
      l= strlen(buf);
      if(pass==0){
        if(argzaehl==line_start_argc && (flag&8))
-         if(buf[0]!='-' && buf[0]!=0)
+         if(buf[0]!='-' && buf[0]!=0 && buf[0]!='#')
            l++;
        if(l>maxl) maxl= l;
      }else{
        strcpy((*argv)[argzaehl],buf);
        if(argzaehl==line_start_argc && (flag&8))
-         if(buf[0]!='-' && buf[0]!=0)
+         if(buf[0]!='-' && buf[0]!=0 && buf[0]!='#')
            sprintf((*argv)[argzaehl],"-%s", buf);
      }
      argzaehl++;
@@ -3395,13 +3395,18 @@ int Xorriso_option_dev(struct XorrisO *xorriso, char *adr, int flag)
    return(1);
  }
 
- if(xorriso->volset_change_pending) {
-   ret= Xorriso_option_commit(xorriso, 1);
-   if(ret<=0)
-     return(ret);
+ if(xorriso->volset_change_pending && (flag&1)) {
+   sprintf(xorriso->info_text,
+           "%s: Image changes pending. -commit or -rollback first",
+           (flag&2) ? "-dev" : "-indev");
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   return(0);
  }
 
- ret= Xorriso_aquire_drive(xorriso, adr, flag&3); 
+ if(adr[0]==0)
+   ret= Xorriso_give_up_drive(xorriso, flag&3);
+ else
+   ret= Xorriso_aquire_drive(xorriso, adr, flag&3); 
  if(ret<=0)
    return(ret);
  if(Sfile_str(xorriso->indev, adr, 0)<=0)
@@ -3415,8 +3420,37 @@ int Xorriso_option_dev(struct XorrisO *xorriso, char *adr, int flag)
 /* Option -devices */
 int Xorriso_option_devices(struct XorrisO *xorriso, int flag)
 {
- fprintf(stderr, ">>> LIBISOBURN : -devices\n");
- return(1);
+ int ret;
+ char sfe[4*SfileadrL];
+
+ if(xorriso->volset_change_pending) {
+   sprintf(xorriso->info_text,
+           "-devices: Image changes pending. -commit or -rollback first");
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   return(0);
+ }
+ xorriso->info_text[0]= 0;
+ if(xorriso->in_drive_handle!=NULL || xorriso->out_drive_handle!=NULL) {
+   if(xorriso->in_drive_handle == xorriso->out_drive_handle) {
+     sprintf(xorriso->info_text, "Gave up -dev %s", 
+             Text_shellsafe(xorriso->indev, sfe, 0));
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
+   }else {
+     if(xorriso->in_drive_handle) {
+       sprintf(xorriso->info_text, "Gave up -indev %s", 
+               Text_shellsafe(xorriso->indev, sfe, 0));
+       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
+     }
+     if(xorriso->out_drive_handle) {
+       sprintf(xorriso->info_text, "Gave up -outdev %s", 
+               Text_shellsafe(xorriso->outdev, sfe, 0));
+       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
+     }
+   }
+   Xorriso_give_up_drive(xorriso, 3);
+ }
+ ret= Xorriso_show_devices(xorriso, 0);
+ return(ret);
 }
 
 
@@ -4619,6 +4653,10 @@ next_command:;
 
  } else if(strcmp(cmd,"-print-size")==0) {
    Xorriso_option_print_size(xorriso, 0);
+
+ } else if(strcmp(cmd,"-prompt")==0) {
+   (*idx)++;
+   ret= Xorriso_option_prompt(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"-prog")==0) {
    (*idx)++;

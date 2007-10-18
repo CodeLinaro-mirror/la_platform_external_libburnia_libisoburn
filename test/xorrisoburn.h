@@ -35,6 +35,8 @@ int Xorriso__text_to_sev(char *severity_name, int *severity_number,int flag);
 
 int Xorriso_toc(struct XorrisO *xorriso, int flag);
 
+int Xorriso_show_devices(struct XorrisO *xorriso, int flag);
+
 
 #endif /* Xorrisoburn_includeD */
 
