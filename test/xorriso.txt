@@ -323,7 +323,7 @@ Writing the result:
                 and no new loading of image, rather execute option -end.
                 To suppress a final write, execute -rollback -end.
 
-> -eject "in"|"out"|"all"  Eject the media in -indev, resp. -outdev, resp. both
+-eject "in"|"out"|"all"  Eject the media in -indev, resp. -outdev, resp. both
                 drives.
                 Note: It is not possible yet to effectively eject disk files.
 
