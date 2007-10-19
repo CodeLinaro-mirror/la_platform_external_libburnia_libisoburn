@@ -415,16 +415,21 @@ Dialog mode control:
 
 Drive and media related inquiry actions:
 
--toc            Show media specific table of content. (MMC toc, not ISO.)
+-toc            Show media specific table of content. This is the media
+                structure, not the ISO image directory tree. In case of
+                overwriteable media holding a valid ISO image, a single
+                session gets fabricated from the ISO image size info.
 
--devices        Show list of available MMC drives. This is only possible as
+-devices        Show list of available MMC drives. This is only possible when
                 no ISO image changes are pending. After this option was
                 executed, there is no drive current and no image loaded.
-                Eventually one has to aquire any drive again.
+                Eventually one has to aquire a drive again.
 
-> -print-size     Print the foreseeable consumption by next -commit.
+-print-size     Print the foreseeable consumption of 2048 byte blocks
+                by next -commit. This can last a while as a -commit gets
+                prepared and only in last moment is revoked by this option.
 
-> -tell_media_space  Print available space on output media (minus already
+-tell_media_space  Print available space on output media (minus already
                 foreseeable consumption by next -commit.)
 
 

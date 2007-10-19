@@ -254,6 +254,8 @@ int Xorriso_make_write_options(
 }
 
 
+/* @param flag bit0= do not write but only prepare and return size in sectors
+*/
 int Xorriso_write_growing(struct XorrisO *xorriso, int flag)
 {
  int ret;
@@ -297,10 +299,15 @@ int Xorriso_write_growing(struct XorrisO *xorriso, int flag)
    {ret= 0; goto ex;}
  }
 
+ if(flag&1) { 
+   ret= burn_disc_get_sectors(disc);
+   goto ex;
+ }
+
  ret= Xorriso_make_write_options(xorriso, drive, &burn_options, 0);
  if(ret<=0)
    goto ex;
- 
+
  isoburn_disc_write(burn_options, disc);
  burn_write_opts_free(burn_options);
 
@@ -747,5 +754,4 @@ int Xorriso_tell_media_space(struct XorrisO *xorriso, int flag)
    free_space= 0;
  return(free_space);
 }
-
 
