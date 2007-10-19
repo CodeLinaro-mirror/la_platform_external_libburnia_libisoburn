@@ -3156,11 +3156,46 @@ int Xorriso_option_ban_stdio_write(struct XorrisO *xorriso, int flag)
 }
 
 
-/* Option -blank */
+/* Option -blank and -format */
+/* @param flag bit0= format rather than blank */
 int Xorriso_option_blank(struct XorrisO *xorriso, char *mode, int flag)
 {
- fprintf(stderr, ">>> LIBISOBURN : would perform -blank %s  on %s",
-         mode, xorriso->indev);
+ char drive_name[SfileadrL], *cmd= "-blank";
+ int ret, aq_flag= 2, mode_flag;
+
+ if(flag&1)
+   cmd= "-format";
+ if(xorriso->out_drive_handle == NULL) {
+   sprintf(xorriso->info_text,
+           "%s: No output drive set by -dev -or -outdev", cmd);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   return(0);
+ }
+ if(xorriso->in_drive_handle == xorriso->out_drive_handle) {
+   if(xorriso->volset_change_pending) {
+     sprintf(xorriso->info_text,
+             "%s: Image changes pending. -commit or -rollback first.", cmd);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+     return(0);
+   }
+   aq_flag= 3;
+ }
+
+ if(strcmp(mode, "all")==0 || strcmp(mode, "full")==0)
+   mode_flag= 0;
+ else
+   mode_flag= 1;
+ if(flag&1)
+   ret= Xorriso_format_media(xorriso, mode_flag);
+ else
+   ret= Xorriso_blank_media(xorriso, mode_flag);
+ strcpy(drive_name, xorriso->outdev);
+ Xorriso_give_up_drive(xorriso, aq_flag);
+ if(ret<=0)
+   return(ret);
+ ret= Xorriso_aquire_drive(xorriso, drive_name, aq_flag); 
+ if(ret<=0)
+   return(ret);
  return(1);
 }
 
@@ -3433,10 +3468,6 @@ int Xorriso_option_dev(struct XorrisO *xorriso, char *adr, int flag)
    ret= Xorriso_aquire_drive(xorriso, adr, flag&3); 
  if(ret<0)
    return(ret);
- if(Sfile_str(xorriso->indev, adr, 0)<=0)
-   return(-1);
- if(Sfile_str(xorriso->outdev, adr, 0)<=0)
-   return(-1);
  return(1);
 }
 
@@ -4625,6 +4656,10 @@ next_command:;
  } else if(strcmp(cmd,"-findx")==0) {
    (*idx)++;
    ret= Xorriso_option_findx(xorriso, arg1, 0);
+
+ } else if(strcmp(cmd,"-format")==0) {
+   (*idx)++;
+   ret= Xorriso_option_blank(xorriso, arg1, 1);
 
  } else if(strcmp(cmd,"-fs")==0) {
    (*idx)++;

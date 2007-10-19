@@ -183,6 +183,7 @@ int Xorriso_prescan_args(struct XorrisO *xorriso, int argc, char **argv,
 
 int Xorriso_execute_option(struct XorrisO *xorriso, char *line, int flag);
 
+int Sfile_str(char target[SfileadrL], char *source, int flag);
 
 #endif /* Xorriso_private_includeD */
 

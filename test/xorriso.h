@@ -133,7 +133,8 @@ int Xorriso_option_slater_date(struct XorrisO *xorriso,
 /* Option -ban_stdio_write */
 int Xorriso_option_ban_stdio_write(struct XorrisO *xorriso, int flag);
 
-/* Option -blank */
+/* Option -blank and -format */
+/* @param flag bit0= format rather than blank */
 int Xorriso_option_blank(struct XorrisO *xorriso, char *mode, int flag);
 
 /* Option -cd alias -cdi */
@@ -191,14 +192,14 @@ int Xorriso_option_end(struct XorrisO *xorriso, int flag);
 /* Option -f */ 
 int Xorriso_option_f(struct XorrisO *xorriso, int flag);
 
-/* Option -fs */
-int Xorriso_option_fs(struct XorrisO *xorriso, char *size, int flag);
-
 /* Option -find alias -findi */
 int Xorriso_option_findi(struct XorrisO *xorriso, char *pattern, int flag);
 
 /* Option -findx */
 int Xorriso_option_findx(struct XorrisO *xorriso, char *pattern, int flag);
+
+/* Option -fs */
+int Xorriso_option_fs(struct XorrisO *xorriso, char *size, int flag);
 
 /* Option -gid */
 int Xorriso_option_gid(struct XorrisO *xorriso, char *gid, int flag);
