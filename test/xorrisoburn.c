@@ -76,7 +76,7 @@ int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag)
    /* >>> need option for controlling this in XorrisO.
           See also Xorriso_msgs_submit */;
 
-   print_sev= "DEBUG";
+   print_sev= xorriso->report_about_text;
  } else
    print_sev= "NEVER";
  iso_msgs_set_severities(queue_sev, print_sev, "libisofs : ");

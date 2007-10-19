@@ -392,6 +392,12 @@ Exception processing:
                 the setting by this option. Expect not many "ABORT" events to
                 be ignorable.
 
+-report_about severity  Set the threshhold for events to be reported.
+                Events are the same as with -abort_on. Regardless what is
+                set by -report_about, messages get always reported if they
+                reach the severity threshhold of -abort_on .
+                
+
 > -overwrite "on"|"off"   Allow or disallow to overwrite existing files in the
                 ISO image by a file with the same user defined name. This is
                 the RockRidge name and not the plain ISO name.
