@@ -707,6 +707,16 @@ int Sfile_home_adr_s(char *filename, char *fileadr, int fa_size, int flag)
 }
 
 
+/** Return a double representing seconds and microseconds since 1 Jan 1970 */
+double Sfile_microtime(int flag)
+{
+ struct timeval tv;
+ struct timezone tz;
+ gettimeofday(&tv,&tz);
+ return((double) (tv.tv_sec+1.0e-6*tv.tv_usec));
+}
+
+
 #endif /*  Xorriso_sfile_externaL */
 
 
@@ -2701,9 +2711,9 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  }
  is_default= 0;
  if(xorriso->dialog)
-   sprintf(line,"-dialog\n");
+   sprintf(line,"-dialog on\n");
  else {
-   sprintf(line,"-dialog_reset\n");
+   sprintf(line,"-dialog off\n");
    is_default= 1;
  }
  if(!(is_default && no_defaults))
@@ -3160,7 +3170,7 @@ int Xorriso_option_ban_stdio_write(struct XorrisO *xorriso, int flag)
 /* @param flag bit0= format rather than blank */
 int Xorriso_option_blank(struct XorrisO *xorriso, char *mode, int flag)
 {
- char drive_name[SfileadrL], *cmd= "-blank";
+ char drive_name[SfileadrL], *cmd= "-blank", sfe[4*SfileadrL];
  int ret, aq_flag= 2, mode_flag;
 
  if(flag&1)
@@ -3183,19 +3193,46 @@ int Xorriso_option_blank(struct XorrisO *xorriso, char *mode, int flag)
 
  if(strcmp(mode, "all")==0 || strcmp(mode, "full")==0)
    mode_flag= 0;
- else
+ else if(strcmp(mode, "deformat")==0 || strcmp(mode, "deformat_sequential")==0)
+   mode_flag= 2;
+ else if(strcmp(mode, "deformat_quickest")==0 ||
+         strcmp(mode, "deformat_sequential_quickest")==0)
+   mode_flag= 3;
+ else if(strcmp(mode, "fast")==0 || mode[0]==0)
    mode_flag= 1;
+ else {
+   sprintf(xorriso->info_text,
+           "%s: Unknown %s mode '%s'",
+           cmd, ((flag&1) ? "format" : "blank"), mode);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   return(0);
+ }
  if(flag&1)
-   ret= Xorriso_format_media(xorriso, mode_flag);
+   ret= Xorriso_format_media(xorriso, 0);
  else
    ret= Xorriso_blank_media(xorriso, mode_flag);
+ if(ret==0)
+   return(ret);
  strcpy(drive_name, xorriso->outdev);
- Xorriso_give_up_drive(xorriso, aq_flag);
- if(ret<=0)
-   return(ret);
- ret= Xorriso_aquire_drive(xorriso, drive_name, aq_flag); 
- if(ret<=0)
-   return(ret);
+ if(ret!=2) {
+   Xorriso_give_up_drive(xorriso, aq_flag);
+   if(ret<=0) {    /* this is the return value of the blank|format function */
+     sprintf(xorriso->info_text,"Gave up -outdev %s",
+             Text_shellsafe(xorriso->outdev, sfe, 0));
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
+     return(ret);
+   }
+   sprintf(xorriso->info_text,"Re-aquiring -outdev %s",
+           Text_shellsafe(drive_name, sfe, 0));
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
+   ret= Xorriso_aquire_drive(xorriso, drive_name, aq_flag); 
+   if(ret<=0) {
+     sprintf(xorriso->info_text,"Could not re-aquire -outdev %s",
+             Text_shellsafe(xorriso->outdev, sfe, 0));
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+     return(ret);
+   }
+ }
  return(1);
 }
 
@@ -3372,6 +3409,7 @@ int Xorriso_option_commit(struct XorrisO *xorriso, int flag)
  ret= Xorriso_write_growing(xorriso, 0);
  if(ret<=0)
    return(ret);
+
  xorriso->volset_change_pending= 0;
 
  if(flag&1)
@@ -3460,7 +3498,7 @@ int Xorriso_option_dev(struct XorrisO *xorriso, char *adr, int flag)
    if((flag&2) && xorriso->in_drive_handle != NULL &&
       xorriso->in_drive_handle != xorriso->out_drive_handle) {
      sprintf(xorriso->info_text,"Giving up -outdev %s",
-             Text_shellsafe(xorriso->indev, sfe, 0));
+             Text_shellsafe(xorriso->outdev, sfe, 0));
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
    }
    ret= Xorriso_give_up_drive(xorriso, flag&3);
@@ -3683,8 +3721,10 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 Set output drive and switch from growing to modifying.",
 "  -ban_stdio_write",
 "                 Allow for writing only the usage of optical drives.",
-"  -blank \"fast\"|\"all\"|\"format\"",
+"  -blank \"fast\"|\"all\"|\"deformat\"|\"deformat_quickest\"",
 "                 Blank media resp. invalidate ISO image on media.",
+"  -format \"full\"",
+"                 Format DVD-RW to overwriteable state or de-ice DVD+RW.",
 "  -V volume_id   Specifies the volume ID text.",
 "",
 "  -J             Generate Joliet info additional to Rock Ridge info.",
@@ -4604,6 +4644,10 @@ next_command:;
    (*idx)+= 2;
    ret= Xorriso_option_chowni(xorriso, arg1, arg2, argc, argv, idx, 0);   
 
+ } else if(strcmp(cmd,"-close")==0) {
+   (*idx)++;
+   ret= Xorriso_option_close(xorriso, arg1, 0);
+
  } else if(strcmp(cmd,"-commit")==0) {
    ret= Xorriso_option_commit(xorriso, 0);
 
@@ -4720,7 +4764,7 @@ next_command:;
    if(ret==3)
      goto ex;
 
- } else if(strcmp(cmd,"-options_from_file")==0) {
+ } else if(strcmp(cmd,"-overwrite")==0) {
    (*idx)++;
    ret= Xorriso_option_overwrite(xorriso,arg1,0);
 

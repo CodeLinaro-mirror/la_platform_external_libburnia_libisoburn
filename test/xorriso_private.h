@@ -185,5 +185,7 @@ int Xorriso_execute_option(struct XorrisO *xorriso, char *line, int flag);
 
 int Sfile_str(char target[SfileadrL], char *source, int flag);
 
+double Sfile_microtime(int flag);
+
 #endif /* Xorriso_private_includeD */
 
