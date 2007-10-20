@@ -4469,15 +4469,22 @@ int Xorriso_option_status_history_max(struct XorrisO *xorriso, int num,
 /* Option -tell_media_space */
 int Xorriso_option_tell_media_space(struct XorrisO *xorriso, int flag)
 {
- int ret;
+ int ret, free_space= 0, media_space= 0;
 
- ret= Xorriso_tell_media_space(xorriso, 0);
+ ret= Xorriso_tell_media_space(xorriso, &media_space, &free_space, 0);
  if(ret<0) {
    sprintf(xorriso->info_text, "Cannot -tell_media_space");
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
    return(0);
  }
- sprintf(xorriso->result_line, "%d\n", ret);
+ if(free_space<0) {
+   sprintf(xorriso->info_text,
+           "Pending image size larger than free space on media");
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
+ }
+ sprintf(xorriso->result_line, "Write space  : %d\n", media_space);
+ Xorriso_result(xorriso, 0);
+ sprintf(xorriso->result_line, "Free space   : %d\n", free_space);
  Xorriso_result(xorriso, 0);
  return(1);
 }
@@ -4688,6 +4695,9 @@ next_command:;
 
  } else if(strcmp(cmd,"-end")==0) {
    Xorriso_option_end(xorriso, 0);
+   ret= Xorriso_eval_problem_status(xorriso, ret, 0);
+   if(ret<0)
+     return(ret);
    {ret= 3; goto ex;}
 
  } else if(strcmp(cmd,"-f")==0) {
