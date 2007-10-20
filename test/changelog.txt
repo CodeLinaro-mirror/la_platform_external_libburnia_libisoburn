@@ -257,23 +257,112 @@ Fixed bug with -speed.
 test/xorriso.c
 Fixed bug with -prompt. Fixed bug with # comments. (of rev 1194)
 
+18 Oct 2007  [1203]
+test/changelog.txt
+Updated changelog and todo list
+
+2007.10.18.144841  [1205]
+src/isofs_wrap.c
+test/xorrisoburn.c
+isoburn_read_volset() now hands out an official volset reference
+
+2007.10.18.171415  [1206]
+test/xorriso.c
+test/xorriso.txt
+test/xorrisoburn.h
+test/xorrisoburn.c
+Implemented option -devices
+
+2007.10.18.183200  [1207]
+test/xorriso.c
+test/xorrisoburn.h
+test/xorrisoburn.c
+Implemented option -tell_media_space
+
+2007.10.18.185731  [1208]
+test/xorriso_private.h
+test/xorriso.c
+test/xorrisoburn.c
+Fixed a SIGSEGV with xorriso -version run
+
+2007.10.18.221756  [1211]
+test/xorrisoburn.c
+src/libisoburn.h
+Took care of disposal of burn_disc ovbject
+
+18 Oct 2007  [1212]
+test/test.c
+Silenced compile warning
+
+2007.10.18.225654  [1213]
+src/isofs_wrap.c
+test/xorriso.c
+test/xorrisoburn.c
+Fixed a SIGSEGV with empty drive
+
+2007.10.19.140031  [1218]
+test/xorrisoburn.c
+Made reports with -add normal infos (formerly NOTE events)
+
+2007.10.19.151339  [1219]
+test/xorriso.c
+test/xorrisoburn.c
+test/xorriso.txt
+Implemented -print-size
+
+2007.10.19.164957  [1220]
+test/xorriso_private.h
+test/xorriso.c
+test/xorriso.h
+test/xorrisoburn.c
+test/xorriso.txt
+Implemented verbosity control by option -report_about
+
+2007.10.19.173547  [1221]
+test/xorriso.c
+test/xorrisoburn.c
+test/xorriso.txt
+Implemented option -eject
+
+2007.10.19.204155  [1222]
+test/xorriso_private.h
+test/xorriso.h
+test/xorriso.c
+test/xorrisoburn.h
+test/xorrisoburn.c
+Implemented option -blank
+
+2007.10.20.170731  [1223]
+src/burn_wrap.c
+Directed write mode failure message to libburn queue, repaired wrote_well
+
+2007.10.20.171046  [1224]
+test/xorrisoburn.c
+test/xorriso_private.h
+test/xorriso.c
+Implemented options -format and -blank deformat, -close and closed media
+
+20 Oct 2007  []
+test/xorriso.txt
++ test/xorriso.1
+test/changelog.txt
+Splitted think text from emerging man page, formatted man page
+
+
 ===============================================================================
                                     TODO
 ===============================================================================
 
-? what happens to the  burn_disc object after writing ?
-  I suspect a memory leak.
+- -tell_media_space : subtract -print-size
 
-- Make message verbosity adjustable:  -report_about
+? what about overwritig files by -add, currently ?
+  Explicite files should refuse. What about files in added trees ?
+
+- Image info and manipulation
+  - more to come -
 
 - Drive info and operation. 
-  -devices
-
-- isoburn_read_volset() must hand out a reference to volset
-  and not a mere pointer.
-  It is not plausible in xorriso why the volset pointer
-  may not be freed but gets invalidated by isoburn_release_drive()
-  and has to be NULLed afterwards (or is a memory bomb).
+  -blank
 
 - isoburn_prepare_disc() needs to learn the two fifo parameters
   chuncksize and number of chunks.
@@ -282,6 +371,7 @@ Fixed bug with -prompt. Fixed bug with # comments. (of rev 1194)
     "Options for image generation and streaming"
   and add the parameters there.
 
+- care for modifying
 
 
 ===============================================================================
