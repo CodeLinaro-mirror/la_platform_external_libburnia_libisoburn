@@ -3243,7 +3243,7 @@ int Xorriso_option_blank(struct XorrisO *xorriso, char *mode, int flag)
 /* Option -cd alias -cdi */
 int Xorriso_option_cdi(struct XorrisO *xorriso, char *iso_rr_path, int flag)
 {
- char sfe[4*SfileadrL];
+ char sfe[4*SfileadrL], path[SfileadrL];
  int ret, l;
 
  if (strlen(iso_rr_path)>sizeof(xorriso->wdi)) {
@@ -3260,18 +3260,25 @@ int Xorriso_option_cdi(struct XorrisO *xorriso, char *iso_rr_path, int flag)
    strcpy(xorriso->wdi,"");
    Xorriso_option_pwdi(xorriso, 0);
    return(1);
+ } if(iso_rr_path[0]!='/') {
+   strcpy(path, xorriso->wdi);
+   if(Sfile_add_to_path(path,iso_rr_path,0)<=0)
+     return(-1);
+ } else {
+   if(Sfile_str(path,iso_rr_path,0)<=0)
+     return(-1);
  }
 
  ret= 1;
- /* >>> LIBISOFS: check whether directory exists in ISO image */;
-
+ ret= Xorriso_ls(xorriso, 2); /* check existence */
  if(ret<=0) {
    sprintf(xorriso->info_text,
-           "-cdi: not found or not a directory :\n%s",iso_rr_path);
+           "-cdi: not found or not a directory : %s",
+           Text_shellsafe(iso_rr_path, sfe, 0));
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
    return(0);
  }
- if(Sfile_str(xorriso->wdi,iso_rr_path,0)<=0)
+ if(Sfile_str(xorriso->wdi,path,0)<=0)
    return(-1);
  l= strlen(xorriso->wdi);
  while(l>0)
@@ -3963,15 +3970,15 @@ int Xorriso_option_j_capital(struct XorrisO *xorriso, int flag)
 /* @param flag bit0= long format (-ls_l) */
 int Xorriso_option_lsi(struct XorrisO *xorriso, char *pattern, int flag)
 {
- char sfe[4*SfileadrL];
+ int ret;
 
- fprintf(stderr, ">>> XORRISO : filter by pattern %s\n", pattern);
+ if(strcmp(pattern,"*")!=0 && pattern[0])
+   fprintf(stderr, ">>> XORRISO : TODO : filter by pattern %s\n", pattern);
+
  /* >>> prepare regex */
 
- fprintf(stderr, ">>> LIBISOFS : -ls of ISO directory %s\n",
-         Text_shellsafe(xorriso->wdi, sfe, 0));
-
- return(1);
+ ret= Xorriso_ls(xorriso, flag&1);
+ return(ret);
 }
 
 
