@@ -69,7 +69,7 @@ isoburn_data_source_new(struct burn_drive *d)
    return NULL;
  data->d = d;
 	
- //TODO should be filled with the size of disc (or track?)
+ /* TODO should be filled with the size of disc (or track?) */
  data->nblocks = 0;
 	
  ret = malloc(sizeof(struct data_source));
