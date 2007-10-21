@@ -187,5 +187,8 @@ int Sfile_str(char target[SfileadrL], char *source, int flag);
 
 double Sfile_microtime(int flag);
 
+char *Text_shellsafe(char *in_text, char *out_text, int flag);
+
+
 #endif /* Xorriso_private_includeD */
 

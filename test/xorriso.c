@@ -3129,6 +3129,9 @@ int Xorriso_option_add(struct XorrisO *xorriso, int argc, char **argv,
    ret= Xorriso_graft_in(xorriso, source, target, 0);
    if(ret<=0)
      goto ex;
+   sprintf(xorriso->info_text, "Added to ISO image: %s '%s'='%s'\n",
+           (ret>1 ? "directory" : "file"), target, source);
+   Xorriso_info(xorriso, 0);
  } 
  ret= 1;
 ex:;
@@ -4334,17 +4337,30 @@ int Xorriso_option_report_about(struct XorrisO *xorriso, char *severity,
 int Xorriso_option_rmi(struct XorrisO *xorriso, int argc, char **argv,
                        int *idx, int flag)
 {
- int i, end_idx;
+ int i, end_idx, ret;
+ char path[SfileadrL];
 
  end_idx= Xorriso__end_idx(argc, argv, *idx, 0);
 
- fprintf(stderr, ">>> LIBISOFS : -rm%si  ", ((flag&1) ? "_r" : ""));
- for(i= *idx; i<end_idx; i++)
-   fprintf(stderr, "%s ", argv[i]);
- fprintf(stderr, "\n");
- 
+ for(i= *idx; i<end_idx; i++) {
+   if(Sfile_str(path,argv[i],0)<=0)
+     {ret= -1; goto ex;}
+   if(path[0]!='/') {
+     ret= Sfile_prepend_path(xorriso->wdi, path, 0);
+     if(ret<=0)
+       goto ex;
+   }
+   ret= Xorriso_rmi(xorriso, path, flag&1);
+   if(ret<=0)
+     goto ex;
+   sprintf(xorriso->info_text, "Removed from ISO image: %s '%s'\n",
+           (ret>1 ? "subtree" : "file"), path);
+   Xorriso_info(xorriso, 0);
+ }
+ ret= 1;
+ex:; 
  (*idx)= end_idx;
- return(1);
+ return(ret);
 }
 
 
