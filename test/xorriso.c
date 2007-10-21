@@ -200,6 +200,8 @@ int Sfile_add_to_path(char path[SfileadrL], char *addon, int flag)
  int l;
 
  l= strlen(path);
+ if(l+1>=SfileadrL)
+   return(0);
  if(l==0) {
    strcpy(path,"/");
    l= 1;
@@ -3243,8 +3245,8 @@ int Xorriso_option_blank(struct XorrisO *xorriso, char *mode, int flag)
 /* Option -cd alias -cdi */
 int Xorriso_option_cdi(struct XorrisO *xorriso, char *iso_rr_path, int flag)
 {
- char sfe[4*SfileadrL], path[SfileadrL];
- int ret, l;
+ char sfe[4*SfileadrL], path[SfileadrL], eff_path[SfileadrL];
+ int ret;
 
  if (strlen(iso_rr_path)>sizeof(xorriso->wdi)) {
    sprintf(xorriso->info_text,"-cdi: iso_rr_path too long (%d > %d)",
@@ -3256,7 +3258,7 @@ int Xorriso_option_cdi(struct XorrisO *xorriso, char *iso_rr_path, int flag)
  Xorriso_info(xorriso,0);
  sprintf(xorriso->result_line,"%s/\n",Text_shellsafe(xorriso->wdi, sfe, 0));
  Xorriso_result(xorriso,0);
- if(strcmp(iso_rr_path,"/")==0) {
+ if(strcmp(iso_rr_path,"/")==0 || iso_rr_path[0]==0) {
    strcpy(xorriso->wdi,"");
    Xorriso_option_pwdi(xorriso, 0);
    return(1);
@@ -3269,7 +3271,11 @@ int Xorriso_option_cdi(struct XorrisO *xorriso, char *iso_rr_path, int flag)
      return(-1);
  }
 
- ret= 1;
+#ifdef NIX
+ int l;
+
+ if(Sfile_str(xorriso->wdi,path,0)<=0)
+   return(-1);
  ret= Xorriso_ls(xorriso, 2); /* check existence */
  if(ret<=0) {
    sprintf(xorriso->info_text,
@@ -3278,14 +3284,25 @@ int Xorriso_option_cdi(struct XorrisO *xorriso, char *iso_rr_path, int flag)
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
    return(0);
  }
- if(Sfile_str(xorriso->wdi,path,0)<=0)
-   return(-1);
  l= strlen(xorriso->wdi);
  while(l>0)
    if(xorriso->wdi[l-1]=='/')
      xorriso->wdi[--l]= 0;
    else
  break;
+#else
+ ret= Xorriso_normalize_img_path(xorriso, path, eff_path, 0);
+ if(ret<=0)
+   return(ret);
+ if(ret!=2) {
+   sprintf(xorriso->info_text, "-cdi: not a directory : %s",
+           Text_shellsafe(iso_rr_path, sfe, 0));
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   return(0);
+ }
+ strcpy(xorriso->wdi, eff_path);
+#endif
+
  Xorriso_option_pwdi(xorriso, 0);
  return(1);
 }
@@ -4296,7 +4313,7 @@ int Xorriso_option_prompt(struct XorrisO *xorriso, char *text, int flag)
 /* Option -pwd alias -pwdi */
 int Xorriso_option_pwdi(struct XorrisO *xorriso, int flag)
 {
- sprintf(xorriso->info_text,"current working directory:\n");
+ sprintf(xorriso->info_text,"current working directory in ISO image:\n");
  Xorriso_info(xorriso,0);
  sprintf(xorriso->result_line,"%s/\n",xorriso->wdi);
  Xorriso_result(xorriso,0);

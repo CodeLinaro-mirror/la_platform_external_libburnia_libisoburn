@@ -187,6 +187,8 @@ int Sfile_str(char target[SfileadrL], char *source, int flag);
 
 double Sfile_microtime(int flag);
 
+int Sfile_add_to_path(char path[SfileadrL], char *addon, int flag);
+
 char *Text_shellsafe(char *in_text, char *out_text, int flag);
 
 
