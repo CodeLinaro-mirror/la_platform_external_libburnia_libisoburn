@@ -2477,7 +2477,7 @@ next_adr_part:;
 
    } else { 
      is_constant= 0;
-     if(strcmp(adr,"*")==0) {
+     if(strcmp(adr,"*")==0 || adr[0]==0) {
        is_constant= 1;
      } else if(xorriso->search_mode==3 || xorriso->search_mode==4) {
        ret= Xorriso__bourne_to_reg(adr,xorriso->reg_expr,0);
@@ -3975,11 +3975,20 @@ int Xorriso_option_lsi(struct XorrisO *xorriso, char *pattern, int flag)
 {
  int ret;
 
+/*
  if(strcmp(pattern,"*")!=0 && pattern[0])
    fprintf(stderr, ">>> XORRISO : TODO : filter by pattern %s\n", pattern);
+*/
 
- /* >>> prepare regex */
-
+ xorriso->search_mode= 4;
+ xorriso->structured_search= 0;
+ ret= Xorriso_prepare_regex(xorriso, pattern, 0);
+ if(ret<=0) {
+   sprintf(xorriso->info_text,
+           "Cannot compile pattern to regular expression:  %s", pattern);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   return(0);
+ }
  ret= Xorriso_ls(xorriso, flag&1);
  return(ret);
 }
@@ -4768,14 +4777,15 @@ next_command:;
    ret= Xorriso_option_j_capital(xorriso, 0);
 
  } else if(strcmp(cmd,"-ls")==0 || strcmp(cmd,"-lsi")==0 ||
-           strcmp(cmd,"-ls_l")==0 || strcmp(cmd,"-ls_li")==0) {
+           strcmp(cmd,"-ls_l")==0 || strcmp(cmd,"-ls_li")==0 ||
+           strcmp(cmd,"-ls-l")==0 || strcmp(cmd,"-ls-li")==0) {
    (*idx)++;
-   ret= Xorriso_option_lsi(xorriso, arg1,
-                          (strcmp(cmd,"-ls_l")==0 || strcmp(cmd,"-ls_li")==0));
+   ret= Xorriso_option_lsi(xorriso, arg1, strlen(cmd)>4);
 
- } else if(strcmp(cmd,"-lsx")==0 || strcmp(cmd,"-ls_ls")==0) {
+ } else if(strcmp(cmd,"-lsx")==0 || strcmp(cmd,"-ls_lx")==0
+           || strcmp(cmd,"-ls-lx")==0) {
    (*idx)++;
-   ret= Xorriso_option_lsx(xorriso, arg1,strcmp(cmd,"-ls_lx")==0);
+   ret= Xorriso_option_lsx(xorriso, arg1,strlen(cmd)>4);
 
  } else if(strcmp(cmd,"-logfile")==0) {
    (*idx)+= 2;
