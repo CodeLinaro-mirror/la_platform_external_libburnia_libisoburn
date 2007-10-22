@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "October 21, 2007"
+.TH XORRISO 1 "October 22, 2007"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -309,7 +309,7 @@ Delete empty directories.
 Mark end of particular action argument list.
 .TP
 \fB\-rollback\fR
-Discard the manipulated ISO image and reload it from indrive.
+Discard the manipulated ISO image and reload it from -indev.
 .TP
 .B Writing the result:
 (see also paragraph about settings below)
@@ -348,7 +348,7 @@ Note: It is not possible yet to effectively eject disk files.
 Blank media resp. invalidate ISO image on media if not -dummy
 is activated.
 .br
-This affects only the outdrive not the indrive.
+This affects only the -outdev not the -indev.
 If both drives are the same and if the ISO image was altered
 then this command leads to a SORRY event.
 Defined modes are:
@@ -421,7 +421,7 @@ by "c" for CD and "d" for "DVD". Example speeds:
  5540k = 5540kB/s = 4d = 4xDVD
 .br
 If there is no hint about the speed unit attached, then the
-media in the outdrive will decide. Default unit is CD = 176.4k.
+media in the -outdev will decide. Default unit is CD = 176.4k.
 .br
 MMC drives usually activate their own idea of speed and take
 the speed value given by the burn program only as upper limit
@@ -518,8 +518,8 @@ by next -commit. This can last a while as a -commit gets
 prepared and only in last moment is revoked by this option.
 .TP
 \fB\-tell_media_space\fR
-Print available space on output media (minus already
-foreseeable consumption by next -commit.)
+Print available space on output media and the free space after
+subtracting already foreseeable consumption by next -commit.
 .TP
 .B Navigation in ISO image and disk filesystem:
 .TP
@@ -542,10 +542,11 @@ image which match a shell pattern. (I.e. wildcards '*' '?')
 .TP
 > \fB\-lsx\fR pattern
 List files from the current working directory on local filesystem
-which match a shell pattern. (I.e. wildcards '*' '?')
+which match a shell pattern. (I.e. wildcards '*' '?', but no '/')
 .TP
-> \fB\-ls_l\fR pattern
-Like -ls but also list some of the file attributes.
+\fB\-ls_l\fR pattern
+Like -ls but also list some of the file attributes. 
+Output format resembles shell command ls -ldn.
 .TP
 > \fB\-ls_lx\fR pattern
 Like -lsx but also list some of the file attributes.
