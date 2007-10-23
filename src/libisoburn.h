@@ -107,9 +107,12 @@ struct isoburn_read_opts {
 };
 
 /**
- * Options for image generation.
+ * Options for image generation by libisofs and image transport to libburn.
  */
 struct isoburn_source_opts {
+
+    /* Options for image generation */
+
     int level;  /**< ISO level to write at. */
     int flags;  /**< Which extensions to support. */
     int relaxed_constraints; /**< see ecma119_relaxed_constraints_flag */
@@ -168,6 +171,19 @@ struct isoburn_source_opts {
     uid_t uid; /**< uid to use when replace_uid is set. */
     char *input_charset; /**< NULL to use default charset */
     char *ouput_charset; /**< NULL to use default charset */
+
+
+    /* Options for image transport */
+
+    /** The number of bytes to be used for the fifo which decouples libisofs
+        and libburn for better throughput and for reducing the risk of
+        interrupting signals hitting the libburn thread which operates the
+        MMC drive.
+        The size will be rounded up to the next full 2048.
+        Minimum is 64kiB, maximum is 1 GiB (but that is too much anyway).
+    */
+    int fifo_size;
+
 };
 
 /** Load the ISO filesystem directory tree from the media in the given drive.

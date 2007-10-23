@@ -238,7 +238,7 @@ int isoburn_prepare_disc_aux(struct burn_drive *d, struct burn_disc **disc,
  struct isoburn *o;
  struct ecma119_source_opts wopts;
  enum burn_disc_status state;
- int ret;
+ int ret, chunks;
 
  ret= isoburn_find_emulator(&o, d, 0);
  if(ret<0 || o==NULL)
@@ -295,7 +295,13 @@ int isoburn_prepare_disc_aux(struct burn_drive *d, struct burn_disc **disc,
  
  /* TODO check return values for failure. propertly clean-up on error */
 
- o->fifo = burn_fifo_source_new(wsrc, 2048, 2000, 0);
+ chunks= 32;
+ if(opts->fifo_size >= 64*1024 && opts->fifo_size <= 1024.0 * 1024.0 * 1024.0){
+   chunks= opts->fifo_size/2048;
+   if(chunks*2048 < opts->fifo_size)
+     chunks++;
+ }
+ o->fifo = burn_fifo_source_new(wsrc, 2048, chunks, 0);
  burn_source_free(wsrc);
  if (o->fifo == NULL) {
    fprintf(stderr, "Cannot attach fifo\n");
