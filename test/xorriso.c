@@ -3659,13 +3659,15 @@ int Xorriso_option_fs(struct XorrisO *xorriso, char *size, int flag)
  double num;
 
  num= Scanf_io_size(size, 0);
- if(num < 4096 || num > 1024.0 * 1024.0 * 1024.0) {
+ if(num < 64*1024 || num > 1024.0 * 1024.0 * 1024.0) {
    sprintf(xorriso->info_text, "-fs: wrong size %.f (allowed: %.f - %.f)",
-           num, 4096.0, 1024.0 * 1024.0 * 1024.0);
+           num, 64.0 * 1024.0, 1024.0 * 1024.0 * 1024.0);
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
    return(0);
  }
  xorriso->fs= num / 2048.0;
+ if(xorriso->fs * 2048 < num)
+   xorriso->fs++;
  return(1);
 }
 

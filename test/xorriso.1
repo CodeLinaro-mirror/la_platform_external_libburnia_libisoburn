@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "October 22, 2007"
+.TH XORRISO 1 "October 23, 2007"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -431,10 +431,11 @@ for their own decision.
 If "on" simulate burning or refuse with SORRY event if
 no simulation is possible. If "on" do not blank or format.
 .TP
-> \fB-fs\fR number["k"|"m"]
+\fB-fs\fR number["k"|"m"]
 Set the size of the fifo buffer which smoothens the data
 stream from ISO image generation to media burning. Default
-is 4 MiB. The number may be followed by letter "k" or"m"
+is 4 MiB, minimum 64 kiB, maximum 1 GiB.
+The number may be followed by letter "k" or "m"
 which means unit is kiB (= 1024) or MiB (= 1024 kiB).
 .TP
 \fB\-close\fR "on"|"off"

@@ -300,8 +300,7 @@ int Xorriso_write_growing(struct XorrisO *xorriso, int flag)
  sopts.gid= xorriso->global_gid;
  sopts.input_charset= NULL;
  sopts.ouput_charset= NULL;
-
- /* >>> -fs : isoburn_prepare_disc() needs fifo parameters */
+ sopts.fifo_size= xorriso->fs * 2048;
 
  if (isoburn_prepare_disc(drive, &disc, &sopts) <= 0) {
    Xorriso_process_msg_queues(xorriso,0);
