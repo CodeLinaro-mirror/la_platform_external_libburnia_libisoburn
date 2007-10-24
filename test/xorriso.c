@@ -3283,10 +3283,17 @@ int Xorriso_option_cdi(struct XorrisO *xorriso, char *iso_rr_path, int flag)
      return(-1);
  }
 
- ret= Xorriso_normalize_img_path(xorriso, path, eff_path, 0);
- if(ret<=0)
+ ret= Xorriso_normalize_img_path(xorriso, path, eff_path, 1);
+ if(ret<0)
    return(ret);
- if(ret!=2) {
+ if(ret==0) {
+   sprintf(xorriso->info_text, "-cdi: not existing yet in ISO image : %s",
+           Text_shellsafe(eff_path, sfe, 0));
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
+   ret= Xorriso_normalize_img_path(xorriso, path, eff_path, 2);
+   if(ret<=0)
+     return(ret);
+ } else if(ret!=2) {
    sprintf(xorriso->info_text, "-cdi: not a directory : %s",
            Text_shellsafe(eff_path, sfe, 0));
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
