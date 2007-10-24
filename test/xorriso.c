@@ -3103,7 +3103,7 @@ int Xorriso_option_add(struct XorrisO *xorriso, int argc, char **argv,
                        int *idx, int flag)
 {
  int i, end_idx, ret;
- char target[SfileadrL], source[SfileadrL], *ept;
+ char target[SfileadrL], source[SfileadrL], *ept, eff_path[SfileadrL];
 
  end_idx= Xorriso__end_idx(argc, argv, *idx, 0);
 
@@ -3128,6 +3128,16 @@ int Xorriso_option_add(struct XorrisO *xorriso, int argc, char **argv,
      if(ret<=0)
        goto ex;
    }
+
+   ret= Xorriso_normalize_img_path(xorriso, target, eff_path, 2);
+   if(ret<=0)
+     return(ret);
+   strcpy(target, eff_path);
+   ret= Xorriso_normalize_img_path(xorriso, source, eff_path, 2);
+   if(ret<=0)
+     return(ret);
+   strcpy(source, eff_path);
+
    ret= Xorriso_graft_in(xorriso, source, target, 0);
    if(ret<=0)
      goto ex;
@@ -4359,7 +4369,7 @@ int Xorriso_option_rmi(struct XorrisO *xorriso, int argc, char **argv,
                        int *idx, int flag)
 {
  int i, end_idx, ret;
- char path[SfileadrL];
+ char path[SfileadrL], eff_path[SfileadrL];
 
  end_idx= Xorriso__end_idx(argc, argv, *idx, 0);
 
@@ -4371,6 +4381,11 @@ int Xorriso_option_rmi(struct XorrisO *xorriso, int argc, char **argv,
      if(ret<=0)
        goto ex;
    }
+   ret= Xorriso_normalize_img_path(xorriso, path, eff_path, 2);
+   if(ret<=0)
+     return(ret);
+   strcpy(path, eff_path);
+
    ret= Xorriso_rmi(xorriso, path, flag&1);
    if(ret<=0)
      goto ex;
