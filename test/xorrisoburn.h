@@ -28,7 +28,8 @@ int Xorriso_write_growing(struct XorrisO *xorriso, int flag);
 int Xorriso_pacifier_loop(struct XorrisO *xorriso, struct burn_drive *drive,
                           int flag);
 
-/* @return <=0 = error , 1 = added simple node , 2 = added directory
+/* @param flag bit0=graft in as empty directory, not as copy from disk
+   @return <=0 = error , 1 = added simple node , 2 = added directory
 */
 int Xorriso_graft_in(struct XorrisO *xorriso, char *disk_path, char *img_path,
                      int flag);
@@ -66,6 +67,9 @@ int Xorriso_ls(struct XorrisO *xorriso, int flag);
 */
 int Xorriso_normalize_img_path(struct XorrisO *xorriso, char *img_path,
                                char eff_path[], int flag);
+
+int Xorriso_rename(struct XorrisO *xorriso, 
+                   char origin[], char dest[], int flag);
 
 #endif /* Xorrisoburn_includeD */
 

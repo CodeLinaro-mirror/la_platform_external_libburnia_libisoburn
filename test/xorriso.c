@@ -4102,18 +4102,67 @@ int Xorriso_option_mkdiri(struct XorrisO *xorriso, int argc, char **argv,
 int Xorriso_option_mvi(struct XorrisO *xorriso, int argc, char **argv,
                       int *idx, int flag)
 {
- int i, end_idx;
+ int i, end_idx, ret, is_dir= 0, was_failure= 0;
+ char sfe[4*SfileadrL], eff_origin[SfileadrL], eff_dest[SfileadrL];
+ char dest_dir[SfileadrL], *leafname;
 
  end_idx= Xorriso__end_idx(argc, argv, *idx, 0);
+ if(end_idx - *idx < 2) {
+   sprintf(xorriso->info_text, "-mvi: not enough arguments");
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   {ret= 0; goto ex;}
+ }
 
- fprintf(stderr, ">>> LIBISOFS : -mvi  I: ");
- for(i= *idx; i<end_idx-1; i++)
-   fprintf(stderr, "%s ", argv[i]);
- fprintf(stderr, " -> I: %s", argv[end_idx-1]);
- fprintf(stderr, "\n");
-
+ /* Check existence of old addresses */
+ for(i= *idx; i<end_idx-1; i++) {
+   ret= Xorriso_normalize_img_path(xorriso, argv[i], eff_origin, 1);
+   if(ret<=0)
+     {ret= 0; goto ex;}
+ }
+ /* Evaluate target address */
+ ret= Xorriso_normalize_img_path(xorriso, argv[end_idx-1], eff_dest, 1);
+ if(ret<0)
+   {ret= 0; goto ex;}
+ if(ret==2) {
+   is_dir= 1;
+   strcpy(dest_dir, eff_dest);
+ } else if(end_idx - *idx > 2) {
+   sprintf(xorriso->info_text,
+        "-mvi: more than one origin given, destination is a non-directory: %s",
+        Text_shellsafe(argv[end_idx-1], sfe, 0));
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   {ret= 0; goto ex;}
+ }
+ /* Perform movements */
+ for(i= *idx; i<end_idx-1; i++) {
+   ret= Xorriso_normalize_img_path(xorriso, argv[i], eff_origin, 1);
+   if(ret<=0)
+     {ret= 0; goto ex;}
+   if(is_dir) {
+     leafname= strrchr(eff_origin, '/');
+     if(leafname==NULL)
+       leafname= eff_origin;
+     else
+       leafname++;
+     strcpy(eff_dest, dest_dir);
+     ret= Sfile_add_to_path(eff_dest, leafname, 0);
+     if(ret<=0) {
+       printf(xorriso->info_text, "Effective path gets much too long (%d)",
+             strlen(eff_dest)+strlen(leafname)+1);
+       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+       {ret= 0; goto ex;}
+     }
+   }
+   ret= Xorriso_rename(xorriso, eff_origin, eff_dest, 0);
+   if(ret<0)
+     goto ex;
+   if(ret==0)
+     was_failure= 1;
+ }
+ ret= !was_failure;
+ex:;
  (*idx)= end_idx;
- return(1);
+ return(ret);
 }
 
 
