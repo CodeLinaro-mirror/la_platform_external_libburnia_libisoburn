@@ -62,6 +62,7 @@ int Xorriso_ls(struct XorrisO *xorriso, int flag);
                     Must provide at least SfileadrL bytes of storage.
    @param flag bit0= do not produce problem events (unless faulty path format)
                bit1= work purely literally, do not use libisofs
+               bit2= (with bit1) this is an address in the disk world
    @return -1 = faulty path format, 0 = not found ,
             1 = found simple node , 2 = found directory
 */
