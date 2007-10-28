@@ -4100,17 +4100,21 @@ int Xorriso_option_mark(struct XorrisO *xorriso, char *mark, int flag)
 int Xorriso_option_mkdiri(struct XorrisO *xorriso, int argc, char **argv,
                           int *idx, int flag)
 {
- int i, end_idx;
+ int i, end_idx, ret, was_failure= 0;
 
  end_idx= Xorriso_end_idx(xorriso, argc, argv, *idx, 0);
 
- fprintf(stderr, ">>> LIBISOFS : -mkdiri  ");
- for(i= *idx; i<end_idx; i++)
-   fprintf(stderr, "%s ", argv[i]);
- fprintf(stderr, "\n");
- 
+ for(i= *idx; i<end_idx; i++) {
+   ret= Xorriso_mkdir(xorriso, argv[i], 0);
+   if(ret<0)
+     {ret= 0; goto ex;}
+   if(ret==0)
+     was_failure= 1;
+ }
+ ret= 1; 
+ex:;
  (*idx)= end_idx;
- return(1);
+ return(ret>0 && !was_failure);
 }
 
 
