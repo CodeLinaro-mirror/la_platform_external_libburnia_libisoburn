@@ -2188,10 +2188,18 @@ int Xorriso_info(struct XorrisO *xorriso, int flag)
 */
 {
  int ret;
+ static int note_sev= 0;
 
  if(flag&2)
    if(xorriso->request_to_abort)
      return(1);
+
+ if(note_sev==0)
+   Xorriso__text_to_sev("NOTE", &note_sev, 0);
+ if(note_sev<xorriso->report_about_severity &&
+    note_sev<xorriso->abort_on_severity)
+   return(1);
+
  if(flag&1) {
    ret= Xorriso_pager(xorriso,xorriso->info_text,2);
    if(ret<=0)
@@ -2953,13 +2961,21 @@ ex:
 } 
 
 
-int Xorriso__end_idx(int argc, char **argv, int idx, int flag)
+int Xorriso_end_idx(struct XorrisO *xorriso,
+                    int argc, char **argv, int idx, int flag)
 {
- int i;
+ int i, warned= 0;
 
- for(i= idx; i<argc; i++)
+ for(i= idx; i<argc; i++) {
    if(strcmp(argv[i], "--")==0)
  break;
+   if((strchr(argv[i],'*')!=NULL || strchr(argv[i],'?')!=NULL) && !warned) {
+     sprintf(xorriso->info_text,
+             "Xorriso does not support address wildcards '*' and '?'");
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
+     warned= 1;
+   }
+ }
  return(i);
 }
 
@@ -3106,7 +3122,7 @@ int Xorriso_option_add(struct XorrisO *xorriso, int argc, char **argv,
  int i, end_idx, ret;
  char target[SfileadrL], source[SfileadrL], *ept, eff_path[SfileadrL];
 
- end_idx= Xorriso__end_idx(argc, argv, *idx, 0);
+ end_idx= Xorriso_end_idx(xorriso, argc, argv, *idx, 0);
 
  for(i= *idx; i<end_idx; i++) {
    if(Sfile_str(target,argv[i],0)<=0)
@@ -3161,7 +3177,7 @@ int Xorriso_option_alter_date(struct XorrisO *xorriso,
 {
  int i, end_idx;
 
- end_idx= Xorriso__end_idx(argc, argv, *idx, 0);
+ end_idx= Xorriso_end_idx(xorriso, argc, argv, *idx, 0);
 
  fprintf(stderr, ">>> XORRISO : decode timestring %s\n", timestring);
  fprintf(stderr, ">>> LIBISOFS : -alter_date %s %s  ",
@@ -3367,7 +3383,7 @@ int Xorriso_option_chgrpi(struct XorrisO *xorriso, char *gid, char *path,
 {
  int i, end_idx;
 
- end_idx= Xorriso__end_idx(argc, argv, *idx, 0);
+ end_idx= Xorriso_end_idx(xorriso, argc, argv, *idx, 0);
 
  fprintf(stderr, ">>> LIBISOFS : would perform -chgrpi %s %s  ", gid, path);
  for(i= *idx; i<end_idx; i++)
@@ -3385,7 +3401,7 @@ int Xorriso_option_chmodi(struct XorrisO *xorriso, char *mode, char *path,
 {
  int i, end_idx;
 
- end_idx= Xorriso__end_idx(argc, argv, *idx, 0);
+ end_idx= Xorriso_end_idx(xorriso, argc, argv, *idx, 0);
 
  fprintf(stderr, ">>> LIBISOFS : would perform -chmodi %s %s  ", mode, path);
  for(i= *idx; i<end_idx; i++)
@@ -3403,7 +3419,7 @@ int Xorriso_option_chowni(struct XorrisO *xorriso, char *uid, char *path,
 {
  int i, end_idx;
 
- end_idx= Xorriso__end_idx(argc, argv, *idx, 0);
+ end_idx= Xorriso_end_idx(xorriso, argc, argv, *idx, 0);
 
  fprintf(stderr, ">>> LIBISOFS : would perform -chowni %s %s  ", uid, path);
  for(i= *idx; i<end_idx; i++)
@@ -3458,7 +3474,7 @@ int Xorriso_option_cp_ri(struct XorrisO *xorriso, int argc, char **argv,
 {
  int i, end_idx;
 
- end_idx= Xorriso__end_idx(argc, argv, *idx, 0);
+ end_idx= Xorriso_end_idx(xorriso, argc, argv, *idx, 0);
 
  fprintf(stderr, ">>> LIBISOFS : -cp_ri  X: ");
  for(i= *idx; i<end_idx-1; i++)
@@ -4086,7 +4102,7 @@ int Xorriso_option_mkdiri(struct XorrisO *xorriso, int argc, char **argv,
 {
  int i, end_idx;
 
- end_idx= Xorriso__end_idx(argc, argv, *idx, 0);
+ end_idx= Xorriso_end_idx(xorriso, argc, argv, *idx, 0);
 
  fprintf(stderr, ">>> LIBISOFS : -mkdiri  ");
  for(i= *idx; i<end_idx; i++)
@@ -4103,10 +4119,11 @@ int Xorriso_option_mvi(struct XorrisO *xorriso, int argc, char **argv,
                       int *idx, int flag)
 {
  int i, end_idx, ret, is_dir= 0, was_failure= 0;
- char sfe[4*SfileadrL], eff_origin[SfileadrL], eff_dest[SfileadrL];
+ char sfe[4*SfileadrL], sfe2[4*SfileadrL];
+ char eff_origin[SfileadrL], eff_dest[SfileadrL];
  char dest_dir[SfileadrL], *leafname;
 
- end_idx= Xorriso__end_idx(argc, argv, *idx, 0);
+ end_idx= Xorriso_end_idx(xorriso, argc, argv, *idx, 0);
  if(end_idx - *idx < 2) {
    sprintf(xorriso->info_text, "-mvi: not enough arguments");
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
@@ -4140,7 +4157,7 @@ int Xorriso_option_mvi(struct XorrisO *xorriso, int argc, char **argv,
  }
  /* Perform movements */
  for(i= *idx; i<end_idx-1; i++) {
-   ret= Xorriso_normalize_img_path(xorriso, argv[i], eff_origin, 1);
+   ret= Xorriso_normalize_img_path(xorriso, argv[i], eff_origin, 0);
    if(ret<=0)
      {ret= 0; goto ex;}
    if(is_dir) {
@@ -4163,6 +4180,11 @@ int Xorriso_option_mvi(struct XorrisO *xorriso, int argc, char **argv,
      goto ex;
    if(ret==0)
      was_failure= 1;
+   else {
+     sprintf(xorriso->info_text, "Renamed in ISO image: %s to %s\n",
+             Text_shellsafe(eff_origin,sfe,0),Text_shellsafe(eff_dest,sfe2,0));
+     Xorriso_info(xorriso, 0);
+   }
  }
  ret= !was_failure;
 ex:;
@@ -4469,7 +4491,7 @@ int Xorriso_option_rmi(struct XorrisO *xorriso, int argc, char **argv,
  int i, end_idx, ret;
  char path[SfileadrL], eff_path[SfileadrL];
 
- end_idx= Xorriso__end_idx(argc, argv, *idx, 0);
+ end_idx= Xorriso_end_idx(xorriso, argc, argv, *idx, 0);
 
  for(i= *idx; i<end_idx; i++) {
    if(Sfile_str(path,argv[i],0)<=0)
@@ -4504,7 +4526,7 @@ int Xorriso_option_rmdiri(struct XorrisO *xorriso, int argc, char **argv,
 {
  int i, end_idx;
 
- end_idx= Xorriso__end_idx(argc, argv, *idx, 0);
+ end_idx= Xorriso_end_idx(xorriso, argc, argv, *idx, 0);
 
  fprintf(stderr, ">>> LIBISOFS : -rmdiri  ");
  for(i= *idx; i<end_idx; i++)
