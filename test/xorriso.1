@@ -207,6 +207,10 @@ The program ends either by command -end or by the end of program arguments
 if not command -dialog was encountered up to that moment.
 .br
 .SH OPTIONS
+.br
+Options marked with prefix '>' are not implemented yet.
+.br
+Options with prefix '?' are not tested yet.
 .TP
 .B Aquiring source and target drive:
 .TP
@@ -263,7 +267,7 @@ into the ISO image.
 Use the same paths on ISO unless -graft-points is set and
 the paths have the form  iso_rr_path=disk_path .
 .TP
-> \fB\-path-list\fR disk_path
+\fB\-path-list\fR disk_path
 Like -add but read the pathspecs from file disk_path.
 One pathspec per line. 
 .TP
