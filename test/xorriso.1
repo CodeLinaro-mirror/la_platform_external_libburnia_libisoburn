@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "October 27, 2007"
+.TH XORRISO 1 "October 29, 2007"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -543,11 +543,12 @@ Tell the current working directory on local filesystem.
 .TP
 \fB\-ls\fR pattern
 List files from the current working directory in the ISO
-image which match a shell pattern. (I.e. wildcards '*' '?')
+image which match a shell pattern (i.e. wildcards '*' '?' '[...]').
+Note that this resembles rather shell command ls -d than command ls.
 .TP
 > \fB\-lsx\fR pattern
 List files from the current working directory on local filesystem
-which match a shell pattern. (I.e. wildcards '*' '?', but no '/')
+which match a shell pattern.
 .TP
 \fB\-ls_l\fR pattern
 Like -ls but also list some of the file attributes. 

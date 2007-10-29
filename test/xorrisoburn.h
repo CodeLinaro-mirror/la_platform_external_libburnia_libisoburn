@@ -14,6 +14,8 @@
 #ifndef Xorrisoburn_includeD
 #define Xorrisoburn_includeD yes
 
+#define Xorriso_lsi_structured_patterN 1
+
 struct XorrisO;
 struct burn_drive;
 
@@ -55,8 +57,20 @@ int Xorriso_format_media(struct XorrisO *xorriso, int flag);
 */
 int Xorriso_rmi(struct XorrisO *xorriso, char *path, int flag);
 
+
+#ifdef Xorriso_lsi_structured_patterN
+
+/* @param flag bit0= long format */
+int Xorriso_ls_filev(struct XorrisO *xorriso, int filec, char **filev,
+                     int flag);
+
+#else /* Xorriso_lsi_structured_patterN */
+
 /* @param flag bit0= long format , bit1= only check for directory existence */
 int Xorriso_ls(struct XorrisO *xorriso, int flag);
+
+#endif /* ! Xorriso_lsi_structured_patterN */
+
 
 /* @param eff_path  returns resulting effective path.
                     Must provide at least SfileadrL bytes of storage.
@@ -75,6 +89,9 @@ int Xorriso_rename(struct XorrisO *xorriso, char *origin, char *dest,int flag);
    @return 1=success, 0=was already directory, -1=was other type, -2=bad path
 */
 int Xorriso_mkdir(struct XorrisO *xorriso, char *img_path, int flag);
+
+int Xorriso_expand_pattern(struct XorrisO *xorriso, char *pattern,
+                           int *filec, char ***filev, int flag);
 
 #endif /* Xorrisoburn_includeD */
 
