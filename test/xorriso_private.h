@@ -202,7 +202,5 @@ char *Text_shellsafe(char *in_text, char *out_text, int flag);
 int Sort_argv(int argc, char **argv, int flag);
 
 
-#define Xorriso_lsi_structured_patterN 1
-
 #endif /* Xorriso_private_includeD */
 

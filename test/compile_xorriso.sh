@@ -80,6 +80,7 @@ cc -I. -DXorriso_with_maiN -DXorriso_with_regeX -DXorriso_with_readlinE \
   "$burn"/read.o \
   "$burn"/libdax_audioxtr.o \
   "$burn"/libdax_msgs.o \
+  "$burn"/cleanup.o \
   \
   "$burn"/mmc.o \
   "$burn"/sbc.o \
