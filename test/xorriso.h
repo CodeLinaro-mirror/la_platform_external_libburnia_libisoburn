@@ -219,11 +219,8 @@ int Xorriso_option_j_capital(struct XorrisO *xorriso, int flag);
 
 /* Options -ls alias -lsi and ls_l alias ls_li */
 /* @param flag bit0= long format (-ls_l) */
-int Xorriso_option_lsi(struct XorrisO *xorriso, char *pattern, int flag);
-
-/* Options -lsx and -ls_lx */
-/* @param flag bit0= long format (-ls_l) */
-int Xorriso_option_lsi(struct XorrisO *xorriso, char *pattern, int flag);
+int Xorriso_option_lsi(struct XorrisO *xorriso, int argc, char **argv,
+                      int *idx, int flag);
 
 /* Option -logfile */
 int Xorriso_option_logfile(struct XorrisO *xorriso, char *channel, 
@@ -309,6 +306,10 @@ int Xorriso_option_status_history_max(struct XorrisO *xorriso, int num1,
 
 /* Option -tell_media_space */
 int Xorriso_option_tell_media_space(struct XorrisO *xorriso, int flag);
+
+/* Option -temp_mem_limit */
+int Xorriso_option_temp_mem_limit(struct XorrisO *xorriso, char *size, 
+                                  int flag);
 
 /* Option -toc */
 int Xorriso_option_toc(struct XorrisO *xorriso, int flag);

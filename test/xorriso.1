@@ -543,12 +543,12 @@ Tell the current working directory on local filesystem.
 .TP
 \fB\-ls\fR pattern [...]
 List files from the current working directory in the ISO
-image which match a shell pattern (i.e. wildcards '*' '?' '[a-z]').
+image which match shell patterns (i.e. with wildcards '*' '?' '[a-z]').
 Note that this resembles rather shell command ls -d than command ls.
 .TP
 > \fB\-lsx\fR pattern [...]
 List files from the current working directory on local filesystem
-which match a shell pattern.
+which match shell patterns.
 .TP
 \fB\-ls_l\fR pattern [...]
 Like -ls but also list some of the file attributes. 
@@ -628,6 +628,12 @@ Copy output of a channel to the given file.
 \fB\-mark\fR text
 If text is not empty it will get put out each time an
 action has been completed.
+.TP
+\fB\-temp_mem_limit\fR number["k"|"m"]
+Set the maximum size of temporary memory to be used for image dependent
+buffering. Currently this applies to pattern expansion only.
+.br
+Default is 16m = 16 MiB, minimum 64k = 64 kiB, maximum 1024m = 1 GiB.
 .TP
 \fB\-prog\fR text
 Use text as this program's name in subsequent messages
