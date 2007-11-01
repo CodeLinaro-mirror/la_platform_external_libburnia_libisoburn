@@ -375,7 +375,7 @@ int Xorriso_pacifier_loop(struct XorrisO *xorriso, struct burn_drive *drive,
    if(drive_status == BURN_DRIVE_IDLE)
  break;
     current_time= Sfile_microtime(0);
-   if(drive_status == BURN_DRIVE_WRITING) {
+   if(drive_status == BURN_DRIVE_WRITING && progress.sectors > 0) {
      sprintf(xorriso->info_text, "Writing: sector %d of %d",
              progress.sector, progress.sectors);
      ret= isoburn_get_fifo_status(drive, &size, &free_bytes, &status_text);
