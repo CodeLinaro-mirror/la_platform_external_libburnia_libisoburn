@@ -57,7 +57,7 @@ int Xorriso_rmi(struct XorrisO *xorriso, char *path, int flag);
 
 /* @param flag bit0= long format */
 int Xorriso_ls_filev(struct XorrisO *xorriso, int filec, char **filev,
-                     int flag);
+                     off_t boss_mem, int flag);
 
 /* This function needs less buffer memory than Xorriso_ls_filev() but cannot
    perform structured pattern matching.
@@ -87,7 +87,7 @@ int Xorriso_mkdir(struct XorrisO *xorriso, char *img_path, int flag);
 
 int Xorriso_expand_pattern(struct XorrisO *xorriso,
                            int num_patterns, char **patterns,
-                           int *filec, char ***filev, int flag);
+                           int *filec, char ***filev, off_t *mem, int flag);
 
 #endif /* Xorrisoburn_includeD */
 

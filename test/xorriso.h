@@ -217,8 +217,12 @@ int Xorriso_option_history(struct XorrisO *xorriso, char *line, int flag);
 /* Option -J */
 int Xorriso_option_j_capital(struct XorrisO *xorriso, int flag);
 
-/* Options -ls alias -lsi and ls_l alias ls_li */
-/* @param flag bit0= long format (-ls_l) */
+/* Options -ls alias -lsi and -ls_l alias -ls_li
+       and -du alias -dui and -du_s alias -du_si
+   @param flag bit0= long format (-ls_l , -du)
+               bit1= do not expand patterns but use literally
+               bit2= du rather than ls
+*/
 int Xorriso_option_lsi(struct XorrisO *xorriso, int argc, char **argv,
                       int *idx, int flag);
 

@@ -1237,9 +1237,193 @@ int Xorriso_rmi(struct XorrisO *xorriso, char *path, int flag)
 } 
 
 
-/* @param flag bit0= long format */
+int Xorriso__node_name_cmp(const void *node1, const void *node2)
+{
+ char *name1, *name2;
+
+ name1= (char *) iso_tree_node_get_name(*((struct iso_tree_node **) node1));
+ name2= (char *) iso_tree_node_get_name(*((struct iso_tree_node **) node2));
+ return(strcmp(name1,name2));
+}
+
+
+/* @param flag bit0= only accept directory nodes
+               bit1= do not report memory usage as DEBUG
+               bit2= do not apply search pattern but accept any node
+*/
+int Xorriso_sorted_node_array(struct XorrisO *xorriso, 
+                              struct iso_tree_node_dir *dir_node,
+                              int *nodec, struct iso_tree_node ***node_array,
+                              off_t boss_mem, int flag)
+{
+ int i, ret, failed_at;
+ char *npt, mem_text[80], limit_text[80];
+ struct iso_tree_iter *iter= NULL;
+ struct iso_tree_node *node;
+ off_t mem;
+
+ mem= ((*nodec)+1)*sizeof(struct iso_tree_node *);
+ Sfile_scale((double) mem, mem_text,5,1e4,0);
+ if(!(flag&2)) {
+   sprintf(xorriso->info_text,
+           "Temporary memory needed for result sorting : %s", mem_text);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
+ }
+ if(mem > xorriso->temp_mem_limit - boss_mem) {
+   Sfile_scale((double) xorriso->temp_mem_limit - boss_mem,limit_text,5,1e4,1);
+   sprintf(xorriso->info_text,
+       "Cannot sort. List of matching files exceeds -temp_mem_limit (%s > %s)",
+           mem_text, limit_text);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
+   return(0);
+ }
+
+ *node_array= calloc(sizeof(struct iso_tree_node *), (*nodec)+1);
+ if(*node_array==NULL) {
+   sprintf(xorriso->info_text,
+           "Cannot allocate memory for %d directory entries", *nodec); 
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FATAL", 0);
+   return(-1);
+ }
+
+ iter= iso_tree_node_children(dir_node);
+ for(i= 0; (node= iso_tree_iter_next(iter)) != NULL && i<*nodec; ) {
+   npt= (char *) iso_tree_node_get_name(node);
+   if(!(flag&4)) {
+     ret= Xorriso_regexec(xorriso, npt, &failed_at, 0);
+     if(ret)
+ continue; /* no match */
+   }
+   if(flag&1)
+     if(!LIBISO_ISDIR(node))
+ continue;
+   (*node_array)[i++]= node;
+ }
+ *nodec= i;
+ if(*nodec<=0)
+   return(1);
+ qsort(*node_array, *nodec, sizeof(struct iso_tree *), Xorriso__node_name_cmp);
+ return(1);
+}
+
+
+/* @param flag bit0= do not only sum up sizes but also print subdirs
+*/
+int Xorriso_show_du_subs(struct XorrisO *xorriso,
+                      struct iso_tree_node_dir *dir_node,
+                      char *abs_path, char *rel_path, off_t *size,
+                      off_t boss_mem, int flag)
+{
+ int i, ret, no_sort= 0, filec= 0, l;
+ struct iso_tree_iter *iter= NULL;
+ struct iso_tree_node *node, **node_array= NULL;
+ char path[SfileadrL], show_path[SfileadrL], *name, sfe[4*SfileadrL];
+ off_t sub_size, report_size, mem= 0;
+
+ *size= 0;
+ iter= iso_tree_node_children(dir_node);
+ if(iter==NULL) {
+   Xorriso_process_msg_queues(xorriso,0);
+   sprintf(xorriso->info_text, "Cannot obtain ISO directory iterator");
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FATAL", 0);
+   {ret= -1; goto ex;}
+ }
+ for(i= 0; (node= iso_tree_iter_next(iter)) != NULL; ) {
+   sub_size= 0;
+   name= (char *) iso_tree_node_get_name(node);
+   strcpy(show_path, rel_path);
+   if(Sfile_add_to_path(show_path, name, 0)<=0)
+       goto much_too_long;
+   if(LIBISO_ISDIR(node)) {
+     strcpy(path, abs_path);
+     if(Sfile_add_to_path(path, name, 0)<=0) {
+much_too_long:;
+       sprintf(xorriso->info_text,
+               "Path for subdirectory gets much too long (%d)",
+               strlen(path)+strlen(name)+1);
+       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+       {ret= -1; goto ex;}
+     }
+     filec++;
+     mem+= strlen(rel_path)+1;
+     if(l % sizeof(char *))
+       mem+= sizeof(char *)-(l % sizeof(char *));
+     ret= Xorriso_show_du_subs(xorriso, (struct iso_tree_node_dir *) node,
+                               path, show_path, &sub_size, boss_mem, 0);
+     if(ret<0)
+       goto ex;
+     if(ret==0)
+ continue;
+   }
+   sub_size+= iso_tree_node_get_size(node)+strlen(name)+1;
+   if(sub_size>0)
+     (*size)+= sub_size;
+   Xorriso_process_msg_queues(xorriso,0);
+ }
+
+ if(filec<=0 || !(flag&1))
+   {ret= 1; goto ex;}
+
+ /* Reset iteration */
+ iso_tree_iter_free(iter);
+ iter= NULL;
+ Xorriso_process_msg_queues(xorriso,0);
+
+ ret= Xorriso_sorted_node_array(xorriso, dir_node, &filec, &node_array,
+                                boss_mem, 1|2|4);
+ if(ret<0)
+   goto ex;
+ if(ret==0) {
+   no_sort= 1;
+   iter= iso_tree_node_children(dir_node);
+ }
+
+ for(i= 0; i<filec; i++) {
+   if(no_sort) {
+     node= iso_tree_iter_next(iter);
+     if(node==NULL)
+ break;
+     if(!LIBISO_ISDIR(node))
+ continue;
+   } else
+     node= node_array[i];
+
+   sub_size= 0;
+   name= (char *) iso_tree_node_get_name(node);
+   strcpy(show_path, rel_path);
+   if(Sfile_add_to_path(show_path, name, 0)<=0)
+     goto much_too_long;
+   strcpy(path, abs_path);
+   if(Sfile_add_to_path(path, name, 0)<=0)
+     goto much_too_long;
+   ret= Xorriso_show_du_subs(xorriso, (struct iso_tree_node_dir *) node,
+                             path, show_path, &sub_size, boss_mem+mem, flag&1);
+   if(ret<0)
+     goto ex;
+   report_size= sub_size/1024;
+   if(report_size*1024<sub_size)
+      report_size++;
+   sprintf(xorriso->result_line, "%7.f ",(double) (report_size));
+   sprintf(xorriso->result_line+strlen(xorriso->result_line), "%s\n",
+           Text_shellsafe(show_path, sfe, 0));
+   Xorriso_result(xorriso, 0);
+ }
+ ret= 1;
+ex:;
+ if(iter!=NULL)
+   iso_tree_iter_free(iter);
+ if(node_array!=NULL)
+   free((char *) node_array);
+ Xorriso_process_msg_queues(xorriso,0);
+ return(ret);
+}
+
+
+/* @param flag bit0= long format
+               bit2= du format
+*/
 int Xorriso_ls_filev(struct XorrisO *xorriso, int filec, char **filev,
-                     int flag)
+                     off_t boss_mem, int flag)
 {
  int i, ret, was_error= 0;
  struct iso_tree_node *node;
@@ -1287,10 +1471,12 @@ much_too_long:;
    }
  }
 
- sprintf(xorriso->info_text, "Valid ISO nodes found: %d\n", filec-was_error);
- Xorriso_info(xorriso,0);
- if(filec-was_error<=0)
-   return(!was_error);
+ if(!(flag&4)) {
+   sprintf(xorriso->info_text, "Valid ISO nodes found: %d\n", filec-was_error);
+   Xorriso_info(xorriso,0);
+   if(filec-was_error<=0)
+     return(!was_error);
+ }
 
  for(i= 0; i<filec; i++) {
    if(filev[i][0]!='/') {
@@ -1305,7 +1491,7 @@ much_too_long:;
  continue;
 
    rpt[0]= 0;
-   if(flag&1) {
+   if((flag&5)==1) { /* -ls_l */
      if(LIBISO_ISDIR(node))
        strcat(rpt, "d");
      else if(LIBISO_ISREG(node))
@@ -1349,22 +1535,22 @@ much_too_long:;
        sprintf(rpt+strlen(rpt), "%3s %2d  %4.4d ",
                months[tms.tm_mon], tms.tm_mday, 1900+tms.tm_year);
 
+   } else if(flag&4) { /* -du or -du_s */
+     if(LIBISO_ISDIR(node)) {
+       ret= Xorriso_show_du_subs(xorriso, (struct iso_tree_node_dir *) node,
+                                 path, filev[i], &size, boss_mem, flag&1);
+       if(ret<0)
+         return(-1);
+       if(ret==0)
+ continue;
+     }
+     sprintf(rpt, "%7.f ",(double) (size/1024));
    }
    sprintf(xorriso->result_line+strlen(xorriso->result_line), "%s\n",
            Text_shellsafe(filev[i], sfe, 0));
    Xorriso_result(xorriso, 0);
  }
  return(!was_error);
-}
-
-
-int Xorriso__node_name_cmp(const void *node1, const void *node2)
-{
- char *name1, *name2;
-
- name1= (char *) iso_tree_node_get_name(*((struct iso_tree_node **) node1));
- name2= (char *) iso_tree_node_get_name(*((struct iso_tree_node **) node2));
- return(strcmp(name1,name2));
 }
 
 
@@ -1381,9 +1567,9 @@ int Xorriso_ls(struct XorrisO *xorriso, int flag)
  struct iso_tree_node_dir *dir_node;
  struct iso_volume *volume;
  struct iso_tree_iter *iter= NULL;
- char sfe[4*SfileadrL], *npt, *rpt, perms[10], mem_text[80], limit_text[80];
+ char sfe[4*SfileadrL], *npt, *rpt, perms[10];
  mode_t st_mode;
- off_t size, mem= 0;
+ off_t size;
  time_t mtime;
  struct tm tms, *tmpt;
  static char months[12][4]= { "Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -1426,48 +1612,18 @@ wdi_is_not_a_dir:;
  /* Reset iteration */
  iso_tree_iter_free(iter);
  iter= NULL;
- iter= iso_tree_node_children(dir_node);
  Xorriso_process_msg_queues(xorriso,0);
-
- mem= (filec+1)*sizeof(struct iso_tree_node *);
- Sfile_scale((double) mem, mem_text,5,1e4,0);
- sprintf(xorriso->info_text,
-         "Temporary memory needed for result sorting : %s", mem_text);
- Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
- if(mem > xorriso->temp_mem_limit) {
-   Sfile_scale((double) xorriso->temp_mem_limit, limit_text,5,1e4,1);
-   sprintf(xorriso->info_text,
-       "Cannot sort. List of matching files exceeds -temp_mem_limit (%s > %s)",
-           mem_text, limit_text);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
-   no_sort= 1;
- }
 
  sprintf(xorriso->info_text, "Valid ISO nodes found: %d\n", filec);
  Xorriso_info(xorriso,0);
 
- if(!no_sort) {
-   node_array= calloc(sizeof(struct iso_tree_node *), filec+1);
-   if(node_array==NULL) {
-     sprintf(xorriso->info_text,
-             "Cannot allocate memory for %d directory entries", filec); 
-     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FATAL", 0);
-     ret= -1; goto ex;
-   }
-
-   for(i= 0; (node= iso_tree_iter_next(iter)) != NULL && i<filec; ) {
-     npt= (char *) iso_tree_node_get_name(node);
-     if(!(flag&4)) {
-       ret= Xorriso_regexec(xorriso, npt, &failed_at, 0);
-       if(ret)
-   continue; /* no match */
-     }
-     node_array[i++]= node;
-   }
-   filec= i;
-   if(filec<=0)
-     {ret= 1; goto ex;}
-   qsort(node_array, filec, sizeof(struct iso_tree *), Xorriso__node_name_cmp);
+ ret= Xorriso_sorted_node_array(xorriso, dir_node, &filec, &node_array, 0,
+                                flag&4);
+ if(ret<0)
+   goto ex;
+ if(ret==0) {
+   no_sort= 1;
+   iter= iso_tree_node_children(dir_node);
  }
 
  for(i= 0; i<filec; i++) {
@@ -1795,10 +1951,9 @@ out_of_memory:;
 
 int Xorriso_expand_pattern(struct XorrisO *xorriso,
                            int num_patterns, char **patterns,
-                           int *filec, char ***filev, int flag)
+                           int *filec, char ***filev, off_t *mem, int flag)
 {
  int ret, count= 0, abs_adr= 0, i, l, was_count, was_filec;
- off_t mem= 0;
  char mem_text[80], limit_text[80], sfe[4*SfileadrL];
  struct iso_volume *volume;
  struct iso_tree_node_dir *dir, *root_dir;
@@ -1865,27 +2020,27 @@ cannot_compile:;
 
    /* count the matches */
    was_count= count;
-   ret= Xorriso_obtain_pattern_files(xorriso, "", dir, &count, NULL, 0, &mem,
+   ret= Xorriso_obtain_pattern_files(xorriso, "", dir, &count, NULL, 0, mem,
                                      1 | abs_adr);
    if(ret<=0)
      goto ex;
    if(was_count==count && strcmp(patterns[i],"*")!=0) {
      count++;
      l= strlen(patterns[i])+1;
-     mem+= sizeof(char *)+l;
+     (*mem)+= sizeof(char *)+l;
      if(l % sizeof(char *))
-       mem+= sizeof(char *)-(l % sizeof(char *));
+       (*mem)+= sizeof(char *)-(l % sizeof(char *));
    }
  }
 
  if(count<=0)
    {ret= 0; goto ex;}
 
- Sfile_scale((double) mem, mem_text,5,1e4,0);
+ Sfile_scale((double) *mem, mem_text,5,1e4,0);
  sprintf(xorriso->info_text,
          "Temporary memory needed for pattern expansion : %s", mem_text);
  Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
- if(mem > xorriso->temp_mem_limit) {
+ if(*mem > xorriso->temp_mem_limit) {
    Sfile_scale((double) xorriso->temp_mem_limit, limit_text,5,1e4,1);
    sprintf(xorriso->info_text,
            "List of matching file addresses exceeds -temp_mem_limit (%s > %s)",
@@ -1897,7 +2052,7 @@ cannot_compile:;
  (*filev)= (char **) calloc(sizeof(char *), count);
  if(*filev==NULL) {
 no_memory:;
-   Sfile_scale((double) mem, mem_text,5,1e4,1);
+   Sfile_scale((double) *mem, mem_text,5,1e4,1);
    sprintf(xorriso->info_text,
            "Cannot allocate enough memory (%s) for pattern expansion",
            mem_text);
@@ -1905,7 +2060,7 @@ no_memory:;
    ret= -1; goto ex;
  }
 
- /* now store store addresses */
+ /* now store addresses */
  for(i= 0; i<num_patterns; i++) {
    ret= Xorriso_prepare_regex(xorriso, patterns[i], 1|2);
    if(ret==2) {
@@ -1916,13 +2071,13 @@ no_memory:;
      goto cannot_compile;
    was_filec= *filec;
    ret= Xorriso_obtain_pattern_files(xorriso, "", dir, filec, *filev, count,
-                                     &mem, abs_adr);
+                                     mem, abs_adr);
    if(ret<=0)
      goto ex;
    if(was_filec == *filec && strcmp(patterns[i],"*")!=0) {
      (*filev)[*filec]= strdup(patterns[i]);
      if((*filev)[*filec]==NULL) {
-       mem= strlen(patterns[i])+1;
+       (*mem)= strlen(patterns[i])+1;
        goto no_memory;
      }
      (*filec)++;

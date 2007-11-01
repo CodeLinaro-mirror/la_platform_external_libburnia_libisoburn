@@ -568,6 +568,14 @@ Output format resembles shell command ls -ldn.
 > \fB\-ls_lx\fR pattern [...]
 Like -lsx but also list some of the file attributes.
 .TP
+\fB\-du\fR pattern [...]
+Recursively list size of directories and files matching one of the patterns,
+similar to shell command du -k.
+.TP
+\fB\-du_s\fR pattern [...]
+List size of directories and files matching one of the patterns,
+similar to shell command du -sk.
+.TP
 > \fB\-find\fR pattern
 Equivalent to shell command find . -name pattern in the ISO image.
 .TP
