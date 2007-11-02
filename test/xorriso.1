@@ -290,9 +290,16 @@ would be done with shell command cp -r.
 .TP
 \fB\-rm\fR iso_rr_path [...]
 Delete the given files from the ISO image.
+.br
+Note: This does not free any space on the -indev media, even if
+the deletion is committed to that same media.
+.br
+> The image size will shrink if the image is written to a different
+media in modification mode.
 .TP
 \fB\-rm_r\fR iso_rr_path [...]
 Delete the given files or directory trees from the ISO image.
+See also the note with option -rm.
 .TP
 \fB\-mv\fR iso_rr_path [...] iso_rr_path
 Rename the given file objects in the ISO tree to the last

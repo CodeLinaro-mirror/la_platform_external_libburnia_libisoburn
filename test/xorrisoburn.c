@@ -351,7 +351,8 @@ int Xorriso_write_growing(struct XorrisO *xorriso, int flag)
    tracks= burn_session_get_tracks(sessions[0], &num_tracks);
    if(tracks!=NULL && num_tracks>0) {
      burn_track_get_counters(tracks[0],&readcounter,&writecounter);
-     sprintf(xorriso->info_text, "Read: %d sectors , Written: %d sectors\n",
+     sprintf(xorriso->info_text,
+             "ISO image produced: %d sectors. Written to media: %d sectors\n",
              (int) readcounter/2048, (int) writecounter/2048);
      Xorriso_info(xorriso, 0);
    }
