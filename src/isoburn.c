@@ -314,6 +314,10 @@ int isoburn_prepare_disc_aux(struct burn_drive *d, struct burn_disc **disc,
  burn_track_set_source(track, o->fifo);
  burn_session_add_track(session, track, BURN_POS_END);
 
+ /* give up local references */
+ burn_track_free(track);
+ burn_session_free(session);
+
  o->wrote_well= -1; /* neutral */
  return 1;
 }
