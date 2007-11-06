@@ -72,8 +72,7 @@ struct XorrisO { /* the global context of xorriso */
  int do_global_gid;
  gid_t global_gid;
 
- /* >>> put  overwrite_mode here */
- int do_overwrite;
+ int do_overwrite; /* 0=off, 1=on, 2=nondir */
  int do_reassure;
 
  char volid[SfileadrL]; 
@@ -201,6 +200,15 @@ int Sfile_destroy_argv(int *argc, char ***argv, int flag);
 char *Text_shellsafe(char *in_text, char *out_text, int flag);
 
 int Sort_argv(int argc, char **argv, int flag);
+
+struct DirseQ;
+
+int Dirseq_new(struct DirseQ **o, char *dir, int flag);
+
+int Dirseq_destroy(struct DirseQ **o, int flag);
+
+int Dirseq_next_adr(struct DirseQ *o, char reply[SfileadrL], int flag);
+
 
 
 #endif /* Xorriso_private_includeD */
