@@ -95,5 +95,9 @@ int Xorriso_expand_pattern(struct XorrisO *xorriso,
                            int num_patterns, char **patterns,
                            int *filec, char ***filev, off_t *mem, int flag);
 
+int Xorriso_set_st_mode(struct XorrisO *xorriso, char *path,
+                        mode_t mode_and, mode_t mode_or, int flag);
+
+
 #endif /* Xorrisoburn_includeD */
 

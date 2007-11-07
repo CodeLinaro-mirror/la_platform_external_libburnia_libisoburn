@@ -127,9 +127,9 @@ int Xorriso_option_add(struct XorrisO *xorriso, int argc, char **argv,
                        int *idx, int flag);
 
 /* Option -alter_date */
-int Xorriso_option_slater_date(struct XorrisO *xorriso, 
-                               char *time_type, char *timestring,
-                               int argc, char **argv, int *idx, int flag);
+int Xorriso_option_alter_date(struct XorrisO *xorriso, 
+                              char *time_type, char *timestring,
+                              int argc, char **argv, int *idx, int flag);
 
 /* Option -ban_stdio_write */
 int Xorriso_option_ban_stdio_write(struct XorrisO *xorriso, int flag);
@@ -145,15 +145,15 @@ int Xorriso_option_cdi(struct XorrisO *xorriso, char *iso_rr_path, int flag);
 int Xorriso_option_cdx(struct XorrisO *xorriso, char *disk_path, int flag);
 
 /* Option -chgrp alias -chgrpi */
-int Xorriso_option_chgrpi(struct XorrisO *xorriso, char *gid, char *path,
+int Xorriso_option_chgrpi(struct XorrisO *xorriso, char *gid,
                           int argc, char **argv, int *idx, int flag);
 
 /* Option -chmod alias -chmodi */
-int Xorriso_option_chmodi(struct XorrisO *xorriso, char *mode, char *path,
+int Xorriso_option_chmodi(struct XorrisO *xorriso, char *mode,
                           int argc, char **argv, int *idx, int flag);
 
 /* Option -chown alias -chowni */
-int Xorriso_option_chowni(struct XorrisO *xorriso, char *uid, char *path,
+int Xorriso_option_chowni(struct XorrisO *xorriso, char *uid,
                           int argc, char **argv, int *idx, int flag);
 
 /* Option -close "on"|"off" */
