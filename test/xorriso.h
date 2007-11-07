@@ -286,14 +286,10 @@ int Xorriso_option_report_about(struct XorrisO *xorriso, char *severity,
 /* Option -reassure "on"|"tree"|"off" */
 int Xorriso_option_reassure(struct XorrisO *xorriso, char *mode, int flag);
 
-/* Options -rm alias -rmi , and -rm_r aias -rm_ri */
-/* @param flag bit0=recursive */
+/* Options -rm alias -rmi , -rm_r alias -rm_ri , -rmdir alias -rmdiri */
+/* @param flag bit0=recursive , bit2= remove empty directory: rmdir */
 int Xorriso_option_rmi(struct XorrisO *xorriso, int argc, char **argv,
                        int *idx, int flag);
-
-/* Option -rmdir alias -rmdiri */
-int Xorriso_option_rmdiri(struct XorrisO *xorriso, int argc, char **argv,
-                          int *idx, int flag);
 
 /* Option -rollback */
 int Xorriso_option_rollback(struct XorrisO *xorriso, int flag);

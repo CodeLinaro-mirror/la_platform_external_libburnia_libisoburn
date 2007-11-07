@@ -1994,40 +1994,40 @@ int Xorriso_request_confirmation(struct XorrisO *xorriso, int flag)
      xorriso->result_page_length= -xorriso->result_page_length;
 
  cpt= line;
- if(*cpt=='@') {
-   if(strcmp(cpt,"@@@")==0) {
-request_to_abort:;
-     if(flag&1) {
-       strcpy(previous_line,cpt);
-       sprintf(xorriso->info_text,
-               "....... [%s = %s registered. Really %s ? (y/n) ] .......\n",
-               cpt,abort_req_text,abort_really_text);
-       Xorriso_info(xorriso,0);
-       ret= Xorriso_dialog_input(xorriso,line,sizeof(line),1);
-       if(ret<=0)
-         return(ret);
-       cpt= line;
-       if(strcmp(cpt,previous_line)==0 || 
-          ((*cpt=='Y' || *cpt=='y' || *cpt=='j' || *cpt=='J' || *cpt=='1') &&
-             *(cpt+1)==0)) {
-         xorriso->request_to_abort= 1;
-         sprintf(xorriso->info_text,
-                 "------- ( %s confirmed )\n",abort_req_text);
-         Xorriso_info(xorriso,0);
-         return(2);
-       }
-       sprintf(xorriso->info_text,
-               "....... ( %s revoked )\n",abort_req_text);
-       Xorriso_info(xorriso,0);
-       return(3);
-     }
-     xorriso->request_to_abort= 1;
+ if(strcmp(cpt,"@@@")==0 ||
+    strcmp(cpt,"x")==0 || strcmp(cpt,"X")==0 ||
+    strcmp(cpt,"q")==0 || strcmp(cpt,"Q")==0) {
+   if(flag&1) {
+     strcpy(previous_line,cpt);
      sprintf(xorriso->info_text,
-"----------- [%s = request to abort registered. Operation ends ] ------------\n",
-               cpt);
+             "....... [%s = %s registered. Really %s ? (y/n) ] .......\n",
+             cpt,abort_req_text,abort_really_text);
      Xorriso_info(xorriso,0);
-     return(2);
-   } else if(strcmp(cpt,"@@")==0) {
+     ret= Xorriso_dialog_input(xorriso,line,sizeof(line),1);
+     if(ret<=0)
+       return(ret);
+     cpt= line;
+     if(strcmp(cpt,previous_line)==0 || 
+        ((*cpt=='Y' || *cpt=='y' || *cpt=='j' || *cpt=='J' || *cpt=='1') &&
+           *(cpt+1)==0)) {
+       xorriso->request_to_abort= 1;
+       sprintf(xorriso->info_text,
+               "------- ( %s confirmed )\n",abort_req_text);
+       Xorriso_info(xorriso,0);
+       return(2);
+     }
+     sprintf(xorriso->info_text, "....... ( %s revoked )\n",abort_req_text);
+     Xorriso_info(xorriso,0);
+     return(3);
+   }
+   xorriso->request_to_abort= 1;
+   sprintf(xorriso->info_text,
+"----------- [%s = request to abort registered. Operation ends ] ------------\n",
+           cpt);
+   Xorriso_info(xorriso,0);
+   return(2);
+ } else if(*cpt=='@') {
+   if(strcmp(cpt,"@@")==0) {
      goto klammer_affe;
      
    } else if(strcmp(cpt,"@")==0) {
@@ -2061,9 +2061,6 @@ klammer_affe:;
    } else if(strcmp(cpt,"r")==0 || strcmp(cpt,"R")==0 ||
              strcmp(cpt,"y")==0 || strcmp(cpt,"Y")==0) {
      return(6);
-   } else if(strcmp(cpt,"x")==0 || strcmp(cpt,"X")==0 ||
-             strcmp(cpt,"q")==0 || strcmp(cpt,"Q")==0) {
-     goto request_to_abort;
    } else {
      /* >>> unknown input */
      sprintf(xorriso->info_text,
@@ -3870,15 +3867,15 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 access time, modification time, both times.",
 "  -mkdir iso_rr_path [...]",
 "                 Create empty directories if they do not exist yet",
-"> -rmdir iso_rr_path [...]",
+"  -rmdir iso_rr_path [...]",
 "                 Delete empty directories.",
 "  --             Mark end of particular action argument list.",
 "",
 "> -f             Follow symbolic links within disk_path.",
 "",
-"> -overwrite \"on\"|\"off\"",
+"  -overwrite \"on\"|\"off\"",
 "                 Allow or disallow to overwrite existing files in ISO image.",
-"> -reassure \"on\"|\"off\"",
+"  -reassure \"on\"|\"off\"",
 "                 If \"on\" then ask the user for \"y\" or \"n\" with any",
 "                 file before deleting or overwriting it in the ISO image.",
 "",
@@ -4605,8 +4602,8 @@ int Xorriso_option_report_about(struct XorrisO *xorriso, char *severity,
 }
 
 
-/* Options -rm alias -rmi , and -rm_r aias -rm_ri */
-/* @param flag bit0=recursive */
+/* Options -rm alias -rmi , -rm_r alias -rm_ri , -rmdir alias -rmdiri */
+/* @param flag bit0=recursive , bit2= remove empty directory: rmdir */
 int Xorriso_option_rmi(struct XorrisO *xorriso, int argc, char **argv,
                        int *idx, int flag)
 {
@@ -4628,12 +4625,12 @@ int Xorriso_option_rmi(struct XorrisO *xorriso, int argc, char **argv,
      return(ret);
    strcpy(path, eff_path);
 
-   ret= Xorriso_rmi(xorriso, NULL, path, flag&1);
+   ret= Xorriso_rmi(xorriso, NULL, path, flag&(1|2));
    if(ret<=0)
      goto ex;
    if(ret<3) {
      sprintf(xorriso->info_text, "Removed from ISO image: %s '%s'\n",
-             (ret>1 ? "subtree" : "file"), path);
+             ((flag&2) ? "directory" : (ret>1 ? "subtree" : "file")), path);
      Xorriso_info(xorriso, 0);
    }
  }
@@ -5158,7 +5155,7 @@ next_command:;
    ret= Xorriso_option_rmi(xorriso, argc, argv, idx, 1);
 
  } else if(strcmp(cmd,"-rmdir")==0 || strcmp(cmd,"-rmdiri")==0) {
-   ret= Xorriso_option_rmdiri(xorriso, argc, argv, idx, 0);
+   ret= Xorriso_option_rmi(xorriso, argc, argv, idx, 2);
 
  } else if(strcmp(cmd,"-rollback")==0) {
    ret= Xorriso_option_rollback(xorriso, 0);
