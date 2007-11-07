@@ -70,10 +70,10 @@ Command processing
 .br
 Unlike other filesystems, ISO 9660 is not intended for read-write operation but
 rather for being generated in a single sweep and being written to media as a
-.B session .
+.B session.
 .br
-The data content of a session is called filesystem
-.B image .
+The data content of the session is called filesystem
+.B image.
 .PP
 The written image in its session can then be mounted by the operating system
 for being used read-only. Linux is able to mount ISO images from block devices,
@@ -86,8 +86,11 @@ which allows to add information to the CD and gives the mount programs
 of the operating systems the addresses of the entry points of each
 session. The mount programs recognize block devices which represent
 CD media and will by default mount the image in the last session.
+.br
 This session usually contains an updated directory tree for the whole media
 which governs the data contents in all recorded sessions.
+So in the view of the mount program all sessions of a particular media
+together form a single filesystem image.
 .PP
 The multi-session model of the MMC standard applies to CD-R[W], to DVD-R, to
 certain states of DVD-RW, and to DVD+R. But it does not apply to overwriteable
@@ -118,8 +121,8 @@ drive with the eventual ISO image and ends by command -commit which triggers
 writing. A -commit is done automatically when the program ends regularly.
 .PP
 After -commit a new session begins. A new input drive can only be chosen
-as long as the loaded ISO image was not altered. Alteration can be revoked
-by command -rollback.
+as long as the loaded ISO image was not altered.
+Pending alteration can be revoked by command -rollback.
 .PP
 Writing a session to the target is supposed to be very expensive in terms of
 time and of consumed space on appendable or write-once media. Therefore all
@@ -133,6 +136,7 @@ useful to store intermediate states and to continue with image manipulations.
 .br
 Source of an existing ISO image can be any random access readable libburn
 drive: optical media with readable data, regular files, block devices.
+.br
 RockRidge info must be present in existing ISO images and it will be generated
 by the program unconditionally.
 .PP
@@ -262,12 +266,15 @@ Note that in the ISO image you are as powerful as the superuser. Access
 permissions of the existing files in the image do not apply to your write
 operations. They are intended to be in effect with the read-only mounted image.
 .PP
-If the iso_rr_path of a newly inserted or renamed file leads to an existing
+If the iso_rr_path of a newly inserted file leads to an existing
 file object in the ISO image, then the following collision handling happens:
 .br
 If both objects are directories then they get merged by recursively inserting
 the subobjects from filesystem into ISO image.
 If other file types collide then the setting of command -overwrite decides.
+.br
+Renaming of files has similar collision handling, but directories can only
+be replaced, not merged.
 .PP
 The commands in this section alter the ISO image and not the local filesystem.
 .TP
@@ -515,9 +522,15 @@ Describe terminal to the text pager.
 ? \fB\-use_readline\fR "on"|"off"
 If "on" then use readline for dialog. Else use plain stdin.
 .TP
-> \fB\-reassure\fR "on"|"off"
-If "on" then ask the user for "y" or "n" with any file
-before deleting or overwriting it in the ISO image.
+\fB\-reassure\fR "on"|"tree"|"off"
+If "on" then ask the user for "y" or "n" 
+before deleting or overwriting any file in the ISO image.
+With setting "tree" the reassuring prompt will appear for an eventual
+directory only once and not for each file in its whole subtree.
+Setting "off" silently kills any kind of image file object.
+.br
+Note that the prompt appears only in situations where file removal
+is not forbidden by option -overwrite.
 .TP
 .B Drive and media related inquiry actions:
 .TP
