@@ -98,6 +98,12 @@ int Xorriso_expand_pattern(struct XorrisO *xorriso,
 int Xorriso_set_st_mode(struct XorrisO *xorriso, char *path,
                         mode_t mode_and, mode_t mode_or, int flag);
 
+int Xorriso_set_uid(struct XorrisO *xorriso, char *in_path, uid_t uid,
+                    int flag);
+
+int Xorriso_set_gid(struct XorrisO *xorriso, char *in_path, gid_t gid,
+                    int flag);
+
 
 #endif /* Xorrisoburn_includeD */
 
