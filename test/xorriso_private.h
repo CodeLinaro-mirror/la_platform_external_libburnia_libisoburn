@@ -71,6 +71,9 @@ struct XorrisO { /* the global context of xorriso */
  uid_t global_uid;
  int do_global_gid;
  gid_t global_gid;
+ int do_global_mode;
+ mode_t global_dir_mode;
+ mode_t global_file_mode;
 
  int do_overwrite; /* 0=off, 1=on, 2=nondir */
  int do_reassure;  /* 0=off, 1=on, 2=tree */
