@@ -1754,7 +1754,7 @@ char *Text_shellsafe(char *in_text, char *out_text, int flag)
  out_text[w++]= '\'';
  for(i=0;i<l;i++){
    if(in_text[i]=='\''){
-     if(w+7>4*SfileadrL)
+     if(w+7>5*SfileadrL)
        goto overflow;
      /* escape hard quote within the text */
      out_text[w++]= '\'';
@@ -1763,7 +1763,7 @@ char *Text_shellsafe(char *in_text, char *out_text, int flag)
      out_text[w++]= '"';
      out_text[w++]= '\'';
    } else {
-     if(w+3>4*SfileadrL) {
+     if(w+3>5*SfileadrL) {
 overflow:;
        strncpy(out_text, "'xorriso: TEXT MUCH TOO LONG ...   ",33);
  break;
@@ -3174,7 +3174,7 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
 */
 {
  int is_default,no_defaults,i;
- char *line, sfe[4*SfileadrL];
+ char *line, sfe[5*SfileadrL];
  static char channel_prefixes[4][4]= {".","R","I","M"};
 
  no_defaults= flag&1;
@@ -3638,7 +3638,7 @@ int Xorriso_convert_gidstring(struct XorrisO *xorriso, char *gid_string,
 int Xorriso_option_abort_on(struct XorrisO *xorriso, char *severity, int flag)
 {
  int ret, sev;
- char sfe[4*SfileadrL];
+ char sfe[5*SfileadrL];
 
  ret= Xorriso__text_to_sev(severity, &sev, 0);
  if(ret<=0) {
@@ -3768,7 +3768,7 @@ int Xorriso_option_ban_stdio_write(struct XorrisO *xorriso, int flag)
 /* @param flag bit0= format rather than blank */
 int Xorriso_option_blank(struct XorrisO *xorriso, char *mode, int flag)
 {
- char drive_name[SfileadrL], *cmd= "-blank", sfe[4*SfileadrL];
+ char drive_name[SfileadrL], *cmd= "-blank", sfe[5*SfileadrL];
  int ret, aq_flag= 2, mode_flag;
 
  if(flag&1)
@@ -3838,7 +3838,7 @@ int Xorriso_option_blank(struct XorrisO *xorriso, char *mode, int flag)
 /* Option -cd alias -cdi */
 int Xorriso_option_cdi(struct XorrisO *xorriso, char *iso_rr_path, int flag)
 {
- char sfe[4*SfileadrL], path[SfileadrL], eff_path[SfileadrL];
+ char sfe[5*SfileadrL], path[SfileadrL], eff_path[SfileadrL];
  int ret;
 
  if (strlen(iso_rr_path)>sizeof(xorriso->wdi)) {
@@ -3891,7 +3891,7 @@ int Xorriso_option_cdi(struct XorrisO *xorriso, char *iso_rr_path, int flag)
 /* Option -cdx */
 int Xorriso_option_cdx(struct XorrisO *xorriso, char *disk_path, int flag)
 {
- char sfe[4*SfileadrL], path[SfileadrL], eff_path[SfileadrL];;
+ char sfe[5*SfileadrL], path[SfileadrL], eff_path[SfileadrL];;
  int ret;
 
  if (strlen(disk_path)>sizeof(xorriso->wdx)) {
@@ -3980,7 +3980,7 @@ int Xorriso_option_chmodi(struct XorrisO *xorriso, char *mode,
  int i, end_idx, ret, who_val= 0, was_failure= 0;
  unsigned int num;
  mode_t mode_and= ~0, mode_or= 0, mode_val, mask;
- char sfe[4*SfileadrL], *mpt, *opt, *vpt;
+ char sfe[5*SfileadrL], *mpt, *opt, *vpt;
 
  end_idx= Xorriso_end_idx(xorriso, argc, argv, *idx, 0);
 
@@ -4191,7 +4191,7 @@ int Xorriso_option_cut_out(struct XorrisO *xorriso, char *disk_path,
 int Xorriso_option_dev(struct XorrisO *xorriso, char *adr, int flag)
 {
  int ret;
- char sfe[4*SfileadrL];
+ char sfe[5*SfileadrL];
 
  if(xorriso->ban_stdio_write && strncmp(adr, "stdio:", 6)==0) {
    sprintf(xorriso->info_text,
@@ -4247,7 +4247,7 @@ int Xorriso_option_dev(struct XorrisO *xorriso, char *adr, int flag)
 int Xorriso_option_devices(struct XorrisO *xorriso, int flag)
 {
  int ret;
- char sfe[4*SfileadrL];
+ char sfe[5*SfileadrL];
 
  if(xorriso->volset_change_pending) {
    sprintf(xorriso->info_text,
@@ -4346,7 +4346,7 @@ int Xorriso_option_f(struct XorrisO *xorriso, int flag)
 /* Option -find alias -findi */
 int Xorriso_option_findi(struct XorrisO *xorriso, char *pattern, int flag)
 {
- char sfe[4*SfileadrL];
+ char sfe[5*SfileadrL];
 
  fprintf(stderr, ">>> XORRISO : filter by pattern %s\n", pattern);
  /* >>> prepare regex */
@@ -4361,7 +4361,7 @@ int Xorriso_option_findi(struct XorrisO *xorriso, char *pattern, int flag)
 /* Option -findx */
 int Xorriso_option_findx(struct XorrisO *xorriso, char *pattern, int flag)
 {
- char sfe[4*SfileadrL];
+ char sfe[5*SfileadrL];
 
  fprintf(stderr, ">>> XORRISO : filter by pattern %s\n", pattern);
  /* >>> prepare regex */
@@ -4758,7 +4758,7 @@ ex:;
 /* @param flag bit0= long format (-ls_l) */
 int Xorriso_option_lsx(struct XorrisO *xorriso, char *pattern, int flag)
 {
- char sfe[4*SfileadrL];
+ char sfe[5*SfileadrL];
 
  fprintf(stderr, ">>> XORRISO : filter by pattern %s\n", pattern);
  /* >>> prepare regex */
@@ -4846,7 +4846,7 @@ int Xorriso_option_mvi(struct XorrisO *xorriso, int argc, char **argv,
                       int *idx, int flag)
 {
  int i, end_idx, ret, is_dir= 0, was_failure= 0;
- char sfe[4*SfileadrL], sfe2[4*SfileadrL];
+ char sfe[5*SfileadrL], sfe2[5*SfileadrL];
  char eff_origin[SfileadrL], eff_dest[SfileadrL];
  char dest_dir[SfileadrL], *leafname;
 
@@ -4942,7 +4942,7 @@ return:
 {
  int ret,linecount= 0, argc;
  FILE *fp= NULL;
- char line[4*SfileadrL], shellsafe[5*SfileadrL];
+ char line[5*SfileadrL], shellsafe[5*SfileadrL];
  char **argv= NULL;
 
  if(adr[0]==0) {
@@ -5043,7 +5043,7 @@ int Xorriso_option_path_list(struct XorrisO *xorriso, char *adr, int flag)
 {
  int ret,linecount= 0, insertcount= 0, null= 0;
  FILE *fp= NULL;
- char *argpt, sfe[4*SfileadrL],line[SfileadrL];
+ char *argpt, sfe[5*SfileadrL],line[SfileadrL];
  
  if(adr[0]==0) {
    sprintf(xorriso->info_text,"Empty file name given with -path-list");
@@ -5219,7 +5219,7 @@ int Xorriso_option_report_about(struct XorrisO *xorriso, char *severity,
                                 int flag)
 {
  int ret, sev;
- char sfe[4*SfileadrL];
+ char sfe[5*SfileadrL];
 
  ret= Xorriso__text_to_sev(severity, &sev, 0);
  if(ret<=0) {
