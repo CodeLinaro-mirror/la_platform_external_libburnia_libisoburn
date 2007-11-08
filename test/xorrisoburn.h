@@ -104,6 +104,9 @@ int Xorriso_set_uid(struct XorrisO *xorriso, char *in_path, uid_t uid,
 int Xorriso_set_gid(struct XorrisO *xorriso, char *in_path, gid_t gid,
                     int flag);
 
+/* @parm flag  bit0= atime, bit1= ctime, bit2= mtime, bit8=no auto ctime */
+int Xorriso_set_time(struct XorrisO *xorriso, char *in_path, time_t t,
+                    int flag);
 
 #endif /* Xorrisoburn_includeD */
 

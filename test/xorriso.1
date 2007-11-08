@@ -43,7 +43,7 @@ Copies files from filesystem into the ISO image.
 .br
 Renames or deletes file objects in the ISO image.
 .br
- > Changes file properties in the ISO image.
+Changes file properties in the ISO image.
 .br
  > Can write result as completely new image to optical media or filesystem objects.
 .br
@@ -312,19 +312,44 @@ See also the note with option -rm.
 Rename the given file objects in the ISO tree to the last
 argument in the list. Use the same rules as with shell command mv.
 .TP
-> \fB\-chown\fR uid iso_rr_path [...]
+\fB\-chown\fR uid iso_rr_path [...]
 Equivalent to shell command chown in the ISO image.
 .TP
-> \fB\-chgrp\fR gid iso_rr_path [...]
+\fB\-chgrp\fR gid iso_rr_path [...]
 Equivalent to shell command chgrp in the ISO image.
 .TP
-> \fB\-chmod\fR mode iso_rr_path [...]
+\fB\-chmod\fR mode iso_rr_path [...]
 Equivalent to shell command chmod in the ISO image.  
 .TP
-> \fB\-alter_date\fR type timestring iso_rr_path [...]
+\fB\-alter_date\fR type timestring iso_rr_path [...]
 Alter the date entries of a file in the ISO image. type is
 one of "a", "m", "b" for access time, modification time,
 both times.
+.br
+timestring may be in the following formats
+(see also section EXAMPLES):
+.br
+As expected by program date:
+ MMDDhhmm[[CC]YY][.ss]]
+.br
+As produced by program date:
+ [Day] MMM DD hh:mm:ss [TZON] YYYY
+.br
+Relative times counted from current clock time:
+ +|-Number["s"|"h"|"d"|"w"|"m"|"y"]
+.br
+where "s" means seconds, "h" hours, "d" days, "w" weeks, "m" = 30d, y=365.25d.
+.br
+Absolute seconds counted from Jan 1 1970:
+ =Number
+.br
+xorriso's own timestamps:
+ YYYY.MM.DD[.hh[mm[ss]]]
+.br
+scdbackup timestamps:
+ YYMMDD[.hhmm[ss]]
+.br
+where "A0" is year 2000, "B0" is 2010, etc.
 .TP
 \fB\-mkdir\fR iso_rr_path [...]
 Create empty directories if they do not exist yet.
@@ -688,9 +713,32 @@ Use text as this program's name in subsequent messages
 Use text as this program's name and perform -help.
 .br
 .SH EXAMPLES
-
->>> to come
-
+.SS
+>>> more to come
+.br
+.SS
+.B Examples of input timestrings
+.br
+As printed by program date:
+.B 'Thu Nov  8 14:51:13 CET 2007'
+.br
+The same without ignored parts:
+.B 'Nov 8 14:51:13 2007'
+.br
+The same as expected by date:
+.B 110814512007.13
+.br
+Four weeks in the future:
+.B +4w
+.br
+The current time:
+.B +0
+.br
+Three hours ago:
+.B \-3h
+.br
+Seconds since Jan 1 1970:
+.B =1194531416
 .br
 .SH FILES
 .SS 
