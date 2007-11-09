@@ -198,10 +198,19 @@ characters. Rock Ridge fulfills this demand.
 .br
 Commands are either actions or settings. They consist of a command word,
 followed by zero or more parameter words. If the list of parameter words
-is of variable length (indicated by "[...]") then it has to be terminated
-by either the word "--" or the end of argument list or an end of an input
-line. It is not an error if "--" appears after the parameters of a command
+is of variable length (indicated by "[...]" or "[***]") then it has to be
+terminated by either the word "--" or the end of argument list or an end of
+an input line.
+It is not an error if "--" appears after the parameters of a command
 with a fixed list length.
+.PP
+.B Pattern expansion
+is a property of some particular commands and not a general
+feature. It gets controlled by command -iso_rr_pattern. Commands which
+eventually use pattern expansion all have variable argument lists which
+are marked in this man page by [***] rather than [...].
+.br
+Some other commands perform pattern matching unconditionally.
 .PP
 Command and parameter words are either read from program arguments, where one
 argument is one word, or from input lines where words are recognized similar
@@ -210,16 +219,16 @@ to the quotation rules of a shell parser.
 xorriso is not a shell, although it might appear so on first glimpse.
 Be aware that the interaction of quotation marks and pattern symbols like "*"
 differs from the usual shell parsers. In xorriso, a quotation mark does not
-make a pattern symbol literal. Pattern expansion is a property of some
-particular commands and not a general feature.
+make a pattern symbol literal.
 .PP
 When the program begins then it first looks for its startup files and
 eventually reads their content as command input lines. Then it interprets
 the program arguments as commands and parameters and finally it enters
 dialog mode if command -dialog was executed up to then.
 .PP
-The program ends either by command -end or by the end of program arguments
-if not command -dialog was encountered up to that moment.
+The program ends either by command -end, or by the end of program arguments
+if not command -dialog was encountered up to that moment, or by a problem
+event which triggers the threshold of command -abort_on.
 .br
 .SH OPTIONS
 .br
@@ -253,21 +262,23 @@ Once set, this command cannot be revoked.
 .TP
 .B Data manipulations:
 .PP
+The following commands expect file addresses of two kinds:
+.br
 .B disk_path
 is a path to an object in the local filesystem tree.
 .br
 .B iso_rr_path
 is the Rock Ridge name of a file object in the ISO image. (Do not
 confuse with the lowlevel ISO 9660 names visible if Rock Ridge gets ignored.)
-.br
-The following commands may depend on settings listed further below.
 .PP
 Note that in the ISO image you are as powerful as the superuser. Access
 permissions of the existing files in the image do not apply to your write
 operations. They are intended to be in effect with the read-only mounted image.
 .PP
 If the iso_rr_path of a newly inserted file leads to an existing
-file object in the ISO image, then the following collision handling happens:
+file object in the ISO image, then the following
+.B collision handling
+happens:
 .br
 If both objects are directories then they get merged by recursively inserting
 the subobjects from filesystem into ISO image.
@@ -277,6 +288,24 @@ Renaming of files has similar collision handling, but directories can only
 be replaced, not merged.
 .PP
 The commands in this section alter the ISO image and not the local filesystem.
+.TP
+\fB\-iso_rr_pattern\fR "on"|"ls"|"off"
+Set the pattern expansion mode for the iso_rr_path arguments of several
+commands which support this feature.
+.br
+.B Pattern expansion
+converts a list of pattern words into a list of existing file addresses.
+Eventual unmatched pattern words appear themselves in that result list, though.
+.br
+Pattern matching supports the usual shell parser wildcards '*' '?' '[a-z]'
+and respects '/' as separator which may only be matched literally.
+.br
+Setting "off" disables this feature for all commands which are marked in this
+man page by "iso_rr_path [***]" or "pattern [***].
+Setting "on" enables it for all those commands.
+Setting "ls" enables it only for those which are marked by "pattern [***]".
+.br
+Default is "on".
 .TP
 \fB\-add\fR path [...]
 Insert the given files or directory trees from filesystem
@@ -295,7 +324,7 @@ into the ISO image.
 Use the same rules for generating the ISO addresses as
 would be done with shell command cp -r.
 .TP
-\fB\-rm\fR iso_rr_path [...]
+\fB\-rm\fR iso_rr_path [***]
 Delete the given files from the ISO image.
 .br
 Note: This does not free any space on the -indev media, even if
@@ -304,23 +333,27 @@ the deletion is committed to that same media.
 > The image size will shrink if the image is written to a different
 media in modification mode.
 .TP
-\fB\-rm_r\fR iso_rr_path [...]
+\fB\-rm_r\fR iso_rr_path [***]
 Delete the given files or directory trees from the ISO image.
 See also the note with option -rm.
 .TP
-\fB\-mv\fR iso_rr_path [...] iso_rr_path
+\fB\-mv\fR iso_rr_path [***] iso_rr_path
 Rename the given file objects in the ISO tree to the last
 argument in the list. Use the same rules as with shell command mv.
+.br
+If pattern expansion is enabled and if the last argument contains wildcard
+characters then it must match exactly one existing file address, or else the
+command fails with a SORRY event.
 .TP
-\fB\-chown\fR uid iso_rr_path [...]
+\fB\-chown\fR uid iso_rr_path [***]
 Set ownership of file objects in the ISO image. uid may either be a decimal
 number or the name of a user known to the operating system.
 .TP
-\fB\-chgrp\fR gid iso_rr_path [...]
+\fB\-chgrp\fR gid iso_rr_path [***]
 Set group attribute of file objects in the ISO image. gid  may either be a
 decimal number or the name of a group known to the operating system.
 .TP
-\fB\-chmod\fR mode iso_rr_path [...]
+\fB\-chmod\fR mode iso_rr_path [***]
 Equivalent to shell command chmod in the ISO image.
 mode is either an octal number beginning with "0" or a comma separated
 list of statements of the form [ugoa]*[+-=][rwxst]* . Like: go-rwx,u+rwx .
@@ -337,7 +370,7 @@ r=read, w=write, x=execute|inspect, s=setuid|setgid, t=sticky bit
 .br
 For octal numbers see man 2 stat.
 .TP
-\fB\-alter_date\fR type timestring iso_rr_path [...]
+\fB\-alter_date\fR type timestring iso_rr_path [***]
 Alter the date entries of a file in the ISO image. type is
 one of "a", "m", "b" for access time, modification time,
 both times.
@@ -354,7 +387,8 @@ As produced by program date:
 Relative times counted from current clock time:
  +|-Number["s"|"h"|"d"|"w"|"m"|"y"]
 .br
-where "s" means seconds, "h" hours, "d" days, "w" weeks, "m" = 30d, y=365.25d.
+where "s" means seconds, "h" hours, "d" days, "w" weeks, "m"=30d,
+"y"=365.25d plus 1d added multiplication result.
 .br
 Absolute seconds counted from Jan 1 1970:
  =Number
@@ -372,7 +406,7 @@ Create empty directories if they do not exist yet.
 Existence as directory generates a WARNING event, existence as
 other file cause a SORRY event.
 .TP
-\fB\-rmdir\fR iso_rr_path [...]
+\fB\-rmdir\fR iso_rr_path [***]
 Delete empty directories.
 .TP
 \fB\-\-\fR
@@ -457,19 +491,8 @@ SORRY event occured.
 .TP
 .B Settings for data insertion:
 .TP
-RockRidge info will be generated by the program unconditionally.
-.TP
-\fB\-J\fR
-Generate Joliet info additional to Rock Ridge info.
-.TP
 > \fB\-f\fR
 Follow  symbolic links.
-.TP
-\fB\-uid\fR uid
-User id to be used for all files when inserted into the new ISO tree.
-.TP
-\fB\-gid\fR gid
-Group id for the same purpose.
 .TP
 \fB\-graft-points\fR
 For xorriso action -add this enables pathspecs of the form
@@ -478,8 +501,19 @@ like with program mkisofs.
 .TP
 .B Settings for result writing:
 .TP
+RockRidge info will be generated by the program unconditionally.
+.TP
+? \fB\-J\fR
+Generate Joliet info additional to Rock Ridge info.
+.TP
 > \fB\-V\fR volid
 Specifies the volume ID.
+.TP
+\fB\-uid\fR uid
+User id to be used for all files when the new ISO tree gets written to media.
+.TP
+\fB\-gid\fR gid
+Group id to be used for all files when the new ISO tree gets written to media.
 .TP
 \fB\-speed\fR number[k|m|c|d]
 Set the burn speed. Default is 0 = maximum speed.
@@ -518,7 +552,7 @@ and is one aspect of growisofs -dvd-compat.
 .B Exception processing:
 .TP
 \fB\-abort_on\fR severity
-Set the threshhold for events to abort the program.
+Set the threshold for events to abort the program.
 Events are classified by severity :
   "NEVER", "ABORT", "FATAL", "SORRY", "WARNING",
   "HINT", "NOTE", "UPDATE", "DEBUG", "ALL"
@@ -531,10 +565,10 @@ the setting by this option. Expect not many "ABORT" events to
 be ignorable.
 .TP
 \fB\-report_about\fR severity
-Set the threshhold for events to be reported.
+Set the threshold for events to be reported.
 Events are the same as with -abort_on. Regardless what is
 set by -report_about, messages get always reported if they
-reach the severity threshhold of -abort_on .
+reach the severity threshold of -abort_on .
 .br
 Event messages are sent to the info channel "I" which is usually stderr
 but may be influenced by command -pkt_output.
@@ -620,7 +654,7 @@ Tell the current working directory in the ISO image.
 \fB\-pwdx\fR
 Tell the current working directory on local filesystem.
 .TP
-\fB\-ls\fR pattern [...]
+\fB\-ls\fR pattern [***]
 List files from the current working directory in the ISO
 image which match shell patterns (i.e. with wildcards '*' '?' '[a-z]').
 Note that this resembles rather shell command ls -d than command ls.
@@ -629,18 +663,18 @@ Note that this resembles rather shell command ls -d than command ls.
 List files from the current working directory on local filesystem
 which match shell patterns.
 .TP
-\fB\-ls_l\fR pattern [...]
+\fB\-ls_l\fR pattern [***]
 Like -ls but also list some of the file attributes. 
 Output format resembles shell command ls -ldn.
 .TP
 > \fB\-ls_lx\fR pattern [...]
 Like -lsx but also list some of the file attributes.
 .TP
-\fB\-du\fR pattern [...]
+\fB\-du\fR pattern [***]
 Recursively list size of directories and files matching one of the patterns,
 similar to shell command du -k.
 .TP
-\fB\-du_s\fR pattern [...]
+\fB\-du_s\fR pattern [***]
 List size of directories and files matching one of the patterns,
 similar to shell command du -sk.
 .TP

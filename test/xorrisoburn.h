@@ -91,8 +91,9 @@ int Xorriso_rename(struct XorrisO *xorriso, char *origin, char *dest,int flag);
 */
 int Xorriso_mkdir(struct XorrisO *xorriso, char *img_path, int flag);
 
+/* @param flag bit0= a match count !=1 is a SORRY event */
 int Xorriso_expand_pattern(struct XorrisO *xorriso,
-                           int num_patterns, char **patterns,
+                           int num_patterns, char **patterns, int extra_filec,
                            int *filec, char ***filev, off_t *mem, int flag);
 
 int Xorriso_set_st_mode(struct XorrisO *xorriso, char *path,
