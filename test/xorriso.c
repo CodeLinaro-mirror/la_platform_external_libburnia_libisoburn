@@ -6377,6 +6377,9 @@ int Xorriso_main(int argc, char **argv)
  }
 end_sucessfully:;
  Xorriso_process_msg_queues(xorriso, 0);
+ if(xorriso->volset_change_pending)
+   Xorriso_option_end(xorriso, 0);
+ Xorriso_process_msg_queues(xorriso, 0);
  Xorriso_destroy(&xorriso,0);
  exit(0);
 }
