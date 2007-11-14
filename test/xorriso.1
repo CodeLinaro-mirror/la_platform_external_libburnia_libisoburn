@@ -45,7 +45,8 @@ Renames or deletes file objects in the ISO image.
 .br
 Changes file properties in the ISO image.
 .br
- > Can write result as completely new image to optical media or filesystem objects.
+Can write result as completely new image to optical media or
+filesystem objects.
 .br
 Can write result as add-on session to appendable multi-session media, 
 to overwriteable media, to regular files, and to block devices.
@@ -98,19 +99,11 @@ MMC media like DVD-RAM, DVD+RW, formatted DVD-RW, and of course not to disk
 files or non-CD/DVD block devices.
 Program growisofs by Andy Polyakov showed how to extend this functionality
 to overwriteable media or disk files which carry valid ISO 9660 filesystems.
-These two expansion methods are referred as "growing" in this text.
-.PP
-xorriso provides growing as well as an own method which produces a completely
- > new ISO image from the old one and the modifications. This unique xorriso
- > method produces compact filesystem images with no waste by outdated data blocks
- > and it can write modified images to targets which are completely unsuitable
- > for multi-session operations. E.g. fast blanked DVD-RW, named pipes,
- > character devices, sockets.
- > Therefore this method is called "modifying". Its drawback is that the target
- > cannot be the same media which holds the unmodified ISO image but that this
- > media has to be present while the new image gets written to another media.
- > So typically one needs either two optical drives or has to work with
- > filesystem objects as source and/or target media.
+These two expansion methods are referred as \fBgrowing\fR in this text.
+.br
+xorriso provides both ways of growing as well as an own method which produces
+a completely new ISO image from the old one and the modifications.
+See below.
 .PP
 xorriso adopts the concept of session by loading an eventual image directory
 tree, allowing to manipulate it by several actions, and to write the new
@@ -131,6 +124,18 @@ session.
 .br
 In some special situations (e.g. in a file-to-file situation) it can be
 useful to store intermediate states and to continue with image manipulations.
+.PP
+The unique xorriso method of \fBmodifying\fR produces compact filesystem
+images with no waste by outdated data blocks and it can write modified images
+to target media which are completely unsuitable for multi-session operations.
+E.g. fast blanked DVD-RW, named pipes, character devices, sockets.
+It is important to note that modified sessions can be written to blank
+media only.
+.br
+Modifying takes place whenever input drive and output drive are not the same.
+See options -dev, -indev, -outdev.
+So for this method one needs either two optical drives or has to work with
+filesystem objects as source and/or target media.
 .SS
 .B Libburn drives:
 .br
@@ -239,21 +244,34 @@ Options with prefix '?' are not tested yet.
 .B Aquiring source and target drive:
 .TP
 \fB\-dev\fR address
-Set input and output drive and load eventual ISO image.
+Set input and output drive to the same address and load eventual ISO image.
+If there is no ISO image then create a blank one.
 Set the image expansion method to growing.
-Only allowed as long as no ISO image was loaded and
-altered, or after actions -rollback, or -commit.
+.br
+This is only allowed as long as no changes are pending in the currently
+loaded ISO image. Eventually  one has to perform -commit or -rollback first.
 Violation yields a SORRY event.
 .br
 An empty address string gives up the current device
 without aquiring a new one.
 .TP
-> \fB\-indev\fR address
-Set input drive and load eventual ISO image. Switch from
-growing to modifying. Same restrictions as with -dev
+\fB\-indev\fR address
+Set input drive and load eventual ISO image. If the new input drive differs
+from outdev then switch from growing to modifying. The same rules and
+restrictions apply as with -dev.
 .TP
-> \fB\-outdev\fR address
-Set output drive and switch from growing to modifying.
+\fB\-outdev\fR address
+Set output drive and if it differs from the input drive then switch from
+growing to modifying. Unlike -dev and -indev this action does not load a
+new ISO image. So it can be performed even if there are pending changes.
+.br
+-outdev can be performed without previous -dev or -indev. In that case an
+empty ISO image with no changes pending is created. It can either be populated
+by help of -add or it can be discarded silently if -dev or -indev are
+performed afterwards.
+.br
+An empty address string gives up the current output drive
+without aquiring a new one. No writing is possible without an output drive.
 .TP
 \fB\-ban_stdio_write\fR
 Allow for writing only the usage of optical drives. Disallow
@@ -330,7 +348,7 @@ Delete the given files from the ISO image.
 Note: This does not free any space on the -indev media, even if
 the deletion is committed to that same media.
 .br
-> The image size will shrink if the image is written to a different
+The image size will shrink if the image is written to a different
 media in modification mode.
 .TP
 \fB\-rm_r\fR iso_rr_path [***]
@@ -847,7 +865,7 @@ enter option and arguments :
 .br
 enter option and arguments :
 .br
-.B \-commit -eject -end
+.B \-commit -eject all -end
 .br
 .SS
 .B Modifying an existing ISO image
@@ -870,7 +888,7 @@ Add new directory tree /movies. Burn to DVD and eject.
  /movies=/home/me/prepared_for_dvd/movies \\
  -- \\
  -commit \\
- -eject
+ -eject all
 .SS
 .B Examples of input timestrings
 .br

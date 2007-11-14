@@ -18,11 +18,17 @@ struct XorrisO;
 
 int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag);
 
+int Xorriso_create_empty_iso(struct XorrisO *xorriso, int flag);
+
+/* @param flag bit0=aquire as isoburn input drive
+               bit1=aquire as libburn output drive (as isoburn drive if bit0)
+   @return <=0 failure , 1=success , 2=neither readable or writeable
+*/
 int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, int flag);
 
 int Xorriso_give_up_drive(struct XorrisO *xorriso, int flag);
 
-int Xorriso_write_growing(struct XorrisO *xorriso, int flag);
+int Xorriso_write_session(struct XorrisO *xorriso, int flag);
 
 /* @param flag bit0=graft in as empty directory, not as copy from disk
    @return <=0 = error , 1 = added simple node , 2 = added directory
@@ -32,7 +38,8 @@ int Xorriso_graft_in(struct XorrisO *xorriso, char *disk_path, char *img_path,
 
 int Xorriso__text_to_sev(char *severity_name, int *severity_number,int flag);
 
-/* @param flag bit0=short report form
+/* @param flag bit0=report about output drive 
+               bit1=short report form
 */
 int Xorriso_toc(struct XorrisO *xorriso, int flag);
 
