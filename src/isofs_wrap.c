@@ -7,6 +7,7 @@
   libisofs related functions of libisoburn.
 
   Copyright 2007 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
+                 Thomas Schmitt <scdbackup@gmx.net>
 */
 
 #include <stdlib.h>
@@ -69,6 +70,7 @@ uint32_t iso_read_lsb(const uint8_t *buf, int bytes)
 	return ret;
 }
 
+
 /* API function. See libisoburn.h
 */
 int isoburn_read_volset(struct burn_drive *d,
@@ -77,26 +79,29 @@ int isoburn_read_volset(struct burn_drive *d,
 {
  int ret;
  struct ecma119_read_opts ropts;
- enum burn_disc_status status;
- struct isoburn *o;
+ enum burn_disc_status status= BURN_DISC_BLANK;
+ struct isoburn *o= NULL;
 
- if(d==NULL || read_opts==NULL || volset==NULL) {
+ if(read_opts==NULL || volset==NULL) {
 
    /* >>> program error */;
 
    return(-1);
  }
-
- ret = isoburn_find_emulator(&o, d, 0);
- if (ret < 0)
-   return 0;
-
- if (!o) {
-   return -1;
+ if(d != NULL) {
+   ret = isoburn_find_emulator(&o, d, 0);
+   if (ret < 0)
+     return 0;
+  
+   if (o == NULL) {
+     return -1;
+   }
+   status = isoburn_disc_get_status(d);
+   if(o->target_volset != NULL)
+     iso_volset_free(o->target_volset);
+   o->target_volset= NULL;
  }
-
- status = isoburn_disc_get_status(d);
- if (status == BURN_DISC_BLANK) {
+ if (d == NULL || status == BURN_DISC_BLANK || read_opts->pretend_blank) {
    struct iso_volume *volume;
    struct iso_tree_node_dir *root;
    
@@ -116,8 +121,10 @@ int isoburn_read_volset(struct burn_drive *d,
    if (!*volset)
      return -1;
 
-   o->target_volset = *volset;
-   iso_volset_ref(o->target_volset); /* protects object from premature free */
+   if(o!=NULL) {
+     o->target_volset = *volset;
+     iso_volset_ref(o->target_volset); /*protects object from premature free*/
+   }
    return 1;
  }
  
@@ -154,6 +161,27 @@ int isoburn_read_volset(struct burn_drive *d,
 
 /* API function. See libisoburn.h
 */
+int isoburn_attach_volset(struct burn_drive *d, struct iso_volset *volset)
+{
+ int ret;
+ struct isoburn *o;
+
+ if (volset == NULL)
+   return -1;
+ ret = isoburn_find_emulator(&o, d, 0);
+ if (ret < 0)
+   return 0;
+ if (o == NULL)
+   return -1;
+ if(o->target_volset != NULL)
+   iso_volset_free(o->target_volset);
+ o->target_volset = volset;
+ return(1);
+}
+
+
+/* API function. See libisoburn.h
+*/
 int isoburn_activate_session(struct burn_drive *drive)
 {
  int ret;
@@ -170,7 +198,7 @@ int isoburn_activate_session(struct burn_drive *drive)
    return 1;
  
  ret = burn_random_access_write(drive, 0, (char*)o->target_iso_head, 
-                                64*2048, 1);
+                                32*2048, 1);
 
  return ret;
 }

@@ -220,7 +220,7 @@ int isoburn_find_by_drive(struct isoburn **pt, struct burn_drive *d, int flag)
  struct isoburn *o;
 
  *pt= NULL;
- for(o= isoburn_list_start;o!=NULL;o= o->prev)
+ for(o= isoburn_list_start;o!=NULL;o= o->next)
    if(o->drive==d) {
      *pt= o;
      return(1);

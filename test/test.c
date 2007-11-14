@@ -202,12 +202,14 @@ int main(int argc, char **argv)
 	}
 	
 	/* fill read opts */
+        memset(&ropts, sizeof(ropts), 0);
 	ropts.norock = 0;
 	ropts.nojoliet = 0;
 	ropts.preferjoliet = 0;
 	ropts.uid = 0;
 	ropts.gid = 0;
 	ropts.mode = 0555;
+        ropts.pretend_blank= 0;
 	
 	if (isoburn_read_volset(drive, &ropts, &volset) <= 0) {
 		fprintf(stderr, "Can't read volset\n");
