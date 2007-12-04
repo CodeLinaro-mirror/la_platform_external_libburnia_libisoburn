@@ -185,6 +185,9 @@ int Xorriso_option_devices(struct XorrisO *xorriso, int flag);
 /* Option -dialog "on"|"off" */
 int Xorriso_option_dialog(struct XorrisO *xorriso, char *mode, int flag);
 
+/* Option -disk_pattern "on"|"ls"|"off" */
+int Xorriso_option_disk_pattern(struct XorrisO *xorriso, char *mode, int flag);
+
 /* Option -dummy "on"|"off" */
 int Xorriso_option_dummy(struct XorrisO *xorriso, char *mode, int flag);
 
@@ -214,6 +217,7 @@ int Xorriso_option_fs(struct XorrisO *xorriso, char *size, int flag);
 int Xorriso_option_gid(struct XorrisO *xorriso, char *gid, int flag);
 
 /* Option -graft-points */
+/* @param flag bit0= disable graft points */
 int Xorriso_option_graft_points(struct XorrisO *xorriso, int flag);
 
 /* Option -help and part of -prog_help */
@@ -237,6 +241,15 @@ int Xorriso_option_lsi(struct XorrisO *xorriso, int argc, char **argv,
 /* Option -logfile */
 int Xorriso_option_logfile(struct XorrisO *xorriso, char *channel, 
                                                       char *fileadr, int flag);
+
+/* Options -lsx , -ls_lx ,
+           -dux , -du_sx
+   @param flag bit0= long format (-ls_lx , -dux)
+               bit1= do not expand patterns but use literally
+               bit2= du rather than ls
+*/
+int Xorriso_option_lsx(struct XorrisO *xorriso, int argc, char **argv,
+                      int *idx, int flag);
 
 /* Option -mark */
 int Xorriso_option_mark(struct XorrisO *xorriso, char *mark, int flag);

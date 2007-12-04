@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "November 14, 2007"
+.TH XORRISO 1 "December 4, 2007"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -244,9 +244,9 @@ with a fixed list length.
 .PP
 .B Pattern expansion
 is a property of some particular commands and not a general
-feature. It gets controlled by command -iso_rr_pattern. Commands which
-eventually use pattern expansion all have variable argument lists which
-are marked in this man page by "[***]" rather than "[...]".
+feature. It gets controlled by commands -iso_rr_pattern and -disk_pattern.
+Commands which eventually use pattern expansion all have variable argument
+lists which are marked in this man page by "[***]" rather than "[...]".
 .br
 Some other commands perform pattern matching unconditionally.
 .PP
@@ -352,18 +352,44 @@ Pattern matching supports the usual shell parser wildcards '*' '?' '[xyz]'
 and respects '/' as separator which may only be matched literally.
 .br
 Setting "off" disables this feature for all commands which are marked in this
-man page by "iso_rr_path [***]" or "pattern [***]".
+man page by "iso_rr_path [***]" or "iso_rr_pattern [***]".
+.br
 Setting "on" enables it for all those commands.
-Setting "ls" enables it only for those which are marked by "pattern [***]".
+.br
+Setting "ls" enables it only for those which are marked by
+"iso_rr_pattern [***]".
 .br
 Default is "on".
 .TP
-\fB\-add\fR path [...]
+\fB\-disk_pattern\fR "on"|"ls"|"off"
+Set the pattern expansion mode for the disk_path arguments of several
+commands which support this feature.
+.br
+Setting "off" disables this feature for all commands which are marked in this
+man page by "disk_path [***]" or "disk_pattern [***]".
+.br
+Setting "on" enables it for all those commands.
+.br
+Setting "ls" enables it only for those which are marked by
+"disk_pattern [***]".
+.TP
+\fB\-add\fR pathspec [...] | disk_path [***]
 Insert the given files or directory trees from filesystem
 into the ISO image.
 .br
-Use the same paths on ISO unless -graft-points is set and
-the paths have the form  iso_rr_path=disk_path .
+If -graft-points is set then pattern expansion is always disabled and
+character '=' has a special meaning. It eventually divides the ISO image path
+from the disk path: iso_rr_path=disk_path . '=' can be escaped by '\\'.
+If iso_rr_path does not begin with '/' then -cd is prepended.
+If disk_path does not begin with '/' then -cdx is prepended.
+.br
+If no '=' is given then the word is used as both, iso_rr_path and disk path.
+If in this case the word does not begin with '/' then -cdx is prepended,
+not -cd.
+.br
+If -graft-points-off is set then eventual -disk_pattern expansion applies.
+The resulting words are used as both, iso_rr_path and disk path. Eventually
+-cdx gets prepended.
 .TP
 \fB\-path-list\fR disk_path
 Like -add but read the pathspecs from file disk_path.
@@ -547,7 +573,12 @@ Follow  symbolic links.
 \fB\-graft-points\fR
 For xorriso action -add this enables pathspecs of the form
 .B target=source
-like with program mkisofs.
+like with program mkisofs. It also disables pattern expansion for
+command -add.
+.TP
+\fB\-graft-points-off\fR
+For xorriso action -add this disables pathspecs of the form target=source
+and eventually enables -disk_pattern expansion for command -add.
 .TP
 .B Settings for result writing:
 .TP
@@ -596,8 +627,8 @@ which means unit is kiB (= 1024) or MiB (= 1024 kiB).
 If "on" then mark the written media as not appendable
 any more (if possible at all with the given type of target media).
 .br
-This is the contrary of cdrecord, wodim, cdrskin -multi,
-and is one aspect of growisofs -dvd-compat.
+This is the contrary of cdrecord, wodim, cdrskin option -multi,
+and is one aspect of growisofs option -dvd-compat.
 .TP
 .B Exception processing:
 .TP
@@ -711,29 +742,43 @@ Tell the current working directory in the ISO image.
 \fB\-pwdx\fR
 Tell the current working directory on local filesystem.
 .TP
-\fB\-ls\fR pattern [***]
-List files from the current working directory in the ISO
-image which match shell patterns (i.e. with wildcards '*' '?' '[a-z]').
+\fB\-ls\fR iso_rr_pattern [***]
+List files in the ISO image which match shell patterns (i.e. with wildcards '*'
+'?' '[a-z]').
+If a pattern does not begin with '/' then it is compared with addresses
+relative to -cd, the current working directory in the ISO image.
 Note that this resembles rather shell command ls -d than command ls.
 .TP
-> \fB\-lsx\fR pattern [...]
-List files from the current working directory on local filesystem
-which match shell patterns.
+\fB\-lsx\fR disk_pattern [***]
+List files on local filesystem which match shell patterns. Patterns which do
+not begin with '/' are used relative to -cdx, the current working directory in
+the local filesystem.
 .TP
-\fB\-ls_l\fR pattern [***]
+\fB\-ls_l\fR iso_rr_pattern [***]
 Like -ls but also list some of the file attributes. 
 Output format resembles shell command ls -ldn.
 .TP
-> \fB\-ls_lx\fR pattern [...]
+\fB\-ls_lx\fR disk_pattern [***]
 Like -lsx but also list some of the file attributes.
 .TP
-\fB\-du\fR pattern [***]
-Recursively list size of directories and files matching one of the patterns,
+\fB\-du\fR iso_rr_pattern [***]
+Recursively list size of directories and files in the ISO image
+which match one of the patterns.
 similar to shell command du -k.
 .TP
-\fB\-du_s\fR pattern [***]
-List size of directories and files matching one of the patterns,
-similar to shell command du -sk.
+\fB\-dux\fR disk_pattern [***]
+Recursively list size of directories and files in the local filesystem
+which match one of the patterns, similar to shell command du -k.
+.TP
+\fB\-du_s\fR iso_rr_pattern [***]
+List size of directories and files in the ISO image 
+which match one of the patterns.
+Similar to shell command du -sk.
+.TP
+\fB\-du_sx\fR disk_pattern [***]
+List size of directories and files in the local filesystem
+which match one of the patterns.
+Similar to shell command du -sk.
 .TP
 > \fB\-find\fR pattern
 Equivalent to shell command find . -name pattern in the ISO image.
@@ -864,7 +909,7 @@ with addresses from the hard disk.
 .B A dialog session doing about the same
 .br
 -graft-points is already given as start argument. The other activities
-are done as dialog input. The pager gets set to 20 lines of 80 chracters.
+are done as dialog input. The pager gets set to 20 lines of 80 characters.
 .br
 The drive is aquired by option -dev rather than -outdev in order to see
 the message about its current content. By option -blank this content is
@@ -909,8 +954,7 @@ Load image from drive.
 Remove (i.e. hide) directory /sounds and its subordinates.
 Rename directory /pictures/confidential to /pictures/restricted.
 Change access permissions of directory /pictures/restricted.
-Add dummy as replacement of /pictures/confidential.
-Add new directory tree /movies. Burn to the same DVD and eject.
+Add new directory trees /sounds and /movies. Burn to the same DVD and eject.
 .br
 \fB$\fR xorriso -dev /dev/sr2 \\
  -rm_r /sounds -- \\

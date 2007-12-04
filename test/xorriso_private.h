@@ -123,6 +123,7 @@ struct XorrisO { /* the global context of xorriso */
  */
 
  int do_iso_rr_pattern; /* 0=off, 1=on, 2=ls */
+ int do_disk_pattern;   /* 0=off, 1=on, 2=ls */
 
  int temp_mem_limit;
 
@@ -196,6 +197,17 @@ int Xorriso_execute_option(struct XorrisO *xorriso, char *line, int flag);
 int Xorriso_regexec(struct XorrisO *xorriso, char *to_match, int *failed_at,
                     int flag);
 
+int Xorriso_prepare_expansion_pattern(struct XorrisO *xorriso, char *pattern,
+                                      int flag);
+
+int Xorriso__mode_to_perms(mode_t st_mode, char perms[10], int flag);
+
+int Xorriso_much_too_long(struct XorrisO *xorriso, int len, int flag);
+
+int Xorriso_check_temp_mem_limit(struct XorrisO *xorriso, off_t mem, int flag);
+
+
+
 int Sfile_str(char target[SfileadrL], char *source, int flag);
 
 double Sfile_microtime(int flag);
@@ -212,7 +224,7 @@ int Sort_argv(int argc, char **argv, int flag);
 
 struct DirseQ;
 
-int Dirseq_new(struct DirseQ **o, char *dir, int flag);
+int Dirseq_new(struct DirseQ **o, char *adr, int flag);
 
 int Dirseq_destroy(struct DirseQ **o, int flag);
 
