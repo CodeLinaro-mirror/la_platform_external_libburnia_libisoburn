@@ -201,7 +201,8 @@ int Xorriso_option_end(struct XorrisO *xorriso, int flag);
 int Xorriso_option_iso_rr_pattern(struct XorrisO *xorriso, char *mode,
                                   int flag);
 
-/* Option -f */ 
+/* Options -f and -f-off */
+/* @param flag bit0= -f-off */
 int Xorriso_option_f(struct XorrisO *xorriso, int flag);
 
 /* Option -find alias -findi */

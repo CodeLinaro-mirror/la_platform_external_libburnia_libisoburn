@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "December 4, 2007"
+.TH XORRISO 1 "December 5, 2007"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -573,7 +573,10 @@ SORRY event occured.
 .B Settings for data insertion:
 .TP
 > \fB\-f\fR
-Follow  symbolic links.
+Follow symbolic links under disk_paths.
+.TP
+> \fB\-f-off\fR
+Do not follow symbolic links under disk_paths.
 .TP
 \fB\-graft-points\fR
 For xorriso action -add this enables pathspecs of the form
