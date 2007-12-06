@@ -623,21 +623,21 @@ SORRY event occured.
 .TP
 .B Settings for data insertion:
 .TP
-> \fB\-f\fR
-Follow symbolic links under disk_paths.
+> \fB\-follow\fR "on"|"off"
+Enable or disable resolution of symbolic links under disk_paths.
+If disabled by "off" then symbolic links are added as link objects with
+unchanged target address. If enabled by "on", then the link target gets added.
 .TP
-> \fB\-f-off\fR
-Do not follow symbolic links under disk_paths.
-.TP
-\fB\-graft-points\fR
-For xorriso action -add this enables pathspecs of the form
+\fB\-pathspecs\fR "on"|"off"
+Control parameter interpretation with xorriso action -add.
+.br
+"on" enables pathspecs of the form
 .B target=source
-like with program mkisofs. It also disables pattern expansion for
-command -add.
-.TP
-\fB\-graft-points-off\fR
-For xorriso action -add this disables pathspecs of the form target=source
-and eventually enables -disk_pattern expansion for command -add.
+like with program mkisofs -graft-points.
+It also disables -disk_pattern expansion for command -add.
+.br
+"off" disables pathspecs of the form target=source
+and eventually enables -disk_pattern expansion.
 .TP
 .B Settings for result writing:
 .TP

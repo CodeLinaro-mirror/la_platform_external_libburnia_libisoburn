@@ -201,9 +201,8 @@ int Xorriso_option_end(struct XorrisO *xorriso, int flag);
 int Xorriso_option_iso_rr_pattern(struct XorrisO *xorriso, char *mode,
                                   int flag);
 
-/* Options -f and -f-off */
-/* @param flag bit0= -f-off */
-int Xorriso_option_f(struct XorrisO *xorriso, int flag);
+/* Option -follow */
+int Xorriso_option_follow(struct XorrisO *xorriso, char *mode, int flag);
 
 /* Option -find alias -findi */
 int Xorriso_option_findi(struct XorrisO *xorriso, char *pattern, int flag);
@@ -217,9 +216,8 @@ int Xorriso_option_fs(struct XorrisO *xorriso, char *size, int flag);
 /* Option -gid */
 int Xorriso_option_gid(struct XorrisO *xorriso, char *gid, int flag);
 
-/* Option -graft-points */
-/* @param flag bit0= disable graft points */
-int Xorriso_option_graft_points(struct XorrisO *xorriso, int flag);
+/* Option -pathspecs */
+int Xorriso_option_pathspecs(struct XorrisO *xorriso, char *mode, int flag);
 
 /* Option -help and part of -prog_help */
 int Xorriso_option_help(struct XorrisO *xorriso, int flag);
