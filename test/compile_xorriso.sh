@@ -28,7 +28,7 @@ do
     do_strip=1
   elif test "$i" = "-g"
   then
-    debug_opts="-g"
+    debug_opts="-g -O0"
   elif test "$i" = "-help" -o "$i" = "--help" -o "$i" = "-h"
   then
     echo \
