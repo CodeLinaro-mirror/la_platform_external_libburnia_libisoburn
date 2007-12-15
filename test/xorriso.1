@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "December 7, 2007"
+.TH XORRISO 1 "December 15, 2007"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -71,7 +71,7 @@ Rock Ridge, POSIX, X/Open
 .br
 Command processing
 .br
-Result pager
+Dialog, Readline, Result pager
 .sp 1
 Maybe you first want to have a look at section EXAMPLES near the end of
 this text before reading the next few hundred lines of background information.
@@ -105,7 +105,7 @@ together form a single filesystem image.
 Adding a session to an existing ISO image is in this text referred as
 \fBgrowing\fR.
 .br
-The multi-session model of the MMC standard does not apply to all all media
+The multi-session model of the MMC standard does not apply to all media
 types. But program growisofs by Andy Polyakov showed how to extend this
 functionality to overwriteable media or disk files which carry valid ISO 9660
 filesystems. This expansion method is referred as as emulated growing.
@@ -220,8 +220,8 @@ filesystem objects as source and/or target media.
 .B Libburn drives:
 .br
 Input drive, i.e. source of an existing or empty ISO image, can be any random
-access readable libburn drive: optical media with readable data or blank,
-regular files, block devices.
+access readable libburn drive: optical media with readable data,
+blank optical media, regular files, block devices.
 .br
 Rock Ridge info must be present in existing ISO images and it will be generated
 by the program unconditionally.
@@ -255,6 +255,7 @@ If path leads to a regular file or to a block device then the emulated drive
 is random access readable and can be used for the method of growing if it
 already contains a valid ISO 9660 image. Any other file type is not readable
 via "stdio:" and can only be used as target for the method of modifying.
+Non existing paths in existing directories are handled as empty regular files.
 .PP
 Be aware that especially the superuser can write into any accessible file or
 device by using its path with the "stdio:" prefix. Addresses without prefix
@@ -317,7 +318,23 @@ The program ends either by command -end, or by the end of program arguments
 if not dialog was enabled up to that moment, or by a problem
 event which triggers the threshold of command -abort_on.
 .SS
-.B Result pager:
+.B Dialog, Readline, Result pager:
+.br
+Dialog mode prompts for an input line, parses it into words, and performs
+them as commands with their parameters. It provides assisting services
+to make dialog more comfortable.
+.PP
+Readline is an enhancement for the input line. You may know it already from
+the bash shell.
+.br
+It allows to move the cursor over the text in the line by help of the
+leftward and the rightward arrow key.
+Text may be inserted at the cursor position. The delete key removes the
+character under the cursor. Upward and Downward arrow keys navigate through
+the history of previous input lines. 
+.br
+See man readline for more info about libreadline.
+.PP
 Option -page activates a builtin result text pager which may be convenient in
 dialog. After an action has put out the given number of terminal lines,
 the pager prompts the user for a line of input.
@@ -351,7 +368,7 @@ from file addresses.
 .B Aquiring source and target drive:
 .TP
 \fB\-dev\fR address
-Set input and output drive to the same address and load eventual ISO image.
+Set input and output drive to the same address and load an eventual ISO image.
 If there is no ISO image then create a blank one.
 Set the image expansion method to growing.
 .br
@@ -470,9 +487,9 @@ If -pathspecs is set to "off" then eventual -disk_pattern expansion applies.
 The resulting words are used as both, iso_rr_path and disk path. Eventually
 -cdx gets prepended.
 .TP
-\fB\-path-list\fR disk_path
-Like -add but read the pathspecs from file disk_path.
-One pathspec per line. 
+\fB\-path_list\fR disk_path
+Like -add but read the parameter words from file disk_path.
+One pathspec resp. disk_path pattern per line. 
 .TP
 > \fB\-cp_r\fR disk_path [***] iso_rr_path
 Insert the given files or directory trees from filesystem 
@@ -576,7 +593,7 @@ Discard the manipulated ISO image and reload it from -indev.
 .TP
 \fB\-commit\fR
 Perform the write operation. Afterwards eventually make the
--outdev the new -indev and load the image from there.
+-outdev the new -dev and load the image from there.
 Switch from eventual modifiying mode to growing mode.
 (A subsequent -outdev will activate modification mode.)
 -commit is performed automatically at end of program if there
@@ -587,8 +604,8 @@ To suppress a final write, execute -rollback -end.
 .br
 
 Writing can last quite a while. It is not unnormal with several
-types of media if there is no progress visible for the first
-few minutes and if the drive gnaws on the media for a few
+types of media that there is no progress visible for the first
+few minutes or that the drive gnaws on the media for a few
 minutes after all data have been transmitted.
 xorriso and the drives are in a client-server relationship.
 The drives have much freedom about what to do with the media.
@@ -629,7 +646,7 @@ SORRY event occured.
 \fB\-format\fR mode
 Convert unformatted DVD-RW into overwriteable ones,
 "de-ice" DVD+RW.
-As mode submit the word "full" for now.
+For now, mode should be the word "full".
 .br
 This action has no effect on media if -dummy is activated.
 .br
@@ -637,6 +654,9 @@ Be warned that re-formatting DVD+RW is considered to be risky
 to the media's health. DVD+RW get formatted as far as needed
 during writing, but an entirely formatted media might be better
 readable in some DVD players.
+.br
+On the other hand unreliable DVD+RW can sometimes be repaired by
+re-formatting.
 .br
 
 The progress reports issued by some drives while formatting are
@@ -646,13 +666,45 @@ SORRY event occured.
 .TP
 .B Settings for data insertion:
 .TP
-> \fB\-follow\fR "on"|"off"
-Enable or disable resolution of symbolic links under disk_paths.
-If disabled by "off" then symbolic links are added as link objects with
-unchanged target address. If enabled by "on", then the link target gets added.
+\fB\-follow\fR occasion[:occasion[...]]
+Enable or disable resolution of symbolic links and mount points under
+disk_paths. This applies to actions -add, -du*x, -ls*x and to -disk_pattern
+expansion.
+.br
+There are two kinds of follow decisison to be made:
+.br
+"link" is the hop from a symbolic link to its target file object.
+If enabled then symbolic links are handled as their target file objects,
+else symbolic links are handled as themselves. 
+.br
+"mount" is the hop from one filesystem to another subordinate filesystem.
+If enabled then mount point directories are handled as any other directory,
+else mount points are handled as empty directories if they are encountered in
+directory tree traversals.
+.br
+Less general then above occasions:
+.br
+"pattern" is mount and link hopping, but only during -disk_pattern expansion.
+.br
+"param" is link hopping for parameter words (after eventual pattern expansion).
+If enabled then -ls*x will show the link targets rather than the links
+themselves. -du*x and -add will process the link targets but not follow links
+in an eventual directory tree below the targets (unless "link" is enabled). 
+.br
+Occasions can be combined in a colon separated list. All occasions
+mentioned in the list will then lead to a positive follow decision. 
+.br
+"off" prevents any positive follow decision. Use it if no other occasion
+applies.
+.br
+Shortcuts:
+.br
+"default" is equivalent to "pattern:mount".
+.br
+"on" always decides positive. Equivalent to "link:mount".
 .TP
 \fB\-pathspecs\fR "on"|"off"
-Control parameter interpretation with xorriso action -add.
+Control parameter interpretation with xorriso actions -add and -path_list.
 .br
 "on" enables pathspecs of the form
 .B target=source
@@ -696,7 +748,7 @@ for their own decision.
 .TP
 \fB\-dummy\fR "on"|"off"
 If "on" simulate burning or refuse with SORRY event if
-no simulation is possible. If "on" do not blank or format.
+no simulation is possible, do neither blank nor format.
 .TP
 \fB-fs\fR number["k"|"m"]
 Set the size of the fifo buffer which smoothens the data
@@ -754,11 +806,20 @@ Enable or disable to enter dialog mode after all arguments
 are processed. In dialog mode input lines get prompted via
 readline or from stdin.
 .TP
-\fB\-page\fR len width
-Describe terminal to the text pager. See above, paragraph Result pager.
+\fB\-page\fR length width
+Describe terminal to the text pager. See also above, paragraph Result pager.
+.br
+If parameter length is nonzero then the user gets prompted after that
+number of terminal lines. Zero length disables paging.
+.br
+Parameter width is the number of characters per terminal line. It is used
+to compute the number of terminal lines which get occupied by an output line.
+A usual terminal width is 80.
 .TP
 \fB\-use_readline\fR "on"|"off"
 If "on" then use readline for dialog. Else use plain stdin.
+.br
+See also above, paragraph Dialog, Readline, Result pager.
 .TP
 \fB\-reassure\fR "on"|"tree"|"off"
 If "on" then ask the user for "y" or "n" 
@@ -797,7 +858,7 @@ This is only possible when no ISO image changes are pending.
 After this option was executed, there is no drive current
 and no image loaded. Eventually one has to aquire a drive again.
 .br
-In order to be visible a device has to offer rw-permissions
+In order to be visible, a device has to offer rw-permissions
 with its libburn standard device file. Thus it might be only the
 .B superuser
 who is able to see all drives.

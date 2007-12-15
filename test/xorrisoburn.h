@@ -80,7 +80,9 @@ int Xorriso_ls_filev(struct XorrisO *xorriso, int filec, char **filev,
 */
 int Xorriso_ls(struct XorrisO *xorriso, int flag);
 
-/* @param eff_path  returns resulting effective path.
+/* @param wd        Path to prepend in case img_path is not absolute
+   @param img_path  Absolute or relative path to be normalized
+   @param eff_path  returns resulting effective path.
                     Must provide at least SfileadrL bytes of storage.
    @param flag bit0= do not produce problem events (unless faulty path format)
                bit1= work purely literally, do not use libisofs
@@ -88,8 +90,8 @@ int Xorriso_ls(struct XorrisO *xorriso, int flag);
    @return -1 = faulty path format, 0 = not found ,
             1 = found simple node , 2 = found directory
 */
-int Xorriso_normalize_img_path(struct XorrisO *xorriso, char *img_path,
-                               char eff_path[], int flag);
+int Xorriso_normalize_img_path(struct XorrisO *xorriso, char *wd,
+                               char *img_path, char eff_path[], int flag);
 
 int Xorriso_rename(struct XorrisO *xorriso, char *origin, char *dest,int flag);
 
