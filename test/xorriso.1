@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "December 15, 2007"
+.TH XORRISO 1 "December 16, 2007"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -667,7 +667,7 @@ SORRY event occured.
 .B Settings for data insertion:
 .TP
 \fB\-follow\fR occasion[:occasion[...]]
-Enable or disable resolution of symbolic links and mount points under
+Enable or disable resolution of symbolic links and mountpoints under
 disk_paths. This applies to actions -add, -du*x, -ls*x and to -disk_pattern
 expansion.
 .br
@@ -678,11 +678,11 @@ If enabled then symbolic links are handled as their target file objects,
 else symbolic links are handled as themselves. 
 .br
 "mount" is the hop from one filesystem to another subordinate filesystem.
-If enabled then mount point directories are handled as any other directory,
-else mount points are handled as empty directories if they are encountered in
+If enabled then mountpoint directories are handled as any other directory,
+else mountpoints are handled as empty directories if they are encountered in
 directory tree traversals.
 .br
-Less general then above occasions:
+Less general than above occasions:
 .br
 "pattern" is mount and link hopping, but only during -disk_pattern expansion.
 .br
@@ -699,9 +699,26 @@ applies.
 .br
 Shortcuts:
 .br
-"default" is equivalent to "pattern:mount".
+"default" is equivalent to "pattern:mount:limit=100".
 .br
 "on" always decides positive. Equivalent to "link:mount".
+.br
+
+Not an occasion but an optional setting is:
+.br
+"limit="<number> which sets the maximum number of link hops.
+A link hop consists of a sequence of symbolic links and a final target
+of different type. Nevertheless those hops can loop. Example:
+.br
+  \fB$\fR ln -s .. uploop
+.br
+Link hopping has a builtin loop detection which stops hopping at the first
+repetition of a link target. Then the repeated link is handled as itself
+and not as its target.
+Regrettably one can construct link networks which
+cause exponential workload before their loops get detected.
+The number given with "limit=" can curb this workload at the risk of truncating
+an intentional sequence of link hops.
 .TP
 \fB\-pathspecs\fR "on"|"off"
 Control parameter interpretation with xorriso actions -add and -path_list.
