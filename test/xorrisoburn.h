@@ -68,9 +68,13 @@ int Xorriso_format_media(struct XorrisO *xorriso, int flag);
 int Xorriso_rmi(struct XorrisO *xorriso, void *boss_iter,
                 char *path, int flag);
 
-/* @param flag bit0= long format */
-int Xorriso_ls_filev(struct XorrisO *xorriso, int filec, char **filev,
-                     off_t boss_mem, int flag);
+/* @param flag bit0= long format
+               bit1= do not print count of nodes
+               bit2= du format
+               bit3= print directories as themselves (ls -d)
+*/
+int Xorriso_ls_filev(struct XorrisO *xorriso, char *wd, 
+                     int filec, char **filev, off_t boss_mem, int flag);
 
 /* This function needs less buffer memory than Xorriso_ls_filev() but cannot
    perform structured pattern matching.
