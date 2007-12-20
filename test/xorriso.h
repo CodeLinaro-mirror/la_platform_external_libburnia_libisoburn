@@ -228,24 +228,26 @@ int Xorriso_option_history(struct XorrisO *xorriso, char *line, int flag);
 /* Option -J */
 int Xorriso_option_j_capital(struct XorrisO *xorriso, int flag);
 
-/* Options -ls alias -lsi and -ls_l alias -ls_li
-       and -du alias -dui and -du_s alias -du_si
-   @param flag bit0= long format (-ls_l , -du)
-               bit1= do not expand patterns but use literally
-               bit2= du rather than ls
-*/
-int Xorriso_option_lsi(struct XorrisO *xorriso, int argc, char **argv,
-                      int *idx, int flag);
-
 /* Option -logfile */
 int Xorriso_option_logfile(struct XorrisO *xorriso, char *channel, 
                                                       char *fileadr, int flag);
 
-/* Options -lsx , -ls_lx ,
-           -dux , -du_sx
-   @param flag bit0= long format (-ls_lx , -dux)
+/* Options -ls  alias -lsi   and -lsl  alias -lsli
+       and -lsd alias -lsdi  and -lsdl alias -lsdli
+       and -du  alias -dui   and -dus  alias -dusi
+   @param flag bit0= long format (-lsl , -du)
                bit1= do not expand patterns but use literally
                bit2= du rather than ls
+               bit3= list directories as themselves (ls -d)
+*/
+int Xorriso_option_lsi(struct XorrisO *xorriso, int argc, char **argv,
+                      int *idx, int flag);
+
+/* Options -lsx, -lslx, -lsdx , -lsdlx , -dux , -dusx
+   @param flag bit0= long format (-lslx , -dux)
+               bit1= do not expand patterns but use literally
+               bit2= du rather than ls
+               bit3= list directories as themselves (ls -d)
 */
 int Xorriso_option_lsx(struct XorrisO *xorriso, int argc, char **argv,
                       int *idx, int flag);

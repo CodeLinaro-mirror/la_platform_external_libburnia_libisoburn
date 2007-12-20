@@ -5137,7 +5137,7 @@ int Xorriso_lsx_filev(struct XorrisO *xorriso, char *wd,
        if(ret<=0)
          link_target[0]= 0;
      }
-   } else if(flag&4) { /* -du or -du_s */
+   } else if(flag&4) { /* -du or -dus */
      size= stbuf.st_size;
      if(S_ISDIR(stbuf.st_mode)) {
        ret= Xorriso_show_dux_subs(xorriso, path, filev[i], &size, boss_mem,
@@ -6259,14 +6259,12 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "",
 "  -du pattern [***]  recursively lists sizes of files or directories in the",
 "                 ISO image which match one of the shell parser patterns.",
-"  -dui pattern [***]  same as -du.",
 "  -dux pattern [***]  recursively lists sizes of files or directories in the",
 "                 local filesystem which match one of the shell parser",
 "                 patterns.",
-"  -du_s pattern [***]  like -du but summing up subdirectories without",
+"  -dus pattern [***]  like -du but summing up subdirectories without",
 "                 listing them explicitely.",
-"  -du_si pattern [***]  same as -du_s.",
-"  -du_sx pattern [***]  like -dux but summing up subdirectories without",
+"  -dusx pattern [***]  like -dux but summing up subdirectories without",
 "                 listing them explicitely.",
 "",
 "> -find  pattern  lists matching files below current working directory in",
@@ -6393,9 +6391,10 @@ int Xorriso_option_j_capital(struct XorrisO *xorriso, int flag)
 }
 
 
-/* Options -ls alias -lsi and -ls_l alias -ls_li
-       and -du alias -dui and -du_s alias -du_si
-   @param flag bit0= long format (-ls_l , -du)
+/* Options -ls  alias -lsi   and -lsl  alias -lsli
+       and -lsd alias -lsdi  and -lsdl alias -lsdli
+       and -du  alias -dui   and -dus  alias -dusi
+   @param flag bit0= long format (-lsl , -du)
                bit1= do not expand patterns but use literally
                bit2= du rather than ls
                bit3= list directories as themselves (ls -d) 
@@ -6464,9 +6463,8 @@ ex:;
 }
 
 
-/* Options -lsdx , -lsdlx ,
-           -dux , -du_sx
-   @param flag bit0= long format (-ls_lx , -dux)
+/* Options -lsx, -lslx, -lsdx , -lsdlx , -dux , -dusx
+   @param flag bit0= long format (-lslx , -dux)
                bit1= do not expand patterns but use literally
                bit2= du rather than ls
                bit3= list directories as themselves (ls -d) 
@@ -7462,10 +7460,10 @@ next_command:;
    ret= Xorriso_option_disk_pattern(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"du")==0   || strcmp(cmd,"dui")==0 ||
-           strcmp(cmd,"du_s")==0 || strcmp(cmd,"du_si")==0) {
+           strcmp(cmd,"dus")==0 || strcmp(cmd,"dusi")==0) {
    ret= Xorriso_option_lsi(xorriso, argc, argv, idx, (strlen(cmd)<4)|4);
 
- } else if(strcmp(cmd,"dux")==0 || strcmp(cmd,"du_sx")==0) {
+ } else if(strcmp(cmd,"dux")==0 || strcmp(cmd,"dusx")==0) {
    ret= Xorriso_option_lsx(xorriso, argc, argv, idx, (strlen(cmd)<4)|4);
 
  } else if(strcmp(cmd,"eject")==0) {

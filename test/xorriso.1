@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "December 18, 2007"
+.TH XORRISO 1 "December 19, 2007"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -730,6 +730,16 @@ It also disables -disk_pattern expansion for command -add.
 .br
 "off" disables pathspecs of the form target=source
 and eventually enables -disk_pattern expansion.
+.TP                
+\fB\-overwrite\fR "on"|"nondir"|"off"
+Allow or disallow to overwrite existing files in the
+ISO image by files with the same user defined name.
+.br
+With setting "off", name collisions cause SORRY-events.
+With setting "nondir", only directories are protected by such events, other
+existing file types get treated with -rm before the new file gets added.
+Setting "on" allows automatic -rm_r. I.e. a non-directory can replace an
+existing directory and all its subordinates.
 .TP
 .B Settings for result writing:
 .TP
@@ -805,16 +815,6 @@ reach the severity threshold of -abort_on .
 Event messages are sent to the info channel "I" which is usually stderr
 but may be influenced by command -pkt_output.
 Info messages which belong to no event get attributed severity "NOTE".
-.TP                
-\fB\-overwrite\fR "on"|"nondir"|"off"
-Allow or disallow to overwrite existing files in the
-ISO image by files with the same user defined name.
-.br
-With setting "off", name collisions cause SORRY-events.
-With setting "nondir", only directories are protected by such events, other
-existing file types get treated with -rm before the new file gets added.
-Setting "on" allows automatic -rm_r. I.e. a non-directory can replace an
-existing directory and all its subordinates.
 .TP
 .B Dialog mode control:
 .TP
@@ -958,12 +958,12 @@ similar to shell command du -k.
 Recursively list size of directories and files in the local filesystem
 which match one of the patterns, similar to shell command du -k.
 .TP
-\fB\-du_s\fR iso_rr_pattern [***]
+\fB\-dus\fR iso_rr_pattern [***]
 List size of directories and files in the ISO image 
 which match one of the patterns.
 Similar to shell command du -sk.
 .TP
-\fB\-du_sx\fR disk_pattern [***]
+\fB\-dusx\fR disk_pattern [***]
 List size of directories and files in the local filesystem
 which match one of the patterns.
 Similar to shell command du -sk.
@@ -1087,16 +1087,16 @@ session to media.
  -blank fast \\
  -pathspecs on \\
  -add \\
- /sounds=/home/me/sounds \\
- /pictures \\
- -- \\
+   /sounds=/home/me/sounds \\
+   /pictures \\
+   -- \\
  -rm_r \\
- /sounds/indecent \\
- '/pictures/*private*' \\
- /pictures/confidential \\
- -- \\
+   /sounds/indecent \\
+   '/pictures/*private*' \\
+   /pictures/confidential \\
+   -- \\
  -add \\
- /pictures/confidential/work*
+   /pictures/confidential/work*
 .br
 Note that '/pictures/*private*' is a pattern for iso_rr_paths
 while /pictures/confidential/work* gets expanded by the shell
@@ -1155,15 +1155,15 @@ Add new directory trees /sounds and /movies. Burn to the same media and eject.
 \fB$\fR xorriso -dev /dev/sr2 \\
  -rm_r /sounds -- \\
  -mv \\
- /pictures/confidential \\
- /pictures/restricted \\
- -- \\
+   /pictures/confidential \\
+   /pictures/restricted \\
+   -- \\
  -chmod go-rwx /pictures/restricted -- \\
  -pathsspecs on \\
  -add \\
- /sounds=/home/me/prepared_for_dvd/sounds_dummy \\
- /movies=/home/me/prepared_for_dvd/movies \\
- -- \\
+   /sounds=/home/me/prepared_for_dvd/sounds_dummy \\
+   /movies=/home/me/prepared_for_dvd/movies \\
+   -- \\
  -commit -eject all
 .SS
 .B Copy modified ISO image from one media to another
@@ -1174,10 +1174,7 @@ first and only session to the output drive.
 \fB$\fR xorriso -indev /dev/sr2 \\
  -rm_r /sounds -- \\
  ...
- /movies=/home/me/prepared_for_dvd/movies \\
- -- \\
- -outdev /dev/sr0 \\
- -blank fast \\
+ -outdev /dev/sr0 -blank fast \\
  -commit -eject all
 .SS
 .B Examples of input timestrings

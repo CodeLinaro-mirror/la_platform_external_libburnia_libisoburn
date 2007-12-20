@@ -2152,7 +2152,7 @@ int Xorriso_ls_filev(struct XorrisO *xorriso, char *wd,
                                  (struct iso_tree_node_symlink *) node), 0)<=0)
          link_target[0]= 0;
      }
-   } else if(flag&4) { /* -du or -du_s */
+   } else if(flag&4) { /* -du or -dus */
      size= stbuf.st_size;
      if(S_ISDIR(stbuf.st_mode)) {
        ret= Xorriso_show_du_subs(xorriso, (struct iso_tree_node_dir *) node,
