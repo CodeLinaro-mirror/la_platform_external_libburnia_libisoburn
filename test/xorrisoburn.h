@@ -15,6 +15,7 @@
 #define Xorrisoburn_includeD yes
 
 struct XorrisO;
+struct FindjoB;
 
 int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag);
 
@@ -121,6 +122,11 @@ int Xorriso_set_gid(struct XorrisO *xorriso, char *in_path, gid_t gid,
 /* @parm flag  bit0= atime, bit1= ctime, bit2= mtime, bit8=no auto ctime */
 int Xorriso_set_time(struct XorrisO *xorriso, char *in_path, time_t t,
                     int flag);
+
+int Xorriso_findi(struct XorrisO *xorriso, struct FindjoB *job,
+                  void *dir_node_generic, char *dir_path,
+                  struct stat *dir_stbuf, int depth, int flag);
+
 
 #endif /* Xorrisoburn_includeD */
 

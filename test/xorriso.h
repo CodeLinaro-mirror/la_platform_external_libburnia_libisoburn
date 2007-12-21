@@ -205,7 +205,8 @@ int Xorriso_option_iso_rr_pattern(struct XorrisO *xorriso, char *mode,
 int Xorriso_option_follow(struct XorrisO *xorriso, char *mode, int flag);
 
 /* Option -find alias -findi */
-int Xorriso_option_findi(struct XorrisO *xorriso, char *pattern, int flag);
+int Xorriso_option_findi(struct XorrisO *xorriso, int argc, char **argv,
+                       int *idx, int flag);
 
 /* Option -findx */
 int Xorriso_option_findx(struct XorrisO *xorriso, char *pattern, int flag);

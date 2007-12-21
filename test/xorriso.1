@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "December 19, 2007"
+.TH XORRISO 1 "December 21, 2007"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -968,11 +968,16 @@ List size of directories and files in the local filesystem
 which match one of the patterns.
 Similar to shell command du -sk.
 .TP
-> \fB\-find\fR pattern
-Equivalent to shell command find . -name pattern in the ISO image.
+\fB\-find\fR iso_rr_path [-name pattern]
+A very restricted sunstitute for to shell command find in the ISO image.
+It prints the paths of matchin file objects beginning with iso_rr_path.
+.br
+Optional -name pattern is not expanded but used for comparison with
+the particular file names of the eventual directory tree underneath
+iso_rr_path. If no -name pattern is given, then any file name matches.
 .TP
 > \fB\-findx\fR pattern
-Equivalent to shell command find . -name pattern on filesystem.
+Like -find but operating on loacl filesystem and not on ISO image.
 .TP
 .B Scripting, dialog and program control features:
 .TP

@@ -199,6 +199,8 @@ int Xorriso_prescan_args(struct XorrisO *xorriso, int argc, char **argv,
 
 int Xorriso_execute_option(struct XorrisO *xorriso, char *line, int flag);
 
+/* @return 0=match , else no match
+*/
 int Xorriso_regexec(struct XorrisO *xorriso, char *to_match, int *failed_at,
                     int flag);
 
@@ -232,9 +234,10 @@ int Xorriso_alloc_pattern_mem(struct XorrisO *xorriso, off_t mem,
 int Xorriso_check_for_root_pattern(struct XorrisO *xorriso,
               int *filec, char **filev, int count_limit, off_t *mem, int flag);
 
-/* @param flag bit2= prepend wd (automatically done if wd[0]!=0)
+/* @param flag bit0= prepend wd only if name does not begin by '/'
+               bit2= prepend wd (automatically done if wd[0]!=0)
 */
-int Xorriso_make_pattern_adr(struct XorrisO *xorriso, char *wd, char *name,
+int Xorriso_make_abs_adr(struct XorrisO *xorriso, char *wd, char *name,
                              char adr[], int flag);
 
 /* @param flag bit0= count result rather than storing it
@@ -256,6 +259,9 @@ int Xorriso_resolve_link(struct XorrisO *xorriso,
 int Xorriso_hop_link(struct XorrisO *xorriso, char *link_path,
                    struct LinkiteM **link_stack, struct stat *stbuf, int flag);
 
+/* reg_expr should be twice as large as bourne_expr ( + 2 to be exact) */
+/* return: 2= bourne_expr is surely a constant */
+int Xorriso__bourne_to_reg(char bourne_expr[], char reg_expr[], int flag);
 
 
 int Sfile_str(char target[SfileadrL], char *source, int flag);
@@ -281,8 +287,16 @@ int Dirseq_destroy(struct DirseQ **o, int flag);
 int Dirseq_next_adr(struct DirseQ *o, char reply[SfileadrL], int flag);
 
 
-
 int Linkitem_reset_stack(struct LinkiteM **o, struct LinkiteM *to, int flag);
+
+
+struct FindjoB;
+
+/* @return 0=no match , 1=match , <0 = error
+*/
+int Findjob_test(struct FindjoB *job, char *name, 
+                 struct stat *boss_stbuf, struct stat *stbuf,
+                 int depth, int flag);
 
 
 #endif /* Xorriso_private_includeD */
