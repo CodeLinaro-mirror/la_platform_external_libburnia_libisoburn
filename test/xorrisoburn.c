@@ -2731,7 +2731,7 @@ int Xorriso_findi(struct XorrisO *xorriso, struct FindjoB *job,
    ret= Xorriso_get_volume(xorriso, &volume, 0);
    if(ret<=0)
      {ret= -1; goto ex;}
-   ret= Xorriso_make_abs_adr(xorriso, xorriso->wdi, dir_path, path, 1);
+   ret= Xorriso_make_abs_adr(xorriso, xorriso->wdi, dir_path, path, 1|2|4);
    if(ret<=0)
      goto ex;
    dir_node= (struct iso_tree_node_dir *)
@@ -2740,7 +2740,7 @@ int Xorriso_findi(struct XorrisO *xorriso, struct FindjoB *job,
      {ret= 0; goto ex;}
    ret= Xorriso_fake_stbuf(xorriso, "", dir_stbuf,
                            (struct iso_tree_node **) &dir_node, 1);
-   if(ret<0)
+   if(ret<=0)
      goto ex;
 
    name= strrchr(dir_path, '/');

@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "December 21, 2007"
+.TH XORRISO 1 "December 22, 2007"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -668,8 +668,8 @@ SORRY event occured.
 .TP
 \fB\-follow\fR occasion[:occasion[...]]
 Enable or disable resolution of symbolic links and mountpoints under
-disk_paths. This applies to actions -add, -du*x, -ls*x and to -disk_pattern
-expansion.
+disk_paths. This applies to actions -add, -du*x, -ls*x, -findx,
+and to -disk_pattern expansion.
 .br
 There are two kinds of follow decisison to be made:
 .br
@@ -688,8 +688,9 @@ Less general than above occasions:
 .br
 "param" is link hopping for parameter words (after eventual pattern expansion).
 If enabled then -ls*x will show the link targets rather than the links
-themselves. -du*x and -add will process the link targets but not follow links
-in an eventual directory tree below the targets (unless "link" is enabled). 
+themselves. -du*x, -findx, and -add will process the link targets but not
+follow links in an eventual directory tree below the targets (unless "link"
+is enabled). 
 .br
 Occasions can be combined in a colon separated list. All occasions
 mentioned in the list will then lead to a positive follow decision. 
@@ -970,14 +971,15 @@ Similar to shell command du -sk.
 .TP
 \fB\-find\fR iso_rr_path [-name pattern]
 A very restricted substitute for shell command find in the ISO image.
-It prints the paths of matchin file objects beginning with iso_rr_path.
+It prints the paths of matching file objects at or below iso_rr_path.
 .br
 Optional -name pattern is not expanded but used for comparison with
 the particular file names of the eventual directory tree underneath
 iso_rr_path. If no -name pattern is given, then any file name matches.
 .TP
-> \fB\-findx\fR pattern
-Like -find but operating on loacl filesystem and not on ISO image.
+\fB\-findx\fR disk_path [-name pattern]
+Like -find but operating on local filesystem and not on the ISO image.
+This action is subject to the settings of -follow.
 .TP
 .B Scripting, dialog and program control features:
 .TP
