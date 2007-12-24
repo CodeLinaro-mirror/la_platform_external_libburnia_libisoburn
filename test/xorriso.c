@@ -7712,10 +7712,10 @@ next_command:;
 
  } else if(strcmp(cmd,"du")==0   || strcmp(cmd,"dui")==0 ||
            strcmp(cmd,"dus")==0 || strcmp(cmd,"dusi")==0) {
-   ret= Xorriso_option_lsi(xorriso, argc, argv, idx, (strlen(cmd)<4)|4);
+   ret= Xorriso_option_lsi(xorriso, argc, argv, idx, (cmd[2]!='s')|4);
 
  } else if(strcmp(cmd,"dux")==0 || strcmp(cmd,"dusx")==0) {
-   ret= Xorriso_option_lsx(xorriso, argc, argv, idx, (strlen(cmd)<4)|4);
+   ret= Xorriso_option_lsx(xorriso, argc, argv, idx, (cmd[2]!='s')|4);
 
  } else if(strcmp(cmd,"eject")==0) {
    (*idx)++;
