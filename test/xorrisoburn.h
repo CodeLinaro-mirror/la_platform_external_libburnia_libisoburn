@@ -127,6 +127,7 @@ int Xorriso_findi(struct XorrisO *xorriso, struct FindjoB *job,
                   void *dir_node_generic, char *dir_path,
                   struct stat *dir_stbuf, int depth, int flag);
 
+int Xorriso_set_volid(struct XorrisO *xorriso, char *volid, int flag);
 
 #endif /* Xorrisoburn_includeD */
 

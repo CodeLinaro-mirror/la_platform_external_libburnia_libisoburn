@@ -225,8 +225,8 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag);
 /* Option -history */
 int Xorriso_option_history(struct XorrisO *xorriso, char *line, int flag);
 
-/* Option -J */
-int Xorriso_option_j_capital(struct XorrisO *xorriso, int flag);
+/* Option -joliet "on"|"off" */
+int Xorriso_option_joliet(struct XorrisO *xorriso, char *mode, int flag);
 
 /* Option -logfile */
 int Xorriso_option_logfile(struct XorrisO *xorriso, char *channel, 
@@ -344,6 +344,9 @@ int Xorriso_option_use_readline(struct XorrisO *xorriso, char *mode, int flag);
 
 /* Option -version */
 int Xorriso_option_version(struct XorrisO *xorriso, int flag);
+
+/* Option -volid */
+int Xorriso_option_volid(struct XorrisO *xorriso, char *volid, int flag);
 
 
 #endif /* Xorriso_includeD */

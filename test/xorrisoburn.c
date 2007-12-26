@@ -2655,6 +2655,7 @@ int Xorriso_set_st_mode(struct XorrisO *xorriso, char *in_path,
          mode, Text_shellsafe(path, sfe, 0));
  Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
  xorriso->volset_change_pending= 1;
+ Xorriso_process_msg_queues(xorriso,0);
  return(1);
 }
 
@@ -2671,6 +2672,7 @@ int Xorriso_set_uid(struct XorrisO *xorriso, char *in_path, uid_t uid,
  iso_tree_node_set_uid(node, uid);
  iso_tree_node_set_ctime(node, time(NULL));
  xorriso->volset_change_pending= 1;
+ Xorriso_process_msg_queues(xorriso,0);
  return(1);
 }
 
@@ -2687,6 +2689,7 @@ int Xorriso_set_gid(struct XorrisO *xorriso, char *in_path, gid_t gid,
  iso_tree_node_set_gid(node, gid);
  iso_tree_node_set_ctime(node, time(NULL));
  xorriso->volset_change_pending= 1;
+ Xorriso_process_msg_queues(xorriso,0);
  return(1);
 }
 
@@ -2710,6 +2713,7 @@ int Xorriso_set_time(struct XorrisO *xorriso, char *in_path, time_t t,
  if(!(flag&(2|256)))
    iso_tree_node_set_ctime(node, time(NULL));
  xorriso->volset_change_pending= 1;
+ Xorriso_process_msg_queues(xorriso,0);
  return(1);
 }
 
@@ -2795,8 +2799,24 @@ int Xorriso_findi(struct XorrisO *xorriso, struct FindjoB *job,
 
  ret= 1;
 ex:;
+ Xorriso_process_msg_queues(xorriso,0);
  if(iter!=NULL)
    iso_tree_iter_free(iter);
  return(ret);
 }
- 
+
+
+int Xorriso_set_volid(struct XorrisO *xorriso, char *volid, int flag)
+{
+ int ret;
+ struct iso_volume *volume;
+
+ ret= Xorriso_get_volume(xorriso, &volume, 0);
+ if(ret<=0)
+   return(ret);
+ iso_volume_set_volume_id(volume, volid);
+ Xorriso_process_msg_queues(xorriso,0);
+ return(1);
+}
+
+

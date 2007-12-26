@@ -83,7 +83,7 @@ struct XorrisO { /* the global context of xorriso */
  int do_overwrite; /* 0=off, 1=on, 2=nondir */
  int do_reassure;  /* 0=off, 1=on, 2=tree */
 
- char volid[SfileadrL]; 
+ char volid[33]; 
 
  /* >>> put libburn/isoburn aspects here */
 
