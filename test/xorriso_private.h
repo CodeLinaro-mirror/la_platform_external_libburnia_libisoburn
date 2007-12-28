@@ -263,6 +263,9 @@ int Xorriso_hop_link(struct XorrisO *xorriso, char *link_path,
 /* return: 2= bourne_expr is surely a constant */
 int Xorriso__bourne_to_reg(char bourne_expr[], char reg_expr[], int flag);
 
+int Xorriso_no_malloc_memory(struct XorrisO *xorriso, char **to_free,
+                             int flag);
+
 
 int Sfile_str(char target[SfileadrL], char *source, int flag);
 
