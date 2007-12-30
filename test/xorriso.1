@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "December 26, 2007"
+.TH XORRISO 1 "December 30, 2007"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -975,17 +975,41 @@ List size of directories and files in the local filesystem
 which match one of the patterns.
 Similar to shell command du -sk.
 .TP
-\fB\-find\fR iso_rr_path [-name pattern]
+\fB\-find\fR iso_rr_path [-name pattern] [-exec action [params]] --
 A very restricted substitute for shell command find in the ISO image.
-It prints the paths of matching file objects at or below iso_rr_path.
+It performs an action on matching file objects at or below iso_rr_path.
 .br
 Optional -name pattern is not expanded but used for comparison with
 the particular file names of the eventual directory tree underneath
 iso_rr_path. If no -name pattern is given, then any file name matches.
+.br
+If a file matches then the action is performed. Default action is "echo",
+i.e. to print the address of the found file. Other actions are certain
+xorriso commands which get performed on the found files. These commands
+may have specific parameters. See also their particular descriptions.
+.br
+"chown" changes the ownership and gets the user id as param.
+.br
+"chgrp" changes the group attribute and gets the group id as param.
+.br
+"chmod" changes access permissions and gets a mode string as param.
+Like: a-w,a+r
+.br
+"alter_date" changes the timestamps.
+It gets a type character and a timestring as params. 
+Like: "m" "Dec 30 19:34:12 2007"
+.br
+"lsdl" prints file information like shell command ls -dl. It gets no params.
+.br
+If not used as last command in the line then the argument list
+needs to get terminated by "--".
 .TP
-\fB\-findx\fR disk_path [-name pattern]
+\fB\-findx\fR disk_path [-name pattern] --
 Like -find but operating on local filesystem and not on the ISO image.
 This action is subject to the settings of -follow.
+.br
+-findx accepts the -exec actions as does -find. But it will
+always perform action "echo".
 .TP
 .B Scripting, dialog and program control features:
 .TP

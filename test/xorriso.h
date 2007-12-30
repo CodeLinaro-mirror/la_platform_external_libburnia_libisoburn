@@ -56,7 +56,7 @@ int Xorriso_msgs_submit(struct XorrisO *xorriso,
     and then it uses this status and the submitted return value ot the
     option function to evaluate the situation.
     @param xorriso    The environment handle
-    @param ret        The return value of the prviously called option function
+    @param ret        The return value of the previously called option function
     @param flag       bit0= do not issue own event messages
                       bit1= take xorriso->request_to_abort as reason for abort
     @return           Gives the advice:

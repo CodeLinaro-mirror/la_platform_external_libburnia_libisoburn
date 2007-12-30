@@ -301,6 +301,18 @@ int Findjob_test(struct FindjoB *job, char *name,
                  struct stat *boss_stbuf, struct stat *stbuf,
                  int depth, int flag);
 
+/* @return <0 error, >=0 see xorriso.c struct FindjoB.action
+*/
+int Findjob_get_action(struct FindjoB *o, int flag);
+
+/* @return <0 error, >=0 see xorriso.c struct FindjoB.action
+*/ 
+int Findjob_get_action_parms(struct FindjoB *o, char **target,
+                             uid_t *user, gid_t *group,
+                             mode_t *mode_and, mode_t *mode_or,
+                             int *type, time_t *date, int flag);
+
+
 
 #endif /* Xorriso_private_includeD */
 
