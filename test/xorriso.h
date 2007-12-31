@@ -130,7 +130,9 @@ int Xorriso_option_abort_on(struct XorrisO *xorriso, char *severity, int flag);
 int Xorriso_option_add(struct XorrisO *xorriso, int argc, char **argv,
                        int *idx, int flag);
 
-/* Option -alter_date */
+/* Option -alter_date, alter_date_r */
+/* @param flag bit0=recursive (-alter_date_r)
+*/
 int Xorriso_option_alter_date(struct XorrisO *xorriso, 
                               char *time_type, char *timestring,
                               int argc, char **argv, int *idx, int flag);
@@ -148,15 +150,21 @@ int Xorriso_option_cdi(struct XorrisO *xorriso, char *iso_rr_path, int flag);
 /* Option -cdx */
 int Xorriso_option_cdx(struct XorrisO *xorriso, char *disk_path, int flag);
 
-/* Option -chgrp alias -chgrpi */
+/* Option -chgrp alias -chgrpi , chgrp_r alias chgrpi */
+/* @param flag bit0=recursive (-chgrp_r)
+*/
 int Xorriso_option_chgrpi(struct XorrisO *xorriso, char *gid,
                           int argc, char **argv, int *idx, int flag);
 
-/* Option -chmod alias -chmodi */
+/* Option -chmod alias -chmodi , -chmod_r alias chmod_ri */
+/* @param flag bit0=recursive (-chmod_r)
+*/
 int Xorriso_option_chmodi(struct XorrisO *xorriso, char *mode,
                           int argc, char **argv, int *idx, int flag);
 
-/* Option -chown alias -chowni */
+/* Option -chown alias -chowni , chown_r alias chown_ri */
+/* @param flag bit0=recursive (-chown_r)
+*/
 int Xorriso_option_chowni(struct XorrisO *xorriso, char *uid,
                           int argc, char **argv, int *idx, int flag);
 

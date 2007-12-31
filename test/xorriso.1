@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "December 30, 2007"
+.TH XORRISO 1 "December 31, 2007"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -526,9 +526,15 @@ command fails with a SORRY event.
 Set ownership of file objects in the ISO image. uid may either be a decimal
 number or the name of a user known to the operating system.
 .TP
+\fB\-chown_r\fR uid iso_rr_path [***]
+Like -chown but affecting all files below eventual directories.
+.TP
 \fB\-chgrp\fR gid iso_rr_path [***]
 Set group attribute of file objects in the ISO image. gid  may either be a
 decimal number or the name of a group known to the operating system.
+.TP
+\fB\-chgrp_r\fR gid iso_rr_path [***]
+Like -chgrp but affecting all files below eventual directories.
 .TP
 \fB\-chmod\fR mode iso_rr_path [***]
 Equivalent to shell command chmod in the ISO image.
@@ -546,6 +552,9 @@ u=user, g=group, o=others, a=all
 r=read, w=write, x=execute|inspect, s=setuid|setgid, t=sticky bit
 .br
 For octal numbers see man 2 stat.
+.TP
+\fB\-chmod_r\fR mode iso_rr_path [***]
+Like -chmod but affecting all files below eventual directories.
 .TP
 \fB\-alter_date\fR type timestring iso_rr_path [***]
 Alter the date entries of a file in the ISO image. type is
@@ -577,6 +586,9 @@ scdbackup timestamps:
  YYMMDD[.hhmm[ss]]
 .br
 where "A0" is year 2000, "B0" is 2010, etc.
+.TP
+\fB\-alter_date_r\fR type timestring iso_rr_path [***]
+Like -alter_date but affecting all files below eventual directories.
 .TP
 \fB\-mkdir\fR iso_rr_path [...]
 Create empty directories if they do not exist yet.
