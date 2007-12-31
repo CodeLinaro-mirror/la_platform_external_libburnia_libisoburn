@@ -2917,7 +2917,7 @@ int Xorriso_findi(struct XorrisO *xorriso, struct FindjoB *job,
    ret= Findjob_test(job, name, NULL, dir_stbuf, depth, 0);
    if(ret<0)
      goto ex;
-   if(ret>0 && action==0) {
+   if(ret>0) {
 
 #ifdef NIX
      sprintf(xorriso->result_line, "%s\n", Text_shellsafe(dir_path, sfe, 0));
