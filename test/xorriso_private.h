@@ -2,7 +2,7 @@
 /* Command line oriented batch and dialog tool which creates, loads,
    manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2008 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2.
 
@@ -310,8 +310,28 @@ int Findjob_get_action(struct FindjoB *o, int flag);
 int Findjob_get_action_parms(struct FindjoB *o, char **target,
                              uid_t *user, gid_t *group,
                              mode_t *mode_and, mode_t *mode_or,
-                             int *type, time_t *date, int flag);
+                             int *type, time_t *date, struct FindjoB **subjob,
+                             int flag);
 
+/* @param flag bit0= recursive
+*/
+int Findjob_set_action_target(struct FindjoB *o, int action, char *target,
+                              int flag);
+
+/* @param flag bit0= recursive
+*/
+int Findjob_set_action_chgrp(struct FindjoB *o, gid_t group, int flag);
+
+/* @param flag bit0= recursive
+*/
+int Findjob_set_action_chmod(struct FindjoB *o,
+                             mode_t mode_and, mode_t mode_or, int flag);
+
+/* @param flag bit0= recursive
+*/
+int Findjob_set_action_ad(struct FindjoB *o, int type, time_t date, int flag);
+
+int Findjob_set_start_path(struct FindjoB *o, char *start_path, int flag);
 
 
 #endif /* Xorriso_private_includeD */
