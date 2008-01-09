@@ -916,7 +916,8 @@ cannot_lstat:;
          ret= Xorriso_transfer_properties(xorriso, &stbuf, node, 0);
          if(ret<=0)
            goto was_problem;
-       }
+       } else
+         {ret= 0; goto was_problem;}
      } else
        node= iso_tree_add_node(dir, srcpt);
    }
@@ -1874,7 +1875,8 @@ int Xorriso_sorted_node_array(struct XorrisO *xorriso,
  *nodec= i;
  if(*nodec<=0)
    return(1);
- qsort(*node_array, *nodec, sizeof(struct iso_tree *), Xorriso__node_name_cmp);
+ qsort(*node_array, *nodec, sizeof(struct iso_tree_node *),
+       Xorriso__node_name_cmp);
  return(1);
 }
 
@@ -2923,17 +2925,10 @@ int Xorriso_findi(struct XorrisO *xorriso, struct FindjoB *job,
    if(ret<0)
      goto ex;
    if(ret>0) {
-
-#ifdef NIX
-     sprintf(xorriso->result_line, "%s\n", Text_shellsafe(dir_path, sfe, 0));
-     Xorriso_result(xorriso, 0);
-#else
      ret= Xorriso_findi_action(xorriso, job, path, dir_path, 
                                (struct iso_tree_node *) dir_node, depth, 0);
      if(ret<=0)
        goto ex;
-#endif /* ! NIX */
-
    }
  }
  if(!LIBISO_ISDIR((struct iso_tree_node *) dir_node))
