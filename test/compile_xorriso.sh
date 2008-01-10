@@ -46,10 +46,14 @@ do
   then
     nglibisofs=1
     isofs=./nglibisofs-develop/src
+    isoburn=./libisoburn-develop/ng_src
+    gen=-nglibisofs
   elif test "$i" = "-oglibisofs"
   then
     nglibisofs=0
     isofs=./libisofs-develop/libisofs
+    isoburn=./libisoburn-develop/src
+    gen=-oglibisofs
   elif test "$i" = "-static"
   then
     static_opts="-static"
@@ -101,13 +105,12 @@ else
   libisofs="$libisofs $isofs"/volume.o
   xorrisoburn_c="xorrisoburn.c"
 fi
-echo "+ $libisofs"
 
 timestamp="$(date -u '+%Y.%m.%d.%H%M%S')"
 echo "Version timestamp :  $(sed -e 's/#define Xorriso_timestamP "//' -e 's/"$//' "$xorr"/xorriso_timestamp.h)"
 echo "Build timestamp   :  $timestamp"
 
-echo "compiling program $xorr/xorriso.c $static_opts $debug_opts $def_opts"
+echo "compiling program $xorr/xorriso.c $static_opts $debug_opts $def_opts $gen"
 cc -I. -DXorriso_with_maiN -DXorriso_with_regeX -DXorriso_with_readlinE \
   $warn_opts \
   $static_opts \
