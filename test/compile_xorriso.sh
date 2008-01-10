@@ -17,6 +17,7 @@ do_strip=0
 static_opts=
 warn_opts="-Wall"
 nglibisofs=0
+gen=
 
 for i in "$@"
 do
@@ -52,7 +53,7 @@ do
   then
     nglibisofs=0
     isofs=./libisofs-develop/libisofs
-    isoburn=./libisoburn-develop/src
+    isoburn=./libisoburn-develop/og_src
     gen=-oglibisofs
   elif test "$i" = "-static"
   then
