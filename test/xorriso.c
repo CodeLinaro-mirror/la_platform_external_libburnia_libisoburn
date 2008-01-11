@@ -8019,8 +8019,10 @@ int Xorriso_option_rollback(struct XorrisO *xorriso, int flag)
  ret= Xorriso_give_up_drive(xorriso, 1|8);
  if(ret<=0)
    return(ret);
- ret= Xorriso_option_dev(xorriso, indev,
+ ret= Xorriso_option_dev(xorriso, indev, 1);
+/*
                          1|((xorriso->out_drive_handle==NULL)<<1));
+*/
  return(ret);
 }
 
