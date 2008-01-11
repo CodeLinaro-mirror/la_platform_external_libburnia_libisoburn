@@ -268,7 +268,7 @@ int isoburn_prepare_disc_aux(struct burn_drive *d, struct burn_disc **disc,
  wopts.file_mode = opts->file_mode;
  wopts.gid = opts->gid;
  wopts.uid = opts->uid;
- wopts.output_charset = opts->ouput_charset;
+ wopts.output_charset = opts->output_charset;
  
  if (new_img) {
    wopts.ms_block = 0;

@@ -165,7 +165,7 @@ struct isoburn_source_opts {
     uid_t uid; /** uid to use when replace_uid == 2. */
     gid_t gid; /** gid to use when replace_gid == 2. */
 
-    char *ouput_charset; /**< NULL to use default charset */
+    char *output_charset; /**< NULL to use default charset */
 
 
     /* Options for image transport */

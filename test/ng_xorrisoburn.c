@@ -459,7 +459,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  sopts.uid= xorriso->global_uid;
  sopts.replace_gid= 2*!!xorriso->do_global_gid;
  sopts.gid= xorriso->global_gid;
- sopts.ouput_charset= NULL;
+ sopts.output_charset= NULL;
  sopts.fifo_size= xorriso->fs * 2048;
 
  if(xorriso->out_drive_handle == xorriso->in_drive_handle ||
