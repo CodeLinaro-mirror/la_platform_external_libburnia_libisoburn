@@ -69,6 +69,7 @@ then
   libisofs="$libisofs $isofs"/data_source.o
   libisofs="$libisofs $isofs"/ecma119.o
   libisofs="$libisofs $isofs"/ecma119_tree.o
+  libisofs="$libisofs $isofs"/eltorito.o
   libisofs="$libisofs $isofs"/filesrc.o
   libisofs="$libisofs $isofs"/fs_image.o
   libisofs="$libisofs $isofs"/fs_local.o
