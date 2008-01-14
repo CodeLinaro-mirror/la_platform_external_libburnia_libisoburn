@@ -462,7 +462,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  sopts.omit_version_numbers= 0;
  sopts.allow_deep_paths= 1;
  sopts.max_37_char_filenames= 0;
- sopts.wopts.no_force_dots= 0;
+ sopts.no_force_dots= 0;
  sopts.allow_lowercase= 0;
  sopts.allow_full_ascii= 0;
  sopts.joliet_longer_paths= 0;
@@ -2217,6 +2217,7 @@ cannot_iter:;
    (*filec)++;
  }
  iso_dir_iter_free(iter);
+ iter= NULL;
  if(*filec==0)
    {ret= 1; goto ex;}
 
