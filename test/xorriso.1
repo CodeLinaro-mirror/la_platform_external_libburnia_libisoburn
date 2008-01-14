@@ -539,7 +539,9 @@ Like -chgrp but affecting all files below eventual directories.
 \fB\-chmod\fR mode iso_rr_path [***]
 Equivalent to shell command chmod in the ISO image.
 mode is either an octal number beginning with "0" or a comma separated
-list of statements of the form [ugoa]*[+-=][rwxst]* . Like: go-rwx,u+rwx .
+list of statements of the form [ugoa]*[+-=][rwxst]* .
+.br
+Like: go-rwx,u+rwx .
 .br
 .B Personalities:
 u=user, g=group, o=others, a=all
@@ -646,7 +648,7 @@ needs to get terminated by "--".
 \fB\-mkdir\fR iso_rr_path [...]
 Create empty directories if they do not exist yet.
 Existence as directory generates a WARNING event, existence as
-other file cause a SORRY event.
+other file causes a SORRY event.
 .TP
 \fB\-rmdir\fR iso_rr_path [***]
 Delete empty directories.
