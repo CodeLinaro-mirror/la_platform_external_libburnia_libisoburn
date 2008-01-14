@@ -7,7 +7,7 @@
 
 isofs=./libisofs-develop/libisofs
 burn=./libburn-develop/libburn
-isoburn=./libisoburn-develop/src
+isoburn=./libisoburn-develop/og_src
 xorr=./libisoburn-develop/test
 
 debug_opts="-O2"
@@ -84,6 +84,7 @@ then
   libisofs="$libisofs $isofs"/stream.o
   libisofs="$libisofs $isofs"/tree.o
   libisofs="$libisofs $isofs"/util.o
+  libisofs="$libisofs $isofs"/util_htable.o
   libisofs="$libisofs $isofs"/util_rbtree.o
   xorrisoburn_c="ng_xorrisoburn.c"
 else
