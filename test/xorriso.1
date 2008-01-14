@@ -824,6 +824,12 @@ If enabled by "on", generate Joliet info additional to Rock Ridge info.
 Specifies the volume ID. The text may be up to 32 characters long.
 Be aware that it might get used automatically as name of the mount point
 when the media is inserted into a playful computer system.
+.br
+If an ISO image gets loaded while the volume ID is set to default "ISOIMAGE",
+then the volume ID of the loaded image will become the new -volid setting.
+Consider this when setting -volid "ISOIMAGE" before executing -dev, -indev,
+or -rollback.
+If you insist in -volid "ISOIMAGE", set it again after those commands.
 .TP
 \fB\-uid\fR uid
 User id to be used for all files when the new ISO tree gets written to media.
