@@ -130,6 +130,10 @@ struct isoburn_source_opts {
     /* relaxed constraints */
     unsigned int omit_version_numbers :1;
     unsigned int allow_deep_paths :1;
+    unsigned int max_37_char_filenames :1;
+    unsigned int no_force_dots :1;
+    unsigned int allow_lowercase :1;
+    unsigned int allow_full_ascii :1;
     unsigned int joliet_longer_paths :1;
 
     unsigned int sort_files:1;
