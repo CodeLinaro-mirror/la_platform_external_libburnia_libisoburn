@@ -103,9 +103,6 @@ int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag)
 /* >>> NG  How to set severities before isoburn_read_image() ?
        iso_image_set_msgs_severities() demands an IsoImage
 */
-/*
- iso_image_msgs_set_severities(queue_sev, print_sev, "libisofs >>> NG : ");
-*/
  burn_msgs_set_severities(queue_sev, print_sev, "libburn : ");
 
  /* ??? >>> do we want united queues ? */
@@ -118,6 +115,15 @@ int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag)
  sprintf(xorriso->info_text, "Library startup done.\n");
  Xorriso_info(xorriso, 0);
  free(handler_prefix);
+ return(1);
+}
+
+
+int Xorriso_shutdown_libraries(struct XorrisO *xorriso, int flag)
+{
+ if(xorriso->libs_are_started==0)
+   return(0);
+ isoburn_finish();
  return(1);
 }
 

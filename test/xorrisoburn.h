@@ -19,6 +19,8 @@ struct FindjoB;
 
 int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag);
 
+int Xorriso_shutdown_libraries(struct XorrisO *xorriso, int flag);
+
 int Xorriso_create_empty_iso(struct XorrisO *xorriso, int flag);
 
 /* @param flag bit0=aquire as isoburn input drive
@@ -128,6 +130,8 @@ int Xorriso_findi(struct XorrisO *xorriso, struct FindjoB *job,
                   struct stat *dir_stbuf, int depth, int flag);
 
 int Xorriso_set_volid(struct XorrisO *xorriso, char *volid, int flag);
+
+int Xorriso_get_volid(struct XorrisO *xorriso, char volid[33], int flag);
 
 #endif /* Xorrisoburn_includeD */
 

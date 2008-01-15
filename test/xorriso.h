@@ -16,6 +16,29 @@
 struct XorrisO; 
 
 
+/* --------------------- Fundamental Management ------------------- */
+
+/* Create a new xorriso object and tell it the program name to be used
+   with messages.
+*/
+int Xorriso_new(struct XorrisO ** xorriso, char *progname, int flag);
+
+
+/* Make global library initializations.
+   This must be done with the first xorriso object that gets created and
+   with the first xorriso object that gets created after Xorriso_destroy(,1).
+*/ 
+int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag);
+
+
+/* Destroy xorriso object when it is no longer needed.
+   @param flag bit0= Make global librariy shutdown.
+                     Use only with last xorriso object to be destroyed.
+                     
+*/
+int Xorriso_destroy(struct XorrisO **xorriso, int flag);
+
+
 /* --------------------- Problem Status and Message API ------------------- */
 
 

@@ -101,6 +101,15 @@ int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag)
 }
 
 
+int Xorriso_shutdown_libraries(struct XorrisO *xorriso, int flag)
+{
+ if(xorriso->libs_are_started==0)
+   return(0);
+ isoburn_finish();
+ return(1);
+}
+
+
 /* @param flag bit1= obtain outdrive, else indrive */
 int Xorriso_get_drive_handles(struct XorrisO *xorriso,
                               struct burn_drive_info **dinfo,
@@ -3010,6 +3019,14 @@ int Xorriso_set_volid(struct XorrisO *xorriso, char *volid, int flag)
    return(ret);
  iso_volume_set_volume_id(volume, volid);
  Xorriso_process_msg_queues(xorriso,0);
+ return(1);
+}
+
+
+int Xorriso_get_volid(struct XorrisO *xorriso, char volid[33], int flag)
+{
+ /*  OG dummy */;
+ volid[0]= 0;
  return(1);
 }
 

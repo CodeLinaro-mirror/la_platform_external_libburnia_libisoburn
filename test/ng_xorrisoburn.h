@@ -19,6 +19,8 @@ struct FindjoB;
 
 int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag);
 
+int Xorriso_shutdown_libraries(struct XorrisO *xorriso, int flag);
+
 int Xorriso_create_empty_iso(struct XorrisO *xorriso, int flag);
 
 /* @param flag bit0=aquire as isoburn input drive
