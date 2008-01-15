@@ -2000,6 +2000,7 @@ int Xorriso_sorted_node_array(struct XorrisO *xorriso,
  continue;
    (*node_array)[i++]= node;
  }
+ iso_dir_iter_free(iter);
  *nodec= i;
  if(*nodec<=0)
    return(1);
