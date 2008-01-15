@@ -2957,7 +2957,7 @@ int Xorriso_destroy_re(struct XorrisO *m, int flag)
 }
 
 
-/* @param flag bit0= shutdown libraries */
+/* @param flag bit0= global shutdown of libraries */
 int Xorriso_destroy(struct XorrisO **xorriso, int flag)
 {
  struct XorrisO *m;
@@ -2965,10 +2965,8 @@ int Xorriso_destroy(struct XorrisO **xorriso, int flag)
  m= *xorriso;
  if(m==NULL)
    return(0);
- Xorriso_give_up_drive(m, 3);
  Xorriso_destroy_re(m,0);
- if(flag&1)
-   Xorriso_shutdown_libraries(m, 0);
+ Xorriso_detach_libraries(m, flag&1);
 
  free((char *) m);
  *xorriso= NULL;
