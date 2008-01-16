@@ -60,7 +60,7 @@ int isoburn_new(struct isoburn **objpt, int flag)
  o->image= NULL;
  o->prev= NULL;
  o->next= NULL;
- ret= iso_image_new("NEW", &o->image);
+ ret= iso_image_new("ISOIMAGE", &o->image);
  if(ret<0)
    goto failed;
  isoburn_link(o, isoburn_list_start, 1);
