@@ -3,7 +3,7 @@ exec_prefix=@exec_prefix@
 libdir=@libdir@
 includedir=@includedir@
 
-Name: libisofs
+Name: libisoburn
 Description: ISO9660 filesystem extension library
 Version: @VERSION@
 Requires: 
