@@ -154,11 +154,11 @@ int isoburn_read_image(struct burn_drive *d,
    return -4;	
  }
  
+ memset((char *) &ropts, 0, sizeof(ropts));
+
  ret = isoburn_disc_get_msc1(d, (int*) &ropts.block);
  if (ret < 0)
    return -2;
-
- memset((char *) &ropts, 0, sizeof(ropts));
  ropts.norock = read_opts->norock;
  ropts.nojoliet = read_opts->nojoliet;
  ropts.preferjoliet = read_opts->preferjoliet;
