@@ -98,6 +98,8 @@ copy_files \
  ng_src/*.[ch] \
  "$lone_dir"/libisoburn
 
+test/convert_man_to_html.sh
+
 create_dir "$lone_dir"/xorriso
 copy_files \
  test/ng_xorrisoburn.[ch] \
@@ -105,9 +107,9 @@ copy_files \
  test/xorriso_private.h \
  test/xorriso_timestamp.h \
  test/changelog.txt \
+ test/xorriso_eng.html \
+ test/man_1_xorriso.html \
  "$lone_dir"/xorriso
-
-copy_files test/xorriso_eng.html         "$lone_dir"/xorriso/xorriso_eng.html
 
 mv "$lone_dir"/xorriso/ng_xorrisoburn.h "$lone_dir"/xorriso/xorrisoburn.h
 mv "$lone_dir"/xorriso/ng_xorrisoburn.c "$lone_dir"/xorriso/xorrisoburn.c
