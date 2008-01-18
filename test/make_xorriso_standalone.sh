@@ -88,7 +88,7 @@ copy_files test/xorriso_pc_in.txt        "$lone_dir"/xorriso.pc.in
 
 copy_files test/README                   "$lone_dir"/README
 
-cat "See end of xorriso/changelog.txt" >"$lone_dir"/TODO
+echo "See end of xorriso/changelog.txt" >"$lone_dir"/TODO
 
 
 # libisoburn
@@ -106,6 +106,8 @@ copy_files \
  test/xorriso_timestamp.h \
  test/changelog.txt \
  "$lone_dir"/xorriso
+
+copy_files test/xorriso_eng.html         "$lone_dir"/xorriso/xorriso_eng.html
 
 mv "$lone_dir"/xorriso/ng_xorrisoburn.h "$lone_dir"/xorriso/xorrisoburn.h
 mv "$lone_dir"/xorriso/ng_xorrisoburn.c "$lone_dir"/xorriso/xorrisoburn.c
