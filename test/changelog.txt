@@ -778,17 +778,337 @@ Implemented option -findx
 test/xorriso.c
 Repaired options -dus and -dusx
 
-  []
+24 Dec 2007  [1340]
 test/changelog.txt
 Updated changelog
+
+2007.12.25.160100  [1341]
+test/xorriso.h
+test/xorriso.c
+test/xorriso.1
+Implemented option -cpr
+
+2007.12.26.160040  [1342]
+test/xorriso.h
+test/xorriso_private.h
+test/xorriso.c
+test/xorrisoburn.h
+test/xorrisoburn.c
+test/xorriso.1
+Changed option -J to -joliet "on"|"off", implemented option -volid
+
+2007.12.28.132741  [1343]
+test/xorriso_private.h
+test/xorriso.c
+test/xorrisoburn.c
+Made leaner the local memory of recursive functions (because of ulimit -s)
+
+2007.12.30.190138  [1344]
+test/xorriso.h
+test/xorriso_private.h
+test/xorriso.c
+test/xorrisoburn.c
+test/xorriso.1
+Implemented -find option -exec echo, chown, chgrp, chmod, alter_date, lsdl
+
+2007.12.30.203336  [1345]
+test/xorriso.c
+Corrected superuser behavior of Sfile_lookup_permissions()
+
+2007.12.31.095229  [1346]
+test/xorriso.c
+test/xorrisoburn.c
+Repaired some bugs in -find and -findx
+
+2007.12.31.135237  [1347]
+test/xorriso.h
+test/xorriso.c
+test/xorriso.1
+Implemented options -chown_r, -chgrp_r, -chmod_r, -alter_date_r
+
+2007.12.31.135330  [1348]
+test/xorrisoburn.c
+Repaired a bug in -find
+
+2008.01.01.123118  [1349]
+test/xorriso.h
+test/xorriso_private.h
+test/xorriso.c
+test/xorrisoburn.h
+test/xorrisoburn.c
+test/xorriso.1
+Implemented -find actions chown_r, chgrp_r, chmod_r, alter_date_r, find
+
+2008.01.02.175011  [1350]
+test/xorriso.c
+test/xorriso.1
+Implemented -find test -type
+
+2008.01.09.175418  [1351]
+test/xorrisoburn.c
+Corrections made during porting to nglibisofs
+
+2008.01.10.114451  [1352]
++ test/ng_xorrisoburn.h
++ test/ng_xorrisoburn.c
+test/compile_xorriso.sh
+Begin of porting to next generation libisofs
+
+2008.01.10.151924  [1353]
+Makefile.am
++ ng_src
++ ng_src/libisoburn.h
++ ng_src/isoburn.h
++ ng_src/isoburn.c
++ ng_src/isofs_wrap.c
++ ng_src/data_source.c
++ ng_src/burn_wrap.c
+Begin of porting to next generation libisofs
+
+2008.01.10.152353  [1354]
+test/ng_xorrisoburn.c
+test/compile_xorriso.sh
+Made compile_xorriso.sh -nglibisofs work on ./ng_src
+
+2008.01.10.154948  [1355]
+test/ng_xorrisoburn.c
+test/compile_xorriso.sh
+Made compile_xorriso.sh -oglibisofs work on ./og_src
+
+2008.01.11.133319  [1356]
+test/compile_xorriso.sh
+Adapted to existence of nglibisofs eltorito.o
+
+2008.01.11.133631  [1357]
+test/xorriso.c
+test/ng_xorrisoburn.c
+test/xorrisoburn.c
+Removed old and new bugs
+
+2008.01.11.174733  [1358]
+test/xorriso.c
+test/ng_xorrisoburn.c
+test/xorrisoburn.c
+Tracing the different behavior of isoburn_read_image()
+
+2008.01.11.175423  [1359]
+test/ng_xorrisoburn.c
+ng_src/isoburn.c
+ng_src/libisoburn.h
+Changed isoburn_source_opts.ouput_charset to output_charset
+
+2008.01.11.212545  [1361]
+ng_src/isofs_wrap.c
+Made initialization of iso_read_opts safer
+
+13 Jan 2008  [1364]
++ og_src
+- src src/burn_wrap.c
+- src/isoburn.c
+- src/isoburn.h
+- src/data_source.c
+- src/isofs_wrap.c 
+- src/libisoburn.h 
++ og_src/burn_wrap.c
++ og_src/isoburn.c
++ og_src/isoburn.h
++ og_src/data_source.c
++ og_src/isofs_wrap.c
++ og_src/libisoburn.h
+Moved src to og_src and installed symbolic link instead
+
+13 Jan 2008  [1365]
+ng_src/isofs_wrap.c
+Changes about blanking loaded image
+
+2008.01.13.224929  [1366]
+test/ng_xorrisoburn.c
+Allowed all filetypes as input, silenced debug during image read
+
+14 Jan 2008  [1367]
+test/compile_xorriso.sh
+Added forgotten source module
+
+14 Jan 2006  [1368]
+ng_src/libisoburn.h
+ng_src/isoburn.c
+New members in isoburn_source_opts
+
+2008.01.14.163814  [1369]
+test/ng_xorrisoburn.c
+Closed memory leak, adapted to new members in isoburn_source_opts
+
+2008.01.14.164628  [1370]
+test/ng_xorrisoburn.c
+Repaired memory hog and a freshly introduced bug
+
+2008.01.14.190220  [1371]
+test/xorriso.c
+test/ng_xorrisoburn.c
+test/xorriso.1
+Removed some bugs and made adaptions to nglibisofs
+
+2008.01.14.224645  [1372]
+test/xorriso_private.h
+test/xorriso.c
+test/ng_xorrisoburn.h
+test/ng_xorrisoburn.c
+test/xorriso.1
+Made improvements around volume id
+
+2008.01.15.174409  [1373]
+test/xorriso.h
+test/xorriso_private.h
+test/xorriso.c
+test/ng_xorrisoburn.h
+test/ng_xorrisoburn.c
+test/xorrisoburn.h
+test/xorrisoburn.c
+Made improvements about pattern matching .., closed small memory leaks 
+
+2008.01.15.204057  [1374]
+test/xorriso.c
+test/ng_xorrisoburn.h
+test/ng_xorrisoburn.c
+test/xorrisoburn.h
+test/xorrisoburn.c
+Closed a small memory leak
+
+2008.01.15.211511  [1375]
+test/ng_xorrisoburn.c
+Added a forgotten iso_dir_iter_free()
+
+2008.01.16.132909  [1376]
+ng_src/isofs_wrap.c
+Repaired bug about MMC multi-session image loading
+
+2008.01.16.141631  [1378]
+ng_src/isoburn.c
+Changed default name of initial image to ISOIMAGE
+
+16 Jan 2008  [1378]
+libisoburn.pc.in
+Set correct name of library
+
+2008.01.16.200942  [1379]
+test/xorriso.c
+test/ng_xorrisoburn.c
+Adaption to Xorriso_standalonE, some consequences from compiler warnings
+
+16 Jan 2008  [1380]
++ test/make_xorriso_standalone.sh
++ test/xorriso_makefile_am.txt
++ test/configure_ac.txt
++ test/xorriso_pc_in.txt
+A sketch of a xorriso source standalone release generator
+
+16 Jan 2008  [1381]
+test/configure_ac.txt
+test/xorriso_makefile_am.txt
+Added a test for readline.h and eventually enabled use of libreadline
+
+2008.01.17.145135  [1382]
+test/ng_xorrisoburn.c
+Silenced -pedantic compiler warnings about type punning
+
+17 Jan 2008  [1385]
+test/make_xorriso_standalone.sh
+Silenced most compiler warnings of libisofs in xorriso-standalone
+
+17 Jan 2008  [1386]
++ test/README
+Began a README file for xorriso
+
+18 Jan 2008  [1387]
+test/make_xorriso_standalone.sh
+test/README
++ test/xorriso_eng.html
+Worked on documentation
+
+2008.01.18.101933  [1388]
+test/xorriso.c
+Changed -report_about default to "UPDATE"
+
+18 Jan 2008  [1389]
+test/xorriso.1
+test/make_xorriso_standalone.sh
++ test/convert_man_to_html.sh
+Made a generator for HTML man page
+
+2008.01.19.090417  [1390]
+ng_src/libisoburn.h
+ng_src/isoburn.c
+ng_src/isofs_wrap.c
+test/ng_xorrisoburn.c
+test/compile_xorriso.sh
+test/xorriso_makefile_am.txt
+Adaptions to revision 241 of nglibisofs
+
+2008.01.19.090546  [1391]
+test/xorriso.c
+Added startup message. Removed helptext sentence about unimplemented options
+
+19 Jan 2008  [1392]
+test/xorriso_eng.html
+test/make_xorriso_standalone.sh
+Producing a bootstrapped xorriso standalone tarball
+
+19 Jan 2008  [1393]
+test/README
+test/xorriso.1
+test/xorriso_eng.html
+Some polishing of xorriso documentation
+
+2008.01.19.162244  [1394]
+test/xorriso.c
+test/ng_xorrisoburn.c
+Small corrections with version number and write counter report
+
+  []
+test/changelog.txt
+Updated SVN copy of changelog
 
 
 ===============================================================================
                                     TODO
 ===============================================================================
 
-- -cp_r
+> make use of libisofs fifo rather than installing a libburn fifo
+  (or install libburn fifo with "" != indev != outdev)
+< Vreixo: fifo control and inquiry
+> A10115
+> obtain new version with iso_ring_buffer_get_status()
+> set Ecma119WriteOpts via extended isoburn_source_opts
 
+- make safe for -outdev stdio:/dev/fd/0
+
+- option -end_eject
+
+- pacifier for -add
+
+> Relative addressing and pattern matching :
+   iso_rr_pattern on
+   cd /u/FERTIG
+   lsd nonexist/.. 
+
+> iso_image_set_volume_id() should already rectify volid
+> Vreixo contradicts
+> Find own solution
+
+< Vreixo: translator error code to error message
+
+- -update , -update_r
+< Vreixo: input image file content reader
+
+< Vreixo: set abort severity threshold in nglibisofs
+
+> ask Vreixo for UPDATE pacifier during image read
+
+- regularly do valgrind check for memory leaks
+
+- ??? http://scan.coverity.com/faq.html
+
+- ??? curb depth of tree traversal recursion
 
 - make xorrisoburn.c leaner
 
@@ -797,8 +1117,6 @@ Updated changelog
 - -cd[ix] and pattern
 
 - transfer properties of directories in image path
-
-- pacifier for -add
 
 - memory curb for image model
 
@@ -812,14 +1130,13 @@ Updated changelog
 
 - Image info and manipulation
   -df
-  -V
 
 - Global permissions overriding individual ones
 
 ? -uid and -gid do not do what was promised in man page.
 ? have a second set of commands for insertion manipulation ?
 
-
+- Introduce an interrupt key for dialog
 
 ===============================================================================
                    This is the dirty end of the todo list.
