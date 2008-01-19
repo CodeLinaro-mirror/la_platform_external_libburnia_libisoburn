@@ -5,17 +5,25 @@
 #
 # Creates a standalone tree for building xorriso
 # from the contents of a unified libburnia development tree.
+# The ./bootstrap script gets applied and a source tarball
+# is made.
+#
 # To be executed in the parent of the *-develop directories.
 #
 # From that tree can be build a binary xorriso/xorriso
 # which at runtime depends only on libc and libpthread.
 # Execute in $lone_dir :
 #
-#   ./bootstrap && ./configure && make
+#   ./configure && make
 #
 
 current_dir=$(pwd)
 lone_dir="$current_dir"/"xorriso-standalone"
+
+xorriso_rev=0.1.0
+xorriso_pl=".pl00"
+
+with_bootstrap_tarball=1
 
 create_dir() {
   if mkdir "$1"
@@ -150,7 +158,45 @@ copy_files libburn/*.[ch] "$lone_dir"/libburn
 
 copy_files COPYING        "$lone_dir"/COPYING
 
+
+# tarball
+
+if test "$with_bootstrap_tarball" = 1
+then
+
+tarball_dir="$current_dir"/xorriso-"$xorriso_rev"
+mv "$lone_dir" "$tarball_dir"
+
+goto_dir "$tarball_dir"
+
+./bootstrap
+
+# Remove unneeded temporary data from ./bootstrap
+rm -r ./autom4te.cache
+
+# Repair non-portable shell code output of ./bootstrap
+(
+ cd "$compile_dir" || exit 1
+ sed -e 's/^for ac_header in$/test -z 1 \&\& for ac_header in dummy/' \
+     < ./configure > ./configure-repaired
+ if test "$?" = 0
+ then
+   echo "$0: Empty 'for ac_header in' found in configure." >&2
+ fi
+ mv ./configure-repaired ./configure
+ chmod a+rx,go-w,u+w ./configure
+)
+
+cd "$current_dir"
+tar czf ./xorriso-"$xorriso_rev""$xorriso_pl".tar.gz $(basename "$tarball_dir")
+
+ls -l $(pwd)/xorriso-"$xorriso_rev""$xorriso_pl".tar.gz
+        
+mv "$tarball_dir" "$lone_dir"
+
+fi
+
 echo "Done"
 echo "HINT: Now build xorriso/xorriso by:"
-echo "        cd '$lone_dir' && ./bootstrap && ./configure && make"
+echo "        cd '$lone_dir' && ./configure && make"
 echo

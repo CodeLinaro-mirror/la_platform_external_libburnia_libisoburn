@@ -141,10 +141,10 @@ may accept pathspecs of form target=source as known from program mkisofs.</DT>
 
 <HR>
 
-<DT>Get info about a particular drive or loaded media:</DT>
-<DD>$<KBD>&nbsp;xorriso -dev /dev/sr0 -toc</KBD></DD>
+<DT>Get info about a particular drive and loaded media:</DT>
+<DD>$<KBD>&nbsp;xorriso -dev /dev/sr0 -du / -- -toc 2>&amp;1 | less</KBD></DD>
 
-<DT>Make re-usable media writable from scratch again:</DT>
+<DT>Make re-usable media writable again, delete any ISO 9660 image:</DT>
 <DD>$<KBD>&nbsp;xorriso -dev /dev/sr0 -blank fast -eject all</KBD></DD>
 
 <DT>
@@ -154,6 +154,9 @@ may accept pathspecs of form target=source as known from program mkisofs.</DT>
 <DT>Write some directories into a new or existing ISO 9660 image:</DT> 
 <DD>$<KBD>&nbsp;xorriso -dev /dev/sr0 -add /home/me/sounds /home/me/pictures
 </KBD></DD>
+
+<DT>Check the result:</DT>
+<DD>$<KBD>&nbsp;xorriso -dev /dev/sr0 -du / -- -toc 2>&amp;1 | less</KBD></DD>
 
 <DT>
 <HR>
