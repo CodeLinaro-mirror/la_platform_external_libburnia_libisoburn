@@ -21,8 +21,8 @@ A special property of xorriso is that it needs neither an external ISO 9660
 formatter program nor an external burn program for CD or DVD but rather
 incorporates the libraries of libburnia-project.org .
 
-By using this software you agree to the disclaimer at the end of this text
-"This software is provided as is. There is no warranty implied and ..."
+By using this software you agree to the disclaimer at the end of this text:
+"... without even the implied warranty ..."
 
 
                    Compilation, First Glimpse, Installation
@@ -31,8 +31,8 @@ The most simple way to get xorriso is the xorriso standalone tarball.
 
 Prerequisites:
 The tarball contains anything that is needed except libc and libpthread.
-libreadline and the libreadline-development headers will make dialog mode
-more convenient but are not mandatory.
+libreadline and the libreadline-dev headers will make dialog mode
+more convenient, but are not mandatory.
 
 Obtain xorriso-0.1.0.tar.gz, take it to a directory of your choice and do:
 
@@ -60,11 +60,12 @@ For general concepts, options and usage examples see
 
 This man page is part of the tarball as
     xorriso/xorriso.1
-It gets installed with "make install" but may also be place manually in the
-./man1 directory below one of the the directories mentioned in environment
-variable $MANPATH.
 You may get a first glimpse by
     man ./xorriso/xorriso.1
+
+It gets installed with "make install" but may also be placed manually in the
+./man1 directory below one of the directories mentioned in environment
+variable $MANPATH.
 
 
                        Drives and Disk File Objects 

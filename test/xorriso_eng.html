@@ -124,7 +124,7 @@ Provides navigation commands for interactive ISO image manipulation.
 </P>
 
 <P>
-<H2>Commands:</H2>
+<H2>Command Examples:</H2>
 <DL>
 <DT>Get an overview of drives and their addresses</DT>
 <DD>#<KBD>&nbsp;xorriso -devices</KBD></DD>
@@ -173,7 +173,7 @@ write it to media, eject media.
 <DD><KBD>&nbsp;&nbsp;-rm_r /sounds/indecent '/pictures/*private*' -- \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp;-add /pictures/private/horses=/home/me/pictures/private/horses -- \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp;-chmod_r a+r,a-w / -- \</KBD></DD>
-<DD><KBD>&nbsp;&nbsp;-find / -type d -exec chmod a+x \</KBD></DD>
+<DD><KBD>&nbsp;&nbsp;-find / -type d -exec chmod a+x -- \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp;-volid SOUNDS_PICS_2008_01_16 \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp;-commit -eject all</KBD></DD>
 
@@ -211,6 +211,23 @@ Important: -indev and -outdev have to be different drives.
 <DD><KBD>&nbsp;&nbsp;-alter_date a +0 / -- \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp;-outdev /dev/sr0 -blank fast \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp;-commit -eject all</KBD></DD>
+
+<DT>
+<HR>
+</DT>
+
+<DT>Dialog mode accepts one or more options per line. An option and all its
+arguments have to be given in one single line. Command -end stops a program
+run. It would write eventually pending changes to media, if that had not
+already been done by -commit.</DT>
+<DD>$<KBD>&nbsp;xorriso -dialog on</KBD></DD>
+<DD><KBD>enter option and arguments :</KBD></DD>
+<DD><KBD><B>-dev /dev/sr0 -pathspecs on</B></KBD></DD>
+<DD><KBD>enter option and arguments :</KBD></DD>
+<DD><KBD><B>-add /sounds=/home/me/prepared_for_dvd/sounds_dummy /movies=/home/me/prepared_for_dvd/movies</B></KBD></DD>
+<DD>Available navigation commands: -cd, -ls, -du, -find</DD>
+<DD><KBD>enter option and arguments :</KBD></DD>
+<DD><KBD><B>-commit -eject all -end</B></KBD></DD>
 
 <DT>
 <HR>
