@@ -47,6 +47,8 @@ xorriso_xorriso_SOURCES = \
 	libisofs/tree.c \
 	libisofs/image.h \
 	libisofs/image.c \
+	libisofs/iso1999.h \
+	libisofs/iso1999.c \
 	libisofs/fsource.h \
 	libisofs/fsource.c \
 	libisofs/fs_local.c \

@@ -355,6 +355,7 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, int flag)
  memset(&ropts, sizeof(ropts), 0);
  ropts.norock= 0;
  ropts.nojoliet= 0;
+ ropts.noiso1999= 1;
  ropts.preferjoliet= 0;
  ropts.uid= 0;
  ropts.gid= 0;
@@ -511,14 +512,15 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  sopts.level= 2;
  sopts.rockridge= 1;
  sopts.joliet= !!xorriso->do_joliet;
+ sopts.iso1999= 0;
  sopts.omit_version_numbers= 0;
  sopts.allow_deep_paths= 1;
+ sopts.allow_longer_paths= 0;
  sopts.max_37_char_filenames= 0;
  sopts.no_force_dots= 0;
  sopts.allow_lowercase= 0;
  sopts.allow_full_ascii= 0;
  sopts.joliet_longer_paths= 0;
- sopts.copy_eltorito= 1;
  sopts.sort_files= 1;
  sopts.replace_dir_mode= 2*!!xorriso->do_global_mode;
  sopts.dir_mode= xorriso->global_dir_mode;

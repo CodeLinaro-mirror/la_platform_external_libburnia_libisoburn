@@ -75,6 +75,7 @@ then
   libisofs="$libisofs $isofs"/fs_local.o
   libisofs="$libisofs $isofs"/fsource.o
   libisofs="$libisofs $isofs"/image.o
+  libisofs="$libisofs $isofs"/iso1999.o
   libisofs="$libisofs $isofs"/joliet.o
   libisofs="$libisofs $isofs"/libiso_msgs.o
   libisofs="$libisofs $isofs"/messages.o

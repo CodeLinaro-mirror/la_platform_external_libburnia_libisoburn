@@ -256,14 +256,15 @@ int isoburn_prepare_disc_aux(struct burn_drive *d, struct burn_disc **disc,
  wopts.level = opts->level;
  wopts.rockridge = opts->rockridge;
  wopts.joliet = opts->joliet;
+ wopts.iso1999 = opts->iso1999;
  wopts.omit_version_numbers = opts->omit_version_numbers;
  wopts.allow_deep_paths = opts->allow_deep_paths;
+ wopts.allow_longer_paths = opts->allow_longer_paths;
  wopts.max_37_char_filenames = opts->max_37_char_filenames;
  wopts.no_force_dots = opts->no_force_dots;
  wopts.allow_lowercase = opts->allow_lowercase;
  wopts.allow_full_ascii = opts->allow_full_ascii;
  wopts.joliet_longer_paths = opts->joliet_longer_paths;
- /* wopts.copy_eltorito = opts->copy_eltorito; */
  wopts.sort_files = opts->sort_files;
  wopts.replace_dir_mode = opts->replace_dir_mode;
  wopts.replace_file_mode = opts->replace_file_mode;

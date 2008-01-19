@@ -161,6 +161,7 @@ int isoburn_read_image(struct burn_drive *d,
    return -2;
  ropts.norock = read_opts->norock;
  ropts.nojoliet = read_opts->nojoliet;
+ ropts.noiso1999 = read_opts->noiso1999;
  ropts.preferjoliet = read_opts->preferjoliet;
  ropts.mode = read_opts->mode;
  ropts.uid = read_opts->uid;
@@ -181,6 +182,8 @@ int isoburn_read_image(struct burn_drive *d,
 
  read_opts->hasRR = features.hasRR;
  read_opts->hasJoliet = features.hasJoliet;
+ read_opts->hasIso1999 = features.hasIso1999;
+ read_opts->hasElTorito = features.hasElTorito;
  read_opts->size = features.size;
  return 1;
 }
