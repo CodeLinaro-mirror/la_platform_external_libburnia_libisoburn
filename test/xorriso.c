@@ -71,7 +71,7 @@ or
 
 */
 
-#define PROG_VERSION "0.0.0"
+#define PROG_VERSION "0.1.0"
 
 /** The source code release timestamp */
 #include "xorriso_timestamp.h"
