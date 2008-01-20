@@ -262,6 +262,22 @@ already contains a valid ISO 9660 image. Any other file type is not readable
 via "stdio:" and can only be used as target for the method of modifying.
 Non existing paths in existing directories are handled as empty regular files.
 .PP
+A very special kind of pseudo drive are open file descriptors. They are
+depicted by "stdio:/dev/fd/" and descriptor number (see man 2 open).
+.br
+Addresses "-" or "stdio:/dev/fd/1" depict standard output, which normally is
+the output channel for result texts.
+To prevent a fatal intermingling of ISO image and text messages, all result
+texts get redirected to stderr if -*dev "-" or "stdio:/dev/fd/1" is among
+the start arguments of the program.
+.br
+It is not allowed to use standard output as pseudo drive if it was not
+among the start arguments. Do not try to fool this ban via backdoor addresses
+to stdout.
+.br
+If stdout is used as drive, then -use_readline is permanently disabled.
+Use of backdoors will cause severe memory and/or terminal corruption.
+.PP
 Be aware that especially the superuser can write into any accessible file or
 device by using its path with the "stdio:" prefix. Addresses without prefix
 "stdio:" will only work if they lead to a MMC drive.
