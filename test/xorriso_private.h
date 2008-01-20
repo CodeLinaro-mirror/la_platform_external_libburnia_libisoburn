@@ -63,6 +63,7 @@ struct XorrisO { /* the global context of xorriso */
  char wdx[SfileadrL];
  int did_something_useful;
 
+ int add_plainly;
 
  /* >>> put libisofs aspects here <<< */
 

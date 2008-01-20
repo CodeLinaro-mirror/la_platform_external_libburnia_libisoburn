@@ -271,6 +271,10 @@ To prevent a fatal intermingling of ISO image and text messages, all result
 texts get redirected to stderr if -*dev "-" or "stdio:/dev/fd/1" is among
 the start arguments of the program.
 .br
+Standard output is currently suitable for creating a single new session
+per program run without dialog. Use in other situations is discouraged
+and several restrictions apply: 
+.br
 It is not allowed to use standard output as pseudo drive if it was not
 among the start arguments. Do not try to fool this ban via backdoor addresses
 to stdout.
@@ -394,7 +398,10 @@ This is only allowed as long as no changes are pending in the currently
 loaded ISO image. Eventually  one has to perform -commit or -rollback first.
 Violation yields a SORRY event.
 .br
-An empty address string gives up the current device
+Special address string "-" means standard output, to which several restrictions
+apply. See above paragraph "Libburn drives".
+.br
+An empty address string "" gives up the current device
 without aquiring a new one.
 .TP
 \fB\-indev\fR address
@@ -412,7 +419,10 @@ empty ISO image with no changes pending is created. It can either be populated
 by help of -add or it can be discarded silently if -dev or -indev are
 performed afterwards.
 .br
-An empty address string gives up the current output drive
+Special address string "-" means standard output, to which several restrictions
+apply. See above paragraph "Libburn drives".
+.br
+An empty address string "" gives up the current output drive
 without aquiring a new one. No writing is possible without an output drive.
 .TP
 \fB\-ban_stdio_write\fR
@@ -506,6 +516,21 @@ not -cd.
 If -pathspecs is set to "off" then eventual -disk_pattern expansion applies.
 The resulting words are used as both, iso_rr_path and disk path. Eventually
 -cdx gets prepended.
+.TP
+\fB\-add_plainly\fR mode
+If set to mode "unknown" then any command word that does not begin with "-" and
+is not recognized as known command will be subject to a virtual -add command.
+I.e. it will be used as pathspec or as disk_path and added to the image.
+Eventually -disk_pattern expansion applies to disk_paths.
+.br
+Mode "dashed" is similar to "unknown" but also adds unrecognized command
+words even if they begin with "-".
+.br
+Mode "any" announces that all further words are to be added as pathspecs
+or disk_paths. This does not work in dialog mode.
+.br
+Mode "none" is the default. It prevents any words from being understood
+as files to add, if they are not parameters to appropriate commands.
 .TP
 \fB\-path_list\fR disk_path
 Like -add but read the parameter words from file disk_path.

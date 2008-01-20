@@ -153,6 +153,11 @@ int Xorriso_option_abort_on(struct XorrisO *xorriso, char *severity, int flag);
 int Xorriso_option_add(struct XorrisO *xorriso, int argc, char **argv,
                        int *idx, int flag);
 
+/* Option -add_plainly "on"|"off" */
+int Xorriso_option_add_plainly(struct XorrisO *xorriso, char *mode,
+                                   int flag);
+
+
 /* Option -alter_date, alter_date_r */
 /* @param flag bit0=recursive (-alter_date_r)
 */
