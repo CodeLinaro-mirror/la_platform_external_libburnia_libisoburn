@@ -7,13 +7,23 @@
 #include <assert.h>
 #include <stdlib.h>
 
+
+#ifndef Xorriso_standalonE
+
 #include <libburn/libburn.h>
 
 /* >>> NG */
 #include <libisofs/nglibisofs.h>
 
-#include "isoburn.h"
+#else /* ! Xorriso_standalonE */
 
+#include "../libisofs/libisofs.h"
+#include "../libburn/libburn.h"
+
+#endif /* Xorriso_standalonE */
+
+
+#include "isoburn.h"
 
 static int 
 ds_read_block(IsoDataSource *src, uint32_t lba, uint8_t *buffer)

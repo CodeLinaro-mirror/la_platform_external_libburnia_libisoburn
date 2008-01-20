@@ -25,10 +25,20 @@
 #include <fcntl.h>
 
 
+#ifndef Xorriso_standalonE
+
 #include <libburn/libburn.h>
 
 /* >>> NG */
 #include <libisofs/nglibisofs.h>
+
+#else /* ! Xorriso_standalonE */
+
+#include "../libisofs/libisofs.h"
+#include "../libburn/libburn.h"
+
+#endif /* Xorriso_standalonE */
+
 
 #include "libisoburn.h"
 #include "isoburn.h"
@@ -270,6 +280,7 @@ int isoburn_disc_track_lba_nwa(struct burn_drive *d,
  return(1);
 #endif
 
+ *nwa= *lba= 0;
  ret= isoburn_find_emulator(&o, d, 0);
  if(ret<0)
    return(0);
@@ -278,6 +289,8 @@ int isoburn_disc_track_lba_nwa(struct burn_drive *d,
    *nwa= o->nwa;
    return(1);
  }
+ if(burn_drive_get_drive_role(d) != 1)
+   return(1);
  return(burn_disc_track_lba_nwa(d, opts, trackno, lba, nwa));
 }
 

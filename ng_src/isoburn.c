@@ -19,10 +19,20 @@
 #include <errno.h>
 #include <unistd.h>
 
+#ifndef Xorriso_standalonE
+
 #include <libburn/libburn.h>
 
 /* >>> NG */
 #include <libisofs/nglibisofs.h>
+
+#else /* ! Xorriso_standalonE */
+
+#include "../libisofs/libisofs.h"
+#include "../libburn/libburn.h"
+
+#endif /* Xorriso_standalonE */
+
 
 #include "libisoburn.h"
 #include "isoburn.h"
