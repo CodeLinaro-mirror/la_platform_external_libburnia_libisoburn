@@ -6597,12 +6597,21 @@ int Xorriso_option_dev(struct XorrisO *xorriso, char *in_adr, int flag)
  adr= in_adr;
  if(strcmp(in_adr, "-")==0)
    adr= "stdio:/dev/fd/1";
- if(xorriso->ban_stdio_write && strncmp(adr, "stdio:", 6)==0) {
-   sprintf(xorriso->info_text,
-           "Drive address banned by -ban_stdio_write : '%s'",
-           adr);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
-   return(0);
+ if(strncmp(adr, "stdio:", 6)==0) {
+   if(strlen(adr)==6 || strcmp(adr, "stdio:/")==0 ||
+      strcmp(adr, "stdio:.")==0 || strcmp(adr, "stdio:..")==0 ||
+      strcmp(adr, "stdio:-")==0) {
+     sprintf(xorriso->info_text,
+             "No suitable path given by device address '%s'", adr);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+     return(0);
+   }
+   if(xorriso->ban_stdio_write) {
+     sprintf(xorriso->info_text,
+             "Drive address banned by -ban_stdio_write : '%s'", adr);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+     return(0);
+   }
  }
 
  if(xorriso->volset_change_pending && (flag&1)) {
