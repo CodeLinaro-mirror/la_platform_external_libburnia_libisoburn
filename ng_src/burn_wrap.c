@@ -50,6 +50,8 @@ extern struct isoburn *isoburn_list_start; /* in isoburn.c */
 
 int isoburn_initialize(void)
 {
+ if(iso_init()<0)
+   return(0);
  if(!burn_initialize())
    return(0);
  isoburn_destroy_all(&isoburn_list_start, 0); /* isoburn_list_start= NULL */
@@ -364,6 +366,7 @@ void isoburn_finish(void)
 {
  isoburn_destroy_all(&isoburn_list_start, 0);
  burn_finish();
+ iso_finish();
 }
 
 
