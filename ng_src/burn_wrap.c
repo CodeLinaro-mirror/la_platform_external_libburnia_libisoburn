@@ -454,15 +454,47 @@ int isoburn_get_fifo_status(struct burn_drive *d, int *size, int *free_bytes,
 {
  int ret;
  struct isoburn *o;
+#ifdef Libisoburn_no_fifO
+ size_t hsize= 0, hfree_bytes= 0;
+#endif
 
  ret= isoburn_find_emulator(&o, d, 0);
  if(ret<0)
    return(-1);
  if(o==NULL)
    return(0);
+
+#ifdef Libisoburn_no_fifO
+ if(o->iso_source==NULL)
+   return(0);
+ ret= iso_ring_buffer_get_status(o->iso_source, &hsize, &hfree_bytes);
+ if(hsize > 1024*1024*1024)
+   *size= 1024*1024*1024;
+ else
+   *size= hsize;
+ if(hfree_bytes > 1024*1024*1024)
+   *free_bytes= 1024*1024*1024;
+ else
+   *free_bytes= hfree_bytes;
+ *status_text= "";
+ if(ret==1)
+   *status_text= "active";
+ else if(ret==2)
+   *status_text= "ending";
+ else if(ret==3)
+   *status_text= "failing";
+ else if(ret==5)
+   *status_text= "abandoned";
+ else if(ret==6)
+   *status_text= "ended";
+ else if(ret==7)
+   *status_text= "aborted";
+#else
  if(o->fifo==NULL)
    return(0);
  ret= burn_fifo_inquire_status(o->fifo, size, free_bytes, status_text);
+#endif /* ! Libisoburn_no_fifO */
+
  return(ret);
 }
 
