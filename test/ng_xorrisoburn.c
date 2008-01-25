@@ -423,8 +423,17 @@ int Xorriso_give_up_drive(struct XorrisO *xorriso, int flag)
  int in_is_out_too, ret;
  struct burn_drive_info *dinfo;
  struct burn_drive *drive;
+ char sfe[5*SfileadrL];
  
  in_is_out_too= (xorriso->in_drive_handle == xorriso->out_drive_handle);
+ if((flag&4) && in_is_out_too && (flag&(1|2))) {
+   if((flag&3)!=3) {
+     sprintf(xorriso->info_text,"Giving up for -eject whole -dev %s",
+               Text_shellsafe(xorriso->indev, sfe, 0));
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
+   }
+   flag|= 3; /* give up in/out drive to eject it */
+ }
    
  if((flag&1) && xorriso->in_drive_handle != NULL) {
    Xorriso_get_drive_handles(xorriso, &dinfo, &drive,
@@ -449,7 +458,7 @@ int Xorriso_give_up_drive(struct XorrisO *xorriso, int flag)
  }
  if((flag&2) && xorriso->out_drive_handle!=NULL) {
    Xorriso_get_drive_handles(xorriso, &dinfo, &drive,
-                             "on attempt to give drive up", 2);
+                             "on attempt to give up drive", 2);
    if(!in_is_out_too) {
      if(drive!=NULL)
        isoburn_drive_release(drive,!!(flag&4));
@@ -661,8 +670,14 @@ int Xorriso_pacifier_loop(struct XorrisO *xorriso, struct burn_drive *drive,
      ret= isoburn_get_fifo_status(drive, &size, &free_bytes, &status_text);
      if(ret>0 )
        sprintf(xorriso->info_text+strlen(xorriso->info_text),
+               "  [fifo %s, %2d%% fill, size=%d , free=%d]", status_text,
+               (int) (100.0-100.0*((double) free_bytes)/(double) size),
+               size, free_bytes);
+/*
+       sprintf(xorriso->info_text+strlen(xorriso->info_text),
                "  [fifo %s, %2d%% fill]", status_text,
                (int) (100.0-100.0*((double) free_bytes)/(double) size));
+*/
    } else if(drive_status == BURN_DRIVE_CLOSING_SESSION ||
              drive_status == BURN_DRIVE_CLOSING_TRACK)
      sprintf(xorriso->info_text,

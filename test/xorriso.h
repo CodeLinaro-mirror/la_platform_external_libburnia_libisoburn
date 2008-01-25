@@ -203,6 +203,9 @@ int Xorriso_option_close(struct XorrisO *xorriso, char *mode, int flag);
 /* @param flag bit0= do not aquire outdrive as new indrive */
 int Xorriso_option_commit(struct XorrisO *xorriso, int flag);
 
+/* Option -commit_eject  */
+int Xorriso_option_commit_eject(struct XorrisO *xorriso, int flag);
+
 /* Option -cpr alias -cpri */
 int Xorriso_option_cpri( struct XorrisO *xorriso, int argc, char **argv,
                          int *idx, int flag);
@@ -230,7 +233,7 @@ int Xorriso_option_dummy(struct XorrisO *xorriso, char *mode, int flag);
 /* Option -eject */
 int Xorriso_option_eject(struct XorrisO *xorriso, char *which, int flag);
 
-/* Option -end */
+/* Options -end , and -rollback_end */
 /* @param flag bit0= discard pending changes */
 int Xorriso_option_end(struct XorrisO *xorriso, int flag);
 

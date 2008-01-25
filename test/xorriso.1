@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "January 21, 2008"
+.TH XORRISO 1 "January 25, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -725,6 +725,7 @@ are uncommitted manipulations pending.
 So, to perform a final write operation with no new -dev
 and no new loading of image, rather execute option -end.
 To suppress a final write, execute -rollback -end.
+To eject outdev after write without new loading of image, use -commit_eject.
 .br
 
 Writing can last quite a while. It is not unnormal with several
@@ -740,6 +741,11 @@ to reboot - then try other media or another drive. The reason
 for such failure is hardly ever in the code of the various
 burn programs but you may well try some of those listed below
 under SEE ALSO.
+.TP
+\fB\-commit_eject\fR
+Like -commit. But when writing has finished it does not make
+-outdev the new -dev, and it loads no ISO image.  It rather ejects
+-outdev and gives up -indev.
 .TP
 \fB\-eject\fR "in"|"out"|"all"
 Eject the media in -indev, resp. -outdev, resp. both drives.
