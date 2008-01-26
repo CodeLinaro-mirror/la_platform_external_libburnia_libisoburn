@@ -581,7 +581,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
                                   "on attempt to get source for write", 0);
    if(ret<=0)
      goto ex;
-   ret= isoburn_prepare_new_image(source_drive, &disc, &sopts);
+   ret= isoburn_prepare_new_image(source_drive, &disc, &sopts, drive);
  }
  if (ret <= 0) {
    Xorriso_process_msg_queues(xorriso,0);
