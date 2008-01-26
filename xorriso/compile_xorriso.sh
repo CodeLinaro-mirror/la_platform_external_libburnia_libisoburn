@@ -5,10 +5,10 @@
 # to be executed in a common parent of the directories given with
 # $isofs $isoburn $burn
 
-isofs=./libisofs-develop/libisofs
+isofs=./nglibisofs-develop/src
 burn=./libburn-develop/libburn
-isoburn=./libisoburn-develop/og_src
-xorr=./libisoburn-develop/test
+isoburn=./libisoburn-develop/libisoburn
+xorr=./libisoburn-develop/xorriso
 
 debug_opts="-O2"
 def_opts=
@@ -16,8 +16,7 @@ largefile_opts="-D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE=1"
 do_strip=0
 static_opts=
 warn_opts="-Wall"
-nglibisofs=0
-gen=
+nglibisofs=1
 
 for i in "$@"
 do
@@ -40,21 +39,7 @@ do
     echo "  -do_strip         apply program strip to compiled programs."
     echo "  -g                produce debuggable programm."
     echo "  -static           compile with cc option -static."
-    echo "  -nglibisofs       ... will fail at compile time."
-    echo "  -oglibisofs       ... might fail at run time."
     exit 0
-  elif test "$i" = "-nglibisofs"
-  then
-    nglibisofs=1
-    isofs=./nglibisofs-develop/src
-    isoburn=./libisoburn-develop/ng_src
-    gen=-nglibisofs
-  elif test "$i" = "-oglibisofs"
-  then
-    nglibisofs=0
-    isofs=./libisofs-develop/libisofs
-    isoburn=./libisoburn-develop/og_src
-    gen=-oglibisofs
   elif test "$i" = "-static"
   then
     static_opts="-static"
@@ -62,59 +47,35 @@ do
 done
 
 libisofs=
-if test "$nglibisofs" = 1
-then
-  libisofs="$libisofs $isofs"/buffer.o
-  libisofs="$libisofs $isofs"/builder.o
-  libisofs="$libisofs $isofs"/data_source.o
-  libisofs="$libisofs $isofs"/ecma119.o
-  libisofs="$libisofs $isofs"/ecma119_tree.o
-  libisofs="$libisofs $isofs"/eltorito.o
-  libisofs="$libisofs $isofs"/filesrc.o
-  libisofs="$libisofs $isofs"/fs_image.o
-  libisofs="$libisofs $isofs"/fs_local.o
-  libisofs="$libisofs $isofs"/fsource.o
-  libisofs="$libisofs $isofs"/image.o
-  libisofs="$libisofs $isofs"/iso1999.o
-  libisofs="$libisofs $isofs"/joliet.o
-  libisofs="$libisofs $isofs"/libiso_msgs.o
-  libisofs="$libisofs $isofs"/messages.o
-  libisofs="$libisofs $isofs"/node.o
-  libisofs="$libisofs $isofs"/rockridge.o
-  libisofs="$libisofs $isofs"/rockridge_read.o
-  libisofs="$libisofs $isofs"/stream.o
-  libisofs="$libisofs $isofs"/tree.o
-  libisofs="$libisofs $isofs"/util.o
-  libisofs="$libisofs $isofs"/util_htable.o
-  libisofs="$libisofs $isofs"/util_rbtree.o
-  xorrisoburn_c="ng_xorrisoburn.c"
-else
-  libisofs="$libisofs $isofs"/data_source.o
-  libisofs="$libisofs $isofs"/ecma119.o
-  libisofs="$libisofs $isofs"/ecma119_read.o
-  libisofs="$libisofs $isofs"/ecma119_read_rr.o
-  libisofs="$libisofs $isofs"/ecma119_tree.o
-  libisofs="$libisofs $isofs"/eltorito.o
-  libisofs="$libisofs $isofs"/exclude.o
-  libisofs="$libisofs $isofs"/file.o
-  libisofs="$libisofs $isofs"/file_src.o
-  libisofs="$libisofs $isofs"/hash.o
-  libisofs="$libisofs $isofs"/joliet.o
-  libisofs="$libisofs $isofs"/libiso_msgs.o
-  libisofs="$libisofs $isofs"/messages.o
-  libisofs="$libisofs $isofs"/rockridge.o
-  libisofs="$libisofs $isofs"/susp.o
-  libisofs="$libisofs $isofs"/tree.o
-  libisofs="$libisofs $isofs"/util.o
-  libisofs="$libisofs $isofs"/volume.o
-  xorrisoburn_c="xorrisoburn.c"
-fi
+libisofs="$libisofs $isofs"/buffer.o
+libisofs="$libisofs $isofs"/builder.o
+libisofs="$libisofs $isofs"/data_source.o
+libisofs="$libisofs $isofs"/ecma119.o
+libisofs="$libisofs $isofs"/ecma119_tree.o
+libisofs="$libisofs $isofs"/eltorito.o
+libisofs="$libisofs $isofs"/filesrc.o
+libisofs="$libisofs $isofs"/fs_image.o
+libisofs="$libisofs $isofs"/fs_local.o
+libisofs="$libisofs $isofs"/fsource.o
+libisofs="$libisofs $isofs"/image.o
+libisofs="$libisofs $isofs"/iso1999.o
+libisofs="$libisofs $isofs"/joliet.o
+libisofs="$libisofs $isofs"/libiso_msgs.o
+libisofs="$libisofs $isofs"/messages.o
+libisofs="$libisofs $isofs"/node.o
+libisofs="$libisofs $isofs"/rockridge.o
+libisofs="$libisofs $isofs"/rockridge_read.o
+libisofs="$libisofs $isofs"/stream.o
+libisofs="$libisofs $isofs"/tree.o
+libisofs="$libisofs $isofs"/util.o
+libisofs="$libisofs $isofs"/util_htable.o
+libisofs="$libisofs $isofs"/util_rbtree.o
 
 timestamp="$(date -u '+%Y.%m.%d.%H%M%S')"
 echo "Version timestamp :  $(sed -e 's/#define Xorriso_timestamP "//' -e 's/"$//' "$xorr"/xorriso_timestamp.h)"
 echo "Build timestamp   :  $timestamp"
 
-echo "compiling program $xorr/xorriso.c $static_opts $debug_opts $def_opts $gen"
+echo "compiling program $xorr/xorriso.c $static_opts $debug_opts $def_opts"
 cc -I. -DXorriso_with_maiN -DXorriso_with_regeX -DXorriso_with_readlinE \
   $warn_opts \
   $static_opts \
@@ -128,7 +89,7 @@ cc -I. -DXorriso_with_maiN -DXorriso_with_regeX -DXorriso_with_readlinE \
   \
   "$xorr"/xorriso.c \
   \
-  "$xorr"/"$xorrisoburn_c" \
+  "$xorr"/xorrisoburn.c \
   \
   "$burn"/async.o \
   "$burn"/debug.o \

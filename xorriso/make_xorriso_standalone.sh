@@ -88,13 +88,13 @@ copy_files \
  \
  "$lone_dir"
 
-copy_files test/configure_ac.txt         "$lone_dir"/configure.ac
+copy_files xorriso/configure_ac.txt         "$lone_dir"/configure.ac
 
-copy_files test/xorriso_makefile_am.txt  "$lone_dir"/Makefile.am
+copy_files xorriso/xorriso_makefile_am.txt  "$lone_dir"/Makefile.am
 
-copy_files test/xorriso_pc_in.txt        "$lone_dir"/xorriso.pc.in
+copy_files xorriso/xorriso_pc_in.txt        "$lone_dir"/xorriso.pc.in
 
-copy_files test/README                   "$lone_dir"/README
+copy_files xorriso/README                   "$lone_dir"/README
 
 echo "See end of xorriso/changelog.txt" >"$lone_dir"/TODO
 
@@ -103,24 +103,22 @@ echo "See end of xorriso/changelog.txt" >"$lone_dir"/TODO
 
 create_dir "$lone_dir"/libisoburn
 copy_files \
- ng_src/*.[ch] \
+ libisoburn/*.[ch] \
  "$lone_dir"/libisoburn
 
-test/convert_man_to_html.sh
+xorriso/convert_man_to_html.sh
 
 create_dir "$lone_dir"/xorriso
 copy_files \
- test/ng_xorrisoburn.[ch] \
- test/xorriso.[ch1] \
- test/xorriso_private.h \
- test/xorriso_timestamp.h \
- test/changelog.txt \
- test/xorriso_eng.html \
- test/man_1_xorriso.html \
+ xorriso/xorrisoburn.[ch] \
+ xorriso/xorriso.[ch1] \
+ xorriso/xorriso_private.h \
+ xorriso/xorriso_timestamp.h \
+ xorriso/changelog.txt \
+ xorriso/xorriso_eng.html \
+ xorriso/man_1_xorriso.html \
  "$lone_dir"/xorriso
 
-mv "$lone_dir"/xorriso/ng_xorrisoburn.h "$lone_dir"/xorriso/xorrisoburn.h
-mv "$lone_dir"/xorriso/ng_xorrisoburn.c "$lone_dir"/xorriso/xorrisoburn.c
 
 # >>> create compile_xorriso.sh for standalone
 

@@ -12,8 +12,7 @@
 
 #include <libburn/libburn.h>
 
-/* >>> NG */
-#include <libisofs/nglibisofs.h>
+#include <libisofs/libisofs.h>
 
 #else /* ! Xorriso_standalonE */
 

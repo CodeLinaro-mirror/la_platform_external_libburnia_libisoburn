@@ -1,15 +1,15 @@
 
 /*
 
-    ( cd .. ; libisoburn-develop/test/compile_xorriso.sh -g )
+    ( cd .. ; libisoburn-develop/xorriso/compile_xorriso.sh -g )
 
 or
 
     cc -g -DXorriso_with_maiN -DXorriso_with_regeX -DXorriso_with_readlinE \
           -DXorriso_build_timestamP='"'"$(date -u '+%Y.%m.%d.%H%M%S')"'"' \
           -Wall -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE \
-          -o test/xorriso \
-          test/xorriso.c test/xorrisoburn.c \
+          -o xorriso/xorriso \
+          xorriso/xorriso.c xorriso/xorrisoburn.c \
           -lpthread -lreadline -lburn -lisofs -lisoburn 
 
 or
@@ -18,7 +18,7 @@ or
           -DXorriso_build_timestamP='"'"$(date -u '+%Y.%m.%d.%H%M%S')"'"' \
           -Wall -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE \
           -c \
-          test/xorriso.c test/xorrisoburn.c
+          xorriso/xorriso.c xorriso/xorrisoburn.c
 
 */
 

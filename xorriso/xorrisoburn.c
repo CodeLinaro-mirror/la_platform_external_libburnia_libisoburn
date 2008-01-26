@@ -25,16 +25,14 @@
 #ifndef Xorriso_standalonE
 
 /* The library which does the ISO 9660 / RockRidge manipulations */
-/* >>> NG  this is a botch name until somebody shows a better solution */
-#include <libisofs/nglibisofs.h>
+#include <libisofs/libisofs.h>
 
 /* The library which does MMC optical drive operations */
 #include <libburn/libburn.h>
 
 /* The library which enhances overwriteable media with ISO 9660 multi-session
    capabilities via the method invented by Andy Polyakov for growisofs */
-/* >>> NG  this is a botch name until somebody shows a better solution */
-#include <libisoburn/ng_libisoburn.h>
+#include <libisoburn/libisoburn.h>
 
 /* The official xorriso options API. "No shortcuts" */
 #include "xorriso.h"
@@ -43,8 +41,7 @@
 #include "xorriso_private.h"
 
 /* The inner isofs- and burn-library interface */
-/* >>> NG */
-#include "ng_xorrisoburn.h"
+#include "xorrisoburn.h"
 
 #else /* ! Xorriso_standalonE */
 

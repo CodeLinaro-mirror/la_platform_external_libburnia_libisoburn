@@ -25,8 +25,20 @@
 #include <fcntl.h>
 
 
+#ifndef Xorriso_standalonE
+
 #include <libburn/libburn.h>
+
 #include <libisofs/libisofs.h>
+
+#else /* ! Xorriso_standalonE */
+
+#include "../libisofs/libisofs.h"
+#include "../libburn/libburn.h"
+
+#endif /* Xorriso_standalonE */
+
+
 #include "libisoburn.h"
 #include "isoburn.h"
 
@@ -37,7 +49,7 @@ extern struct isoburn *isoburn_list_start; /* in isoburn.c */
 
 int isoburn_initialize(void)
 {
- if(!iso_init())
+ if(iso_init()<0)
    return(0);
  if(!burn_initialize())
    return(0);
@@ -62,9 +74,6 @@ static int isoburn_welcome_media(struct isoburn **o, struct burn_drive *d,
  if(ret<=0)
    goto ex;
  (*o)->drive= d;
- ret= isoburn_create_data_source(*o);
- if(ret<=0)
-   goto ex;
 
 #ifdef Hardcoded_cd_rW
  /* <<< A70929 : hardcoded CD-RW with fabricated -msinfo */
@@ -272,6 +281,7 @@ int isoburn_disc_track_lba_nwa(struct burn_drive *d,
  return(1);
 #endif
 
+ *nwa= *lba= 0;
  ret= isoburn_find_emulator(&o, d, 0);
  if(ret<0)
    return(0);
@@ -280,6 +290,8 @@ int isoburn_disc_track_lba_nwa(struct burn_drive *d,
    *nwa= o->nwa;
    return(1);
  }
+ if(burn_drive_get_drive_role(d) != 1)
+   return(1);
  return(burn_disc_track_lba_nwa(d, opts, trackno, lba, nwa));
 }
 
@@ -343,7 +355,6 @@ void isoburn_drive_release(struct burn_drive *drive, int eject)
  if(ret<0)
    return;
  if(o!=NULL) {
-   isoburn_free_data_source(o);
    isoburn_destroy(&o, 0);
  }
  burn_drive_release(drive, eject);
@@ -442,15 +453,47 @@ int isoburn_get_fifo_status(struct burn_drive *d, int *size, int *free_bytes,
 {
  int ret;
  struct isoburn *o;
+#ifdef Libisoburn_no_fifO
+ size_t hsize= 0, hfree_bytes= 0;
+#endif
 
  ret= isoburn_find_emulator(&o, d, 0);
  if(ret<0)
    return(-1);
  if(o==NULL)
    return(0);
+
+#ifdef Libisoburn_no_fifO
+ if(o->iso_source==NULL)
+   return(0);
+ ret= iso_ring_buffer_get_status(o->iso_source, &hsize, &hfree_bytes);
+ if(hsize > 1024*1024*1024)
+   *size= 1024*1024*1024;
+ else
+   *size= hsize;
+ if(hfree_bytes > 1024*1024*1024)
+   *free_bytes= 1024*1024*1024;
+ else
+   *free_bytes= hfree_bytes;
+ *status_text= "";
+ if(ret==1)
+   *status_text= "active";
+ else if(ret==2)
+   *status_text= "ending";
+ else if(ret==3)
+   *status_text= "failing";
+ else if(ret==5)
+   *status_text= "abandoned";
+ else if(ret==6)
+   *status_text= "ended";
+ else if(ret==7)
+   *status_text= "aborted";
+#else
  if(o->fifo==NULL)
    return(0);
  ret= burn_fifo_inquire_status(o->fifo, size, free_bytes, status_text);
+#endif /* ! Libisoburn_no_fifO */
+
  return(ret);
 }
 

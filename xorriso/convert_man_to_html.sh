@@ -5,16 +5,16 @@
 #
 # Generates a HTML version of man page xorriso.1
 #
-# To be executed within the libburn toplevel directory (eg. ./libisoburn-0.1.0)
+# To be executed in the libisoburn toplevel directory (eg. ./libisoburn-0.1.0)
 #
 
 # set -x
 
-man_dir=$(pwd)"/test"
+man_dir=$(pwd)"/xorriso"
 export MANPATH="$man_dir"
 manpage="xorriso"
-raw_html=$(pwd)/"test/raw_man_1_xorriso.html"
-htmlpage=$(pwd)/"test/man_1_xorriso.html"
+raw_html=$(pwd)/"xorriso/raw_man_1_xorriso.html"
+htmlpage=$(pwd)/"xorriso/man_1_xorriso.html"
 
 if test -r "$man_dir"/"$manpage".1
 then
@@ -87,6 +87,7 @@ then
   -e 's/-outdev \/dev\/sr0 -blank fast \\ -commit -eject all/-outdev \/dev\/sr0 -blank fast -commit -eject all/' \
   -e 's/See section FILES/See section <A HREF="#FILES">FILES<\/A>/' \
   -e 's/See section EXAMPLES/See section <A HREF="#EXAMPLES">EXAMPLES<\/A>/' \
+  -e 's/<\/body>/<BR><HR><FONT SIZE=-1><CENTER>(HTML generated from '"$manpage"'.1 on '"$(date)"' by '$(basename "$0")' )<\/CENTER><\/FONT><\/body>/' \
   <"$2" >"$htmlpage"
 
   set +x

@@ -1,26 +1,24 @@
 pkgconfigdir=$(libdir)/pkgconfig
 libincludedir=$(includedir)/libisoburn
 
-lib_LTLIBRARIES = src/libisoburn.la 
+lib_LTLIBRARIES = libisoburn/libisoburn.la 
 
 ## ========================================================================= ##
 
 # Build libraries
-src_libisoburn_la_LDFLAGS = \
+libisoburn_libisoburn_la_LDFLAGS = \
 	-version-info $(LT_CURRENT):$(LT_REVISION):$(LT_AGE)
-src_libisoburn_la_SOURCES = \
-	src/burn_wrap.c \
-	src/data_source.c \
-	src/isoburn.c \
-	src/isoburn.h \
-	src/isofs_wrap.c \
-	src/libisoburn.h \
+libisoburn_libisoburn_la_SOURCES = \
+	libisoburn/burn_wrap.c \
+	libisoburn/data_source.c \
+	libisoburn/isoburn.c \
+	libisoburn/isoburn.h \
+	libisoburn/isofs_wrap.c \
+	libisoburn/libisoburn.h \
 	version.h
 
-##	libburn/sg-@ARCH@.c \
-
 libinclude_HEADERS = \
-	src/libisoburn.h 
+	libisoburn/libisoburn.h 
 
 ## ========================================================================= ##
 
@@ -32,7 +30,7 @@ noinst_PROGRAMS =
 #	test/test
 
 # test_test_CPPFLAGS = -Ilibisofs -Ilibburn -Ilibisoburn
-# test_test_LDADD = $(src_libisoburn_la_OBJECTS) $(THREAD_LIBS) -lburn -lisofs
+# test_test_LDADD = $(libisoburn_libisoburn_la_OBJECTS) $(THREAD_LIBS) -lburn -lisofs
 # test_test_SOURCES = test/test.c 
 
 bin_PROGRAMS = 
@@ -71,7 +69,7 @@ uninstall-local:
 
 # Indent source files
 indent_files = \
-	$(src_libisoburn_la_SOURCES)
+	$(libisoburn_libisoburn_la_SOURCES)
 	
 
 indent: $(indent_files)
