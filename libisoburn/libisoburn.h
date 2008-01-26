@@ -42,9 +42,11 @@ are appropriate for particular target "drives".
 
 /** Initialize libisoburn, libisofs and libburn.
     Wrapper for : iso_init() and burn_initialize()
+    @param reason A character array for eventual messages (e.g. with errors)
+    @param flag   Bitfield for control purposes (unused yet, submit 0) 
     @return 1 indicates success, 0 is failure
 */
-int isoburn_initialize(void);
+int isoburn_initialize(char msg[1024], int flag);
 
 
 /** Aquire a target drive by its filesystem path resp. libburn persistent

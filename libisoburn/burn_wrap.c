@@ -47,12 +47,25 @@
 extern struct isoburn *isoburn_list_start; /* in isoburn.c */
 
 
-int isoburn_initialize(void)
+int isoburn_initialize(char msg[1024], int flag)
 {
- if(iso_init()<0)
+ int major, minor, micro;
+
+ msg[0]= 0;
+ if(iso_init()<0) {
+   sprintf(msg+strlen(msg), "Cannot initialize libisofs\n");
    return(0);
- if(!burn_initialize())
+ }
+ iso_lib_version(&major, &minor, &micro);
+ sprintf(msg+strlen(msg), "libisofs version %d.%d.%d , ", major, minor, micro);
+
+ if(!burn_initialize()) {
+   sprintf(msg+strlen(msg), "Cannot initialize libburn\n");
    return(0);
+ }
+ burn_version(&major, &minor, &micro);
+ sprintf(msg+strlen(msg), "libburn version %d.%d.%d , ", major, minor, micro);
+
  isoburn_destroy_all(&isoburn_list_start, 0); /* isoburn_list_start= NULL */
  
  return(1);

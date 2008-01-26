@@ -78,7 +78,7 @@ int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag)
 {
  int ret;
  char *handler_prefix= NULL;
- char *queue_sev, *print_sev;
+ char *queue_sev, *print_sev, reason[1024];
 
  sprintf(xorriso->info_text, "Starting up libraries ...\n");
  Xorriso_info(xorriso, 0);
@@ -90,14 +90,25 @@ int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag)
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FATAL", 0);
    return(-1);
  }
- ret= isoburn_initialize();
+ reason[0]= 0;
+ ret= isoburn_initialize(reason, 0);
  if(ret==0) {
    sprintf(xorriso->info_text, "Cannot initialize libraries");
+   if(reason[0])
+     sprintf(xorriso->info_text+strlen(xorriso->info_text),
+             ". Reason given:\n%s", reason);
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FATAL", 0);
    free(handler_prefix);
    return(0);
  }
+
+ if(reason[0]) {
+   sprintf(xorriso->info_text, "%s", reason);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
+ }
+
  xorriso->libs_are_started= 1;
+ 
 
  queue_sev= "DEBUG";
  if(xorriso->library_msg_direct_print) {
@@ -667,14 +678,8 @@ int Xorriso_pacifier_loop(struct XorrisO *xorriso, struct burn_drive *drive,
      ret= isoburn_get_fifo_status(drive, &size, &free_bytes, &status_text);
      if(ret>0 )
        sprintf(xorriso->info_text+strlen(xorriso->info_text),
-               "  [fifo %s, %2d%% fill, size=%d , free=%d]", status_text,
-               (int) (100.0-100.0*((double) free_bytes)/(double) size),
-               size, free_bytes);
-/*
-       sprintf(xorriso->info_text+strlen(xorriso->info_text),
                "  [fifo %s, %2d%% fill]", status_text,
                (int) (100.0-100.0*((double) free_bytes)/(double) size));
-*/
    } else if(drive_status == BURN_DRIVE_CLOSING_SESSION ||
              drive_status == BURN_DRIVE_CLOSING_TRACK)
      sprintf(xorriso->info_text,
