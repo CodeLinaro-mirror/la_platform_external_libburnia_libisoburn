@@ -49,6 +49,22 @@ are appropriate for particular target "drives".
 int isoburn_initialize(char msg[1024], int flag);
 
 
+/** Obtain the three release version numbers of the library.
+    @param major The maturity version (0 for now, as we are still learning)
+    @param minor The development goal version.
+    @param micro The development step version. This has an additional meaning:
+                 Pare numbers indicate a version with frozen API. I.e. you can
+                 rely on the same set of features to be present in all
+                 published releases with that major.minor.micro combination.
+                 Odd numbers indicate that API upgrades are in progress.
+                 I.e. new features might be already present or they might
+                 be still missing. You need to check before compiling an
+                 application which relies on freshly introduced features.
+*/
+void isoburn_version(int *major, int *minor, int *micro);
+
+
+
 /** Aquire a target drive by its filesystem path resp. libburn persistent
     address.
     Wrapper for: burn_drive_scan_and_grab()

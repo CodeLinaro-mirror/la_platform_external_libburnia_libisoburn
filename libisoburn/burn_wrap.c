@@ -57,17 +57,19 @@ int isoburn_initialize(char msg[1024], int flag)
    return(0);
  }
  iso_lib_version(&major, &minor, &micro);
- sprintf(msg+strlen(msg), "libisofs version %d.%d.%d , ", major, minor, micro);
+ sprintf(msg+strlen(msg), "libisofs-%d.%d.%d , ", major, minor, micro);
 
  if(!burn_initialize()) {
    sprintf(msg+strlen(msg), "Cannot initialize libburn\n");
    return(0);
  }
  burn_version(&major, &minor, &micro);
- sprintf(msg+strlen(msg), "libburn version %d.%d.%d , ", major, minor, micro);
+ sprintf(msg+strlen(msg), "libburn-%d.%d.%d , ", major, minor, micro);
 
  isoburn_destroy_all(&isoburn_list_start, 0); /* isoburn_list_start= NULL */
  
+ isoburn_version(&major, &minor, &micro);
+ sprintf(msg+strlen(msg), "libisoburn-%d.%d.%d", major, minor, micro);
  return(1);
 }
 

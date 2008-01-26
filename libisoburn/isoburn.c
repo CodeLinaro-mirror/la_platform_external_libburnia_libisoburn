@@ -34,8 +34,10 @@
 
 
 #include "libisoburn.h"
+
 #include "isoburn.h"
 
+#include "../version.h"
 
 
 /* --------------------------  isoburn  ----------------------- */
@@ -381,3 +383,12 @@ int isoburn_prepare_new_image(struct burn_drive *d, struct burn_disc **disc,
 {
 	return isoburn_prepare_disc_aux(d, disc, opts, 1);
 }
+
+
+void isoburn_version(int *major, int *minor, int *micro)
+{
+    *major = ISOBURN_MAJOR_VERSION;
+    *minor = ISOBURN_MINOR_VERSION;
+    *micro = ISOBURN_MICRO_VERSION;
+}
+
