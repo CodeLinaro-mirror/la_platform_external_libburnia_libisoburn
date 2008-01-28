@@ -3249,4 +3249,13 @@ int Xorriso_get_volid(struct XorrisO *xorriso, char volid[33], int flag)
  volid[32]= 0;
  return(1);
 }
- 
+
+
+int Xorriso_set_abort_severity(struct XorrisO *xorriso, int flag)
+{
+ int ret;
+
+ ret= iso_set_abort_severity(xorriso->abort_on_text);
+ return(ret>=0);
+}
+

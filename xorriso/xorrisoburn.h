@@ -135,5 +135,8 @@ int Xorriso_set_volid(struct XorrisO *xorriso, char *volid, int flag);
 
 int Xorriso_get_volid(struct XorrisO *xorriso, char volid[33], int flag);
 
+int Xorriso_set_abort_severity(struct XorrisO *xorriso, int flag);
+
+
 #endif /* Xorrisoburn_includeD */
 
