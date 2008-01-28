@@ -253,7 +253,7 @@ int isoburn_find_by_drive(struct isoburn **pt, struct burn_drive *d, int flag)
 
 static
 int isoburn_prepare_disc_aux(struct burn_drive *d, struct burn_disc **disc,
-                             struct isoburn_source_opts *opts, int new_img)
+                             struct isoburn_imgen_opts *opts, int new_img)
 {
  struct burn_source *wsrc;
  struct burn_session *session;
@@ -370,13 +370,13 @@ ex:
 }
 
 int isoburn_prepare_disc(struct burn_drive *d, struct burn_disc **disc,
-                         struct isoburn_source_opts *opts)
+                         struct isoburn_imgen_opts *opts)
 {
 	return isoburn_prepare_disc_aux(d, disc, opts, 0);
 }
 
 int isoburn_prepare_new_image(struct burn_drive *d, struct burn_disc **disc,
-                         struct isoburn_source_opts *opts,
+                         struct isoburn_imgen_opts *opts,
                          struct burn_drive *out_drive)
 {
  int ret;
@@ -412,4 +412,194 @@ void isoburn_version(int *major, int *minor, int *micro)
     *minor = ISOBURN_MINOR_VERSION;
     *micro = ISOBURN_MICRO_VERSION;
 }
+
+
+int isoburn_igopt_new(struct isoburn_imgen_opts **new_o, int flag)
+{
+ struct isoburn_imgen_opts *o;
+
+ o= (*new_o)= calloc(1, sizeof(struct isoburn_imgen_opts));
+ if(o==NULL)
+   return(-1);
+ o->level= 2;
+ o->rockridge= 1;
+ o->joliet= 0;
+ o->iso1999= 0;
+ o->omit_version_numbers= 0;
+ o->allow_deep_paths= 1;
+ o->allow_longer_paths= 0;
+ o->max_37_char_filenames= 0;
+ o->no_force_dots= 0;
+ o->allow_lowercase= 0;
+ o->allow_full_ascii= 0;
+ o->joliet_longer_paths= 0;
+ o->sort_files= 0;
+ o->replace_dir_mode= 0;
+ o->replace_file_mode= 0;
+ o->replace_uid= 0;
+ o->replace_gid= 0;
+ o->dir_mode= 0555;
+ o->file_mode= 0444;
+ o->uid= 0;
+ o->gid= 0;
+ o->output_charset= 0;
+ o->fifo_size= 4*1024*1024;
+ return(1);
+}
+
+
+int isoburn_igopt_destroy(struct isoburn_imgen_opts **o, int flag)
+{
+ if(*o==NULL)
+   return(0);
+ free(*o);
+ *o= NULL;
+ return(1);
+}
+
+
+int isoburn_igopt_set_level(struct isoburn_imgen_opts *o, int level)
+{
+ o->level= level;
+ return(1);
+}
+
+
+int isoburn_igopt_get_level(struct isoburn_imgen_opts *o, int *level)
+{
+ *level= o->level;
+ return(1);
+}
+
+
+int isoburn_igopt_set_extensions(struct isoburn_imgen_opts *o, int ext)
+{
+ o->rockridge= !!(ext&1);
+ o->joliet= !!(ext&2);
+ o->iso1999= !!(ext&4);
+ return(1);
+}
+
+
+int isoburn_igopt_get_extensions(struct isoburn_imgen_opts *o, int *ext)
+{
+ *ext= (!!o->rockridge) | ((!!o->joliet)<<1) | ((!!o->iso1999)<<2);
+ return(1);
+}
+
+
+int isoburn_igopt_set_relaxed(struct isoburn_imgen_opts *o, int relax)
+{
+ o->omit_version_numbers= !!(relax&1);
+ o->allow_deep_paths= !!(relax&2);
+ o->allow_longer_paths= !!(relax&4);
+ o->max_37_char_filenames= !!(relax&8);
+ o->no_force_dots= !!(relax&16);
+ o->allow_lowercase= !!(relax&32);
+ o->allow_full_ascii= !!(relax&64);
+ o->joliet_longer_paths= !!(relax&128);
+ return(1);
+}
+
+
+int isoburn_igopt_get_relaxed(struct isoburn_imgen_opts *o, int *relax)
+{
+ *relax= (!!o->omit_version_numbers)    | ((!!o->allow_deep_paths)<<1) |
+         ((!!o->allow_longer_paths)<<2) | ((!!o->max_37_char_filenames)<<3) |
+         ((!!o->no_force_dots)<<4)      | ((!!o->allow_lowercase)<<5) |
+         ((!!o->allow_full_ascii)<<6)   | ((!!o->joliet_longer_paths)<<7);
+ return(1);
+}
+
+
+int isoburn_igopt_set_sort_files(struct isoburn_imgen_opts *o, int value)
+{
+ o->sort_files= !!(value&1);
+ return(1);
+}
+
+
+int isoburn_igopt_get_sort_files(struct isoburn_imgen_opts *o, int *value)
+{
+ *value= !!o->sort_files;
+ return(1);
+}
+
+
+int isoburn_igopt_set_over_mode(struct isoburn_imgen_opts *o,
+                               int replace_dir_mode, int replace_file_mode,
+                               mode_t dir_mode, mode_t file_mode)
+{
+ o->replace_dir_mode= replace_dir_mode%3;
+ o->replace_file_mode= replace_file_mode%3;
+ o->dir_mode= dir_mode;
+ o->file_mode= file_mode;
+ return(1);
+}
+
+
+int isoburn_igopt_get_over_mode(struct isoburn_imgen_opts *o,
+                               int *replace_dir_mode, int *replace_file_mode,
+                               mode_t *dir_mode, mode_t *file_mode)
+{
+ *replace_dir_mode= o->replace_dir_mode%3;
+ *replace_file_mode= o->replace_file_mode%3;
+ *dir_mode= o->dir_mode;
+ *file_mode= o->file_mode;
+ return(1);
+}
+
+
+int isoburn_igopt_set_over_ugid(struct isoburn_imgen_opts *o,
+                               int replace_uid, int replace_gid,
+                               uid_t uid, gid_t gid)
+{
+ o->replace_uid= replace_uid%3;
+ o->replace_gid= replace_gid%3;
+ o->uid= uid;
+ o->gid= gid;
+ return(1);
+}
+
+int isoburn_igopt_get_over_ugid(struct isoburn_imgen_opts *o,
+                               int *replace_uid, int *replace_gid,
+                               uid_t *uid, gid_t *gid)
+{
+ *replace_uid= o->replace_uid%3;
+ *replace_gid= o->replace_gid%3;
+ *uid= o->uid;
+ *gid= o->gid;
+ return(1);
+}
+
+
+int isoburn_igopt_set_out_charset(struct isoburn_imgen_opts *o,
+                                 char *output_charset)
+{
+ o->output_charset= output_charset;
+ return(1);
+}
+
+
+int isoburn_igopt_get_out_charset(struct isoburn_imgen_opts *o,
+                                 char **output_charset)
+{
+ *output_charset= o->output_charset;
+ return(1);
+}
+
+
+int isoburn_igopt_set_fifo_size(struct isoburn_imgen_opts *o, int fifo_size)
+{
+ o->fifo_size= fifo_size;
+ return(1);
+}
+
+
+int isoburn_igopt_get_fifo_size(struct isoburn_imgen_opts *o, int *fifo_size)
+{
+ *fifo_size= o->fifo_size;
+ return(1);
+}
+
 
