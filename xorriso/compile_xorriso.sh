@@ -5,7 +5,7 @@
 # to be executed in a common parent of the directories given with
 # $isofs $isoburn $burn
 
-isofs=./nglibisofs-develop/src
+isofs=./nglibisofs-develop/libisofs
 burn=./libburn-develop/libburn
 isoburn=./libisoburn-develop/libisoburn
 xorr=./libisoburn-develop/xorriso

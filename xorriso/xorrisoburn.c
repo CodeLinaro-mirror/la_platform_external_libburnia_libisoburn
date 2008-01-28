@@ -1341,7 +1341,7 @@ int Xorriso__text_to_sev(char *severity_name, int *severity_number, int flag)
 
 int Xorriso_process_msg_queues(struct XorrisO *xorriso, int flag)
 {
- int ret, error_code= 0, os_errno= 0, count= 0, pass;
+ int ret, error_code= 0, os_errno= 0, count= 0, pass, imgid;
  char severity[80];
 
  if(!xorriso->libs_are_started)
@@ -1349,8 +1349,8 @@ int Xorriso_process_msg_queues(struct XorrisO *xorriso, int flag)
  for(pass= 0; pass< 2; pass++) {
    while(1) {
      if(pass==0)
-       ret= iso_obtain_msgs("ALL", &error_code,
-                            xorriso->info_text, &os_errno, severity);
+       ret= iso_obtain_msgs("ALL", &error_code, &imgid,
+                            xorriso->info_text, severity);
      else
        ret= burn_msgs_obtain("ALL", &error_code, xorriso->info_text, &os_errno,
                              severity);

@@ -129,7 +129,7 @@ copy_files \
 
 create_dir "$lone_dir"/libisofs
 goto_dir   "$current_dir"/nglibisofs-develop
-copy_files src/*.[ch] "$lone_dir"/libisofs
+copy_files libisofs/*.[ch] "$lone_dir"/libisofs
 
 # To get a common version.h 
 cat version.h.in >> "$lone_dir"/version.h.in
