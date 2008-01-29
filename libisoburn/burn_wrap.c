@@ -59,12 +59,16 @@ int isoburn_initialize(char msg[1024], int flag)
  iso_lib_version(&major, &minor, &micro);
  sprintf(msg+strlen(msg), "libisofs-%d.%d.%d , ", major, minor, micro);
 
+ /* >>> check for suitability of library */
+
  if(!burn_initialize()) {
    sprintf(msg+strlen(msg), "Cannot initialize libburn\n");
    return(0);
  }
  burn_version(&major, &minor, &micro);
  sprintf(msg+strlen(msg), "libburn-%d.%d.%d , ", major, minor, micro);
+
+ /* >>> check for suitability of library */
 
  isoburn_destroy_all(&isoburn_list_start, 0); /* isoburn_list_start= NULL */
  

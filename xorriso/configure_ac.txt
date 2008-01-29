@@ -9,24 +9,30 @@ AM_INIT_AUTOMAKE([subdir-objects])
 
 BURN_MAJOR_VERSION=0
 BURN_MINOR_VERSION=4
-BURN_MICRO_VERSION=1
+BURN_MICRO_VERSION=3
 AC_SUBST(BURN_MAJOR_VERSION)
 AC_SUBST(BURN_MINOR_VERSION)
 AC_SUBST(BURN_MICRO_VERSION)
 
 LIBISOFS_MAJOR_VERSION=0
-LIBISOFS_MINOR_VERSION=5
-LIBISOFS_MICRO_VERSION=0
+LIBISOFS_MINOR_VERSION=6
+LIBISOFS_MICRO_VERSION=1
 AC_SUBST(LIBISOFS_MAJOR_VERSION)
 AC_SUBST(LIBISOFS_MINOR_VERSION)
 AC_SUBST(LIBISOFS_MICRO_VERSION)
 
-ISOBURN_MAJOR_VERSION=0
-ISOBURN_MINOR_VERSION=0
-ISOBURN_MICRO_VERSION=1
-AC_SUBST(ISOBURN_MAJOR_VERSION)
-AC_SUBST(ISOBURN_MINOR_VERSION)
-AC_SUBST(ISOBURN_MICRO_VERSION)
+dnl The API version codes are now defined in libisoburn/libisoburn.h
+dnl #define  isoburn_header_version_*
+dnl configure.ac only rules the libtool revision numbering about
+dnl LT_CURREN, LT_AGE, LT_REVISION where SONAME becomes LT_CURRENT - LT_AGE
+dnl
+dnl These three are only copies to provide libtool with unused LT_RELEASE
+dnl ISOBURN_MAJOR_VERSION=0
+dnl ISOBURN_MINOR_VERSION=0
+dnl ISOBURN_MICRO_VERSION=1
+dnl AC_SUBST(ISOBURN_MAJOR_VERSION)
+dnl AC_SUBST(ISOBURN_MINOR_VERSION)
+dnl AC_SUBST(ISOBURN_MICRO_VERSION)
 
 
 AC_PREFIX_DEFAULT([/usr/local])
@@ -60,6 +66,18 @@ AC_CHECK_MEMBER([struct tm.tm_gmtoff],
 		[Define this if tm structure includes a tm_gmtoff entry.])],
 	,
 	[#include <time.h>])
+
+dnl Check if non standard timegm() function is available
+AC_CHECK_DECL([timegm],
+        [AC_DEFINE(HAVE_TIMEGM, 1, [Define this if timegm function is available])],
+        ,
+        [#include <time.h>])
+
+dnl Check if non standard eaccess() function is available
+AC_CHECK_DECL([eaccess],
+        [AC_DEFINE(HAVE_EACCESS, 1, [Define this if eaccess function is available])],
+        ,
+        [#include <unistd.h>])
 
 THREAD_LIBS=-lpthread
 AC_SUBST(THREAD_LIBS)

@@ -37,8 +37,10 @@
 
 #include "isoburn.h"
 
+/* No more: version numbers out of configure.ac
+   major.minor.micro now comes from libisoburn.h
 #include "../version.h"
-
+*/
 
 /* --------------------------  isoburn  ----------------------- */
 
@@ -408,9 +410,17 @@ int isoburn_prepare_new_image(struct burn_drive *d, struct burn_disc **disc,
 
 void isoburn_version(int *major, int *minor, int *micro)
 {
+ *major= isoburn_header_version_major;
+ *minor= isoburn_header_version_minor;
+ *micro= isoburn_header_version_micro;
+
+/* No more: values from version.h generated from version.h.in and
+            macro values defined in configure.ac
+
  *major = ISOBURN_MAJOR_VERSION;
  *minor = ISOBURN_MINOR_VERSION;
  *micro = ISOBURN_MICRO_VERSION;
+*/
 }
 
 
