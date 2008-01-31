@@ -181,7 +181,8 @@ int isoburn_read_image(struct burn_drive *d,
  iso_read_opts_set_no_joliet(ropts, read_opts->nojoliet);
  iso_read_opts_set_no_iso1999(ropts, read_opts->noiso1999);
  iso_read_opts_set_preferjoliet(ropts, read_opts->preferjoliet);
- iso_read_opts_set_default_permissions(ropts, read_opts->mode);
+ iso_read_opts_set_default_permissions(ropts,
+                                       read_opts->mode, read_opts->dirmode);
  iso_read_opts_set_default_uid(ropts, read_opts->uid);
  iso_read_opts_set_default_gid(ropts, read_opts->gid);
  iso_read_opts_set_input_charset(ropts, read_opts->input_charset);

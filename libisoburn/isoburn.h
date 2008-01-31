@@ -160,6 +160,8 @@ struct isoburn_read_opts {
     uid_t uid; /**< Default uid when no RR */
     gid_t gid; /**< Default uid when no RR */
     mode_t mode; /**< Default mode when no RR (only permissions) */
+    mode_t dirmode; /**< Default mode for directories 
+                         when no RR (only permissions) */
 
     /**
      * Input charset for RR file names. NULL to use default locale charset.
