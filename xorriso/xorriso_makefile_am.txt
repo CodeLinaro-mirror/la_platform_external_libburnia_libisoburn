@@ -24,10 +24,10 @@ xorriso_xorriso_LDADD = $(THREAD_LIBS)
 
 xorriso_xorriso_SOURCES = \
 	\
-	xorriso.h \
-	xorriso_private.h \
+	xorriso/xorriso.h \
+	xorriso/xorriso_private.h \
 	xorriso/xorriso.c \
-	xorrisoburn.h \
+	xorriso/xorrisoburn.h \
 	xorriso/xorrisoburn.c \
 	xorriso/xorriso_timestamp.h \
 	\
