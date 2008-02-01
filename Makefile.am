@@ -33,7 +33,21 @@ noinst_PROGRAMS =
 # test_test_LDADD = $(libisoburn_libisoburn_la_OBJECTS) $(THREAD_LIBS) -lburn -lisofs
 # test_test_SOURCES = test/test.c 
 
-bin_PROGRAMS = 
+
+
+bin_PROGRAMS = \
+	xorriso/xorriso
+
+xorriso_xorriso_CPPFLAGS = -Ilibisoburn
+xorriso_xorriso_CFLAGS = -DXorriso_with_maiN -DXorriso_with_regeX $(READLINE_DEF)
+xorriso_xorriso_LDADD = libisoburn/libisoburn.la -lisofs -lburn $(THREAD_LIBS)
+xorriso_xorriso_SOURCES = \
+	xorriso/xorriso.h \
+	xorriso/xorriso_private.h \
+	xorriso/xorriso.c \
+	xorriso/xorrisoburn.h \
+	xorriso/xorrisoburn.c \
+	xorriso/xorriso_timestamp.h
 
 
 ## ========================================================================= ##
@@ -85,11 +99,11 @@ indent: $(indent_files)
 
 # Extra things
 nodist_pkgconfig_DATA = \
-	libisoburn.pc
+	libisoburn-1.pc
 
 
 EXTRA_DIST = \
-	libisoburn.pc.in \
+	libisoburn-1.pc.in \
 	version.h.in \
 	doc/comments \
 	doc/doxygen.conf.in \

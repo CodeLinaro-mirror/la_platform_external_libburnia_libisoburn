@@ -4,7 +4,7 @@ libdir=@libdir@
 includedir=@includedir@
 
 Name: libisoburn
-Description: ISO9660 filesystem extension library
+Description: Multi-session filesystem extension to libisofs, libburn.
 Version: @VERSION@
 Requires: 
 Libs: -L${libdir} -lisoburn
