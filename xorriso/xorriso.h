@@ -200,11 +200,13 @@ int Xorriso_option_chowni(struct XorrisO *xorriso, char *uid,
 int Xorriso_option_close(struct XorrisO *xorriso, char *mode, int flag);
 
 /* Option -commit */
-/* @param flag bit0= do not aquire outdrive as new indrive */
+/* @param flag bit0= leave indrive and outdrive aquired as they were,
+                     i.e. do not aquire outdrive as new in-out-drive
+*/
 int Xorriso_option_commit(struct XorrisO *xorriso, int flag);
 
 /* Option -commit_eject  */
-int Xorriso_option_commit_eject(struct XorrisO *xorriso, int flag);
+int Xorriso_option_commit_eject(struct XorrisO *xorriso, char *which, int flag);
 
 /* Option -cpr alias -cpri */
 int Xorriso_option_cpri( struct XorrisO *xorriso, int argc, char **argv,
