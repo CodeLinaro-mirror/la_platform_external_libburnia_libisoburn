@@ -58,14 +58,14 @@ and to MMC-5 for DVD).
 GPL software included:<BR>
 </H2>
 <DL>
-<DT>libburn-0.4.1</DT>
+<DT>libburn-0.4.3</DT>
 <DD>reads and writes data from and to CD and DVD.</DD>
 <DD>(founded by Derek Foreman and Ben Jansens,
 furthered by team of libburnia-project.org)</DD>
-<DT>libisofs-1.0.0</DT>
+<DT>libisofs-0.6.1</DT>
 <DD>operates ISO 9660 images.</DD>
 <DD>(By Vreixo Formoso from team of libburnia-project.org)</DD>
-<DT>libisoburn-0.0.1</DT>
+<DT>libisoburn-0.1.0</DT>
 <DD>coordinates libburn and libisofs, emulates multi-session where needed.</DD>
 <DD>(By Vreixo Formoso and Thomas Schmitt
 from team of libburnia-project.org)</DD>
@@ -142,10 +142,10 @@ may accept pathspecs of form target=source as known from program mkisofs.</DT>
 <HR>
 
 <DT>Get info about a particular drive and loaded media:</DT>
-<DD>$<KBD>&nbsp;xorriso -dev /dev/sr0 -du / -- -toc 2>&amp;1 | less</KBD></DD>
+<DD>$<KBD>&nbsp;xorriso -indev /dev/sr0 -du / -- -toc 2>&amp;1 | less</KBD></DD>
 
 <DT>Make re-usable media writable again, delete any ISO 9660 image:</DT>
-<DD>$<KBD>&nbsp;xorriso -dev /dev/sr0 -blank fast -eject all</KBD></DD>
+<DD>$<KBD>&nbsp;xorriso -outdev /dev/sr0 -blank fast -eject all</KBD></DD>
 
 <DT>
 <HR>
@@ -156,7 +156,7 @@ may accept pathspecs of form target=source as known from program mkisofs.</DT>
 </KBD></DD>
 
 <DT>Check the result:</DT>
-<DD>$<KBD>&nbsp;xorriso -dev /dev/sr0 -du / -- -toc 2>&amp;1 | less</KBD></DD>
+<DD>$<KBD>&nbsp;xorriso -indev /dev/sr0 -du / -- -toc 2>&amp;1 | less</KBD></DD>
 
 <DT>
 <HR>
@@ -164,7 +164,8 @@ may accept pathspecs of form target=source as known from program mkisofs.</DT>
 
 <DT>Create new ISO-9660 filesystem image, compose content,
 adjust permissions to make it publicly read-only,
-write it to media, eject media.
+write it to media and immediately eject media without
+previously reloading the written image.
 </DT>
 <DD>$<KBD>&nbsp;xorriso -outdev /dev/sr0 -blank fast -pathspecs on \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp;-add /sounds=/home/me/sounds \</KBD></DD>
@@ -175,7 +176,7 @@ write it to media, eject media.
 <DD><KBD>&nbsp;&nbsp;-chmod_r a+r,a-w / -- \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp;-find / -type d -exec chmod a+x -- \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp;-volid SOUNDS_PICS_2008_01_16 \</KBD></DD>
-<DD><KBD>&nbsp;&nbsp;-commit -eject all</KBD></DD>
+<DD><KBD>&nbsp;&nbsp;-commit_eject all</KBD></DD>
 
 <DT>
 <HR>
@@ -194,7 +195,7 @@ Finally write as additional session to media and eject:</DT>
 <DD><KBD>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; /movies=/home/me/prepared_for_dvd/movies -- \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp;-chmod_r go-rwx / -- \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp;-volid SOUNDS_PICS_2008_01_17 \</KBD></DD>
-<DD><KBD>&nbsp;&nbsp;-commit -eject all</KBD></DD>
+<DD><KBD>&nbsp;&nbsp;-commit_eject all</KBD></DD>
 
 <DT>
 <HR>
@@ -210,7 +211,7 @@ Important: -indev and -outdev have to be different drives.
 <DD>$<KBD>&nbsp;xorriso -indev /dev/dvd \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp;-alter_date a +0 / -- \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp;-outdev /dev/sr0 -blank fast \</KBD></DD>
-<DD><KBD>&nbsp;&nbsp;-commit -eject all</KBD></DD>
+<DD><KBD>&nbsp;&nbsp;-commit_eject all</KBD></DD>
 
 <DT>
 <HR>
@@ -218,8 +219,8 @@ Important: -indev and -outdev have to be different drives.
 
 <DT>Dialog mode accepts one or more options per line. An option and all its
 arguments have to be given in one single line. Command -end stops the program
-run. It would write eventually pending changes to media, if that had not
-already been done by -commit.</DT>
+run. It will write eventually pending changes to media, if that has not
+already been done by a previous -commit.</DT>
 <DD>$<KBD>&nbsp;xorriso -dialog on</KBD></DD>
 <DD><KBD>enter option and arguments :</KBD></DD>
 <DD><KBD><B>-dev /dev/sr0 -pathspecs on</B></KBD></DD>
@@ -227,11 +228,24 @@ already been done by -commit.</DT>
 <DD><KBD><B>-add /sounds=/home/me/prepared_for_dvd/sounds_dummy /movies=/home/me/prepared_for_dvd/movies</B></KBD></DD>
 <DD>Available navigation commands: -cd, -ls, -du, -find</DD>
 <DD><KBD>enter option and arguments :</KBD></DD>
-<DD><KBD><B>-commit -eject all -end</B></KBD></DD>
+<DD><KBD><B>-commit</B></KBD></DD>
+<DD>... perform further commands and finally do:</DD>
+<DD><KBD>enter option and arguments :</KBD></DD>
+<DD><KBD><B>-end</B></KBD></DD>
 
 <DT>
 <HR>
 </DT>
+
+<DT>In batch mode it is possible to operate xorriso in a pipeline
+with an external consumer of the generated ISO image. Any message
+output will be redirected to stderr in this case.</DT>
+<DD>$<KBD>&nbsp;xorriso -outdev - ...other.options... | consumer</KBD></DD>
+
+<DT>
+<HR>
+</DT>
+
 
 <DT>Get overview of the options:</DT>
 <DD>$<KBD>&nbsp;<A HREF="xorriso_help">xorriso -help</A></KBD></DD>
@@ -250,20 +264,20 @@ Testers wanted who are willing to risk some double layer DVD media.
 <P>
 <DL>
 <DT>Download as source code (see README):</DT>
-<DD><A HREF="xorriso-0.0.1.tar.gz">xorriso-0.0.1.tar.gz</A>
+<DD><A HREF="xorriso-0.1.0.tar.gz">xorriso-0.1.0.tar.gz</A>
 ( KB).
 </DD>
 
 <!--
 <DD>&nbsp;</DD>
 <DT>Download as single x86 binaries (untar and move to /usr/bin/xorriso):</DT>
-<DD><A HREF="xorriso_0.0.1.pl00-x86-suse9_0.tar.gz">
-xorriso_0.0.1.pl00-x86-suse9_0.tar.gz</A>, ( KB),
+<DD><A HREF="xorriso_0.1.0.pl00-x86-suse9_0.tar.gz">
+xorriso_0.1.0.pl00-x86-suse9_0.tar.gz</A>, ( KB),
 <DL>
 <DD>runs on SuSE 9.0 (2.4.21) , SuSE 10.2 (2.6.18.2) and others.</DD>
 </DL>
-<DD><A HREF="xorriso_0.0.1.pl00-x86-suse9_0-static.tar.gz">
-xorriso_0.0.1.pl00-x86-suse9_0-static.tar.gz</A>, ( KB), -static compiled,
+<DD><A HREF="xorriso_0.1.0.pl00-x86-suse9_0-static.tar.gz">
+xorriso_0.1.0.pl00-x86-suse9_0-static.tar.gz</A>, ( KB), -static compiled,
 <DL>
 <DD>runs on many other systems.</DD>
 -->
@@ -294,12 +308,12 @@ an <A HREF="http://www.opensource.org/">Open Source</A> approved license</DD>
 <HR>
 
 <P>
-Enhancements towards previous stable version xorriso-0.0.1:
+Enhancements towards previous stable version xorriso-0.1.0:
 <UL>
 <LI>none yet</LI>
 </UL>
 
-Bug fixes towards xorriso-0.0.1.pl00:
+Bug fixes towards xorriso-0.1.0.pl00:
 <UL>
 <LI>none yet</LI>
 </UL>
@@ -310,8 +324,8 @@ Bug fixes towards xorriso-0.0.1.pl00:
 
 <P>
 <DL>
-<DT><H3>Development snapshot, version 0.0.1 :</H3></DT>
-<DD>Enhancements towards stable version 0.0.1.pl00:
+<DT><H3>Development snapshot, version 0.1.0 :</H3></DT>
+<DD>Enhancements towards stable version 0.1.0.pl00:
 <UL>
 <LI>none yet</LI>
 </UL>
