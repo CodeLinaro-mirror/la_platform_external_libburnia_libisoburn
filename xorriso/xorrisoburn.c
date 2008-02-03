@@ -185,7 +185,7 @@ LIBISOBURN_MISCONFIGURATION_ = 0;
  Xorriso_process_msg_queues(xorriso,0);
  if(reason[0]) {
    sprintf(xorriso->info_text, "%s", reason);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
  }
 
  sprintf(xorriso->info_text, "Library startup done.\n");

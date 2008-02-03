@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "January 27, 2008"
+.TH XORRISO 1 "February 3, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -745,14 +745,14 @@ for such failure is hardly ever in the code of the various
 burn programs but you may well try some of those listed below
 under SEE ALSO.
 .TP
-\fB\-commit_eject\fR
-Like -commit. But when writing has finished it does not make
--outdev the new -dev, and it loads no ISO image.  It rather ejects
--outdev and gives up -indev.
-.TP
 \fB\-eject\fR "in"|"out"|"all"
 Eject the media in -indev, resp. -outdev, resp. both drives.
 Note: It is not possible yet to effectively eject disk files.
+.TP
+\fB\-commit_eject\fR "in"|"out"|"all"|"none"
+Combined -commit and -eject. When writing has finished do not make
+-outdev the new -dev, and load no ISO image. Rather eject
+-indev and/or -outdev. Eventually give up any non-ejected drive.
 .TP
 \fB\-blank\fR mode
 Blank media resp. invalidate ISO image on media if not -dummy
@@ -950,6 +950,11 @@ ends of this potentially expandable range.
 It may become necessary to abort the program anyway, despite
 the setting by this option. Expect not many "ABORT" events to
 be ignorable.
+.br
+A special property of this option is that it works preemtive if given as
+program start argument. I.e. the first -abort_on setting among the
+start arguments is in effect already when the first operations of xorriso
+begin. Only "-abort_on" with dash "-" is recognized that way.
 .TP
 \fB\-report_about\fR severity
 Set the threshold for events to be reported.
@@ -960,6 +965,10 @@ reach the severity threshold of -abort_on .
 Event messages are sent to the info channel "I" which is usually stderr
 but may be influenced by command -pkt_output.
 Info messages which belong to no event get attributed severity "NOTE".
+.br
+A special property of this option is that the first -report_about setting
+among the start arguments is in effect already when the first operations
+of xorriso begin. Only "-report_about" with dash "-" is recognized that way.
 .TP
 .B Dialog mode control:
 .TP
