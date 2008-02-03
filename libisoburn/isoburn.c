@@ -80,8 +80,10 @@ int isoburn_new(struct isoburn **objpt, int flag)
  o->prev= NULL;
  o->next= NULL;
  ret= iso_image_new("ISOIMAGE", &o->image);
- if(ret<0)
+ if(ret<0) {
+   isoburn_report_iso_error(ret, "Cannot create image", 0, "FATAL", 0);
    goto failed;
+ }
  isoburn_link(o, isoburn_list_start, 1);
  return(1);
 failed:;
@@ -285,8 +287,10 @@ int isoburn_prepare_disc_aux(struct burn_drive *d, struct burn_disc **disc,
  }
 
  ret = iso_write_opts_new(&wopts, 0);
- if (ret < 0) 
-    goto ex;
+ if (ret < 0) {
+   isoburn_report_iso_error(ret, "Cannot create iso_write_opts", 0, "FATAL",0);
+   goto ex;
+ }
  iso_write_opts_set_iso_level(wopts, opts->level);
  iso_write_opts_set_rockridge(wopts, opts->rockridge);
  iso_write_opts_set_joliet(wopts, opts->joliet);
@@ -330,8 +334,10 @@ int isoburn_prepare_disc_aux(struct burn_drive *d, struct burn_disc **disc,
  }
 
  ret = iso_image_create_burn_source(o->image, wopts, &wsrc);
- if (ret < 0)
+ if (ret < 0) {
+   isoburn_report_iso_error(ret, "Cannot create burn source", 0, "FAILURE", 0);
    {ret= -1; goto ex;}
+ }
  
  /* TODO check return values for failure. propertly clean-up on error */
 
