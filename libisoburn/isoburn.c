@@ -414,6 +414,25 @@ int isoburn_prepare_new_image(struct burn_drive *d, struct burn_disc **disc,
 }
 
 
+int isoburn_cancel_prepared_write(struct burn_drive *d, int flag)
+{
+ int ret;
+ struct isoburn *o;
+
+ ret= isoburn_find_emulator(&o, d, 0);
+ if(ret<0 || o==NULL)
+   return(-1);
+ if(o->iso_source==NULL)
+   return(0);
+ if(o->iso_source->read!=NULL)
+   return(0);
+ if(o->iso_source->version<1)
+   return(0);
+ o->iso_source->cancel(o->iso_source);
+ return(1);
+}
+
+
 void isoburn_version(int *major, int *minor, int *micro)
 {
  *major= isoburn_header_version_major;

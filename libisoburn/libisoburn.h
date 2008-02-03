@@ -686,6 +686,19 @@ int isoburn_prepare_new_image(struct burn_drive *in_drive,
                               struct isoburn_imgen_opts *opts,
                               struct burn_drive *out_drive);
 
+/** Revoke isoburn_prepare_new_image() or isoburn_prepare_disc() instead of
+    running isoburn_disc_write().
+    libisofs reserves resources and maybe already starts generating the
+    image stream when one of above two calls is performed. It is mandatory to
+    either run isoburn_disc_write() or to revoke the preparations by the
+    call described here.
+    @param d    The input drive which was used with the preparation call.
+    @param flag Bitfield, submit 0 for now.
+    @return     <=0 error , 1 = success
+*/
+int isoburn_cancel_prepared_write(struct burn_drive *d, int flag);
+
+
 /** Start writing of the new session.
     This call is asynchrounous. I.e. it returns quite soon and the progress has
     to be watched by a loop with call burn_drive_get_status() until
