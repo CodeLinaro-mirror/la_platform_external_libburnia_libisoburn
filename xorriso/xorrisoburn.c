@@ -1552,6 +1552,7 @@ int Xorriso_process_msg_queues(struct XorrisO *xorriso, int flag)
    return(1);
  for(pass= 0; pass< 2; pass++) {
    while(1) {
+     tunneled= 0;
      if(pass==0)
        ret= iso_obtain_msgs("ALL", &error_code, &imgid,
                             xorriso->info_text, severity);
