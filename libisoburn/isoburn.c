@@ -414,6 +414,9 @@ int isoburn_prepare_new_image(struct burn_drive *d, struct burn_disc **disc,
 }
 
 
+/* API @since 0.1.0
+   @param flag bit0= this is a regular end, not an abort
+*/
 int isoburn_cancel_prepared_write(struct burn_drive *d, int flag)
 {
  int ret;
@@ -430,6 +433,13 @@ int isoburn_cancel_prepared_write(struct burn_drive *d, int flag)
    return(0);
  o->iso_source->cancel(o->iso_source);
  return(1);
+}
+
+
+/* API @since 0.1.0 */
+int isoburn_sync_after_write(struct burn_drive *d, int flag)
+{
+ return isoburn_cancel_prepared_write(d, 1);
 }
 
 
