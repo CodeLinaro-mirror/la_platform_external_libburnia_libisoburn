@@ -428,16 +428,28 @@ int isoburn_prepare_new_image(struct burn_drive *d, struct burn_disc **disc,
    @param flag bit0= this is a regular end, not an abort
                      give up source reference
 */
-int isoburn_cancel_prepared_write(struct burn_drive *d, int flag)
+int isoburn_cancel_prepared_write(struct burn_drive *d,
+                                  struct burn_drive *output_drive, int flag)
 {
  int ret;
- struct isoburn *o;
+ struct isoburn *o= NULL;
 
- ret= isoburn_find_emulator(&o, d, 0);
- if(ret<0 || o==NULL)
-   return(-1);
- if(o->iso_source==NULL)
-   return(0);
+ if(output_drive!=NULL) {
+   ret= isoburn_find_emulator(&o, output_drive, 0);
+   if(ret<0 || o==NULL)
+     o= NULL;
+   else if(o->iso_source==NULL)
+     o= NULL;
+ }
+ if(o==NULL) {
+   ret= isoburn_find_emulator(&o, d, 0);
+   if(ret<0)
+     return(-1);
+   if(o==NULL)
+     return(0);
+   if(o->iso_source==NULL)
+     return(0);
+ }
  if(o->iso_source->read!=NULL)
    return(0);
  if(o->iso_source->version<1)
@@ -450,9 +462,10 @@ int isoburn_cancel_prepared_write(struct burn_drive *d, int flag)
 
 
 /* API @since 0.1.0 */
-int isoburn_sync_after_write(struct burn_drive *d, int flag)
+int isoburn_sync_after_write(struct burn_drive *d,
+                             struct burn_drive *output_drive, int flag)
 {
- return isoburn_cancel_prepared_write(d, 1);
+ return isoburn_cancel_prepared_write(d, output_drive, 1);
 }
 
 
