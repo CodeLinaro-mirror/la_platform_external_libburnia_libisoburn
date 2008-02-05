@@ -1010,15 +1010,21 @@ before rolling back pending image changes,
 .br
 before committing image changes to media,
 .br
+before changing the input drive,
+.br
+before blanking or formatting media,
+.br
 before ending the program.
 .br
 With setting "tree" the reassuring prompt will appear for an eventual
 directory only once and not for each file in its whole subtree.
-Setting "off" silently kills any kind of image file object.
-To really produce user prompts, option -dialog needs to be set to "on".
 .br
-Note that the prompt appears only in situations where file removal
-is not forbidden by option -overwrite. -reassure only imposes an additional
+Setting "off" silently kills any kind of image file object resp. performs
+above irrevocable actions.
+.br
+To really produce user prompts, option -dialog needs to be set to "on".
+Note that the prompt does not appear in situations where file removal
+is forbidden by option -overwrite. -reassure only imposes an additional
 curb for removing existing file objects.
 .br
 Be aware that file objects get deleted from the ISO image immediately

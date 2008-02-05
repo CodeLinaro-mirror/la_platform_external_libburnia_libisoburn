@@ -169,7 +169,9 @@ int Xorriso_option_alter_date(struct XorrisO *xorriso,
 int Xorriso_option_ban_stdio_write(struct XorrisO *xorriso, int flag);
 
 /* Option -blank and -format */
-/* @param flag bit0= format rather than blank */
+/* @param flag bit0= format rather than blank
+   @return <=0 error , 1 success, 2 revoked by -reassure
+*/
 int Xorriso_option_blank(struct XorrisO *xorriso, char *mode, int flag);
 
 /* Option -cd alias -cdi */
@@ -221,10 +223,14 @@ int Xorriso_option_cut_out(struct XorrisO *xorriso, char *disk_path,
                off_t startbyte, off_t bytecount, char *iso_rr_path, int flag);
 
 /* Options -dev , -indev, -outdev */
-/** @param flag bit0=use as indev , bit1= use as outdev */
+/* @param flag bit0=use as indev , bit1= use as outdev
+   @return <=0 error , 1 success, 2 revoked by -reassure
+*/
 int Xorriso_option_dev(struct XorrisO *xorriso, char *adr, int flag);
 
 /* Option -devices */
+/* @return <=0 error , 1 success, 2 revoked by -reassure
+*/
 int Xorriso_option_devices(struct XorrisO *xorriso, int flag);
 
 /* Option -dialog "on"|"off" */
