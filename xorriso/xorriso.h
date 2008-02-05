@@ -202,10 +202,14 @@ int Xorriso_option_close(struct XorrisO *xorriso, char *mode, int flag);
 /* Option -commit */
 /* @param flag bit0= leave indrive and outdrive aquired as they were,
                      i.e. do not aquire outdrive as new in-out-drive
+               bit1= do not perform eventual -reassure
+   @return <=0 error , 1 success, 2 revoked by -reassure
 */
 int Xorriso_option_commit(struct XorrisO *xorriso, int flag);
 
 /* Option -commit_eject  */
+/* @return <=0 error , 1 success, 2 revoked by -reassure
+*/
 int Xorriso_option_commit_eject(struct XorrisO *xorriso, char *which, int flag);
 
 /* Option -cpr alias -cpri */
@@ -236,7 +240,9 @@ int Xorriso_option_dummy(struct XorrisO *xorriso, char *mode, int flag);
 int Xorriso_option_eject(struct XorrisO *xorriso, char *which, int flag);
 
 /* Options -end , and -rollback_end */
-/* @param flag bit0= discard pending changes */
+/* @param flag bit0= discard pending changes 
+   @return <=0 error , 1 success, 2 revoked by -reassure
+*/
 int Xorriso_option_end(struct XorrisO *xorriso, int flag);
 
 /* Option -iso_rr_pattern "on"|"ls"|"off" */
@@ -359,6 +365,8 @@ int Xorriso_option_rmi(struct XorrisO *xorriso, int argc, char **argv,
                        int *idx, int flag);
 
 /* Option -rollback */
+/* @return <=0 error , 1 success, 2 revoked by -reassure
+*/
 int Xorriso_option_rollback(struct XorrisO *xorriso, int flag);
 
 /* Option -speed */
