@@ -935,6 +935,15 @@ any more (if possible at all with the given type of target media).
 This is the contrary of cdrecord, wodim, cdrskin option -multi,
 and is one aspect of growisofs option -dvd-compat.
 .TP
+\fB\-padding\fR number["k"|"m"]
+Append the given number of extra bytes to the image stream.
+This is a traditional remedy for a traditional bug in block
+device read drivers. Needed only for CD recordings in TAO mode.
+Since one can hardly predict on what media an image might end up,
+xorriso adds the traditional 300k of padding by default to all images.
+.br
+For images which will never get to a CD it is safe to use -padding 0 .
+.TP
 .B Exception processing:
 .TP
 \fB\-abort_on\fR severity
