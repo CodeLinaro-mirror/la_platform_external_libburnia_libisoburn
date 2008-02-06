@@ -193,6 +193,26 @@ LIBBURN_MISCONFIGURATION_ = 0;
 }
 
 
+/* API @since 0.1.0 */
+int isoburn_libisofs_req(int *major, int *minor, int *micro)
+{
+ *major= iso_lib_header_version_major;
+ *minor= iso_lib_header_version_minor;
+ *micro= iso_lib_header_version_micro;
+ return(1);
+}
+
+
+/* API @since 0.1.0 */
+int isoburn_libburn_req(int *major, int *minor, int *micro)
+{
+ *major= burn_header_version_major;
+ *minor= burn_header_version_minor;
+ *micro= burn_header_version_micro;
+ return(1);
+}
+
+
 /** Examine the media and sets appropriate emulation if needed.
 */ 
 static int isoburn_welcome_media(struct isoburn **o, struct burn_drive *d,
