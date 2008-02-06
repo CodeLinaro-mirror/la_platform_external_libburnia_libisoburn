@@ -285,7 +285,7 @@ int Sfile_prepend_path(char *prefix, char path[SfileadrL], int flag)
    sprintf(xorriso->info_text,
            "Combination of wd and relative address too long (%d > %d)",
            l,SfileadrL-1);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
 #endif
 
    return(-1);
@@ -3524,7 +3524,7 @@ int Xorriso_prepare_regex(struct XorrisO *xorriso, char *adr, int flag)
 no_regex_available:;
    sprintf(xorriso->info_text,"%s : regular expressions not implemented",
            xorriso->progname);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
    
@@ -3535,7 +3535,7 @@ no_regex_available:;
      l= strlen(adr)+strlen(wd)+1;
      if(l*2+2>sizeof(xorriso->reg_expr) || l*2+2>sizeof(adr_part)) {
        sprintf(xorriso->info_text,"Search pattern too long");
-       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
        return(0);
      }
    }
@@ -3659,7 +3659,7 @@ next_adr_part:;
          return(2);
        sprintf(xorriso->info_text, "Your '..' bonked at the %s directory.",
                is_still_relative ? "working" : "root");
-       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY",0);
+       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE",0);
        return(0);
      }
 
@@ -3700,7 +3700,7 @@ next_adr_part:;
 cannot_compile:;
          sprintf(xorriso->info_text, "Cannot compile regular expression : %s",
                  xorriso->reg_expr);
-         Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY",0);
+         Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE",0);
          return(0);
        }
 #else /* Xorriso_with_regeX */
@@ -3828,7 +3828,7 @@ int Xorriso_resolve_link(struct XorrisO *xorriso,
 handle_error:;
      sprintf(xorriso->info_text, "Cannot obtain link target of : %s",
              Text_shellsafe(link_path, sfe, 0));
-     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, errno, "SORRY",0);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, errno, "FAILURE",0);
 handle_abort:;
      if(strcmp(lpt, link_path)!=0) {
        sprintf(xorriso->info_text,
@@ -3842,7 +3842,7 @@ handle_abort:;
    if(l==0) {
      sprintf(xorriso->info_text, "Empty link target with : %s",
              Text_shellsafe(link_path, sfe, 0));
-     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, errno, "SORRY",0);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, errno, "FAILURE",0);
      goto handle_abort;
    }
 
@@ -3880,7 +3880,8 @@ handle_abort:;
 too_many_hops:;
      sprintf(xorriso->info_text, "Too many link hops with : %s",
              Text_shellsafe(link_path, sfe, 0));
-     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, show_errno,"SORRY",0);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, show_errno,
+                         "FAILURE",0);
      return(0);
    }
  }
@@ -4170,7 +4171,7 @@ int Xorriso_exec(struct XorrisO *xorriso, char *cmd, int flag)
    sprintf(xorriso->info_text,
            "Command for external process too long : %d (max %d)",
            cmd_l, SfileadrL);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
  }
  for(pass=0;pass<2;pass++) {
    is_done= 0;
@@ -4210,7 +4211,7 @@ int Xorriso_exec(struct XorrisO *xorriso, char *cmd, int flag)
    if(errmsg[0]!=0)
      sprintf(xorriso->info_text+strlen(xorriso->info_text),
              "message:  %s\n",errmsg);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 1);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 1);
    {ret= 0; goto ex;}
  }
  ret= 1;
@@ -4239,7 +4240,7 @@ int Xorriso_prepare_expansion_pattern(struct XorrisO *xorriso, char *pattern,
  if(ret<=0) {
    sprintf(xorriso->info_text,
            "Cannot compile pattern to regular expression:  %s", pattern);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
  return(1+prepwd);
@@ -4507,6 +4508,7 @@ int Xorriso_eval_nonmatch(struct XorrisO *xorriso, char *pattern,
 
 
 /* @param flag bit0= a match count !=1 is a SORRY event
+               bit1= a match count !=1 is a FAILURE event
 */
 int Xorriso_check_matchcount(struct XorrisO *xorriso,
                 int count, int nonconst_mismatches, int num_patterns,
@@ -4523,7 +4525,8 @@ int Xorriso_check_matchcount(struct XorrisO *xorriso,
    if(num_patterns==1)
      sprintf(xorriso->info_text+strlen(xorriso->info_text), ": %s",
              Text_shellsafe(patterns[0], sfe, 0));
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, 
+                       (flag&2 ? "FAILURE" : "SORRY"), 0);
    return(0);
  }
  return(1);
@@ -4572,7 +4575,7 @@ int Xorriso_alloc_pattern_mem(struct XorrisO *xorriso, off_t mem,
    sprintf(xorriso->info_text,
            "List of matching file addresses exceeds -temp_mem_limit (%s > %s)",
            mem_text, limit_text);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
 
@@ -4585,7 +4588,7 @@ int Xorriso_alloc_pattern_mem(struct XorrisO *xorriso, off_t mem,
 }
 
 
-/* @param flag bit0= a match count !=1 is a SORRY event
+/* @param flag bit0= a match count !=1 is a FAILURE event
                bit1= with bit0 tolerate 0 matches if pattern is a constant
 */
 int Xorriso_expand_disk_pattern(struct XorrisO *xorriso,
@@ -4620,7 +4623,7 @@ int Xorriso_expand_disk_pattern(struct XorrisO *xorriso,
        sprintf(xorriso->info_text,
                "Address set by -cdx is not a directory: %s",
                Text_shellsafe(dir_adr, sfe, 0));
-       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
        ret= 0; goto ex;
      }
    }
@@ -4641,7 +4644,7 @@ int Xorriso_expand_disk_pattern(struct XorrisO *xorriso,
  }
 
  ret= Xorriso_check_matchcount(xorriso, count, nonconst_mismatches,
-                               num_patterns, patterns, flag&1);
+                               num_patterns, patterns, (flag&1)|2);
  if(ret<=0)
    goto ex;
 
@@ -5187,7 +5190,7 @@ int Xorriso_much_too_long(struct XorrisO *xorriso, int len, int flag)
    sprintf(xorriso->info_text,
            "Path given for %s is much too long (%d)",
            ((flag&1) ? "local filesystem" : "ISO image"), len);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
  return(1);
@@ -5995,7 +5998,7 @@ int Xorriso_cpmv_args(struct XorrisO *xorriso, char *cmd,
    sprintf(xorriso->info_text,
         "%s: more than one origin given, destination is a non-directory: %s",
         cmd, Text_shellsafe(destv[0], sfe, 0));
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    {ret= 0; goto ex;}
  }
  if(ret==0) { /* compute complete eff_dest */
@@ -6058,7 +6061,7 @@ int Xorriso_option_abort_on(struct XorrisO *xorriso, char *severity, int flag)
    sprintf(xorriso->info_text,
            "-abort_on: Not a known severity name : %s",
            Text_shellsafe(severity, sfe, 0));
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(ret);
  }
  if(Sfile_str(xorriso->abort_on_text,severity,0)<=0)
@@ -6177,7 +6180,7 @@ int Xorriso_option_add_plainly(struct XorrisO *xorriso, char *mode,int flag)
    xorriso->add_plainly= 3;
  else {
    sprintf(xorriso->info_text, "-add_plainly: unknown mode '%s'", mode);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
  return(1);
@@ -6260,14 +6263,14 @@ int Xorriso_option_blank(struct XorrisO *xorriso, char *mode, int flag)
  if(xorriso->out_drive_handle == NULL) {
    sprintf(xorriso->info_text,
            "%s: No output drive set by -dev -or -outdev", cmd);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
  if(xorriso->in_drive_handle == xorriso->out_drive_handle) {
    if(xorriso->volset_change_pending) {
      sprintf(xorriso->info_text,
              "%s: Image changes pending. -commit or -rollback first.", cmd);
-     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
      return(0);
    }
    aq_flag= 3;
@@ -6290,7 +6293,7 @@ int Xorriso_option_blank(struct XorrisO *xorriso, char *mode, int flag)
    sprintf(xorriso->info_text,
            "%s: Unknown %s mode '%s'",
            cmd, ((flag&1) ? "format" : "blank"), mode);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
  if(flag&1)
@@ -6315,7 +6318,7 @@ int Xorriso_option_blank(struct XorrisO *xorriso, char *mode, int flag)
    if(ret<=0) {
      sprintf(xorriso->info_text,"Could not re-aquire -outdev %s",
              Text_shellsafe(xorriso->outdev, sfe, 0));
-     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
      return(ret);
    }
  }
@@ -6332,7 +6335,7 @@ int Xorriso_option_cdi(struct XorrisO *xorriso, char *iso_rr_path, int flag)
  if (strlen(iso_rr_path)>sizeof(xorriso->wdi)) {
    sprintf(xorriso->info_text,"-cdi: iso_rr_path too long (%d > %d)",
            (int) strlen(iso_rr_path), (int) sizeof(xorriso->wdi)-1);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
  Xorriso_warn_of_wildcards(xorriso, iso_rr_path, 1);
@@ -6366,7 +6369,7 @@ int Xorriso_option_cdi(struct XorrisO *xorriso, char *iso_rr_path, int flag)
  } else if(ret!=2) {
    sprintf(xorriso->info_text, "-cdi: not a directory : %s",
            Text_shellsafe(eff_path, sfe, 0));
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
  strcpy(xorriso->wdi, eff_path);
@@ -6385,7 +6388,7 @@ int Xorriso_option_cdx(struct XorrisO *xorriso, char *disk_path, int flag)
  if (strlen(disk_path)>sizeof(xorriso->wdx)) {
    sprintf(xorriso->info_text,"-cdx: disk_path too long (%d > %d)",
            (int) strlen(disk_path), (int) sizeof(xorriso->wdx)-1);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
  Xorriso_warn_of_wildcards(xorriso, disk_path, 1|2);
@@ -6414,14 +6417,14 @@ int Xorriso_option_cdx(struct XorrisO *xorriso, char *disk_path, int flag)
    if(ret<0) {
      sprintf(xorriso->info_text,"-cdx: file not found : %s",
              Text_shellsafe(eff_path, sfe, 0));
-     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
      return(0);
    }
    if(ret!=2) {
      sprintf(xorriso->info_text,
              "-cdx: not a directory : %s",
              Text_shellsafe(eff_path, sfe, 0));
-     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
      return(0);
    }
  }
@@ -6688,7 +6691,7 @@ int Xorriso_option_cpri(struct XorrisO *xorriso, int argc, char **argv,
      if(ret<=0) {
        printf(xorriso->info_text, "Effective path gets much too long (%d)",
              strlen(eff_dest)+strlen(leafname)+1);
-       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
        goto problem_handler;
      }
    }
@@ -6749,13 +6752,13 @@ int Xorriso_option_dev(struct XorrisO *xorriso, char *in_adr, int flag)
       strcmp(adr, "stdio:-")==0) {
      sprintf(xorriso->info_text,
              "No suitable path given by device address '%s'", adr);
-     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
      return(0);
    }
    if(xorriso->ban_stdio_write) {
      sprintf(xorriso->info_text,
              "Drive address banned by -ban_stdio_write : '%s'", adr);
-     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
      return(0);
    }
  }
@@ -6764,7 +6767,7 @@ int Xorriso_option_dev(struct XorrisO *xorriso, char *in_adr, int flag)
    sprintf(xorriso->info_text,
            "%s: Image changes pending. -commit or -rollback first",
            (flag&2) ? "-dev" : "-indev");
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
  if((flag&1) && !(flag&4)) {
@@ -6810,7 +6813,7 @@ int Xorriso_option_devices(struct XorrisO *xorriso, int flag)
  if(xorriso->volset_change_pending) {
    sprintf(xorriso->info_text,
            "-devices: Image changes pending. -commit or -rollback first");
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
  ret= Xorriso_reassure(xorriso, "-devices",
@@ -6861,7 +6864,7 @@ int Xorriso_option_disk_pattern(struct XorrisO *xorriso, char *mode, int flag)
    xorriso->do_disk_pattern= 2;
  else {
    sprintf(xorriso->info_text, "-disk_pattern: unknown mode '%s'", mode);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
  return(1);
@@ -6890,7 +6893,7 @@ int Xorriso_option_eject(struct XorrisO *xorriso, char *which, int flag)
  if((gu_flag&1) && xorriso->volset_change_pending) {
    sprintf(xorriso->info_text,
            "-eject: Image changes pending. -commit or -rollback first");
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
  ret= Xorriso_give_up_drive(xorriso, gu_flag);
@@ -6953,7 +6956,7 @@ int Xorriso_option_iso_rr_pattern(struct XorrisO *xorriso, char *mode,int flag)
    xorriso->do_iso_rr_pattern= 2;
  else {
    sprintf(xorriso->info_text, "-iso_rr_pattern: unknown mode '%s'", mode);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
  return(1);
@@ -7023,7 +7026,7 @@ unknown_mode:;
      else
        sprintf(xorriso->info_text, "-follow: oversized mode parameter (%d)",l);
 sorry_ex:
-     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
      xorriso->do_follow_pattern= was_fpt;
      xorriso->do_follow_param= was_fpr;
      xorriso->do_follow_links= was_fl;
@@ -7179,7 +7182,7 @@ not_enough_arguments:;
      sprintf(xorriso->info_text, "-find[ix]: unknown option %s",
              Text_shellsafe(argv[i], sfe, 0));
 sorry_ex:;
-     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
      {ret= 0; goto ex;}
    }
  }
@@ -7427,7 +7430,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "General options:",
 "  -help       Print this text",
 "  -abort_on severity   Set the threshhold for events to abort the program.",
-"              Useful severities are: NEVER, ABORT, FATAL, SORRY, WARNING",
+"              Useful severities: NEVER, ABORT, FATAL, FAILURE, SORRY, WARNING",
 "  -report_about severity   Set the threshhold for events to be reported.",
 "              Use -abort_on severities or: HINT, NOTE, UPDATE, DEBUG, ALL",
 "  -dialog     after all arguments are processed, enter dialog mode.",
@@ -7545,7 +7548,7 @@ int Xorriso_option_joliet(struct XorrisO *xorriso, char *mode, int flag)
    xorriso->do_joliet= 1;
  else {
    sprintf(xorriso->info_text, "-joliet: unknown mode '%s'", mode);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
  return(1);
@@ -7813,7 +7816,7 @@ int Xorriso_option_mvi(struct XorrisO *xorriso, int argc, char **argv,
      if(ret<=0) {
        printf(xorriso->info_text, "Effective path gets much too long (%d)",
              strlen(eff_dest)+strlen(leafname)+1);
-       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
        goto problem_handler;
      }
    }
@@ -7947,7 +7950,7 @@ int Xorriso_option_overwrite(struct XorrisO *xorriso, char *mode, int flag)
    xorriso->do_overwrite= 2;
  else {
    sprintf(xorriso->info_text, "-overwrite: unknown mode '%s'", mode);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
  return(1);
@@ -7999,7 +8002,7 @@ int Xorriso_option_path_list(struct XorrisO *xorriso, char *adr, int flag)
  Xorriso_pacifier_reset(xorriso, 0);
  if(adr[0]==0) {
    sprintf(xorriso->info_text,"Empty file name given with -path-list");
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
    return(0);
  }
  fp= Afile_fopen(adr,"rb",((!!xorriso->packet_output)<<6));
@@ -8036,7 +8039,7 @@ ex:;
    sprintf(xorriso->info_text, "Aborted reading of file %s in line number %d",
            Text_shellsafe(adr, sfe, 0), linecount);
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0,
-                       (fret==-2 ? "NOTE" : "SORRY"), 0);
+                       (fret==-2 ? "NOTE" : "FAILURE"), 0);
  }
  sprintf(xorriso->info_text, "Added %d items from file %s\n",
          insertcount, Text_shellsafe(adr, sfe, 0));
@@ -8056,7 +8059,7 @@ int Xorriso_option_pathspecs(struct XorrisO *xorriso, char *mode, int flag)
    xorriso->allow_graft_points= 1;
  else {
    sprintf(xorriso->info_text, "-pathspecs: unknown mode '%s'", mode);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
  return(1);
@@ -8504,7 +8507,7 @@ int Xorriso_option_volid(struct XorrisO *xorriso, char *volid, int flag)
      warn= 1;
  if(i>32) {
    sprintf(xorriso->info_text, "-volid: Text too long (%d > 32)", i);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
  if(warn) {
@@ -8944,7 +8947,7 @@ unknown_option:;
            "=== Not a known option:\n");
    sprintf(xorriso->info_text+strlen(xorriso->info_text),
            "===  '%s%s'\n",(was_dashed ? "-" : ""), cmd);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    {ret= 0; goto eval_any_problems;}
 
  } else {

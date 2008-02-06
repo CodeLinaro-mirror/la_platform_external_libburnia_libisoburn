@@ -275,7 +275,7 @@ int isoburn_drive_scan_and_grab(struct burn_drive_info *drive_infos[],
  if(conv_ret<=0) {
    sprintf(msg, "Unsuitable drive address: '%s'\n",adr);
    msg[BURN_MSGS_MESSAGE_LEN-1]= 0;
-   burn_msgs_submit(0x00060000, msg, 0, "SORRY", NULL);
+   burn_msgs_submit(0x00060000, msg, 0, "FAILURE", NULL);
    ret= 0; goto ex;
  }
 
@@ -480,7 +480,7 @@ void isoburn_disc_write(struct burn_write_opts *opts, struct burn_disc *disc)
  write_type= burn_write_opts_auto_write_type(opts, disc, reasons, 0);
  if (write_type == BURN_WRITE_NONE) {
     sprintf(msg, "Failed to find a suitable write mode:\n%s", reasons);
-    burn_msgs_submit(0x00060000, msg, 0, "SORRY", NULL);
+    burn_msgs_submit(0x00060000, msg, 0, "FAILURE", NULL);
     if(o!=NULL)
       o->wrote_well= 0;
     /* To cause a negative reply with burn_drive_wrote_well() */
