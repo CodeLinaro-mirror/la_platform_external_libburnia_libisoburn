@@ -300,7 +300,7 @@ int Xorriso_report_iso_error(struct XorrisO *xorriso, char *victim,
  char sfe[6*SfileadrL];
 
  error_code= iso_error_get_code(iso_error_code);
- if(error_code < 0x00030000 || error_code >= 0x0004000)
+ if(error_code < 0x00030000 || error_code >= 0x00040000)
    error_code= (error_code & 0xffff) | 0x00050000;
 
  if(flag&1)

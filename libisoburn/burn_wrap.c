@@ -732,7 +732,7 @@ int isoburn_report_iso_error(int iso_error_code, char msg_text[], int os_errno,
  char *sev_text_pt, *msg_text_pt= NULL;
 
  error_code= iso_error_get_code(iso_error_code);
- if(error_code < 0x00030000 || error_code >= 0x0004000)
+ if(error_code < 0x00030000 || error_code >= 0x00040000)
    error_code= (error_code & 0xffff) | 0x00050000;
 
  if(iso_error_code<0)
