@@ -81,6 +81,8 @@ int isoburn_new(struct isoburn **objpt, int flag)
  for(i=0;i<65536;i++)
    o->target_iso_head[i]= 0;
  o->image= NULL;
+ o->read_pacifier= NULL;
+ o->read_pacifier_handle= NULL;
  o->prev= NULL;
  o->next= NULL;
  ret= iso_image_new("ISOIMAGE", &o->image);

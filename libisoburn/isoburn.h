@@ -74,6 +74,12 @@ struct isoburn {
  struct burn_source *iso_source;
 #endif /* Libisoburn_no_fifO */
 
+ /* For iso_tree_set_report_callback() */
+ int (*read_pacifier)(IsoImage*, IsoFileSource*);
+
+ /* For iso_image_attach_data() */
+ void *read_pacifier_handle;
+
 };
 
 
