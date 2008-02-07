@@ -554,6 +554,8 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, int flag)
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    ret= 3; goto ex;
  }
+ Xorriso_pacifier_callback(xorriso, "nodes read", xorriso->pacifier_count, 0,
+                           "", 1); /* report end count */
  xorriso->in_volset_handle= (void *) volset;
  Xorriso_set_image_severities(xorriso, 0);
  Xorriso_update_volid(xorriso, 0);

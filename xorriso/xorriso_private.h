@@ -292,7 +292,7 @@ int Xorriso_pacifier_reset(struct XorrisO *xorriso, int flag);
                 Is ignored if <=0.
    @param current_object A string telling the object currently processed.
                          Ignored if "".
-   @param flag  Bitfield. Unused yet. Submit 0.
+   @param flag  bit0= report unconditionally, no time check
 */
 int Xorriso_pacifier_callback(struct XorrisO *xorriso, char *what_done,
                               off_t count, off_t todo, char *current_object,
