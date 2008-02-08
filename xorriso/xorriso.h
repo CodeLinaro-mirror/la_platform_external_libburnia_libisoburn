@@ -149,7 +149,9 @@ int Xorriso_process_msg_queues(struct XorrisO *xorriso, int flag);
 int Xorriso_option_abort_on(struct XorrisO *xorriso, char *severity, int flag);
 
 /* Option -add */
-/* @param flag bit0=do not report the added item */
+/* @param flag bit0=do not report the added item
+               bit1=do not reset pacifier
+*/
 int Xorriso_option_add(struct XorrisO *xorriso, int argc, char **argv,
                        int *idx, int flag);
 
@@ -243,6 +245,8 @@ int Xorriso_option_disk_pattern(struct XorrisO *xorriso, char *mode, int flag);
 int Xorriso_option_dummy(struct XorrisO *xorriso, char *mode, int flag);
 
 /* Option -eject */
+/* @param flag bit0=do not report toc of eventually remaining drives
+*/
 int Xorriso_option_eject(struct XorrisO *xorriso, char *which, int flag);
 
 /* Options -end , and -rollback_end */

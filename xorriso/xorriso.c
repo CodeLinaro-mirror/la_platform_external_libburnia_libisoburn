@@ -6416,12 +6416,12 @@ int Xorriso_option_commit_eject(struct XorrisO *xorriso, char *which, int flag)
  int ret, eret;
 
  ret= Xorriso_option_commit(xorriso, 1);
- if(ret<=0 || ret==2)
+ if(ret<=0 || ret==2 || ret==3)
    return(ret);
  if(strcmp(which, "none")==0 || strcmp(which, "")==0)
    eret= 1;
  else
-   eret= Xorriso_option_eject(xorriso, which, 0);
+   eret= Xorriso_option_eject(xorriso, which, 1);
  ret= Xorriso_option_dev(xorriso, "", 3|4);
  if(eret<ret)
    return(eret);
@@ -6653,6 +6653,8 @@ int Xorriso_option_dummy(struct XorrisO *xorriso, char *mode, int flag)
 
 
 /* Option -eject */
+/* @param flag bit0=do not report toc of eventually remaining drives
+*/
 int Xorriso_option_eject(struct XorrisO *xorriso, char *which, int flag)
 {
  int gu_flag= 4, ret;
@@ -6669,6 +6671,8 @@ int Xorriso_option_eject(struct XorrisO *xorriso, char *which, int flag)
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
+ if(flag&1)
+   gu_flag|= 8;
  ret= Xorriso_give_up_drive(xorriso, gu_flag);
  return(ret);
 }
