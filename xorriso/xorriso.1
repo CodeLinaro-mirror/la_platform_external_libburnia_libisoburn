@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "February 5, 2008"
+.TH XORRISO 1 "February 8, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -887,8 +887,11 @@ Specifies the volume ID. The text may be up to 32 characters long.
 Be aware that it might get used automatically as name of the mount point
 when the media is inserted into a playful computer system.
 .br
-If an ISO image gets loaded while the volume ID is set to default "ISOIMAGE",
-then the volume ID of the loaded image will become the new -volid setting.
+If an ISO image gets loaded while the volume ID is set to default "ISOIMAGE"
+or to "", then the volume ID of the loaded image will become the effective
+volume id for the next write run. But as soon as command -volid is performed
+afterwards, this pending id is overridden by the new setting.
+.br 
 Consider this when setting -volid "ISOIMAGE" before executing -dev, -indev,
 or -rollback.
 If you insist in -volid "ISOIMAGE", set it again after those commands.
