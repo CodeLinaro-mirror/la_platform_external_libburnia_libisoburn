@@ -121,6 +121,11 @@ copy_files \
  xorriso/man_1_xorriso.html \
  "$lone_dir"/xorriso
 
+create_dir "$lone_dir"/test
+copy_files \
+ test/compare_file.c \
+ "$lone_dir"/test/compare_file.c
+
 
 # >>> create compile_xorriso.sh for standalone
 
