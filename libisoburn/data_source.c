@@ -47,9 +47,9 @@ struct isoburn_cached_drive {
 /* Debugging only: This reports cache loads on stderr.
 #define Libisoburn_read_cache_reporT 1
 */
-#define Libisoburn_read_cache_experimenT
+#define Libisoburn_use_read_cachE
 
-#ifdef Libisoburn_read_cache_experimenT
+#ifdef Libisoburn_use_read_cachE
 
 int 
 ds_read_block(IsoDataSource *src, uint32_t lba, uint8_t *buffer)
@@ -114,7 +114,7 @@ ds_read_block(IsoDataSource *src, uint32_t lba, uint8_t *buffer)
  return 1;
 }
 
-#else /* Libisoburn_read_cache_experimenT */
+#else /* Libisoburn_use_read_cachE */
 
 static int 
 ds_read_block(IsoDataSource *src, uint32_t lba, uint8_t *buffer)
@@ -136,7 +136,7 @@ ds_read_block(IsoDataSource *src, uint32_t lba, uint8_t *buffer)
  return 1;
 }
 
-#endif /* ! Libisoburn_read_cache_experimenT */
+#endif /* ! Libisoburn_use_read_cachE */
 
 	
 static int
