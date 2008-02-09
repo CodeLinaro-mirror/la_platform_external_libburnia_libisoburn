@@ -6711,6 +6711,7 @@ int Xorriso_option_end(struct XorrisO *xorriso, int flag)
      xorriso->volset_change_pending= 0;
    } else {
      ret= Xorriso_option_commit(xorriso, 1);
+     xorriso->volset_change_pending= 0; /* no further tries to commit */
      if(ret<=0)
        return(ret);
    }
@@ -7871,7 +7872,7 @@ int Xorriso_option_print_size(struct XorrisO *xorriso, int flag)
  if(!xorriso->volset_change_pending) {
    sprintf(xorriso->info_text,"-print-size: No image modifications pending");
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
-   sprintf(xorriso->result_line,"Image size   : 0\n");
+   sprintf(xorriso->result_line,"Image size   : 0s\n");
    Xorriso_result(xorriso,0);
    return(2);
  }
@@ -7881,7 +7882,7 @@ int Xorriso_option_print_size(struct XorrisO *xorriso, int flag)
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
    return(0);
  }
- sprintf(xorriso->result_line,"Image size   : %d\n", ret);
+ sprintf(xorriso->result_line,"Image size   : %ds\n", ret);
  Xorriso_result(xorriso,0);
  return(1);
 }
@@ -8175,9 +8176,9 @@ int Xorriso_option_tell_media_space(struct XorrisO *xorriso, int flag)
            "Pending image size larger than free space on media");
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
  }
- sprintf(xorriso->result_line, "Media space  : %d\n", media_space);
+ sprintf(xorriso->result_line, "Media space  : %ds\n", media_space);
  Xorriso_result(xorriso, 0);
- sprintf(xorriso->result_line, "Free space   : %d\n", free_space);
+ sprintf(xorriso->result_line, "After commit : %ds\n", free_space);
  Xorriso_result(xorriso, 0);
  return(1);
 }
