@@ -4391,6 +4391,8 @@ int Xorriso_expand_disk_pattern(struct XorrisO *xorriso,
      abs_adr= 4;
    } else {
      strcpy(dir_adr, xorriso->wdx);
+     if(dir_adr[0]==0)
+       strcpy(dir_adr, "/");
      ret= Sfile_type(dir_adr, 1|4);
      if(ret!=2) {
        sprintf(xorriso->info_text,

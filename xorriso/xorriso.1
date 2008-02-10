@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "February 8, 2008"
+.TH XORRISO 1 "February 10, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -456,7 +456,11 @@ If other file types collide then the setting of command
 decides.
 .br
 Renaming of files has similar collision handling, but directories can only
-be replaced, not merged.
+be replaced, not merged. Directories can hardly collide on renaming because
+of the shell-like behavior of -mv: if a file object hits an existing directory
+then it gets inserted rather than trying to replace that directory.
+Nevertheless, the overwriting rules apply if an operation of xorriso
+ever attempts to do such a replacement.
 .PP
 The commands in this section alter the ISO image and not the local filesystem.
 .TP
