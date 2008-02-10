@@ -2566,6 +2566,19 @@ int Xorriso_fake_stbuf(struct XorrisO *xorriso, char *path, struct stat *stbuf,
 }
 
 
+int Xorriso_iso_lstat(struct XorrisO *xorriso, char *path, struct stat *stbuf,
+                      int flag)
+{
+ int ret;
+ IsoNode *node;
+
+ ret= Xorriso_fake_stbuf(xorriso, path, stbuf, &node, 0);
+ if(ret>0)
+   return(0);
+ return(-1);
+}
+
+
 int Xorriso_sorted_dir_i(struct XorrisO *xorriso, IsoDir *dir_node,
                          int *filec, char ***filev, off_t boss_mem, int flag)
 {

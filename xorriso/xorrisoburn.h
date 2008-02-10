@@ -145,6 +145,9 @@ int Xorriso_set_abort_severity(struct XorrisO *xorriso, int flag);
 
 int Xorriso_report_lib_versions(struct XorrisO *xorriso, int flag);
 
+/* @return 0= stbuf content is valid , -1 = path not found */
+int Xorriso_iso_lstat(struct XorrisO *xorriso, char *path, struct stat *stbuf,
+                      int flag);
 
 #endif /* Xorrisoburn_includeD */
 
