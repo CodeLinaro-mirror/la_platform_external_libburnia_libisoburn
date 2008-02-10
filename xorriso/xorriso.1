@@ -1080,8 +1080,14 @@ subtracting already foreseeable consumption by next -commit.
 .TP
 \fB\-cd\fR iso_rr_path
 Change the current working directory in the emerging ISO
-image as it is at the moment. This typically is prepended to iso_rr_paths
+image as it is at the moment. This is prepended to iso_rr_paths
 which do not begin with '/'.
+.br
+It is possible to set the working directory to a path which does not exist
+yet in the ISO image. The necessary parent directories will be created when
+the first file object is inserted into that virtual directory.
+Use -mkdir if you want to enforce the existence of the directory already at
+first insertion.
 .TP
 \fB\-cdx\fR disk_path
 Change the current working directory on filesystem.
