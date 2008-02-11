@@ -150,7 +150,7 @@ int Xorriso_option_abort_on(struct XorrisO *xorriso, char *severity, int flag);
 
 /* Option -add */
 /* @param flag bit0=do not report the added item
-               bit1=do not reset pacifier
+               bit1=do not reset pacifier, no final pacifier message
 */
 int Xorriso_option_add(struct XorrisO *xorriso, int argc, char **argv,
                        int *idx, int flag);
