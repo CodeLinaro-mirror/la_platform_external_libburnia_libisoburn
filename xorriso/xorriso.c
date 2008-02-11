@@ -8133,7 +8133,7 @@ int Xorriso_option_rmi(struct XorrisO *xorriso, int argc, char **argv,
                        int *idx, int flag)
 {
  int i, ret, end_idx, was_failure= 0, fret;
- char path[SfileadrL], eff_path[SfileadrL];
+ char path[SfileadrL], eff_path[SfileadrL], sfe[5*SfileadrL];
  int optc= 0;
  char **optv= NULL;
 
@@ -8149,9 +8149,16 @@ int Xorriso_option_rmi(struct XorrisO *xorriso, int argc, char **argv,
      if(ret<=0)
        goto problem_handler;
    }
-   ret= Xorriso_normalize_img_path(xorriso, xorriso->wdi, path, eff_path, 2);
-   if(ret<=0)
+   ret= Xorriso_normalize_img_path(xorriso, xorriso->wdi, path, eff_path, 1);
+   if(ret<0)
      goto problem_handler;
+   if(ret==0) {
+     sprintf(xorriso->info_text,
+             "Cannot find path %s in loaded ISO image for removal",
+             Text_shellsafe(path, sfe, 0));
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+     goto problem_handler;
+   }
    strcpy(path, eff_path);
 
    ret= Xorriso_rmi(xorriso, NULL, path, flag&(1|2));
@@ -8432,12 +8439,13 @@ int Xorriso_option_volid(struct XorrisO *xorriso, char *volid, int flag)
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
  }
  if(xorriso->do_joliet && strlen(volid)>16) {
-   sprintf(xorriso->info_text, "-volid text is too long for Joliet");
+   sprintf(xorriso->info_text,
+           "-volid text is too long for Joliet (%d > 16)",(int) strlen(volid));
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
  }
  if(warn_ecma) {
    sprintf(xorriso->info_text,
-           "-volid text does not comply to ISO 9660 / ECMA 119 rules");
+          "-volid text does not comply to ISO 9660 / ECMA 119 rules");
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
  }
  strcpy(xorriso->volid, volid);
