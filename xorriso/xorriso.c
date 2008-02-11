@@ -8431,6 +8431,10 @@ int Xorriso_option_volid(struct XorrisO *xorriso, char *volid, int flag)
            "-volid text problematic as automatic mount point name");
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
  }
+ if(xorriso->do_joliet && strlen(volid)>16) {
+   sprintf(xorriso->info_text, "-volid text is too long for Joliet");
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
+ }
  if(warn_ecma) {
    sprintf(xorriso->info_text,
            "-volid text does not comply to ISO 9660 / ECMA 119 rules");
