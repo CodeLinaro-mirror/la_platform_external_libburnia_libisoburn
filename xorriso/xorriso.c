@@ -3969,8 +3969,10 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
  
- is_default= (strcmp(xorriso->return_with_text,"SORRY")==0);
- sprintf(line,"-return_with %s\n",xorriso->return_with_text);
+ is_default= (strcmp(xorriso->return_with_text,"SORRY")==0 &&
+              xorriso->return_with_value==32);
+ sprintf(line,"-return_with %s %d\n",
+         xorriso->return_with_text, xorriso->return_with_value);
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
  
