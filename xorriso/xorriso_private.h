@@ -159,6 +159,12 @@ struct XorrisO { /* the global context of xorriso */
  int problem_status; /* Severity rank number. 0= no abort condition present */
  char problem_status_text[20];
 
+ char return_with_text[20];
+ int return_with_severity;
+ int return_with_value;
+ int eternal_problem_status;
+ char eternal_problem_status_text[20];
+
  /* temporary search facilities */
 #ifdef Xorriso_with_regeX
  regex_t *re;
