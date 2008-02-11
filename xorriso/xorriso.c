@@ -2744,6 +2744,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->re_count= 0;
  m->re_fill= 0;
  m->reg_expr[0]= 0;
+ m->run_state= 0;
  m->is_dialog= 0;
  m->bar_is_fresh= 0;
  m->pending_option[0]= 0;

@@ -698,6 +698,7 @@ int isoburn_get_fifo_status(struct burn_drive *d, int *size, int *free_bytes,
 #define LIBDAX_MSGS_SEV_HINT                                         0x40000000
 #define LIBDAX_MSGS_SEV_WARNING                                      0x50000000
 #define LIBDAX_MSGS_SEV_SORRY                                        0x60000000
+#define LIBDAX_MSGS_SEV_MISHAP                                       0x64000000
 #define LIBDAX_MSGS_SEV_FAILURE                                      0x68000000
 #define LIBDAX_MSGS_SEV_FATAL                                        0x70000000
 #define LIBDAX_MSGS_SEV_ABORT                                        0x71000000
@@ -719,6 +720,8 @@ int isoburn__sev_to_text(int severity, char **severity_name,
    *severity_name= "FATAL";
  else if(severity>=LIBDAX_MSGS_SEV_FAILURE)
    *severity_name= "FAILURE";
+ else if(severity>=LIBDAX_MSGS_SEV_MISHAP)
+   *severity_name= "MISHAP";
  else if(severity>=LIBDAX_MSGS_SEV_SORRY)
    *severity_name= "SORRY";
  else if(severity>=LIBDAX_MSGS_SEV_WARNING)
@@ -738,6 +741,20 @@ int isoburn__sev_to_text(int severity, char **severity_name,
    return(0);
  }
  return(1);
+}
+
+
+int isoburn__text_to_sev(char *severity_name, int *severity_number, int flag)
+{
+ int ret= 1;
+
+ if(severity_name[0]==0)
+   *severity_number= 0;
+ else if(strcmp(severity_name, "MISHAP")==0)
+   *severity_number= LIBDAX_MSGS_SEV_MISHAP;
+ else
+   ret= burn_text_to_sev(severity_name, severity_number, 0);
+ return(ret);
 }
 
 
