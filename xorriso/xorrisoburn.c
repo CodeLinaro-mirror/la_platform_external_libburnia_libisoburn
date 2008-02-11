@@ -830,6 +830,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  sopts.fifo_size= xorriso->fs * 2048;
 #endif /* NIX */
 
+ Xorriso_set_abort_severity(xorriso, 1);
  if(xorriso->out_drive_handle == xorriso->in_drive_handle ||
     xorriso->in_drive_handle == NULL) {
    ret= isoburn_prepare_disc(source_drive, &disc, sopts);
@@ -940,6 +941,7 @@ no_track:;
  ret= 1;
 ex:;
  xorriso->run_state= 0; /* Indicate that burning has ended */
+ Xorriso_set_abort_severity(xorriso, 0);
 
  if(ret<=0) {
    /* >>> ??? revive discarded boot image */;
@@ -3617,11 +3619,15 @@ int Xorriso_get_volid(struct XorrisO *xorriso, char volid[33], int flag)
 }
 
 
+/* @param flag bit0=prepare for a burn run */
 int Xorriso_set_abort_severity(struct XorrisO *xorriso, int flag)
 {
  int ret;
 
- ret= iso_set_abort_severity(xorriso->abort_on_text);
+ if((flag&1) && strcmp(xorriso->abort_on_text, "MISHAP")==0)
+   ret= iso_set_abort_severity("SORRY");
+ else
+   ret= iso_set_abort_severity(xorriso->abort_on_text);
  return(ret>=0);
 }
 
