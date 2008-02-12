@@ -775,9 +775,21 @@ int isoburn_report_iso_error(int iso_error_code, char msg_text[], int os_errno,
  iso_sev= iso_error_get_severity(iso_error_code);
  sev_text_pt= min_severity;
  burn_text_to_sev(min_severity, &min_sev, 0);
- if(min_sev < iso_sev)
+
+ /* <<< Tunnel MISHAP through libburn which knows no MISHAP
+        with libburn-0.4.4 this is not necessary */
+ if(iso_sev==LIBDAX_MSGS_SEV_MISHAP) {
+   iso_sev= LIBDAX_MSGS_SEV_SORRY;
+   error_code= 0x0005ff73;
+ }
+
+ if(min_sev < iso_sev) {
+
    /* >>> with libburn-0.4.4 do: burn_sev_to_text(iso_sev, &sev_text_pt, 0); */
    isoburn__sev_to_text(iso_sev, &sev_text_pt, 0);
+
+ }
+
  ret= burn_msgs_submit(error_code, msg_text_pt, os_errno, sev_text_pt, NULL);
  return(ret);
 }
