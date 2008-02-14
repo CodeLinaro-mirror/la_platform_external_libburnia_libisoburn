@@ -112,18 +112,18 @@ indent: $(indent_files)
 nodist_pkgconfig_DATA = \
 	libisoburn-1.pc
 
+man_MANS = xorriso/xorriso.1
 
 EXTRA_DIST = \
 	libisoburn-1.pc.in \
 	version.h.in \
-	doc/comments \
-	doc/doxygen.conf.in \
 	README \
 	AUTHORS \
 	CONTRIBUTORS \
 	COPYRIGHT \
 	COPYING \
-	NEWS \
-	ChangeLog \
-	INSTALL
+	INSTALL \
+	xorriso/changelog.txt \
+	xorriso/README \
+	$(man_MANS)
 
