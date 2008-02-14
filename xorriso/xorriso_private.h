@@ -18,6 +18,19 @@
 #ifndef Xorriso_private_includeD
 #define Xorriso_private_includeD yes
 
+#define Xorriso_program_versioN "0.0.1"
+
+/** The source code release timestamp */
+#include "xorriso_timestamp.h"
+#ifndef Xorriso_timestamP
+#define Xorriso_timestamP "-none-given-"
+#endif
+
+/** The binary build timestamp is to be set externally by the compiler */
+#ifndef Xorriso_build_timestamP
+#define Xorriso_build_timestamP "-none-given-"
+#endif
+
 
 /* Because regex_t is mentioned in struct XorrisO */
 #ifdef Xorriso_with_regeX

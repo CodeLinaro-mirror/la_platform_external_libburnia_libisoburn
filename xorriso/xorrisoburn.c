@@ -720,8 +720,9 @@ int Xorriso_make_write_options(
 */
 int Xorriso_write_session(struct XorrisO *xorriso, int flag)
 {
- int ret, media_space, img_sectors, padding= 0, profile= 0, relax= 0;
- char profile_name[80];
+ int ret, media_space, img_sectors, padding= 0, profile= 0, relax= 0, i;
+ int major, minor, micro;
+ char profile_name[80], xorriso_id[128+1], *img_id;
  struct isoburn_imgen_opts *sopts= NULL;
  struct burn_drive_info *dinfo, *source_dinfo;
  struct burn_drive *drive, *source_drive;
@@ -829,6 +830,30 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  sopts.output_charset= NULL;
  sopts.fifo_size= xorriso->fs * 2048;
 #endif /* NIX */
+
+ if(image!=NULL) {
+   sprintf(xorriso_id, "XORRISO-%s %s",
+           Xorriso_program_versioN, Xorriso_timestamP);
+   isoburn_version(&major, &minor, &micro);
+   sprintf(xorriso_id+strlen(xorriso_id),
+           ", LIBISOBURN-%d.%d.%d", major, minor, micro);
+   iso_lib_version(&major, &minor, &micro);
+   sprintf(xorriso_id+strlen(xorriso_id),
+           ", LIBISOFS-%d.%d.%d", major, minor, micro);
+   burn_version(&major, &minor, &micro);
+   sprintf(xorriso_id+strlen(xorriso_id),
+           ", LIBBURN-%d.%d.%d", major, minor, micro);
+   img_id= (char *) iso_image_get_data_preparer_id(image);
+   if(img_id!=NULL) {
+     for(i= strlen(img_id)-1; i>=0 && img_id[i]==' '; i--);
+     if(i>0) {
+       sprintf(xorriso->info_text, "Overwrote previous preparer id '%s'",
+               img_id);
+       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
+     }
+   }
+   iso_image_set_data_preparer_id(image, xorriso_id);
+ }
 
  /* Make final abort check before starting expensive activities */
  ret= Xorriso_eval_problem_status(xorriso, 1, 0);

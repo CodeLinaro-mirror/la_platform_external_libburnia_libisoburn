@@ -71,18 +71,6 @@ or
 
 */
 
-#define PROG_VERSION "0.0.1"
-
-/** The source code release timestamp */
-#include "xorriso_timestamp.h"
-#ifndef Xorriso_timestamP
-#define Xorriso_timestamP "-none-given-"
-#endif
-
-/** The binary build timestamp is to be set externally by the compiler */
-#ifndef Xorriso_build_timestamP
-#define Xorriso_build_timestamP "-none-given-"
-#endif
 
 #include <ctype.h>
 #include <sys/types.h>
@@ -8401,12 +8389,13 @@ int Xorriso_option_use_readline(struct XorrisO *xorriso, char *mode, int flag)
 int Xorriso_option_version(struct XorrisO *xorriso, int flag)
 {
  sprintf(xorriso->result_line,
-         "xorriso %s : RockRidge filesystem manipulator\n", PROG_VERSION);
+         "xorriso %s : RockRidge filesystem manipulator\n",
+         Xorriso_program_versioN);
  sprintf(xorriso->result_line+strlen(xorriso->result_line),
 "Copyright (C) 2008, Thomas Schmitt <scdbackup@gmx.net>, libburnia project\n");
  Xorriso_result(xorriso, 0);
  sprintf(xorriso->result_line,
-         "xorriso version   :  %s\n", PROG_VERSION);
+         "xorriso version   :  %s\n", Xorriso_program_versioN);
  sprintf(xorriso->result_line+strlen(xorriso->result_line),
          "Version timestamp :  %s\n",Xorriso_timestamP);
  sprintf(xorriso->result_line+strlen(xorriso->result_line),
@@ -9194,7 +9183,7 @@ int Xorriso_main(int argc, char **argv)
  if(argc<2) {
    fprintf(stderr,
        "xorriso %s : RockRidge filesystem manipulator, libburnia project.\n\n",
-       PROG_VERSION);
+       Xorriso_program_versioN);
    fprintf(stderr,"usage : %s [options]\n",
            argv[0]);
    fprintf(stderr,"        More is told by option -help\n");
@@ -9217,7 +9206,7 @@ int Xorriso_main(int argc, char **argv)
 
  fprintf(stderr,
        "xorriso %s : RockRidge filesystem manipulator, libburnia project.\n\n",
-       PROG_VERSION);
+       Xorriso_program_versioN);
  ret= Xorriso_startup_libraries(xorriso, 0);
  if(ret<=0)
    exit(4);
