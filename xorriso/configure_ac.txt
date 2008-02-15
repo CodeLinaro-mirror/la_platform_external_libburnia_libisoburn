@@ -1,4 +1,4 @@
-AC_INIT([xorriso], [0.1.0], [http://libburnia-project.org])
+AC_INIT([xorriso], [0.1.1], [http://libburnia-project.org])
 AC_PREREQ([2.50])
 dnl AC_CONFIG_HEADER([config.h])	
 
@@ -21,18 +21,8 @@ AC_SUBST(LIBISOFS_MAJOR_VERSION)
 AC_SUBST(LIBISOFS_MINOR_VERSION)
 AC_SUBST(LIBISOFS_MICRO_VERSION)
 
-dnl The API version codes are now defined in libisoburn/libisoburn.h
+dnl The API version codes are defined in libisoburn/libisoburn.h
 dnl #define  isoburn_header_version_*
-dnl configure.ac only rules the libtool revision numbering about
-dnl LT_CURREN, LT_AGE, LT_REVISION where SONAME becomes LT_CURRENT - LT_AGE
-dnl
-dnl These three are only copies to provide libtool with unused LT_RELEASE
-dnl ISOBURN_MAJOR_VERSION=0
-dnl ISOBURN_MINOR_VERSION=0
-dnl ISOBURN_MICRO_VERSION=1
-dnl AC_SUBST(ISOBURN_MAJOR_VERSION)
-dnl AC_SUBST(ISOBURN_MINOR_VERSION)
-dnl AC_SUBST(ISOBURN_MICRO_VERSION)
 
 
 AC_PREFIX_DEFAULT([/usr/local])
