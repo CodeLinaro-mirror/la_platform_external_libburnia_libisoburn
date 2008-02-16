@@ -1695,9 +1695,27 @@ Changed pacifier text for 0 nodes read from blank image
 
 ------------------------------------ cycle  - xorriso-0.1.1 - 2008.02.15.212030
 
-15 Feb 2008  []
+15 Feb 2008  [1540]
 xorriso/changelog.txt
 Updated changelog
+
+16 Feb 2008  [1543]
+xorriso/xorriso.1
+Adjusted CREDITS text
+
+2008.02.16.202533  [1544]
+xorriso/xorriso_private.h
+xorriso/xorrisoburn.c
+Transfering properties from disk to implicit directories in image path
+
+  []
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Mentioned better directory attribute copying
+
+
+------------------------------------ cycle  - xorriso-0.1.1 - 2008.02.16.
+* Improved attribute transfer from disk for implicit target directories
 
 
 ===============================================================================
@@ -1708,6 +1726,7 @@ Updated changelog
 
 
 ------------------------------------------------- important
+
 
 
 ------------------------------------------------- development
@@ -1726,10 +1745,6 @@ Updated changelog
    cd /u/FERTIG
    lsd nonexist/.. 
 
-> iso_image_set_volume_id() should already rectify volid
-> Vreixo contradicts
-> Find own solution
-
 - regularly do valgrind check for memory leaks
 
 - ??? http://scan.coverity.com/faq.html
@@ -1741,8 +1756,6 @@ Updated changelog
 - eject a not yet aquired device (e.g. after modifying commit)
 
 - -cd[ix] and pattern
-
-- transfer properties of directories in image path
 
 - memory curb for image model
 
