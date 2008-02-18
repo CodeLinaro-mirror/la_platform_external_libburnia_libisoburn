@@ -4742,11 +4742,11 @@ int Xorriso_msgs_submit(struct XorrisO *xorriso,
  }
  xorriso->info_text[li+lt]= '\n';
  xorriso->info_text[li+lt+1]= 0;
- Xorriso_info(xorriso,flag&3);
+ Xorriso_info(xorriso,4|(flag&3));
  if(os_errno>0) {
    sprintf(xorriso->info_text, "%ssys   : %s\n",
            pfx_list[(flag>>2)&15], strerror(os_errno));
-   Xorriso_info(xorriso,flag&3);
+   Xorriso_info(xorriso,4|(flag&3));
  }
  return(1);   
 }
