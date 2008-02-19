@@ -149,5 +149,18 @@ int Xorriso_report_lib_versions(struct XorrisO *xorriso, int flag);
 int Xorriso_iso_lstat(struct XorrisO *xorriso, char *path, struct stat *stbuf,
                       int flag);
 
+/* @param flag bit0= -inq
+               bit1= -checkdrive
+*/
+int Xorriso_atip(struct XorrisO *xorriso, int flag);
+
+int Xorriso_burn_track(struct XorrisO *xorriso, char *track_source, int flag);
+
+/* @param flag bit1= outdev rather than indev
+   @return <=0 = failure , 1= ok , 2= ok, is CD profile
+*/ 
+int Xorriso_get_profile(struct XorrisO *xorriso, int *profile_number,
+                        char profile_name[80], int flag);
+
 #endif /* Xorrisoburn_includeD */
 
