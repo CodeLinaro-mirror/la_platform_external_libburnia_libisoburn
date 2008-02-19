@@ -1260,24 +1260,27 @@ comparable actions in said programs.
 \fB\-as\fR personality option [options] --
 .br
 Performs its variable length option list as sparse emulation of the program
-depicted by personality.
+depicted by the personality word.
 .br
 Personality "\fBcdrecord\fR" accepts the options listed with:
 .br
   -as cdrecord -help --
 .br
-Among them: dev=, speed=, blank=, fs=, -eject, -atip, padsize=,
-one track source file path or "-" for standard input as track source.
+Among them: -v, dev=, speed=, blank=, fs=, -eject, -atip, padsize=,
+track source file path or "-" for standard input as track source.
 .br
 It ignores most other options of cdrecord and cdrskin but refuses on
--audio, -scanbus and on blank modes unknown to xorriso.
+-audio, -scanbus, -multi, -msinfo, --grow_overwriteable_iso,
+and on blanking modes unknown to xorriso.
 .br
 The scope is for now a single data track to be written to blank or
 overwriteable media. If possible the media will get closed afterwards.
+dev= must be given as xorriso device address. Adresses like 0,0,0 or ATA:1,1,0
+are not supported.
 .br
-Personality "\fBcdrskin\fR" is an alias for "cdrecord".
+A much more elaborate libburn based cdrecord emulator is the program cdrskin.
 .br
-Personality "\fBwodim\fR" is an alias for "cdrecord".
+Personalites "\fBwodim\fR" and "\fBcdrskin\fR" are aliases for "cdrecord".
 .TP
 .B Scripting, dialog and program control features:
 .TP

@@ -210,6 +210,8 @@ struct XorrisO { /* the global context of xorriso */
  off_t pacifier_count;
  off_t pacifier_total;
 
+ void *pacifier_fifo;
+
  /* result (stdout, R: ) */
  char result_line[5*SfileadrL];
  int result_line_counter;
