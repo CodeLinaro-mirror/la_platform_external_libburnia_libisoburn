@@ -315,6 +315,26 @@ int isoburn_drive_scan_and_grab(struct burn_drive_info *drive_infos[],
                                 char* adr, int load);
 
 
+/** Aquire a target drive by its filesystem path resp. libburn persistent
+    address. This is a modern successor of isoburn_drive_scan_and_grab().  
+    Wrapper for: burn_drive_scan_and_grab()
+    @since 0.1.2
+    @param drive_infos On success returns a one element array with the drive
+                  (cdrom/burner). Thus use with driveno 0 only. On failure
+                  the array has no valid elements at all.
+                  The returned array should be freed via burn_drive_info_free()
+                  when the drive is no longer needed.
+    @param adr    The persistent address of the desired drive.
+    @param flag   bit0= attempt to load the disc tray.
+                        Else: failure if not loaded.
+                  bit1= regard overwriteable media as blank
+                  
+    @return       1 = success , 0 = drive not found , <0 = other error
+*/
+int isoburn_drive_aquire(struct burn_drive_info *drive_infos[],
+                                char* adr, int flag);
+
+
 /** Aquire a drive from the burn_drive_info[] array which was obtained by
     a previous call of burn_drive_scan(). 
     Wrapper for: burn_drive_grab()
