@@ -245,6 +245,7 @@ int Xorriso_get_drive_handles(struct XorrisO *xorriso,
    It is safe, nevertheless, because the severity codes are eternal.
 */
 #define LIBDAX_MSGS_SEV_ALL                                          0x00000000
+#define LIBDAX_MSGS_SEV_ERRFILE                                      0x08000000
 #define LIBDAX_MSGS_SEV_DEBUG                                        0x10000000
 #define LIBDAX_MSGS_SEV_UPDATE                                       0x20000000
 #define LIBDAX_MSGS_SEV_NOTE                                         0x30000000
@@ -287,6 +288,8 @@ int Xorriso__sev_to_text(int severity, char **severity_name,
    *severity_name= "UPDATE";
  else if(severity>=LIBDAX_MSGS_SEV_DEBUG)
    *severity_name= "DEBUG";
+ else if(severity>=LIBDAX_MSGS_SEV_ERRFILE)
+   *severity_name= "ERRFILE";
  else if(severity>=LIBDAX_MSGS_SEV_ALL)
    *severity_name= "ALL";
  else {
@@ -305,6 +308,8 @@ int Xorriso__text_to_sev(char *severity_name, int *severity_number, int flag)
    *severity_number= 0;
  else if(strcmp(severity_name, "MISHAP")==0)
    *severity_number= LIBDAX_MSGS_SEV_MISHAP;
+ else if(strcmp(severity_name, "ERRFILE")==0)
+   *severity_number= LIBDAX_MSGS_SEV_ERRFILE;
  else
    ret= burn_text_to_sev(severity_name, severity_number, 0);
  return(ret);
