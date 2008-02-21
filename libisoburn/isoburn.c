@@ -69,6 +69,7 @@ int isoburn_new(struct isoburn **objpt, int flag)
  o->emulation_mode= 0;
  o->min_start_byte= 0;
  o->nwa= 0;
+ o->truncate= 0;
 
 #ifdef Libisoburn_no_fifO
  o->iso_source= NULL;
