@@ -101,6 +101,8 @@ struct XorrisO { /* the global context of xorriso */
  int volid_default;
  char loaded_volid[33];
 
+ char publisher[129];
+
  /* >>> put libburn/isoburn aspects here */
 
  char indev[SfileadrL];
