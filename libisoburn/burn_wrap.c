@@ -833,6 +833,9 @@ int isoburn_report_iso_error(int iso_error_code, char msg_text[], int os_errno,
  if(iso_sev==LIBDAX_MSGS_SEV_MISHAP) {
    iso_sev= LIBDAX_MSGS_SEV_SORRY;
    error_code= 0x0005ff73;
+ } else if(iso_sev==LIBDAX_MSGS_SEV_ERRFILE) { /* same with ERRFILE */
+   iso_sev= LIBDAX_MSGS_SEV_DEBUG;
+   error_code= 0x00051001;
  }
 
  if(min_sev < iso_sev) {
