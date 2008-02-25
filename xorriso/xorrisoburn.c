@@ -276,7 +276,7 @@ int Xorriso__sev_to_text(int severity, char **severity_name,
 #endif
 
 #ifdef Xorriso_on_libisofs_after_0_6_2
-  ret= iso_sev_to_text(severity, severity_name, 0);
+  ret= iso_sev_to_text(severity, severity_name);
   if(ret>0)
     return(ret);
 #endif /*  Xorriso_on_libisofs_after_0_6_2 */
@@ -330,16 +330,12 @@ int Xorriso__text_to_sev(char *severity_name, int *severity_number, int flag)
  int ret= 1;
 
 #ifdef Xorriso_on_libisofs_after_0_6_2
-  ret= iso_text_to_sev(severity_name, severity_number, 0);
-  if(ret>0)
-    return(ret);
+ ret= iso_text_to_sev(severity_name, severity_number);
+ if(ret>0)
+   return(ret);
 #endif /*  Xorriso_on_libisofs_after_0_6_2 */
-#ifdef Xorriso_on_libburn_after_0_4_2
-  ret= burn_text_to_sev(severity_name, severity_number, 0);
-  if(ret>0)
-    return(ret);
-#endif
 
+#ifndef Xorriso_on_libburn_after_0_4_2
  if(severity_name[0]==0)
    *severity_number= 0;
  else if(strcmp(severity_name, "MISHAP")==0)
@@ -347,6 +343,8 @@ int Xorriso__text_to_sev(char *severity_name, int *severity_number, int flag)
  else if(strcmp(severity_name, "ERRFILE")==0)
    *severity_number= LIBDAX_MSGS_SEV_ERRFILE;
  else
+#endif /* ! Xorriso_on_libburn_after_0_4_2 */
+
    ret= burn_text_to_sev(severity_name, severity_number, 0);
  return(ret);
 }
@@ -393,7 +391,7 @@ int Xorriso_report_iso_error(struct XorrisO *xorriso, char *victim,
 }
 
 
-/* @param flag bit0= suppress messages below DEBUG
+/* @param flag bit0= suppress messages below UPDATE
                bit1= suppress messages below FAILURE
 */
 int Xorriso_set_image_severities(struct XorrisO *xorriso, int flag)

@@ -770,7 +770,7 @@ int isoburn__sev_to_text(int severity, char **severity_name,
 #endif
    
 #ifdef Libisoburn_on_libisofs_after_0_6_2
-  ret= iso_sev_to_text(severity, severity_name, 0);
+  ret= iso_sev_to_text(severity, severity_name);
   if(ret>0)
     return(ret);
 #endif /*  Libisoburn_on_libisofs_after_0_6_2 */
@@ -824,16 +824,12 @@ int isoburn__text_to_sev(char *severity_name, int *severity_number, int flag)
  int ret= 1;
 
 #ifdef Libisoburn_on_libisofs_after_0_6_2
-  ret= iso_text_to_sev(severity_name, severity_number, 0);
+  ret= iso_text_to_sev(severity_name, severity_number);
   if(ret>0)
     return(ret);
 #endif /*  Libisoburn_on_libisofs_after_0_6_2 */
-#ifdef Libisoburn_on__libburn_after_0_4_2
-  ret= burn_text_to_sev(severity_name, severity_number, 0);
-  if(ret>0)
-    return(ret);
-#endif
 
+#ifndef Libisoburn_on__libburn_after_0_4_2
  if(severity_name[0]==0)
    *severity_number= 0;
  else if(strcmp(severity_name, "MISHAP")==0)
@@ -841,6 +837,8 @@ int isoburn__text_to_sev(char *severity_name, int *severity_number, int flag)
  else if(strcmp(severity_name, "ERRFILE")==0)
    *severity_number= LIBDAX_MSGS_SEV_ERRFILE;
  else
+#endif /* ! Libisoburn_on__libburn_after_0_4_2 */
+
    ret= burn_text_to_sev(severity_name, severity_number, 0);
  return(ret);
 }
