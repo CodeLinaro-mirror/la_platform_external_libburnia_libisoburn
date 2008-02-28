@@ -2,7 +2,7 @@
 
 <HEAD>
 <META NAME="description" CONTENT="xorriso, creates, loads, manipulates and writes ISO 9660 filesystem images with Rock Ridge extensions">
-<META NAME="keywords" CONTENT="xorriso, libburn, libburnia, burn, CD, DVD, ISO, ISO 9660, RockRidge, Rock Ridge, linux, recording, burning, CD-R, CD-RW, DVD-R, DVD-RW, DVD+RW, DVD+R, scdbackup">
+<META NAME="keywords" CONTENT="xorriso, libburn, libburnia, burn, CD, DVD, ISO, ISO 9660, RockRidge, Rock Ridge, linux, recording, burning, CD-R, CD-RW, DVD-R, DVD-RW, DVD+RW, DVD+R, DVD+R/DL, scdbackup">
 <META NAME="robots" CONTENT="follow">
 <TITLE>xorriso homepage english</TITLE>
 </HEAD>
@@ -111,7 +111,7 @@ to overwriteable media, to regular files, and to block devices.
 Scans for optical drives, blanks re-useable optical media.
 </LI>
 <LI>
-Suitable for: CD-R, CD-RW, DVD-R, DVD-RW, DVD+R, DVD+RW, DVD-RAM.
+Suitable for: CD-R, CD-RW, DVD-R, DVD-RW, DVD+R, DVD+R/DL, DVD+RW, DVD-RAM.
 </LI>
 <LI>
 Reads its instructions from command line arguments, dialog, and batch files.
@@ -314,12 +314,21 @@ an <A HREF="http://www.opensource.org/">Open Source</A> approved license</DD>
 <DT><H3>Development snapshot, version 0.1.1 :</H3></DT>
 <DD>Bug fixes towards xorriso-0.1.0.pl00:
 <UL>
-<LI>- none yet -</LI>
+<LI>-report_about HINT or higher did not report at all</LI>
+<LI>speed=number without unit or media type letter was always CD speed</LI>
+<LI>it was possible to write to appendable media which was not -indev</LI>
+<!-- <LI>- none yet -</LI> -->
 </UL>
 </DD>
 <DD>Enhancements towards stable version 0.1.0.pl00:
 <UL>
 <LI>Improved attribute transfer from disk for implicit target directories</LI>
+<LI>New option -as "cdrecord" emulates a narrow set of cdrecord gestures</LI>
+<LI>New option -as "mkisofs" emulates a narrow set of mkisofs gestures</LI>
+<LI>New option -publisher</LI>
+<LI>New option -errfile_log</LI>
+<LI>New option -compare and according -find -exec action</LI>
+<LI>Support for DVD+R/DL media</LI>
 <!-- <LI>- none yet -</LI> -->
 </UL>
 </DD>
