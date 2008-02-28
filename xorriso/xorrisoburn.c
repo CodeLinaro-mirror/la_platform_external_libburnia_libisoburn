@@ -3756,7 +3756,9 @@ int Xorriso_findi_action(struct XorrisO *xorriso, struct FindjoB *job,
    ret= Xorriso_find_compare(xorriso, abs_path, iso_prefix, target, 0);
    if(ret>=0)
      ret= 1;
- } else {
+ } else if(action==16) { /* not_in_iso */
+   ;
+ } else { /* includes : 15 in_iso */
    sprintf(xorriso->result_line, "%s\n", Text_shellsafe(show_path, sfe, 0));
    Xorriso_result(xorriso, 0);
    ret= 1;
@@ -3848,7 +3850,7 @@ int Xorriso_findi(struct XorrisO *xorriso, struct FindjoB *job,
    if(ret<0)
      goto ex;
    if(ret>0) {
-     ret= Xorriso_make_abs_adr(xorriso, xorriso->wdi, path, abs_path, 1|4);
+     ret= Xorriso_make_abs_adr(xorriso, xorriso->wdi, path, abs_path, 1|2|4);
      if(ret<=0)
        goto ex;
      ret= Xorriso_findi_action(xorriso, job, abs_path, path, node, depth, 0);

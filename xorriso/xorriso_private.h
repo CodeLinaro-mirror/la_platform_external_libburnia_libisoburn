@@ -218,6 +218,8 @@ struct XorrisO { /* the global context of xorriso */
 
  void *pacifier_fifo;
 
+ int find_compare_result; /* 1=everything matches , 0=mismatch , -1=error */ 
+
  /* result (stdout, R: ) */
  char result_line[5*SfileadrL];
  int result_line_counter;
@@ -330,6 +332,9 @@ int Xorriso_pacifier_callback(struct XorrisO *xorriso, char *what_done,
                               off_t count, off_t todo, char *current_object,
                               int flag);
 
+int Xorriso_find_compare(struct XorrisO *xorriso, char *iso_path, 
+                         char *iso_prefix, char *disk_prefix, int flag);
+
 int Sfile_str(char target[SfileadrL], char *source, int flag);
 
 double Sfile_microtime(int flag);
@@ -402,6 +407,8 @@ int Findjob_set_action_chmod(struct FindjoB *o,
 int Findjob_set_action_ad(struct FindjoB *o, int type, time_t date, int flag);
 
 int Findjob_set_start_path(struct FindjoB *o, char *start_path, int flag);
+
+int Findjob_get_start_path(struct FindjoB *o, char **start_path, int flag);
 
 
 #endif /* Xorriso_private_includeD */
