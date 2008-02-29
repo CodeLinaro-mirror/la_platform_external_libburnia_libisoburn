@@ -174,6 +174,10 @@ int Xorriso_iso_file_read(struct XorrisO *xorriso, void *stream, char *buf,
 
 int Xorriso_iso_file_close(struct XorrisO *xorriso, void **stream, int flag);
 
+/* @param bit0= copy link target properties rather than link properties
+*/
+int Xorriso_copy_properties(struct XorrisO *xorriso,
+                            char *disk_path, char *img_path, int flag);
 
 #endif /* Xorrisoburn_includeD */
 

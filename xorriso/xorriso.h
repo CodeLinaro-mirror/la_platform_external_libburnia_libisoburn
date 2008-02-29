@@ -220,6 +220,15 @@ int Xorriso_option_commit(struct XorrisO *xorriso, int flag);
 */
 int Xorriso_option_commit_eject(struct XorrisO *xorriso, char *which, int flag);
 
+/* Option -compare and -compare_r
+   @param flag bit0= issue summary message
+               bit1= do not reset pacifier, no final pacifier message
+               bit2= do not issue pacifier messages at all
+               bit3= recursive: -compare_r
+*/
+int Xorriso_option_compare(struct XorrisO *xorriso, char *disk_path,
+                           char *iso_path, int flag);
+
 /* Option -cpr alias -cpri */
 int Xorriso_option_cpri( struct XorrisO *xorriso, int argc, char **argv,
                          int *idx, int flag);
@@ -270,6 +279,8 @@ int Xorriso_option_follow(struct XorrisO *xorriso, char *mode, int flag);
 
 /* Option -find alias -findi, and -findx */
 /* @param flag bit0= -findx rather than -findi
+               bit1= do not reset pacifier, no final pacifier message
+                     do not reset find_compare_result
 */ 
 int Xorriso_option_find(struct XorrisO *xorriso, int argc, char **argv,
                        int *idx, int flag);
@@ -415,7 +426,16 @@ int Xorriso_option_temp_mem_limit(struct XorrisO *xorriso, char *size,
 int Xorriso_option_toc(struct XorrisO *xorriso, int flag);
 
 /* Option -uid */
-int Xorriso_option_use_readline(struct XorrisO *xorriso, char *uid, int flag);
+int Xorriso_option_uid(struct XorrisO *xorriso, char *uid, int flag);
+
+/* Options -update and -update_r
+   @param flag bit0= issue summary message
+               bit1= do not reset pacifier, no final pacifier message
+               bit2= do not issue pacifier messages at all
+               bit3= recursive: -update_r
+*/ 
+int Xorriso_option_update(struct XorrisO *xorriso, char *disk_path,
+                          char *iso_path, int flag);
 
 /* Option -use_readline */
 int Xorriso_option_use_readline(struct XorrisO *xorriso, char *mode, int flag);
