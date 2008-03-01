@@ -40,11 +40,14 @@ int Xorriso_give_up_drive(struct XorrisO *xorriso, int flag);
 
 int Xorriso_write_session(struct XorrisO *xorriso, int flag);
 
-/* @param flag bit0=graft in as empty directory, not as copy from disk
-   @return <=0 = error , 1 = added simple node , 2 = added directory
+/* @param boss_iter Opaque handle to be forwarded to actions in ISO image
+                    Set to NULL if calling this function from outside ISO world
+   @param flag bit0= mkdir: graft in as empty directory, not as copy from disk
+               bit1= do not report added files
+   @return <=0 = error , 1 = added simple node , 2 = added directory 
 */
-int Xorriso_graft_in(struct XorrisO *xorriso, char *disk_path, char *img_path,
-                     int flag);
+int Xorriso_graft_in(struct XorrisO *xorriso, void *boss_iter,       
+                     char *disk_path, char *img_path, int flag);
 
 int Xorriso__text_to_sev(char *severity_name, int *severity_number,int flag);
 
@@ -107,7 +110,11 @@ int Xorriso_ls(struct XorrisO *xorriso, int flag);
 int Xorriso_normalize_img_path(struct XorrisO *xorriso, char *wd,
                                char *img_path, char eff_path[], int flag);
 
-int Xorriso_rename(struct XorrisO *xorriso, char *origin, char *dest,int flag);
+/* @param boss_iter Opaque handle to be forwarded to actions in ISO image
+                    Set to NULL if calling this function from outside ISO world
+*/
+int Xorriso_rename(struct XorrisO *xorriso, void *boss_iter,
+                   char *origin, char *dest, int flag);
 
 /* @param flag bit0= do not produce info message on success
    @return 1=success, 0=was already directory, -1=was other type, -2=bad path
@@ -133,6 +140,7 @@ int Xorriso_set_time(struct XorrisO *xorriso, char *in_path, time_t t,
                     int flag);
 
 int Xorriso_findi(struct XorrisO *xorriso, struct FindjoB *job,
+                  void *boss_iter,
                   void *dir_node_generic, char *dir_path,
                   struct stat *dir_stbuf, int depth, int flag);
 
