@@ -7308,7 +7308,8 @@ int Xorriso_option_alter_date(struct XorrisO *xorriso,
        {ret= -1; goto ex;}
      }
      Findjob_set_action_ad(job, t_type, t, 0);
-     ret= Xorriso_findi(xorriso, job, NULL, NULL, optv[i], &dir_stbuf, 0, 0);
+     ret= Xorriso_findi(xorriso, job, NULL,  (off_t) 0,
+                        NULL, optv[i], &dir_stbuf, 0, 0);
      Findjob_destroy(&job, 0);
    } else
      ret= Xorriso_set_time(xorriso, optv[i], t, t_type);
@@ -7673,7 +7674,8 @@ int Xorriso_option_chgrpi(struct XorrisO *xorriso, char *gid,
        {ret= -1; goto ex;}
      }
      Findjob_set_action_chgrp(job, gid_number, 0);
-     ret= Xorriso_findi(xorriso, job, NULL, NULL, optv[i], &dir_stbuf, 0, 0);
+     ret= Xorriso_findi(xorriso, job, NULL,  (off_t) 0,
+                        NULL, optv[i], &dir_stbuf, 0, 0);
      Findjob_destroy(&job, 0);
    } else 
      ret= Xorriso_set_gid(xorriso, optv[i], gid_number, 0);
@@ -7726,7 +7728,8 @@ int Xorriso_option_chmodi(struct XorrisO *xorriso, char *mode,
        {ret= -1; goto ex;}
      }
      Findjob_set_action_chmod(job, mode_and, mode_or, 0);
-     ret= Xorriso_findi(xorriso, job, NULL, NULL, optv[i], &dir_stbuf, 0, 0);
+     ret= Xorriso_findi(xorriso, job, NULL, (off_t) 0,
+                        NULL, optv[i], &dir_stbuf, 0, 0);
      Findjob_destroy(&job, 0);
    } else {
      ret= Xorriso_set_st_mode(xorriso, optv[i], mode_and, mode_or, 0);
@@ -7779,7 +7782,8 @@ int Xorriso_option_chowni(struct XorrisO *xorriso, char *uid,
        {ret= -1; goto ex;}
      }
      Findjob_set_action_chown(job, uid_number, 0);
-     ret= Xorriso_findi(xorriso, job, NULL, NULL, optv[i], &dir_stbuf, 0, 0);
+     ret= Xorriso_findi(xorriso, job, NULL, (off_t) 0,
+                        NULL, optv[i], &dir_stbuf, 0, 0);
      Findjob_destroy(&job, 0);
    } else 
      ret= Xorriso_set_uid(xorriso, optv[i], uid_number, 0);
@@ -8556,7 +8560,7 @@ sorry_ex:;
    ret= Xorriso_findx(xorriso, first_job, "", start_path, &dir_stbuf, 0, NULL,
                       0);
  else
-   ret= Xorriso_findi(xorriso, first_job, NULL, NULL,
+   ret= Xorriso_findi(xorriso, first_job, NULL, (off_t) 0, NULL,
                       start_path, &dir_stbuf, 0, 0);
 ex:;
  if(mem_lut!=xorriso->last_update_time && mem_lut!=0.0 && !(flag&2))
