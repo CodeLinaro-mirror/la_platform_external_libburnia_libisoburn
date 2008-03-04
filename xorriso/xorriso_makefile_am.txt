@@ -78,6 +78,10 @@ xorriso_xorriso_SOURCES = \
 	libisofs/eltorito.h \
 	libisofs/eltorito.c \
 	libisofs/data_source.c \
+        libisofs/find.c \
+        libisofs/filter.h \
+        libisofs/filter.c \
+        libisofs/filters/xor_encrypt.c \
 	\
 	libburn/async.c \
 	libburn/async.h \
@@ -178,10 +182,8 @@ EXTRA_DIST = \
 	CONTRIBUTORS \
 	COPYRIGHT \
 	COPYING \
-	NEWS \
-	ChangeLog \
 	INSTALL \
-	xorriso/compile_xorriso.sh \
+	xorriso/changelog.txt \
 	$(man_MANS)
 	
 

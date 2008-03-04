@@ -139,8 +139,10 @@ copy_files \
 # nglibisofs
 
 create_dir "$lone_dir"/libisofs
+create_dir "$lone_dir"/libisofs/filters
 goto_dir   "$current_dir"/nglibisofs-develop
 copy_files libisofs/*.[ch] "$lone_dir"/libisofs
+copy_files libisofs/filters/*.[ch] "$lone_dir"/libisofs/filters
 copy_files COPYRIGHT "$lone_dir"/libisofs
 
 # To get a common version.h 
