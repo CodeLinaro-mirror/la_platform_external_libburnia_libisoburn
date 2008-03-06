@@ -16,7 +16,9 @@ libisoburn_libisoburn_la_SOURCES = \
 	libisoburn/isofs_wrap.c \
 	libisoburn/libisoburn.h \
 	version.h
-
+libisoburn_libisoburn_la_LIBADD = \
+	-lisofs \
+	-lburn 
 libinclude_HEADERS = \
 	libisoburn/libisoburn.h 
 
