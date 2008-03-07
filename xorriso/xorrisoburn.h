@@ -94,6 +94,7 @@ int Xorriso_ls_filev(struct XorrisO *xorriso, char *wd,
    @param flag bit0= long format
                bit1= only check for directory existence
                bit2= do not apply search pattern but accept any file
+               bit3= just count nodes and return number
 */
 int Xorriso_ls(struct XorrisO *xorriso, int flag);
 

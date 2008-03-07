@@ -1325,6 +1325,12 @@ exist in the ISO image.
 E.g.
 .br
   -find /home/thomas -exec add_missing /thomas_on_cd
+.br
+"is_full_in_iso" iso_rr_path_start reports if the counterpart in the ISO image
+contains files. To be used with -type "m" to report mount points.
+.br
+"empty_iso_dir" iso_rr_path_start deletes all files from the counterpart
+in the ISO image. To be used with -type "m" to truncate mount points.
 .TP
 \fB\-compare\fR disk_path iso_rr_path
 Compare attributes and eventual data file content of a fileobject in the
