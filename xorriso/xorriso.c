@@ -2379,7 +2379,7 @@ struct FindjoB {
     f = reg
     - = reg
     s = socket
->>> m = subordinate mountpoint (does never match find start directory)
+    m = subordinate mountpoint (does never match find start directory)
     X = other
   0x0 = test inactive
  */
@@ -2387,8 +2387,8 @@ struct FindjoB {
 
 
  /* 0= echo
->>> 1= rm (also rmdir)
->>> 2= rm_r
+    1= rm (also rmdir)
+    2= rm_r
 >>> 3= mv target
     4= chown user
     5= chgrp group
@@ -2405,6 +2405,7 @@ struct FindjoB {
    16= not_in_iso
    17= update
    18= add_missing
+>>>19= empty_iso_dir
  */
  int action;
  char *target;
@@ -6142,7 +6143,7 @@ int Xorriso_findx_action(struct XorrisO *xorriso, struct FindjoB *job,
    action= 0;
  if(action<0)
    action= 0;
- if(action==15 || action==16 || action==18) {
+ if(action==15 || action==16 || action==18 || action==19) {
    /* in_iso , not_in_iso, add_missing */
    Findjob_get_start_path(job, &disk_prefix, 0);
    if(strncmp(abs_path, disk_prefix, strlen(disk_prefix))!=0)
@@ -6184,6 +6185,18 @@ int Xorriso_findx_action(struct XorrisO *xorriso, struct FindjoB *job,
    }
    if(ret>=0)
      ret= 1;
+ } else if(action==19) { /* empty_iso_dir */
+   ret= Xorriso_iso_lstat(xorriso, iso_path, &stbuf, 0);
+   if(ret==-1)
+     return(1);
+   if(!S_ISDIR(stbuf.st_mode))
+     return(1);
+   ret= Xorriso_rmi(xorriso, NULL, (off_t) 0, iso_path, 1|32);
+   if(ret>0) {
+     sprintf(xorriso->info_text, "Emptied directory %s",
+             Text_shellsafe(iso_path, sfe, 0));
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "UPDATE", 0);
+   }
  } else {
    sprintf(xorriso->result_line, "%s\n", Text_shellsafe(show_path, sfe, 0));
    Xorriso_result(xorriso, 0);
@@ -7124,7 +7137,7 @@ int Xorriso_update_interpreter(struct XorrisO *xorriso, void *boss_iter,
 
  if(compare_result&(8|64)) {
    /* file type, minor+major with device file */
-   ret= Xorriso_rmi(xorriso, boss_iter, iso_rr_path, 1); /* rm_r */
+   ret= Xorriso_rmi(xorriso, boss_iter, (off_t) 0, iso_rr_path, 1); /* rm_r */
    if(ret>0) {
      deleted= 1; 
      ret= Xorriso_graft_in(xorriso, boss_iter, disk_path, iso_rr_path,
@@ -7134,7 +7147,7 @@ int Xorriso_update_interpreter(struct XorrisO *xorriso, void *boss_iter,
 
  } else if(compare_result&(1)) {
    /* disk_adr not existing */
-   ret= Xorriso_rmi(xorriso, boss_iter, iso_rr_path, 1);
+   ret= Xorriso_rmi(xorriso, boss_iter, (off_t) 0, iso_rr_path, 1);
    deleted= 1;
    sprintf(xorriso->info_text, "Deleted ");
 
@@ -8545,8 +8558,10 @@ not_enough_arguments:;
          Xorriso_pacifier_reset(xorriso, 0);
          mem_lut= xorriso->last_update_time;
        }
-     } else if(strcmp(cpt, "in_iso")==0 || strcmp(cpt, "not_in_iso")==0 ||
-               strcmp(cpt, "add_missing")==0) {
+     } else if(strcmp(cpt, "in_iso")==0 ||
+               strcmp(cpt, "not_in_iso")==0 ||
+               strcmp(cpt, "add_missing")==0 ||
+               strcmp(cpt, "empty_iso_dir")==0) {
        if(i+1>=end_idx)
          goto not_enough_arguments;
        i++;
@@ -8558,6 +8573,8 @@ not_enough_arguments:;
          action= 15;
        else if(strcmp(cpt, "add_missing")==0)
          action= 18;
+       else if(strcmp(cpt, "empty_iso_dir")==0)
+         action= 19;
        else
          action= 16;
        Findjob_set_action_target(job, action, other_path_start, 0);
@@ -9797,7 +9814,7 @@ int Xorriso_option_rmi(struct XorrisO *xorriso, int argc, char **argv,
    }
    strcpy(path, eff_path);
 
-   ret= Xorriso_rmi(xorriso, NULL, path, flag&(1|2));
+   ret= Xorriso_rmi(xorriso, NULL, (off_t) 0, path, flag&(1|2));
    if(ret<=0 || xorriso->request_to_abort)
      goto problem_handler;
    if(ret<3) {
