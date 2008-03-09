@@ -47,7 +47,8 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag);
    @return <=0 = error , 1 = added simple node , 2 = added directory 
 */
 int Xorriso_graft_in(struct XorrisO *xorriso, void *boss_iter,       
-                     char *disk_path, char *img_path, int flag);
+                     char *disk_path, char *img_path,
+                     off_t offset, off_t cut_size, int flag);
 
 int Xorriso__text_to_sev(char *severity_name, int *severity_number,int flag);
 
@@ -190,6 +191,9 @@ int Xorriso_iso_file_close(struct XorrisO *xorriso, void **stream, int flag);
 */
 int Xorriso_copy_properties(struct XorrisO *xorriso,
                             char *disk_path, char *img_path, int flag);
+
+int Xorriso_cut_out(struct XorrisO *xorriso, char *disk_path,
+                off_t startbyte, off_t bytecount, char *iso_rr_path, int flag);
 
 #endif /* Xorrisoburn_includeD */
 

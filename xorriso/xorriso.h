@@ -233,11 +233,9 @@ int Xorriso_option_compare(struct XorrisO *xorriso, char *disk_path,
 int Xorriso_option_cpri( struct XorrisO *xorriso, int argc, char **argv,
                          int *idx, int flag);
 
-/* >>> not yet implemented
- / * Option -cut_out * /
- int Xorriso_option_cut_out(struct XorrisO *xorriso, char *disk_path,
-                off_t startbyte, off_t bytecount, char *iso_rr_path, int flag);
-*/
+/* Option -cut_out */
+int Xorriso_option_cut_out(struct XorrisO *xorriso, char *disk_path,
+                char *start, char *count, char *iso_rr_path, int flag);
 
 /* Options -dev , -indev, -outdev */
 /* @param flag bit0=use as indev , bit1= use as outdev

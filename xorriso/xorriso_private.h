@@ -368,6 +368,9 @@ char *Text_shellsafe(char *in_text, char *out_text, int flag);
 
 int Sort_argv(int argc, char **argv, int flag);
 
+/* @param flag bit0= single letters */
+char *Ftypetxt(mode_t st_mode, int flag);
+
 struct DirseQ;
 
 int Dirseq_new(struct DirseQ **o, char *adr, int flag);
