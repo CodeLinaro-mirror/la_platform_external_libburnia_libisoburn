@@ -1836,11 +1836,246 @@ Adapted to libisofs 362 from Vreixo bzr
 xorriso/xorriso.c
 Adaptions of -as mkisofs and -as cdrecord to enable full use by scdbackup
 
+25 Feb 2008  [1581]
+xorriso/changelog.txt
+Updated changelog
 
------------------------------------- cycle  - xorriso-0.1.1 - 
+------------------------------------ cycle  - xorriso-0.1.1 - 2008.02.25.204402
 * New option -publisher
 * New option -errfile_log
 
+
+26 Feb 2008  [1582]
+test/compare_file.c
+Avoided to read content of non-regular files
+
+2008.02.26.213437  [1583]
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New option -compare
+
+2008.02.27.185744  [1584]
+xorriso/xorriso.c
+Installed pacifier for data reading
+
+2008.02.28.132656  [1587]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+Added new action "compare" to -find
+
+28 Feb 2008  [1588]
+xorriso/xorriso_eng.html
+Mentioned capability to write DVD+R/DL.
+
+2008.02.28.212210  [1589]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+New option -compare_r
+
+28 Feb 2008  [1590]
+xorriso/xorriso.1
+New option -compare_r, new -findx -exec in_iso, -exec no_in_iso
+
+28 Feb 2008  [1591]
+test/compare_file.c
+Micro bug fix ported from xorriso
+
+2008.02.28.215343  [1592]
+xorriso/xorriso.c
+Better handling of disk to iso address mapping during compare runs
+
+2008.02.29.200510  [1593]
+xorriso/xorriso.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New option -update (not yet completed)
+
+2008.03.01.151219  [1594]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New option update_r, -find actions "update" and "add_missing" (not yet completed)
+
+2008.03.02.172751  [1596]
+xorriso/xorrisoburn.c
+Made -update_r and -find -exec update safe against IsoDirIter pitfalls
+
+2008.03.02.201455  [1597]
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+Made IsoDirIter workaround obey -temp_mem_limit
+
+4 Mar 2008  [libisofs_thomas 1599 1600]
+Switch to Vreixo development branch 378
+
+2008.03.04.174107  [1601]
+xorriso/make_xorriso_standalone.sh
+xorriso/xorriso_makefile_am.txt
+Adapted to libisofs Vreixo 378
+
+2008.03.04.180738  [1602]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+Improvements about -update_r and -compare_r
+
+2008.03.05.125118  [1603]
+xorriso/xorrisoburn.c
+Bug fix: -follow param did not work for symbolic links
+
+------------------------------------ cycle  - xorriso-0.1.1 - 2008.03.05.125118
+* Support for DVD+R/DL media
+* Bug fix: -follow param did not work for adding non-directory symbolic links
+
+
+2008.03.05.173329  [1604]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+Made -compare* and -update* obey -follow links (-follow mount still not correct)
+
+5 Mar 2008  [1605]
+xorriso/xorriso.1
+Some man page clarification
+
+2008.03.06.114233  [1606]
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New -find actions "rm" and "rm_r", silenced comparison results with -update*
+
+2008.03.06.174724  [1608]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+Fixed bug about non existing disk_path with -update_r
+
+7 Mar 2008  [1609]
+xorriso/xorriso_eng.html
+Re-arranged development download part
+
+2008.03.07.075325  [1610]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+New -findx -type "m" for active mount points
+
+2008.03.07.182411  [1611]
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New -findx -exec action "empty_iso_dir", workaround for ticket 132
+
+2008.03.07.220442  [1612]
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+Made -update_r and -compare_r obey disabling of -follow "mount"
+
+8 Mar 2008  [libisofs_thomas 1613]
+Switch to Vreixo development branch 383
+
+2008.03.08.104231  [1614]
+xorriso/xorrisoburn.c
+Adapted to iso_tree_add_new_node()
+
+8 Mar 2008  [1615]
+xorriso/xorriso.1
+Example use case for -update_r "Incremental backup of a few directory trees"
+
+------------------------------------ cycle  - xorriso-0.1.1 - 2008.03.08.122747
+* Bug fix: It was not possible to -add /THIS=a /b=THIS
+* New options -compare, -compare_r and according -find -exec action
+* New options -update, -update_r and according -find -exec action
+* New -find actions "rm", "rm_r", new -findx -type "m" -exec "empty_iso_dir"
+
+
+2008.03.09.142200  [1616]
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New option -cut_out
+
+9 Mar 2008  [libisofs_thomas 1617]
+Switch to Vreixo development branch 386
+
+2008.03.09.211041  [1618]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+Some polishing about -cut_out
+
+2008.03.11.113444  [1619]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+Sketched split file scheme with partno,totalparts,offset,count,totalsize
+
+11 Mar 2008  [1620]
+xorriso/xorriso.1
+Updated description of -cut_out
+
+------------------------------------ cycle  - xorriso-0.1.1 - 2008.03.11.113444
+* New option -cut_out
+
+
+2008.03.12.100001 [XorrisoZeroOneTwo 1626]
+xorriso/README
+xorriso/xorriso_timestamp.h
+xorriso/xorriso_private.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+Version leap to xorriso-0.1.2
+
+------------------------------------ cycle  - xorriso-0.1.2 - 2008.03.
+* Bug fix: -report_about HINT or higher did not report at all
+* Bug fix: speed=number without unit or media type letter was always CD speed
+* Bug fix: it was possible to write to appendable media which was not -indev
+* Bug fix: -follow param did not work for adding non-directory symbolic links
+* Bug fix: It was not possible to -add /THIS=a /b=THIS
+* Improved attribute transfer from disk for implicit target directories
+* New option -as "cdrecord" emulates a narrow set of cdrecord gestures
+* New option -as "mkisofs" emulates a narrow set of mkisofs gestures
+* New option -publisher
+* New option -errfile_log
+* Support for DVD+R/DL media
+* New options -compare, -compare_r and according -find -exec action
+* New options -update, -update_r and according -find -exec action
+* New -find actions "rm", "rm_r", new -findx -type "m" -exec "empty_iso_dir"
+* New option -cut_out
+
+
+2008.03.12.130605  [1627]
+configure.ac
+README
+libisoburn/libisoburn.h
+xorriso/README
+xorriso/xorriso_timestamp.h
+xorriso/xorriso_private.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+Version leap to 0.1.3
+
+------------------------------------ cycle  - xorriso-0.1.3 - 2008.03.12.130605
+
+12 Mar 2008  [XorrisoZeroOneTwo ] []
+xorriso/changelog.txt
+Document changes and release timestamp
 
 ===============================================================================
                                     TODO
@@ -1848,24 +2083,27 @@ Adaptions of -as mkisofs and -as cdrecord to enable full use by scdbackup
 
 ------------------------------------------------- bugs
 
-
-
 ------------------------------------------------- important
 
-< xorriso configurable in scdbackup
+- improved read performance:
+> libisoburn/data_source.c: ds_read_block()
+  - multi-tile cache for image data reading
+
+- pacifier for -compare_r : try read pacifier without newline
 
 ------------------------------------------------- development
+
+- report LBA of session start after writing, have LBA log file
+- evaluate possibility of emulated session table on overwriteables
+
 
 - mkisofs,cdrecord multi session
 
 - -restore
-- -compare_file
-- -update , -update_r
-> Vreixo wrote:
-> public API to access old images, and extract file
-> contents (look at demo/isoread and demo/isocat for
-> usage examples).
-- iso_file_source_open() iso_file_source_read() iso_file_source_close()
+??? -compare_l -update_l /disk_path_start iso_rr_path_start path[s] --
+??? backup area shaping with -yes -not for -compare_r and -update_r ?
+
+- Make use of iso_tree_add_new_node() in Xorriso_tree_graft_node()
 
 
 > Relative addressing and pattern matching :
