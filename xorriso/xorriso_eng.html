@@ -61,11 +61,11 @@ GPL software included:<BR>
 <DT>libburn-0.4.3</DT>
 <DD>reads and writes data from and to CD and DVD.</DD>
 <DD>(founded by Derek Foreman and Ben Jansens,
-furthered by team of libburnia-project.org)</DD>
-<DT>libisofs-0.6.2</DT>
+furthered since August 2006 by team of libburnia-project.org)</DD>
+<DT>libisofs-0.6.3</DT>
 <DD>operates ISO 9660 images.</DD>
 <DD>(By Vreixo Formoso and Mario Danic from team of libburnia-project.org)</DD>
-<DT>libisoburn-0.1.0</DT>
+<DT>libisoburn-0.1.1</DT>
 <DD>coordinates libburn and libisofs, emulates multi-session where needed.</DD>
 <DD>(By Vreixo Formoso and Thomas Schmitt
 from team of libburnia-project.org)</DD>
@@ -90,14 +90,18 @@ ISO 9660 formatter and burner for CD or DVD are fixely integrated.
 </LI>
 <LI>
 Operates on an existing ISO image or creates a new one.
-<LI>
 </LI>
+<LI>
 Copies files from filesystem into the ISO image.
-<LI>
 </LI>
+<LI>
 Renames or deletes file objects in the ISO image.
+</LI>
 <LI>
 Changes file properties in the ISO image.
+</LI>
+<LI>
+Updates ISO subtrees incrementally to match given disk subtrees.
 </LI>
 <LI>
 Can write result as completely new image to optical media or
@@ -240,6 +244,23 @@ already been done by a previous -commit.</DT>
 <HR>
 </DT>
 
+<DT>The following command can be run on blank media to create a complete
+copy of the mentioned disk directory trees, and it can be run on appendable
+media to perform a minimal set of change operations which update the
+old ISO copies to match the new disk trees. On CD-R[W], DVD-R[W] and DVD+R
+older states can be retrieved by help of mount option "session=".
+So this constitutes true incremental backup.
+On overwriteable media only the newest state is accessible.
+</DT>
+<DD>$<KBD>&nbsp;xorriso -dev /dev/sr0 \</KBD></DD>
+<DD><KBD>&nbsp;&nbsp; -update_r /home/thomas/open_source_projects /open_source_projects \</KBD></DD>
+<DD><KBD>&nbsp;&nbsp; -update_r /home/thomas/personal_mail /personal_mail \</KBD></DD>
+<DD><KBD>&nbsp;&nbsp; -commit_eject all \</KBD></DD>
+
+<DT>
+<HR>
+</DT>
+
 <DT>In batch mode it is possible to operate xorriso in a pipeline
 with an external consumer of the generated ISO image. Any message
 output will be redirected to stderr in this case.</DT>
@@ -267,8 +288,8 @@ Testers wanted who are willing to risk some double layer DVD media.
 <P>
 <DL>
 <DT>Download as source code (see README):</DT>
-<DD><A HREF="xorriso-0.1.0.pl00.tar.gz">xorriso-0.1.0.pl00.tar.gz</A>
-(900 KB).
+<DD><A HREF="xorriso-0.1.2.pl00.tar.gz">xorriso-0.1.2.pl00.tar.gz</A>
+(950 KB).
 </DD>
 
 <!--
@@ -306,22 +327,10 @@ an <A HREF="http://www.opensource.org/">Open Source</A> approved license</DD>
 </DL>
 </P>
 
-
 <HR>
 
 <P>
-<DL>
-<DT><H3>Development snapshot, version 0.1.1 :</H3></DT>
-<DD>Bug fixes towards xorriso-0.1.0.pl00:
-<UL>
-<LI>-report_about HINT or higher did not report at all</LI>
-<LI>speed=number without unit or media type letter was always CD speed</LI>
-<LI>it was possible to write to appendable media which was not -indev</LI>
-<LI>-follow param did not work for adding non-directory symbolic links</LI>
-<!-- <LI>- none yet -</LI> -->
-</UL>
-</DD>
-<DD>Enhancements towards stable version 0.1.0.pl00:
+Enhancements towards previous stable version xorriso-0.1.0:
 <UL>
 <LI>Improved attribute transfer from disk for implicit target directories</LI>
 <LI>New option -as "cdrecord" emulates a narrow set of cdrecord gestures</LI>
@@ -329,30 +338,62 @@ an <A HREF="http://www.opensource.org/">Open Source</A> approved license</DD>
 <LI>New option -publisher</LI>
 <LI>New option -errfile_log</LI>
 <LI>Support for DVD+R/DL media</LI>
-<!-- not complete yet
 <LI>New options -compare , -compare_r and according -find -exec action</LI>
 <LI>New options -update , -update_r and according -find -exec action</LI>
--->
-<!-- <LI>- none yet -</LI> -->
+<LI>New -find actions "rm", "rm_r", new -findx -type "m" -exec "empty_iso_dir"
+</LI>
+<LI>New option -cut_out</LI>
+</UL>
+Bug fixes towards xorriso-0.1.0.pl00:
+<UL>
+<LI>-report_about HINT or higher did not report at all</LI>
+<LI>speed=number without unit or media type letter was always CD speed</LI>
+<LI>It was possible to write to appendable media which was not -indev</LI>
+<LI>-follow param did not work for adding non-directory symbolic links</LI>
+<LI>It was not possible to do: -add /THIS=a /b=THIS --</LI>
+</UL>
+</P>
+
+<HR>
+
+<P>
+<DL>
+<DT><H3>Development snapshot, version 0.1.3 :</H3></DT>
+<DD>Bug fixes towards xorriso-0.1.2.pl00:
+<UL>
+<LI>- none yet -</LI>
+</UL>
+</DD>
+<DD>Enhancements towards stable version 0.1.2.pl00:
+<UL>
+<LI>- none yet -</LI>
 </UL>
 </DD>
 <DD>&nbsp;</DD>
-<DD><A HREF="README_xorriso_devel">README 0.1.1</A>
-<DD><A HREF="xorriso_help_devel">xorriso_0.1.1 -help</A></DD>
-<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 0.1.1)</A></DD>
+<DD><A HREF="README_xorriso_devel">README 0.1.3</A>
+<DD><A HREF="xorriso_help_devel">xorriso_0.1.3 -help</A></DD>
+<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 0.1.3)</A></DD>
 <DD>&nbsp;</DD>
-<DT>The following download is intended for adventurous end users or
-admins with full system souvereignty.</DT>
+<DT>If you want to distribute development versions of xorriso, then use
+this tarball which produces static linking between xorriso and the
+libburnia libraries.
+</DT>
 <DD>Source (./bootstrap is already applied, build tested,
 installation see README)
 </DD>
 <DD>
-<A HREF="xorriso-0.1.1.tar.gz">xorriso-0.1.1.tar.gz</A>
-(900 KB).
+<A HREF="xorriso-0.1.3.tar.gz">xorriso-0.1.3.tar.gz</A>
+(950 KB).
 </DD>
-<DT>Maintainers of dynamically linked xorriso please use SVN of
+<DT>A dynamically linked development version of xorriso can be obtained
+from repositories of
 <A HREF="http://libburnia-project.org"> libburnia-project.org</A>.
-xorriso is part of libisoburn/trunk and will get built by its "make".</DT>
+xorriso is part of libisoburn/trunk and will get built by its "make".
+</DT>
+<DT>Be warned that the libraries in SVN and bzr are development versions with
+possibly unstable API/ABI enhancements. Do not distribute development
+versions for dynamic linking. Only release versions are safe for that.
+</DT>
 <DD>Download: <KBD><B>svn co http://svn.libburnia-project.org/libburn/trunk libburn</B>
 </KBD></DD>
 <DD>Install: <KBD><B>cd libburn ; ./bootstrap ; ./configure --prefix /usr ; make ; make install</B>
@@ -426,6 +467,7 @@ pppoem, a DSL throughput monitor (mainly for Linux kernel 2.4)</A></DD>
 </DL>
 <BR><BR>
 Legal statement: This website does not serve any commercial purpose.<BR>
+<BR><BR>
 </FONT>
 </BODY>
 </HTML>
