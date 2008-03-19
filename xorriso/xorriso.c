@@ -7070,7 +7070,7 @@ not_enough_args:;
      /* was already handled in first argument scan */;
    } else if(strcmp(argv[i], "-pad")==0) {
      xorriso->padding= 300*1024;
-   } else if(strcmp(argv[i], "-nopad")==0) {
+   } else if(strcmp(argv[i], "-no-pad")==0) {
      xorriso->padding= 0;
    } else if(strcmp(argv[i], "-print-size")==0) {
      do_print_size= 1;
