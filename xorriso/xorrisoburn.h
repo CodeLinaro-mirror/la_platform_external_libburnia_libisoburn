@@ -195,5 +195,10 @@ int Xorriso_copy_properties(struct XorrisO *xorriso,
 int Xorriso_cut_out(struct XorrisO *xorriso, char *disk_path,
                 off_t startbyte, off_t bytecount, char *iso_rr_path, int flag);
 
+struct SplitparT;
+
+int Xorriso_identify_split(struct XorrisO *xorriso, char *iso_adr,
+                           struct SplitparT **parts, int *count, int flag);
+
 #endif /* Xorrisoburn_includeD */
 

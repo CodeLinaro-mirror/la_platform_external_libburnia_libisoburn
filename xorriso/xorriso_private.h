@@ -427,5 +427,17 @@ int Findjob_set_start_path(struct FindjoB *o, char *start_path, int flag);
 int Findjob_get_start_path(struct FindjoB *o, char **start_path, int flag);
 
 
+struct SplitparT;
+
+int Splitparts_new(struct SplitparT **o, int count, int flag);
+
+int Splitparts_destroy(struct SplitparT **o, int count, int flag);
+
+int Splitpart_set(struct SplitparT *o, char *name, int partno, int total_parts,
+                  off_t offset, off_t bytes, off_t total_bytes, int flag);
+
+int Splitpart__parse(char *name, int *partno, int *total_parts,
+                    off_t *offset, off_t *bytes, off_t *total_bytes, int flag);
+
 #endif /* Xorriso_private_includeD */
 
