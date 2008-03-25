@@ -198,7 +198,8 @@ int Xorriso_cut_out(struct XorrisO *xorriso, char *disk_path,
 struct SplitparT;
 
 int Xorriso_identify_split(struct XorrisO *xorriso, char *iso_adr,
-                           struct SplitparT **parts, int *count, int flag);
+                           struct SplitparT **parts, int *count,
+                           struct stat *total_stbuf, int flag);
 
 #endif /* Xorrisoburn_includeD */
 
