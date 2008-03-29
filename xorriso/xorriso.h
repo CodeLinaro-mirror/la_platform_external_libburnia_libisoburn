@@ -406,6 +406,9 @@ int Xorriso_option_rollback(struct XorrisO *xorriso, int flag);
 /* Option -speed */
 int Xorriso_option_speed(struct XorrisO *xorriso, char *speed, int flag);
 
+/* Option -split_size */
+int Xorriso_option_split_size(struct XorrisO *xorriso, char *s, int flag);
+
 /* Option -status */
 int Xorriso_option_status(struct XorrisO *xorriso, char *mode, int flag);
 
