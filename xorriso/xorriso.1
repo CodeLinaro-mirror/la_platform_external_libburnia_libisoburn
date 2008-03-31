@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "March, 11, 2008"
+.TH XORRISO 1 "March, 29, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -992,7 +992,7 @@ existing directory and all its subordinates.
 Set the threshold for automatic splitting of regular files. Such splitting
 maps a large disk file onto a ISO directory with several part files in it.
 This is necessary if the size of the disk file exceeds 4 GiB - 1.
-Older operating systems can handle files only if they are 2 GiB - 1.
+Older operating systems can handle files only if they are smaller than 2 GiB.
 See also option -cut_out for more information about file parts.
 .br
 Default is 0 which will exclude files >= 4 GiB by a FAILURE event.
