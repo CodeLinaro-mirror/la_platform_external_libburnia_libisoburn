@@ -104,6 +104,10 @@ struct XorrisO { /* the global context of xorriso */
 
  char publisher[129];
 
+ char session_logfile[SfileadrL];
+ int session_lba;
+ int session_blocks;
+
  /* >>> put libburn/isoburn aspects here */
 
  char indev[SfileadrL];

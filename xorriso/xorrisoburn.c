@@ -959,6 +959,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    {ret= 0; goto ex;}
  }
+ isoburn_igopt_get_effective_lba(sopts, &(xorriso->session_lba));
 
  ret= Xorriso_make_write_options(xorriso, drive, &burn_options, 0);
  if(ret<=0)
@@ -995,10 +996,11 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
    tracks= burn_session_get_tracks(sessions[0], &num_tracks);
    if(tracks!=NULL && num_tracks>0) {
      burn_track_get_counters(tracks[0],&readcounter,&writecounter);
+     xorriso->session_blocks= (int) (writecounter/ (off_t) 2048);
      sprintf(xorriso->info_text,
-             "ISO image produced: %d sectors. Written to media: %d sectors\n",
-             (int) (readcounter/ (off_t) 2048),
-             (int) (writecounter/ (off_t) 2048));
+    "ISO image produced: %d sectors. Written to media: %d sectors at LBA %d\n",
+        (int) (readcounter/ (off_t) 2048),
+        xorriso->session_blocks, xorriso->session_lba);
      Xorriso_info(xorriso, 0);
    }
  }

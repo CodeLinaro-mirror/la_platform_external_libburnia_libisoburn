@@ -326,6 +326,7 @@ int isoburn_prepare_disc_aux(struct burn_drive *d, struct burn_disc **disc,
  
  if (new_img) {
    iso_write_opts_set_ms_block(wopts, 0);
+   opts->effective_lba= 0;
    iso_write_opts_set_appendable(wopts, 0);
    iso_write_opts_set_overwrite_buf(wopts, NULL);
  } else {
@@ -343,6 +344,7 @@ int isoburn_prepare_disc_aux(struct burn_drive *d, struct burn_disc **disc,
      {ret= -4; goto ex;}
    }
    iso_write_opts_set_ms_block(wopts, nwa);
+   opts->effective_lba= nwa;
    iso_write_opts_set_appendable(wopts, 1);
    iso_write_opts_set_overwrite_buf(wopts, o->target_iso_head);
  }
@@ -678,6 +680,7 @@ int isoburn_igopt_new(struct isoburn_imgen_opts **new_o, int flag)
  o->gid= 0;
  o->output_charset= 0;
  o->fifo_size= 4*1024*1024;
+ o->effective_lba= -1;
  return(1);
 }
 
@@ -833,6 +836,13 @@ int isoburn_igopt_set_fifo_size(struct isoburn_imgen_opts *o, int fifo_size)
 int isoburn_igopt_get_fifo_size(struct isoburn_imgen_opts *o, int *fifo_size)
 {
  *fifo_size= o->fifo_size;
+ return(1);
+}
+
+
+int isoburn_igopt_get_effective_lba(struct isoburn_imgen_opts *o, int *lba)
+{
+ *lba= o->effective_lba;
  return(1);
 }
 
