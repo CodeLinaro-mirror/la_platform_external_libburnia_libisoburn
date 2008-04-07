@@ -403,6 +403,9 @@ int Xorriso_option_rmi(struct XorrisO *xorriso, int argc, char **argv,
 */
 int Xorriso_option_rollback(struct XorrisO *xorriso, int flag);
 
+/* Option -session_log */
+int Xorriso_option_session_log(struct XorrisO *xorriso, char *path, int flag);
+
 /* Option -speed */
 int Xorriso_option_speed(struct XorrisO *xorriso, char *speed, int flag);
 
