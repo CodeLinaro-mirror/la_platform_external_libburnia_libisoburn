@@ -247,6 +247,13 @@ int Xorriso_get_drive_handles(struct XorrisO *xorriso,
 }
 
 
+/* ts A80408 : Moved to libburn-0.4.4
+*/
+#define Xorriso_on_libburn_after_0_4_2 yes
+
+
+#ifndef Xorriso_on_libburn_after_0_4_2
+
 /* >>> todo: throw out the copies of libdax_msgs entrails */
 
 /* <<< to be replaced by libburn-0.4.3 API call burn_sev_to_text().
@@ -269,6 +276,8 @@ int Xorriso_get_drive_handles(struct XorrisO *xorriso,
 #define LIBDAX_MSGS_SEV_ABORT                                        0x71000000
 #define LIBDAX_MSGS_SEV_NEVER                                        0x7fffffff
 
+#endif /* ! Xorriso_on_libburn_after_0_4_2 */
+
 
 int Xorriso__sev_to_text(int severity, char **severity_name,
                          int flag)
@@ -278,11 +287,16 @@ int Xorriso__sev_to_text(int severity, char **severity_name,
   ret= iso_sev_to_text(severity, severity_name);
   if(ret>0)
     return(ret);
+
 #ifdef Xorriso_on_libburn_after_0_4_2
+
   ret= burn_sev_to_text(severity, severity_name, 0);
   if(ret>0)
     return(ret);
-#endif
+ *severity_name= "";
+ return(0);
+
+#else /* Xorriso_on_libburn_after_0_4_2 */
 
  if(flag&1) {
    *severity_name= "NEVER\nABORT\nFATAL\nFAILURE\nSORRY\nWARNING\nHINT\nNOTE\nUPDATE\nDEBUG\nALL";
@@ -320,6 +334,9 @@ int Xorriso__sev_to_text(int severity, char **severity_name,
    return(0);
  }
  return(1);
+
+#endif /* ! Xorriso_on_libburn_after_0_4_2 */
+
 }
 
 
