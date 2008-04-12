@@ -7761,7 +7761,7 @@ int Xorriso_option_commit_eject(struct XorrisO *xorriso, char *which, int flag)
  ret= Xorriso_option_commit(xorriso, 1);
  if(ret<=0 || ret==2 || ret==3)
    return(ret);
- if(strcmp(which, "none")==0 || strcmp(which, "")==0)
+ if(strcmp(which, "none")==0)
    eret= 1;
  else
    eret= Xorriso_option_eject(xorriso, which, 1);
