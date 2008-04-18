@@ -114,7 +114,7 @@ int ds_read_block(IsoDataSource *src, uint32_t lba, uint8_t *buffer)
  } else {
    ret = burn_read_data(d, (off_t) aligned_lba * (off_t) 2048,
                         (char *) tiles[oldest].cache_data,
-                        Libisoburn_tile_blockS * 2048, &count, 0);
+                        Libisoburn_tile_blockS * 2048, &count, 2);
  }
  if (ret <= 0 ) {
    tiles[oldest].last_aligned_error_lba = aligned_lba;
