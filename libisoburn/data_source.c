@@ -60,7 +60,7 @@ struct isoburn_cached_drive {
  int current_age;
 };
 
-#define Libisoburn_max_agE 2000000
+#define Libisoburn_max_agE 2000000000
 
 static int ds_inc_age(struct isoburn_cached_drive *icd, int idx, int flag);
 
