@@ -200,6 +200,11 @@ int isoburn_read_image(struct burn_drive *d,
  iso_read_opts_set_default_uid(ropts, read_opts->uid);
  iso_read_opts_set_default_gid(ropts, read_opts->gid);
  iso_read_opts_set_input_charset(ropts, read_opts->input_charset);
+
+ /* <<< experimental API call of libisofs
+ iso_read_opts_set_error_behavior(ropts, 1);
+ */
+
  ds = isoburn_data_source_new(d);
  iso_image_attach_data(o->image, o->read_pacifier_handle,
                        isoburn_idle_free_function);

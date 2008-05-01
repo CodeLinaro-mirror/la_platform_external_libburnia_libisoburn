@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "April, 3, 2008"
+.TH XORRISO 1 "May, 1, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -212,7 +212,8 @@ Growing is achieved by option -dev.
 The write method of \fBmodifying\fR produces compact filesystem
 images with no outdated files or directory trees. Modifying can write its
 images to target media which are completely unsuitable for multi-session
-operations. E.g. fast blanked DVD-RW, named pipes, character devices, sockets.
+operations. E.g. DVD-RW which were treated with -blank deformat_quickest,
+named pipes, character devices, sockets.
 On the other hand modified sessions cannot be written to appendable media
 but to blank media only.
 .br
@@ -285,7 +286,7 @@ among the start arguments. Do not try to fool this ban via backdoor addresses
 to stdout.
 .br
 If stdout is used as drive, then -use_readline is permanently disabled.
-Use of backdoors will cause severe memory and/or terminal corruption.
+Use of backdoors will cause severe memory and/or tty corruption.
 .PP
 Be aware that especially the superuser can write into any accessible file or
 device by using its path with the "stdio:" prefix. Addresses without prefix
@@ -1182,6 +1183,21 @@ Info messages which belong to no event get attributed severity "NOTE".
 A special property of this option is that the first -report_about setting
 among the start arguments is in effect already when the first operations
 of xorriso begin. Only "-report_about" with dash "-" is recognized that way.
+.TP
+\fB\-error_behavior\fR occasion behavior
+Control the program behavior at problem event occasions.
+.br
+For now this applies only to occasion "image_loading" which is given while
+an image tree is read from the input device. There are three behaviors
+available:
+.br
+"best_effort" goes on with reading after events with severity below FAILURE
+.br
+"failure" aborts image tree reading on first event of at least SORRY.
+It issues an own FAILURE event.
+.br
+"fatal" acts like "failure" but issues the own event as FATAL.
+This is the default.
 .TP
 .B Dialog mode control:
 .TP

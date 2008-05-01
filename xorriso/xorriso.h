@@ -268,6 +268,14 @@ int Xorriso_option_eject(struct XorrisO *xorriso, char *which, int flag);
 */
 int Xorriso_option_end(struct XorrisO *xorriso, int flag);
 
+/* Option -errfile_log marked|plain  path|-|"" */
+int Xorriso_option_errfile_log(struct XorrisO *xorriso,
+                               char *mode, char *path, int flag);
+
+/* Option -error_behavior */
+int Xorriso_option_error_behavior(struct XorrisO *xorriso, 
+                                  char *occasion, char *behavior, int flag);
+
 /* Option -iso_rr_pattern "on"|"ls"|"off" */
 int Xorriso_option_iso_rr_pattern(struct XorrisO *xorriso, char *mode,
                                   int flag);
