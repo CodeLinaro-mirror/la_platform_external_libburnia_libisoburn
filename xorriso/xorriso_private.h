@@ -46,6 +46,8 @@
 typedef int (*Cleanup_app_handler_T)();
 
 struct LinkiteM;
+struct ExclusionS;
+
 
 /* maximum number of history lines to be reported with -status:long_history */
 #define Xorriso_status_history_maX 100
@@ -163,6 +165,8 @@ struct XorrisO { /* the global context of xorriso */
  int do_disk_pattern;   /* 0=off, 1=on, 2=ls */
 
  int temp_mem_limit;
+
+ struct ExclusionS *disk_exclusions;
 
  int use_stdin; /* use raw stdin even if readline support is compiled */
  int result_page_length;
@@ -354,6 +358,9 @@ int Xorriso_find_compare(struct XorrisO *xorriso, void *boss_iter,
 int Xorriso_update_interpreter(struct XorrisO *xorriso, void *boss_iter,
                                int compare_result, char *disk_path,
                                char *iso_rr_path, int flag);
+
+int Xorriso_path_is_excluded(struct XorrisO *xorriso, char *path, int flag);
+
 
 int Sfile_str(char target[SfileadrL], char *source, int flag);
 
