@@ -2126,6 +2126,9 @@ int Xorriso_cut_out(struct XorrisO *xorriso, char *disk_path,
                                  2|4);
  if(ret<=0)
    return(ret);
+ ret= Xorriso_path_is_excluded(xorriso, disk_path, !(flag&1));
+ if(ret!=0)
+   return(0);
 
  if(lstat(eff_source, &stbuf)==-1) {
    Xorriso_msgs_submit(xorriso, 0, eff_source, 0, "ERRFILE", 0);
