@@ -1027,6 +1027,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  if(ret<=0)
    goto ex;
  if(!isoburn_drive_wrote_well(drive)) {
+   isoburn_cancel_prepared_write(source_drive, drive, 0);
    Xorriso_process_msg_queues(xorriso,0);
    sprintf(xorriso->info_text,
            "libburn indicates failure with writing.");
