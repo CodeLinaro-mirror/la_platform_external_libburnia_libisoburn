@@ -6,8 +6,8 @@
 /*
   libisofs related functions of libisoburn.
 
-  Copyright 2007 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
-                 Thomas Schmitt <scdbackup@gmx.net>
+  Copyright 2007 - 2008  Vreixo Formoso Lopes <metalpain2002@yahoo.es>
+                         Thomas Schmitt <scdbackup@gmx.net>
 */
 
 #include <stdlib.h>
@@ -229,15 +229,6 @@ int isoburn_read_image(struct burn_drive *d,
  read_opts->hasIso1999 = iso_read_image_features_has_iso1999(features);
  read_opts->hasElTorito = iso_read_image_features_has_eltorito(features);
  read_opts->size = iso_read_image_features_get_size(features);
- 
-#ifdef NIX 
- read_opts->hasRR = features->hasRR;
- read_opts->hasJoliet = features->hasJoliet;
- read_opts->hasIso1999 = features->hasIso1999;
- read_opts->hasElTorito = features->hasElTorito;
- read_opts->size = features->size;
-#endif
-
  iso_read_image_features_destroy(features);
  return 1;
 }
