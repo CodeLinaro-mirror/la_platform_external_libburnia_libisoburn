@@ -495,6 +495,23 @@ void isoburn_toc_track_get_entry(struct isoburn_toc_track *t,
 void isoburn_toc_disc_free(struct isoburn_toc_disc *disc);
 
 
+/** Try whether at the data at the given address look like a ISO 9660
+    image header and obtain its alleged size. Depending on the info mode
+    one other string of text information can be retrieved too.
+    @since 0.1.6
+    @param drive The drive with the media to inspect
+    @param lba   The block number from where to read
+    @param image_blocks  The number of 2048 bytes blocks
+    @param info  Caller provided memory, enough to take eventual info reply
+    @param flag bit0-7: info return mode
+                0= do not return anything in info (do not even touch it)
+                1= return volume id (info needs 33 bytes)
+    @return 1 seems to be a valid ISO image , 0 format not recognized, <0 error
+*/
+int isoburn_read_iso_head(struct burn_drive *d, int lba,
+                          int *image_blocks, char *info, int flag);
+
+
 /* ----------------------------------------------------------------------- */
 /*
 
