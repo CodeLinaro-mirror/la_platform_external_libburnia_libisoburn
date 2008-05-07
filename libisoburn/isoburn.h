@@ -25,6 +25,13 @@ struct isoburn_toc_entry {
  struct isoburn_toc_entry *next;
 };
 
+int isoburn_toc_entry_new(struct isoburn_toc_entry **objpt,
+                          struct isoburn_toc_entry *boss, int flag);
+
+/* @param flag bit0= delete all subordinates too
+*/
+int isoburn_toc_entry_destroy(struct isoburn_toc_entry **o, int flag);
+
 
 struct isoburn {
 
@@ -366,6 +373,33 @@ struct isoburn_imgen_opts {
                                    ((off_t) (Libisoburn_target_head_sizE/2048))
 
 
+/* Wrappers for emulation of TOC on overwriteable media */
+
+struct isoburn_toc_track {
+ /* Either track or toc_entry are supposed to be NULL */
+ struct burn_track *track;
+ struct isoburn_toc_entry *toc_entry;
+};
+
+struct isoburn_toc_session {
+ /* Either session or tracks and toc_entry are supposed to be NULL */
+ struct burn_session *session;
+ struct isoburn_toc_track **track_pointers;
+ int track_count;
+ struct isoburn_toc_entry *toc_entry;
+};
+
+struct isoburn_toc_disc {
+ /* Either disc or sessions and toc are supposed to be NULL */
+ struct burn_disc *disc; 
+ struct isoburn_toc_session *sessions;           /* storage array */
+ struct isoburn_toc_session **session_pointers;  /* storage array */
+ struct isoburn_toc_track *tracks;               /* storage array */
+ struct isoburn_toc_track **track_pointers;      /* storage array */
+ int session_count;
+ int track_count;
+ struct isoburn_toc_entry *toc;
+};
 
 #endif /* Isoburn_includeD */
 
