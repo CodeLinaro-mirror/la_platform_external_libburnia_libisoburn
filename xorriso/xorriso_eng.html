@@ -251,6 +251,13 @@ old ISO copies to match the new disk trees. On CD-R[W], DVD-R[W] and DVD+R
 older states can be retrieved by help of mount option "session=".
 So this constitutes true incremental backup.
 On overwriteable media only the newest state is accessible.
+
+<!--
+Older states can be retrieved by help of mount option "session=" from CD-R[W],
+by help of "sbsector=" from other media.
+So this constitutes true incremental backup.
+-->
+
 </DT>
 <DD>$<KBD>&nbsp;xorriso -dev /dev/sr0 \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp; -update_r /home/thomas/open_source_projects /open_source_projects \</KBD></DD>

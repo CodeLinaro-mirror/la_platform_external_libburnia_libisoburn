@@ -112,6 +112,10 @@ struct XorrisO { /* the global context of xorriso */
 
  /* >>> put libburn/isoburn aspects here */
 
+ int toc_emulation_flag; /* bit0= bit3 for isoburn_drive_aquire()
+                                  scan -ROM profiles for ISO sessions
+                         */
+
  char indev[SfileadrL];
  void *in_drive_handle;  /* interpreted only by xorrisoburn.c */
  void *in_volset_handle; /* interpreted only by xorrisoburn.c */
