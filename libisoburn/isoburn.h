@@ -51,6 +51,10 @@ struct isoburn {
  struct isoburn *next;
 
 
+ /* If >= 0, this address is used as reply for isoburn_disc_get_msc1()
+ */
+ int fabricated_msc1;
+
  /* The nwa to be used for a first session on the present kind of overwriteable
     media (usually Libisoburn_overwriteable_starT, but might be forced to 0)
   */
