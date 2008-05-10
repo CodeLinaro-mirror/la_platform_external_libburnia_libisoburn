@@ -3462,6 +3462,8 @@ int Xorriso_iso_lstat(struct XorrisO *xorriso, char *path, struct stat *stbuf,
  ret= Xorriso_fake_stbuf(xorriso, path, stbuf, &node, 0);
  if(ret>0)
    return(0);
+ if(ret<0)
+   return(-2);
  return(-1);
 }
 
