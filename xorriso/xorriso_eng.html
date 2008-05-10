@@ -261,9 +261,13 @@ So this constitutes true incremental backup.
 
 </DT>
 <DD>$<KBD>&nbsp;xorriso -dev /dev/sr0 \</KBD></DD>
+<DD><KBD>&nbsp;&nbsp; -volid PROJECTS_MAIL_"$(date '+%Y_%m_%d_%H%M%S')" \</KBD></DD>
+<!--
+<DD><KBD>&nbsp;&nbsp; -not_leaf '*.o' -not_leaf '*.swp' \</KBD></DD>
+-->
 <DD><KBD>&nbsp;&nbsp; -update_r /home/thomas/open_source_projects /open_source_projects \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp; -update_r /home/thomas/personal_mail /personal_mail \</KBD></DD>
-<DD><KBD>&nbsp;&nbsp; -commit_eject all \</KBD></DD>
+<DD><KBD>&nbsp;&nbsp; -commit -toc -eject all</KBD></DD>
 
 <DT>
 <HR>
