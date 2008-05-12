@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "May, 10, 2008"
+.TH XORRISO 1 "May, 12, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -918,18 +918,23 @@ Combined -commit and -eject. When writing has finished do not make
 -indev and/or -outdev. Eventually give up any non-ejected drive.
 .TP
 \fB\-blank\fR mode
-Blank media resp. invalidate ISO image on media if not -dummy
-is activated.
+Make media ready for writing from scratch (if not -dummy is activated).
 .br
 This affects only the -outdev not the -indev.
 If both drives are the same and if the ISO image was altered
 then this command leads to a FAILURE event.
 Defined modes are:
- fast, all, deformat, deformat_quickest
+  as_needed, fast, all, deformat, deformat_quickest
+.br
+"as_needed" cares for used CD-RW, DVD-RW and for used overwriteable media
+by applying -blank "fast". It applies -format "full" to  yet unformatted
+DVD-RAM or BD-RE.
 .br
 "fast" and "all" make CD-RW and unformatted DVD-RW re-usable,
 or invalidate overwriteable ISO images.
+.br
 "deformat" converts overwriteable DVD-RW into unformatted ones.
+.br
 "deformat_quickest" is a faster way to deformat or blank DVD-RW
 but produces media which are only suitable for a single session.
 xorriso will write onto them only if option -close is set to "on".
@@ -940,9 +945,19 @@ reported percentages. Blanking was successful if no SORRY event or
 worse occured.
 .TP
 \fB\-format\fR mode
-Convert unformatted DVD-RW into overwriteable ones,
-"de-ice" DVD+RW.
-For now, mode should be the word "full".
+Convert unformatted DVD-RW into overwriteable ones, "de-ice" DVD+RW, format
+newly purchased BD-RE, re-format DVD-RAM or BD-RE.
+.br
+Defined modes are:
+.br
+  as_needed, full, fast
+.br
+"as_needed" formats yet unformatted DVD-RW, DVD-RAM, BD-RE. Other media
+are left untouched.
+.br
+"full" (re-)formats DVD-RW, DVD+RW, DVD-RAM, BD-RE.
+.br
+"fast" does the same as "full" but tries to be quicker.
 .br
 This action has no effect on media if -dummy is activated.
 .br
@@ -954,7 +969,6 @@ readable in some DVD players.
 On the other hand unreliable DVD+RW can sometimes be repaired by
 re-formatting.
 .br
-
 The progress reports issued by some drives while formatting are
 quite unrealistic. Do not conclude success or failure from the
 reported percentages. Formatting was successful if no SORRY event
