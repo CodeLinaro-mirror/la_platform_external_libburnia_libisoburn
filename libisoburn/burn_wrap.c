@@ -1410,8 +1410,8 @@ int isoburn_set_msc1(struct burn_drive *d, int adr_mode, char *adr_value,
  char volid[33], msg[160];
  struct isoburn *o;
  struct isoburn_toc_disc *disc= NULL;
- struct isoburn_toc_session **sessions;
- struct isoburn_toc_track **tracks;
+ struct isoburn_toc_session **sessions= NULL;
+ struct isoburn_toc_track **tracks= NULL;
  static char mode_names[][20]= {"auto", "session", "track", "lba", "volid"};
  static int max_mode_names= 4;
 
