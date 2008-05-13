@@ -2918,12 +2918,20 @@ int Xorriso_list_formats(struct XorrisO *xorriso, int flag)
  if(ret<=0)
    return(0);
 
+ ret= burn_drive_get_drive_role(drive);
+ if(ret!=1) {
+   sprintf(xorriso->info_text,
+           "output device is not an MMC drive. -list_format does not apply");
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
+   ret= 2; goto ex;
+ }
+
  ret = burn_disc_get_formats(drive, &status, &size, &dummy,
                              &num_formats);
- if(ret <= 0) {
+ if(ret<=0) {
    sprintf(xorriso->info_text, "Cannot obtain format list info");
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
-   ret= 2; goto ex;
+   ret= 0; goto ex;
  }
  ret= Xorriso_toc(xorriso, 3);
  if(ret<=0)
