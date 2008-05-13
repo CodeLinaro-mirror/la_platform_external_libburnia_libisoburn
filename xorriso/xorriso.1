@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "May, 12, 2008"
+.TH XORRISO 1 "May, 13, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -973,6 +973,12 @@ The progress reports issued by some drives while formatting are
 quite unrealistic. Do not conclude success or failure from the
 reported percentages. Formatting was successful if no SORRY event
 or worse occured.
+.TP
+\fB\-list_formats\fR
+Put out a list of format descriptors as reported by the output drive for
+the current media. The list gives a "Format idx" number, a MMC profile
+code (like "00h" or "26h"), the announced size in blocks (like "2236704s")
+and the same size in MiB. 
 .TP
 .B Settings for data insertion:
 .TP
