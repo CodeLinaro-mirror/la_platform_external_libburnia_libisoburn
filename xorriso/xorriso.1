@@ -184,7 +184,8 @@ Closed is the state of DVD-ROM media and of multi-session media which were
 written with option -close on. If the drive is incapable of writing it will
 probably show any media as closed CD-ROM resp. DVD-ROM.
 .br
-Overwriteable media assume this state only in such read-only drives.
+Overwriteable media assume this state in such read-only drives or if they
+contain unrecognizable data in the first 32 data blocks.
 .br
 \fBRead-only\fR drives may or may not show session histories of multi-session
 media. Often only the first and the last session are visible. Sometimes
