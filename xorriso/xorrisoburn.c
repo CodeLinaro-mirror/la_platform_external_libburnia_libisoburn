@@ -2445,7 +2445,7 @@ int Xorriso_restore_implict_properties(struct XorrisO *xorriso, IsoDir *dir,
 int Xorriso_tree_restore_node(struct XorrisO *xorriso, IsoNode *node,
                               char *img_path, char *disk_path, int flag)
 {
- int ret, write_fd= -1, wanted, wret;
+ int ret= 0, write_fd= -1, wanted, wret;
  char *what= "[unknown filetype]", sfe[5*SfileadrL], buf[32*1024];
  off_t todo, size;
  void *stream2= NULL;

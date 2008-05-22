@@ -8647,7 +8647,7 @@ int Xorriso_option_cpx(struct XorrisO *xorriso, int argc, char **argv,
      ret= Sfile_add_to_path(eff_dest, leafname, 0);
      if(ret<=0) {
        sprintf(xorriso->info_text, "Effective path gets much too long (%d)",
-             (int) (strlen(eff_dest)+strlen(leafname)+1i));
+             (int) (strlen(eff_dest)+strlen(leafname)+1));
        Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
        goto problem_handler;
      }
@@ -9587,6 +9587,14 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 content of filesystem object and ISO object.",
 "  -compare_r disk_path iso_rr_path ",
 "                 Like -compare but affecting all files below directories.",
+"",
+"Restore options (copying file objects from ISO image to disk filesystem):",
+"  -osirrox \"on\"|\"off\"",
+"                 By default \"off\" the inverse operation of xorriso from ISO",
+"                 image to disk filesystem is disabled. \"on\" allows xorriso",
+"                 to create, overwrite, delete files in the disk filesystem.", 
+"  -cpx iso_rr_path [***] disk_path",
+"                 Copy regular files from ISO image to disk filesystem.",
 "",
 "Compatibility emulation (argument list may be ended by --):",
 "  -as mkisofs  [-help|-o|-R|-J|-V|-P|-f|-graft-points|-path-list|pathspecs]",
