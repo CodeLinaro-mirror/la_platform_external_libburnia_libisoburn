@@ -225,5 +225,20 @@ int Xorriso_identify_split(struct XorrisO *xorriso, char *iso_adr,
                            struct SplitparT **parts, int *count,
                            struct stat *total_stbuf, int flag);
 
+/*
+   @param flag
+           >>> bit0= mkdir: graft in as empty directory, not as copy from iso
+               bit1= do not report copied files
+               bit2= -follow, -not_*: this is not a command parameter
+       ??? <<< bit3= use offset and cut_size for cut_out_node
+               bit4= return 3 on rejection by exclusion or user
+               bit5= if directory then do not add sub tree
+               bit6= this is a copy action: do not fake times and ownership
+   @return <=0 = error , 1 = added leaf file object , 2 = added directory ,
+                         3 = rejected
+*/
+int Xorriso_restore(struct XorrisO *xorriso,
+                    char *img_path, char *disk_path, int flag);
+
 #endif /* Xorrisoburn_includeD */
 
