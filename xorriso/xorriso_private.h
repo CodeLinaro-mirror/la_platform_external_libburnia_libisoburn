@@ -158,7 +158,7 @@ struct XorrisO { /* the global context of xorriso */
  /* XORRISO options */
  int allow_graft_points;
 
- int allow_restore;
+ int allow_restore; /* 0= disallowed, 1=allowed, 2=device files allowed */
 
  int dialog;
 
