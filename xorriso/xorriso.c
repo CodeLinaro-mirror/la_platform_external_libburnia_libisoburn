@@ -1746,13 +1746,6 @@ return:
 
 /* ---------------------------------- LstrinG --------------------------- */
 
-struct LstrinG {
-  char *text;
-  struct LstrinG *prev,*next;
-};
-
-int Lstring_destroy(struct LstrinG **lstring, int flag);
-
 
 /*
  @param flag Bitfield for control purposes
@@ -1873,6 +1866,7 @@ int Lstring_append_binary(struct LstrinG **entry, char *data, int data_len,
 
  
 #endif /* Xorriso_sregex_externaL */
+
 
 
 /* ------------------------------ LinkiteM -------------------------------- */
@@ -2635,7 +2629,90 @@ int Exclusions_get_descrs(struct ExclusionS *o,
 
 /* ---------------------------- End ExclusionS ---------------------------- */
 
+/* ------------------------------ PermstacK ------------------------------- */
+
+
+struct PermiteM {
+ char *disk_path;
+ struct stat stbuf;
+ struct PermiteM *next;
+};
+
+
+int Permstack_push(struct PermiteM **o, char *disk_path, struct stat *stbuf,
+                   int flag)
+{
+ struct PermiteM *m;
+
+ m= TSOB_FELD(struct PermiteM,1);
+ if(m==NULL)
+   return(-1);
+ m->disk_path= NULL;
+ memcpy(&(m->stbuf), stbuf, sizeof(struct stat));
+ m->next= *o;
+
+ m->disk_path= strdup(disk_path);
+ if(m->disk_path==NULL)
+   goto failed;
+
+ *o= m;
+ return(1);
+failed:;
+ if(m->disk_path!=NULL)
+   free(m->disk_path);
+ free((char *) m);
+ return(-1);
+}
+
+
+/* @param flag bit0= minimal transfer: access permissions only
+*/ 
+int Permstack_pop(struct PermiteM **o, struct PermiteM *stopper,
+                  struct XorrisO *xorriso, int flag)
+{
+ int ret;
+ char sfe[5*SfileadrL];
+ struct PermiteM *m, *m_next;
+
+ if((*o)==stopper)
+   return(1);
+ for(m= *o; m!=NULL; m= m->next)
+   if(m->next==stopper)
+ break;
+ if(m==NULL) {
+   sprintf(xorriso->info_text,
+           "Program error: Permstack_pop() : cannot find stopper");
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FATAL", 0);
+   return(-1);
+ }
+
+ for(m= *o; m!=stopper; m= m_next) {
+   ret= chmod(m->disk_path, m->stbuf.st_mode);
+   if(ret==-1) {
+     if(xorriso!=NULL) {
+       sprintf(xorriso->info_text,
+             "Cannot change access permissions of disk directory: chmod %o %s",
+             m->stbuf.st_mode & 07777, Text_shellsafe(m->disk_path, sfe, 0));
+       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, errno, "FAILURE",
+                           0);
+     }
+   }
+   if(!(flag&1))
+     chown(m->disk_path, m->stbuf.st_uid, m->stbuf.st_gid);
+                                               /* don't complain if it fails */
+   m_next= m->next;
+   free(m->disk_path);
+   free((char *) m);
+   *o= m_next;
+ }
+ return(1);
+}
+
+
+/* ---------------------------- End PermstacK ----------------------------- */
+
 /* ------------------------------- Xorriso -------------------------------- */
+
 
 /** The list of startup file names */
 #define Xorriso_rc_nuM 4
@@ -2773,6 +2850,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->start_time= 0.0;
  m->last_update_time= 0.0;
  m->find_compare_result= 1;
+ m->perm_stack= NULL;
  m->result_line[0]= 0;
  m->result_line_counter= 0;
  m->result_page_counter= 0;
