@@ -2,7 +2,7 @@
 
 <HEAD>
 <META NAME="description" CONTENT="xorriso, creates, loads, manipulates and writes ISO 9660 filesystem images with Rock Ridge extensions">
-<META NAME="keywords" CONTENT="xorriso, libburn, libburnia, burn, CD, DVD, ISO, ISO 9660, RockRidge, Rock Ridge, linux, recording, burning, CD-R, CD-RW, DVD-R, DVD-RW, DVD+RW, DVD+R, DVD+R DL, scdbackup">
+<META NAME="keywords" CONTENT="xorriso, libburn, libburnia, burn, CD, DVD, ISO, ISO 9660, RockRidge, Rock Ridge, linux, recording, burning, CD-R, CD-RW, DVD-R, DVD-RW, DVD+RW, DVD+R, DVD+R DL, BD-RE, scdbackup">
 <META NAME="robots" CONTENT="follow">
 <TITLE>xorriso homepage english</TITLE>
 </HEAD>
@@ -33,10 +33,10 @@ optical media or to filesystem objects.
 
 <P>
 <H2>Hardware requirements:</H2>
-A CD/DVD recorder suitable for 
+A CD/DVD/BD recorder suitable for 
 <A HREF="http://libburnia-project.org">http://libburnia-project.org</A> <BR>
 (SCSI , ATA , USB , or SATA writers compliant to standard MMC-3 for CD
-and to MMC-5 for DVD).
+and to MMC-5 for DVD or BD).
 <BR>
 </P>
 
@@ -59,7 +59,7 @@ GPL software included:<BR>
 </H2>
 <DL>
 <DT>libburn-0.4.9</DT>
-<DD>reads and writes data from and to CD and DVD.</DD>
+<DD>reads and writes data from and to CD, DVD, BD-RE.</DD>
 <DD>(founded by Derek Foreman and Ben Jansens,
 furthered since August 2006 by team of libburnia-project.org)</DD>
 <DT>libisofs-0.6.4</DT>
@@ -86,7 +86,7 @@ For ports to other usable systems <A HREF="#contact">contact us</A>.
 <H2>Special features:</H2>
 <UL>
 <LI>
-ISO 9660 formatter and burner for CD or DVD are fixely integrated.
+ISO 9660 formatter and burner for CD, DVD, BD-RE are fixely integrated.
 </LI>
 <LI>
 Operates on an existing ISO image or creates a new one.
@@ -287,7 +287,8 @@ output will be redirected to stderr in this case.</DT>
 </DL>
 
 
-Testers wanted who are willing to risk some double layer DVD media.
+Testers wanted who are willing to risk some double layer DVD media or
+are interested in using BD-R media.
 
 </P>
 
@@ -347,16 +348,19 @@ Enhancements towards previous stable version xorriso-0.1.4.pl00:
 <DT><H3>Development snapshot, version 0.1.7 :</H3></DT>
 <DD>Bug fixes towards xorriso-0.1.6.pl00:
 <UL>
+<LI>-indev -outdev modifying to overwriteable target yielded unmountable results</LI>
 <!-- 
- -->
 <LI>- none yet -</LI>
+ -->
 </UL>
 </DD>
 <DD>Enhancements towards stable version 0.1.6.pl00:
 <UL>
+<LI>New options -osirrox and -cpx</LI>
+<LI>New option -stream_recording</LI>
 <!-- 
- -->
 <LI>- none yet -</LI>
+ -->
 </UL>
 </DD>
 <DD>&nbsp;</DD>

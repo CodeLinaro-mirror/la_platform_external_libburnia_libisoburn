@@ -233,6 +233,10 @@ int Xorriso_option_compare(struct XorrisO *xorriso, char *disk_path,
 int Xorriso_option_cpri( struct XorrisO *xorriso, int argc, char **argv,
                          int *idx, int flag);
 
+/* Option -cpx */
+int Xorriso_option_cpx(struct XorrisO *xorriso, int argc, char **argv,
+                         int *idx, int flag);
+
 /* Option -cut_out */
 int Xorriso_option_cut_out(struct XorrisO *xorriso, char *disk_path,
                 char *start, char *count, char *iso_rr_path, int flag);
@@ -460,6 +464,10 @@ int Xorriso_option_status(struct XorrisO *xorriso, char *mode, int flag);
 /* Option -status_history_max */
 int Xorriso_option_status_history_max(struct XorrisO *xorriso, int num1, 
                                       int flag);
+
+/* Option -stream_recording */
+int Xorriso_option_stream_recording(struct XorrisO *xorriso, char *mode,
+                                    int flag);
 
 /* Option -tell_media_space */
 int Xorriso_option_tell_media_space(struct XorrisO *xorriso, int flag);

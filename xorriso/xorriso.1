@@ -1202,8 +1202,15 @@ MMC drives usually activate their own idea of speed and take
 the speed value given by the burn program only as upper limit
 for their own decision.
 .TP
+\fB\-stream_recording\fR "on"|"off"
+Setting "on" tries to circumvent the management of defects on DVD-RAM and
+DVD+RW. Defect management keeps partly damaged media usable. But it reduces
+write speed to half nominal speed even if the media is in perfect shape.
+For the case of flawless media, one may use -stream_recording "on" to get
+full speed. 
+.TP
 \fB\-dummy\fR "on"|"off"
-If "on" simulate burning or refuse with FAILURE event if
+If "on" then simulate burning or refuse with FAILURE event if
 no simulation is possible, do neither blank nor format.
 .TP
 \fB-fs\fR number["k"|"m"]
