@@ -2460,6 +2460,32 @@ int Splitpart__compose(char *adr, int partno, int total_parts,
 }
 
 
+int Splitparts_cmp(const void *v1, const void *v2)
+{
+ struct SplitparT *p1, *p2;
+
+ p1= (struct SplitparT *) v1;
+ p2= (struct SplitparT *) v2;
+ 
+ if(p1->partno>p2->partno)
+   return(1);
+ if(p1->partno<p2->partno)
+   return(-1);
+ if(p1->offset>p2->offset)
+   return(1);
+ if(p1->offset<p2->offset)
+   return(-1);
+ return(0);
+}
+
+
+int Splitparts_sort(struct SplitparT *o, int count, int flag)
+{
+ qsort(o, (size_t) count, sizeof(struct SplitparT), Splitparts_cmp);
+ return(1);
+}
+
+
 /* ---------------------------- End SplitparT ------------------------- */
 
 /* ------------------------------ ExclusionS ------------------------------ */
@@ -2795,6 +2821,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->patch_isolinux_image= 0;
  m->allow_graft_points= 0;
  m->allow_restore= 0;
+ m->do_concat_split= 1;
  m->dialog= 0;
  m->search_mode= 0;
  m->structured_search= 1;
@@ -3902,10 +3929,12 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
    Xorriso_status_result(xorriso,filter,fp,flag&2);
  }
 
- is_default= (xorriso->allow_restore==0);
- sprintf(line,"-osirrox %s\n",
-    xorriso->allow_restore ? xorriso->allow_restore==2 ? "device_files" : "on"
-                           : "off");
+ is_default= (xorriso->allow_restore==0 && xorriso->do_concat_split==1);
+ sprintf(line,"-osirrox %s:%s\n",
+         xorriso->allow_restore ? xorriso->allow_restore==2 ?
+                                                 "device_files" : "on" : "off",
+         xorriso->do_concat_split ? "concat_split_on" : "concat_split_off");
+ 
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
@@ -4644,7 +4673,7 @@ int Xorriso_compare_2_files(struct XorrisO *xorriso, char *disk_adr,
                       &offset, &bytes, &total_bytes, 0);
        strcpy(part_path, iso_adr);
        if(Sfile_add_to_path(part_path, part_name, 0)<=0) {
-         Xorriso_much_too_long(xorriso, strlen(iso_adr)+strlen(part_path)+1,
+         Xorriso_much_too_long(xorriso, strlen(iso_adr)+strlen(part_name)+1,
                                2);
          {ret= -1; goto ex;}
        }
@@ -8693,6 +8722,14 @@ int Xorriso_option_cpx(struct XorrisO *xorriso, int argc, char **argv,
  char **optv= NULL;
  struct stat stbuf;
 
+ ret= Xorriso_cpmv_args(xorriso, "-cpx", argc, argv, idx,
+                        &optc, &optv, eff_dest, 1|4);
+ if(ret<=0)
+   goto ex;
+ if(ret==2) {
+   is_dir= 1;
+   strcpy(dest_dir, eff_dest);
+ }
  if(!xorriso->allow_restore) {
    sprintf(xorriso->info_text,
           "-cpx: image-to-disk copies are not enabled by option -osirrox");
@@ -8704,14 +8741,6 @@ int Xorriso_option_cpx(struct XorrisO *xorriso, int argc, char **argv,
           "-cpx: Image changes pending. May not copy from image to disk.\n");
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    ret= 0; goto ex;
- }
- ret= Xorriso_cpmv_args(xorriso, "-cpx", argc, argv, idx,
-                        &optc, &optv, eff_dest, 1|4);
- if(ret<=0)
-   goto ex;
- if(ret==2) {
-   is_dir= 1;
-   strcpy(dest_dir, eff_dest);
  }
 
  /* Perform copying */
@@ -8726,10 +8755,18 @@ int Xorriso_option_cpx(struct XorrisO *xorriso, int argc, char **argv,
    if(ret==-1)
      goto problem_handler;
    if(S_ISDIR(stbuf.st_mode)) {
-     sprintf(xorriso->info_text, "-cpx: May not copy directory %s",
-             Text_shellsafe(eff_origin, sfe, 0));
-     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
-     ret= 0; goto problem_handler;
+     /* only allow directories if they actually represent split data files */
+     ret= 0;
+     if(xorriso->do_concat_split)
+       ret= Xorriso_is_split(xorriso, eff_origin, NULL, 2);
+     if(ret<0)
+       goto problem_handler;
+     if(ret==0) {
+       sprintf(xorriso->info_text, "-cpx: May not copy directory %s",
+               Text_shellsafe(eff_origin, sfe, 0));
+       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+       ret= 0; goto problem_handler;
+     }
    }
 
    if(is_dir) {
@@ -9684,8 +9721,8 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "  -compare_r disk_path iso_rr_path ",
 "                 Like -compare but affecting all files below directories.",
 "",
-"Restore options (copying file objects from ISO image to disk filesystem):",
-"  -osirrox \"on\"|\"device_files\"|\"off\"",
+"Restore options which copy file objects from ISO image to disk filesystem:",
+"  -osirrox \"on\"|\"device_files\"|\"off\":\"concat_split_on\"|\"concat_split_off\"",
 "                 By default \"off\" the inverse operation of xorriso from ISO",
 "                 image to disk filesystem is disabled. \"on\" allows xorriso",
 "                 to create, overwrite, delete files in the disk filesystem.", 
@@ -10567,16 +10604,34 @@ ex:;
 /* Option -osirrox "on"|"off" */
 int Xorriso_option_osirrox(struct XorrisO *xorriso, char *mode, int flag)
 {
- if(strcmp(mode, "off")==0)
-   xorriso->allow_restore= 0;
- else if(strcmp(mode, "device_files")==0)
-   xorriso->allow_restore= 2;
- else if(strcmp(mode, "on")==0 || mode[0]==0)
-   xorriso->allow_restore= 1;
- else {
-   sprintf(xorriso->info_text, "-osirrox: unknown mode '%s'", mode);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
-   return(0);
+ int l;
+ char *npt, *cpt;
+
+ npt= cpt= mode;
+ for(cpt= mode; npt!=NULL; cpt= npt+1) {
+   npt= strchr(cpt,':');
+   if(npt==NULL)
+     l= strlen(cpt);
+   else
+     l= npt-cpt;
+   if(l==0 && mode[0]!=0)
+     goto unknown_mode;
+   if(strncmp(cpt, "off", l)==0)
+     xorriso->allow_restore= 0;
+   else if(strncmp(cpt, "device_files", l)==0)
+     xorriso->allow_restore= 2;
+   else if(strncmp(cpt, "on", l)==0 || mode[0]==0)
+     xorriso->allow_restore= 1;
+   else if(strncmp(cpt, "concat_split_on", l)==0)
+     xorriso->do_concat_split= 1;
+   else if(strncmp(cpt, "concat_split_off", l)==0)
+     xorriso->do_concat_split= 0;
+   else {
+unknown_mode:;
+     sprintf(xorriso->info_text, "-osirrox: unknown mode '%s'", cpt);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+     return(0);
+   }
  }
  sprintf(xorriso->info_text,
          "%s copying of file objects from ISO image to disk filesystem\n",
