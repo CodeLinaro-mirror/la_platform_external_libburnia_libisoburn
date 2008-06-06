@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Jun, 5, 2008"
+.TH XORRISO 1 "Jun, 6, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -52,6 +52,8 @@ filesystem objects.
 .br
 Can write result as add-on session to appendable multi-session media, 
 to overwriteable media, to regular files, and to block devices.
+.br
+Can copy files from ISO image to disk filesystem.
 .br
 Scans for optical drives, blanks re-useable optical media.
 .br
@@ -1658,7 +1660,9 @@ ownership and group as in ISO image.
 Like -cpx but also extracting whole directory trees from the ISO image.
 If directories do already exist under disk_path then their content
 eventually gets merged with the content of restored directories
-of the same name. Disk files get removed only if they are to be replaced
+of the same name. Directory attributes get extracted only if the disk
+directory is newly created by the restore operation.
+Disk files get removed only if they are to be replaced
 by file objects from the ISO image.
 .TP
 \fB\-cp_rax\fR iso_rr_path [***] disk_path
