@@ -5614,7 +5614,7 @@ int Xorriso_convert_modstring(struct XorrisO *xorriso, char *cmd, char *mode,
  unsigned int num= 0;
  mode_t mode_val,mask;
 
- *mode_and= ~1;
+ *mode_and= ~0;
  *mode_or= 0;
  if(mode[0]=='0') {
    *mode_and= 0;
