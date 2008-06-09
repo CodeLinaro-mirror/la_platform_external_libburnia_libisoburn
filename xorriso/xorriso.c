@@ -6557,56 +6557,9 @@ dir_not_removed:;
  }
  if(xorriso->request_to_abort)
    {ret= 3; goto ex;}
-
-#ifdef NIX
-
- while((xorriso->do_reassure==1 || (xorriso->do_reassure==2 && !(flag&4)))
-       && !xorriso->request_not_to_ask) {
-   /* ls -ld */
-   Xorriso_lsx_filev(xorriso, xorriso->wdx, 1, &path, (off_t) 0, 1|2|8);
-   if(is_dir) /* du -s */
-     Xorriso_lsx_filev(xorriso, xorriso->wdx, 1, &path, (off_t) 0, 2|4);
-   if(flag&8)
-     sprintf(xorriso->info_text,
-  "File exists. Remove ?  n= keep old, y= remove, x= abort, @= stop asking\n");
-   else
-     sprintf(xorriso->info_text,
-  "Remove above file ?  n= keep it, y= remove it, x= abort, @= stop asking\n");
-   Xorriso_info(xorriso, 4);
-   ret= Xorriso_request_confirmation(xorriso, 1|2|4|16);
-   if(ret<=0)
-     goto ex;
-   if(xorriso->request_to_abort) {
-     sprintf(xorriso->info_text,
-             "Removal operation aborted by user before file: %s",
-             Text_shellsafe(path, sfe, 0));
-     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
-     ret= 3; goto ex;
-   }
-   if(ret==3)
- continue;
-   if(ret==6) /* yes */
- break;
-   if(ret==4) { /* yes, do not ask again */
-     xorriso->request_not_to_ask= 1;
- break;
-   }
-   if(ret==1) { /* no */
-     sprintf(xorriso->info_text, "Kept in existing state: %s",
-             Text_shellsafe(path, sfe, 0));
-     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
-     ret= 3; goto ex;
-   }
- }
-
-#else /* NIX */
-
  ret= Xorriso_reassure_restore(xorriso, path, (flag&(4|8)) | !!is_dir);
  if(ret<=0 || ret==3)
    goto ex;
-
-#endif /* ! NIX */
-
  if(is_dir)
    ret= rmdir(path);
  else
@@ -8841,15 +8794,6 @@ int Xorriso_option_cpx(struct XorrisO *xorriso, int argc, char **argv,
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    ret= 0; goto ex;
  }
-
-/* <<<
- if(xorriso->volset_change_pending) {
-   sprintf(xorriso->info_text,
-          "-cp*x: Image changes pending. May not copy from image to disk.\n");
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
-   ret= 0; goto ex;
- }
-*/
 
  /* Perform copying */
  Xorriso_pacifier_reset(xorriso, 0);
@@ -11772,9 +11716,6 @@ return:
 */
 {
  int ret, was_dashed, end_ret, num1, num2;
-#ifdef NIX
- int arg_count;
-#endif
  char *cmd, *original_cmd, cmd_data[2*SfileadrL], *arg1, *arg2, type_text[5];
  
  if(xorriso==NULL)
@@ -11805,28 +11746,7 @@ next_command:;
    goto eval_any_problems;
  was_dashed= ret;
 
-#ifdef NIX
- ret= Xorriso_count_args(xorriso, argc-(*idx), argv+(*idx), &arg_count, 0);
- if(ret==1) {
-   sprintf(xorriso->info_text, "Option '%s' : %d :", original_cmd, arg_count);
-   if(arg_count>0 && (*idx)+arg_count < argc)
-     sprintf(xorriso->info_text+strlen(xorriso->info_text), " '%s'",
-             argv[(*idx)+1]);
-   if(arg_count>1 && (*idx)+arg_count < argc)
-     sprintf(xorriso->info_text+strlen(xorriso->info_text), " '%s'",
-             argv[(*idx)+2]);
-   if(arg_count>2 && (*idx)+arg_count < argc)
-     sprintf(xorriso->info_text+strlen(xorriso->info_text), " ... '%s'",
-             argv[(*idx)+arg_count]);
-   else if(arg_count>3 && (*idx)+arg_count-1 < argc)
-     sprintf(xorriso->info_text+strlen(xorriso->info_text), " ... '%s'",
-             argv[(*idx)+arg_count-1]);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
- }
-#endif /* NIX */
-
  (*idx)++;
-
  if((*idx)<argc)
    arg1= argv[(*idx)];
  else
