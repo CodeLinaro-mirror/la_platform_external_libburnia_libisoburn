@@ -246,5 +246,12 @@ int Xorriso_is_split(struct XorrisO *xorriso, char *path, void *node,
 int Xorriso_restore(struct XorrisO *xorriso,
                     char *img_path, char *disk_path, int flag);
 
+
+/* @param flag bit0= in_node is valid, do not resolve img_path
+*/
+int Xorriso_restore_is_identical(struct XorrisO *xorriso, void *in_node,
+                                 char *img_path, char *disk_path,
+                                 char type_text[5], int flag);
+
 #endif /* Xorrisoburn_includeD */
 
