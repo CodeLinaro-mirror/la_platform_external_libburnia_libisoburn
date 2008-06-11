@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Jun, 6, 2008"
+.TH XORRISO 1 "Jun, 11, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -15,6 +15,7 @@
 .\" .br        insert line break
 .\" .sp <n>    insert n+1 empty lines
 .\" for manpage-specific macros, see man(7)
+.nh
 .SH NAME
 xorriso - creates, loads, manipulates and writes ISO 9660 filesystem images
 with Rock Ridge extensions.
@@ -1144,7 +1145,7 @@ Setting "on" allows automatic -rm_r. I.e. a non-directory can replace an
 existing directory and all its subordinates.
 .br
 If restoring of files is enabled, then the overwrite rule applies to the
-target file objects on disk as well.
+target file objects on disk as well, but "on" is downgraded to "nondir".
 .TP
 \fB\-split_size\fR number["k"|"m"]
 Set the threshold for automatic splitting of regular files. Such splitting
@@ -1612,15 +1613,16 @@ from ISO images and to create, overwrite, or delete file objects on disk.
 .br
 Disk file exclusions by -not_mgt, -not_leaf, -not_paths apply.
 If disk file objects already exist then the settings of -overwrite and
--reassure apply.
+-reassure apply. But -overwrite "on" only triggers the behavior
+of -overwrite "nondir". I.e. directories cannot be deleted.
+.br
+Access permissions of files in the ISO image do not restrict restoring.
+The permissions on disk have to allow writing, of course.
 .TP
 \fB\-osirrox\fR "on"|"device_files"|"off"[:option:...]
 Setting "off" disables disk filesystem manipulations. This is the default
 unless the program was started with leafname "osirrox". Elsewise
 the capability to restore files can be enabled explicitly by -osirrox "on".
-.br
-Access permissions of files in the ISO image do not restrict restoring.
-The permissions on disk have to allow writing, of course.
 .br
 To enable restoring of special files by "device_files" is potentially
 dangerous.
@@ -1644,7 +1646,7 @@ handled like any other ISO image directory.
 Extract single leaf file objects from the ISO image and store them under
 the address given by disk_path. If more then one iso_rr_path is given then
 disk_path must be a directory or non-existent. In the latter case it gets
-created. The extracted files get installed in it with the same leafnames.
+created and the extracted files get installed in it with the same leafnames.
 .br
 Missing directory components in disk_path will get created, if possible.
 .br
@@ -1658,6 +1660,9 @@ ownership and group as in ISO image.
 .TP
 \fB\-cp_rx\fR iso_rr_path [***] disk_path
 Like -cpx but also extracting whole directory trees from the ISO image.
+.br
+If disk_path is an existing directory then the trees will be inserted
+underneath this directory and will keep their leaf names.
 If directories do already exist under disk_path then their content
 eventually gets merged with the content of restored directories
 of the same name. Directory attributes get extracted only if the disk
