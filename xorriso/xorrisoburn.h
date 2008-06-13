@@ -216,6 +216,9 @@ int Xorriso_copy_properties(struct XorrisO *xorriso,
 int Xorriso_cut_out(struct XorrisO *xorriso, char *disk_path,
                 off_t startbyte, off_t bytecount, char *iso_rr_path, int flag);
 
+int Xorriso_paste_in(struct XorrisO *xorriso, char *disk_path,
+                off_t startbyte, off_t bytecount, char *iso_rr_path, int flag);
+
 struct SplitparT;
 
 /* @param flag bit0= in_node is valid, do not resolve iso_adr
@@ -236,7 +239,7 @@ int Xorriso_is_split(struct XorrisO *xorriso, char *path, void *node,
            >>> bit0= mkdir: graft in as empty directory, not as copy from iso
                bit1= do not report copied files
                bit2= -follow, -not_*: this is not a command parameter
-       ??? <<< bit3= use offset and cut_size for cut_out_node
+               bit3= use offset and cut_size for -paste_in
                bit4= return 3 on rejection by exclusion or user
                bit5= if directory then do not add sub tree
                bit6= this is a copy action: do not fake times and ownership
@@ -244,7 +247,8 @@ int Xorriso_is_split(struct XorrisO *xorriso, char *path, void *node,
                          3 = rejected
 */
 int Xorriso_restore(struct XorrisO *xorriso,
-                    char *img_path, char *disk_path, int flag);
+                    char *img_path, char *disk_path,
+                    off_t offset, off_t cut_size, int flag);
 
 
 /* @param flag bit0= in_node is valid, do not resolve img_path

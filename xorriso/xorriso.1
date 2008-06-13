@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Jun, 12, 2008"
+.TH XORRISO 1 "Jun, 13, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1641,6 +1641,18 @@ of -cut_out part files.
 .br
 With option "concat_split_off" such directories are
 handled like any other ISO image directory.
+.br
+Note that some restore operations are inverse mappings of data manipulation
+commands which have the same parameters. I.e. the disk_path stays the first
+argument although the operation copies data from ISO image to disk.
+.br
+Other operations, like -cpx, have the iso_rr_paths first and the the disk_path
+as last argument.
+.TP
+\fB\-paste_in\fR disk_path byte_offset byte_count iso_rr_path
+Extract the content of a ISO data file iso_rr_path and write it into a data
+file on disk beginning at the byte_offset. Write at most byte_count bytes.
+This is the inverse mapping of option -cut_out.
 .TP
 \fB\-cpx\fR iso_rr_path [***] disk_path
 Extract single leaf file objects from the ISO image and store them under
