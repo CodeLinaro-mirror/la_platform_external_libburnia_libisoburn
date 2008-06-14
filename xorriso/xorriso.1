@@ -1685,8 +1685,9 @@ argument although the operation copies data from ISO image to disk.
 .TP
 \fB\-extract\fR disk_path iso_rr_path
 Restore the file objects underneath iso_rr_path to their corresponding
-addresses underneath disk_path. This is the inverse mapping of options -map
-or -update_r with the same arguments.
+addresses underneath disk_path. Attributes get restored as with cp_rax.
+This is the inverse mapping of options -map or -update_r with the same
+arguments.
 .TP
 \fB\-extract_single\fR disk_path iso_rr_path
 Like -extract, but if iso_rr_path is a directory then its sub tree gets not

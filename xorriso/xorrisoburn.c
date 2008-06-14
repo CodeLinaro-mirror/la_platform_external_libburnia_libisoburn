@@ -3113,7 +3113,7 @@ ex:
            >>> bit0= mkdir: graft in as empty directory, not as copy from iso
                bit1= do not report copied files
                bit2= -follow, -not_*: this is not a command parameter
-           >>> bit3= use offset and cut_size for -paste_in
+               bit3= use offset and cut_size for -paste_in
                bit4= return 3 on rejection by exclusion or user
                bit5= if directory then do not add sub tree
                bit6= this is a copy action: do not fake times and ownership
@@ -3308,7 +3308,7 @@ int Xorriso_paste_in(struct XorrisO *xorriso, char *disk_path,
                                  eff_source, 2);
  if(ret<=0)
    return(ret);
- ret= Xorriso_fake_stbuf(xorriso, eff_source, &stbuf, &node, 0);
+ ret= Xorriso_fake_stbuf(xorriso, eff_source, &stbuf, &node, 4);
  if(ret<=0)
    return(0);
  if(!S_ISREG(stbuf.st_mode)) {
