@@ -1977,6 +1977,7 @@ int Xorriso_copy_properties(struct XorrisO *xorriso,
                bit3= use offset and cut_size for cut_out_node
                bit4= return 3 on rejection by exclusion or user
                bit5= if directory then do not add sub tree
+               bit7= no special handling of split file directories
    @return <=0 = error , 1 = added simple node , 2 = added directory ,
                          3 = rejected 
 */
@@ -2097,7 +2098,7 @@ int Xorriso_graft_in(struct XorrisO *xorriso, void *boss_iter,
      target_is_dir= LIBISO_ISDIR(node);
 
      target_is_split= 0;
-     if(target_is_dir) 
+     if(target_is_dir && !(flag&128)) 
        target_is_split= Xorriso_is_split(xorriso, "", (void *) node, 1);
 
      if(!((target_is_dir && !target_is_split) && source_is_dir)) {
@@ -5585,6 +5586,8 @@ int Xorriso_findi(struct XorrisO *xorriso, struct FindjoB *job,
    }
  }
  if(no_dive || !LIBISO_ISDIR((IsoNode *) dir_node))
+   {ret= 1; goto ex;}
+ if(Xorriso_is_split(xorriso, dir_path, (IsoNode *) dir_node, 1)>0)
    {ret= 1; goto ex;}
 
  mem= boss_mem;
