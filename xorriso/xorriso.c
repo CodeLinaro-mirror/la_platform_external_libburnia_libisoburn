@@ -10392,7 +10392,10 @@ int Xorriso_option_map_l(struct XorrisO *xorriso, int argc, char **argv,
    if(source_prefix[0]) {
      if(strncmp(source_prefix, eff_source, strlen(source_prefix))!=0) {
        sprintf(xorriso->info_text,
-               "%s: disk_path does not begin with disk_prefix", cmd);
+               "%s: disk_path %s does not begin with disk_prefix ", cmd,
+               Text_shellsafe(eff_source, sfe, 0));
+       Text_shellsafe(source_prefix,
+                      xorriso->info_text+strlen(xorriso->info_text), 0);
        Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 1);
        ret= 0; goto ex;
      }
