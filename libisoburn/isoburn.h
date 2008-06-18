@@ -110,6 +110,12 @@ struct isoburn {
  /* For iso_image_attach_data() */
  void *read_pacifier_handle;
 
+ /* An application provided method to immediately deliver messages */
+ int (*msgs_submit)(void *handle, int error_code, char msg_text[],
+                    int os_errno, char severity[], int flag);
+ void *msgs_submit_handle;  /* specific to application method */
+ int msgs_submit_flag;      /* specific to application method */
+
 };
 
 
@@ -168,6 +174,11 @@ int isoburn_invalidate_iso(struct isoburn *o, int flag);
 int isoburn_find_emulator(struct isoburn **pt,
                           struct burn_drive *drive, int flag);
 
+/* Deliver an event message. Either via a non-NULL o->msgs_submit() method 
+   or via burn_msgs_submit() of libburn.
+*/
+int isoburn_msgs_submit(struct isoburn *o, int error_code, char msg_text[], 
+                        int os_errno, char severity[], int flag);
 
 /** Set the start address for an emulated add-on session. The value will
     be rounded up to the alignment necessary for the media. The aligned

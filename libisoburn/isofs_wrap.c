@@ -121,17 +121,17 @@ int isoburn_read_image(struct burn_drive *d,
  IsoDataSource *ds= NULL;
  struct isoburn *o= NULL;
 
- if(read_opts==NULL) {
-   burn_msgs_submit(0x00060000,
-                    "Program error: isoburn_read_image: read_opts==NULL",
-                    0, "FATAL", NULL);
-   return(-1);
- }
  if(d != NULL) {
    ret = isoburn_find_emulator(&o, d, 0);
    if (ret < 0 || o == NULL)
      return 0;
    status = isoburn_disc_get_status(d);
+ }
+ if(read_opts==NULL) {
+   isoburn_msgs_submit(o, 0x00060000,
+                       "Program error: isoburn_read_image: read_opts==NULL",
+                       0, "FATAL", 0);
+   return(-1);
  }
  if (d == NULL || status == BURN_DISC_BLANK || read_opts->pretend_blank) {
 create_blank_image:;
@@ -142,9 +142,9 @@ create_blank_image:;
    if (d == NULL) {
      /* New empty image without relation to a drive */
      if (image==NULL) {
-       burn_msgs_submit(0x00060000,
-                        "Program error: isoburn_read_image: image==NULL",
-                    0, "FATAL", NULL);
+       isoburn_msgs_submit(o, 0x00060000,
+                           "Program error: isoburn_read_image: image==NULL",
+                           0, "FATAL", 0);
        return -1;
      }
      /* create a new image */
@@ -170,9 +170,9 @@ create_blank_image:;
  }
  
  if (status != BURN_DISC_APPENDABLE && status != BURN_DISC_FULL) {
-   burn_msgs_submit(0x00060000,
+   isoburn_msgs_submit(o, 0x00060000,
                     "Program error: isoburn_read_image: incorrect disc status",
-                    0, "FATAL", NULL);
+                    0, "FATAL", 0);
    return -4;	
  }
  
@@ -185,7 +185,7 @@ create_blank_image:;
  ret = isoburn_read_iso_head(d, int_num, &dummy, NULL, 0);
  if (ret <= 0) {
    sprintf(msg, "No ISO 9660 image at LBA %d. Creating blank image.", int_num);
-   burn_msgs_submit(0x00060000, msg, 0, "WARNING", NULL);
+   isoburn_msgs_submit(o, 0x00060000, msg, 0, "WARNING", 0);
    goto create_blank_image;
  }
 
@@ -248,15 +248,15 @@ int isoburn_attach_image(struct burn_drive *d, IsoImage *image)
  int ret;
  struct isoburn *o;
 
- if (image == NULL) {
-   burn_msgs_submit(0x00060000,
-                    "Program error: isoburn_attach_image: image==NULL",
-                    0, "FATAL", NULL);
-   return -1;
- }
  ret = isoburn_find_emulator(&o, d, 0);
  if (ret < 0 || o == NULL)
    return 0;
+ if (image == NULL) {
+   isoburn_msgs_submit(o, 0x00060000,
+                       "Program error: isoburn_attach_image: image==NULL",
+                       0, "FATAL", 0);
+   return -1;
+ }
  if(o->image != NULL)
    iso_image_unref(o->image);
  o->image = image;
@@ -304,9 +304,9 @@ int isoburn_start_emulation(struct isoburn *o, int flag)
  struct ecma119_pri_vol_desc *pvm;
  
  if(o==NULL) {
-   burn_msgs_submit(0x00060000,
-                    "Program error: isoburn_start_emulation: o==NULL",
-                    0, "FATAL", NULL);
+   isoburn_msgs_submit(NULL, 0x00060000,
+                       "Program error: isoburn_start_emulation: o==NULL",
+                       0, "FATAL", 0);
    return -1;
  }
 

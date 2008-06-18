@@ -1,7 +1,8 @@
 /*
   data source for libisoburn.
 
-  Copyright 2007 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
+  Copyright 2007 - 2008 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
+                    and Thomas Schmitt <scdbackup@gmx.net>
 */
 
 #include <stdlib.h>
@@ -148,7 +149,7 @@ int ds_read_block(IsoDataSource *src, uint32_t lba, uint8_t *buffer)
    if(ret >= 0)
      ret = -1;
    sprintf(msg, "ds_read_block(%lu) returns %d", (unsigned long) lba, ret);
-   burn_msgs_submit(0x00060000, msg, 0, "DEBUG", NULL);
+   isoburn_msgs_submit(NULL, 0x00060000, msg, 0, "DEBUG", 0);
    return ret; 
  }
 
