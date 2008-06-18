@@ -369,8 +369,10 @@ struct isoburn_imgen_opts {
 
 /* Maximum gap to be bridged during a outer TOC scan. Gaps appear between the
    end of a session and the start of the next session.
+   The longest gap found so far was about 38100 after the first session of a
+   DVD-R.
 */
-#define Libisoburn_toc_scan_max_gaP 8192
+#define Libisoburn_toc_scan_max_gaP 65536
 
 
 /* Creating a chain of image headers which form a TOC:
