@@ -299,10 +299,9 @@ and would leave out the ugly compile time traps.
 
 
 /** Announce to the library an application provided method for immediate
-    delivery of messages. It is attached by default to any newly aquired drive
-    and can later be changed by isoburn_set_msgs_submit().
-    The preset method is also used when no drive is directly related to
-    a message.
+    delivery of messages. It is used when no drive is affected directly or
+    if the drive has no own msgs_submit() method attached by
+    isoburn_drive_set_msgs_submit.
     If no method is preset or if the method is set to NULL then libisoburn
     delivers its messages through the message queue of libburn.
     @param msgs_submit   The function call which implements the method
@@ -311,10 +310,11 @@ and would leave out the ugly compile time traps.
     @param flag          Unused yet, submit 0
     @since 0.2.0
 */
-int isoburn_preset_msgs_submit(int (*msgs_submit)(void *handle, int error_code,
+int isoburn_set_msgs_submit(int (*msgs_submit)(void *handle, int error_code,
                                                   char msg_text[], int os_errno,
                                                   char severity[], int flag),
                                void *submit_handle, int submit_flag, int flag);
+
 
 /** Aquire a target drive by its filesystem path resp. libburn persistent
     address.
@@ -371,7 +371,8 @@ int isoburn_drive_grab(struct burn_drive *drive, int load);
 /** Attach to a drive an application provided method for immediate
     delivery of messages.
     If no method is set or if the method is set to NULL then libisoburn
-    delivers messages of the drive through the message queue of libburn.
+    delivers messages of the drive through the global msgs_submit() method
+    set by isoburn_set_msgs_submiti() or by the message queue of libburn.
     @since 0.2.0
     @param d     The drive to which this function, handle and flag shall apply
     @param msgs_submit   The function call which implements the method
@@ -379,7 +380,7 @@ int isoburn_drive_grab(struct burn_drive *drive, int load);
     @param submit_flag   Flag to be used as last argument of msgs_submit
     @param flag          Unused yet, submit 0
 */
-int isoburn_set_msgs_submit(struct burn_drive *d,
+int isoburn_drive_set_msgs_submit(struct burn_drive *d,
                             int (*msgs_submit)(void *handle, int error_code,
                                                char msg_text[], int os_errno,
                                                char severity[], int flag),

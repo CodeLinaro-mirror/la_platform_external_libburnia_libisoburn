@@ -227,9 +227,9 @@ int isoburn_libburn_req(int *major, int *minor, int *micro)
 }
 
 
-int isoburn_preset_msgs_submit(int (*msgs_submit)(void *handle, int error_code,
-                                                  char msg_text[], int os_errno,
-                                                  char severity[], int flag),
+int isoburn_set_msgs_submit(int (*msgs_submit)(void *handle, int error_code,
+                                               char msg_text[], int os_errno,
+                                               char severity[], int flag),
                                void *submit_handle, int submit_flag, int flag)
 {
  libisoburn_default_msgs_submit= msgs_submit;
@@ -1379,7 +1379,7 @@ int isoburn_get_track_lba(struct isoburn_toc_track *track, int *lba, int flag)
 }
 
 
-int isoburn_set_msgs_submit(struct burn_drive *d,
+int isoburn_drive_set_msgs_submit(struct burn_drive *d,
                             int (*msgs_submit)(void *handle, int error_code, 
                                                char msg_text[], int os_errno, 
                                                char severity[], int flag),
