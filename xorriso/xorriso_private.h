@@ -164,6 +164,9 @@ struct XorrisO { /* the global context of xorriso */
  int do_concat_split;  /* 1= restore complete split file directories as
                              regular files
                         */
+ int do_auto_chmod;    /* 1= eventually temporarily open access permissions
+                             of self-owned directories during restore
+                        */
 
  int dialog;
 
@@ -426,6 +429,9 @@ int Xorriso_make_tmp_path(struct XorrisO *xorriso, char *orig_path,
                bit3= this is for overwriting and not for plain removal
 */
 int Xorriso_reassure_restore(struct XorrisO *xorriso, char *path, int flag);
+
+
+int Xorriso_auto_chmod(struct XorrisO *xorriso, char *disk_path, int flag);
 
 
 int Sfile_str(char target[SfileadrL], char *source, int flag);
