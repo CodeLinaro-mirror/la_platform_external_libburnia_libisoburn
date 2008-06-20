@@ -2888,6 +2888,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->pacifier_interval= 1.0;
  m->pacifier_count= 0;
  m->pacifier_total= 0;
+ m->pacifier_byte_count= 0;
  m->pacifier_fifo= NULL;
  m->start_time= 0.0;
  m->last_update_time= 0.0;
@@ -3346,6 +3347,7 @@ int Xorriso_pacifier_reset(struct XorrisO *xorriso, int flag)
  xorriso->last_update_time= xorriso->start_time;
  xorriso->pacifier_count= 0;
  xorriso->pacifier_total= 0;
+ xorriso->pacifier_byte_count= 0;
  return(1);
 }
 
@@ -3363,6 +3365,7 @@ int Xorriso_pacifier_reset(struct XorrisO *xorriso, int flag)
                          Ignored if "".
    @param flag  bit0= report unconditionally, no time check
                 bit1= report count <=0 (no thank you for being patient then)
+                bit2= report xorriso->pacifier_byte_count
                 bit6= report with carriage return rather than line feed
 */
 int Xorriso_pacifier_callback(struct XorrisO *xorriso, char *what_done,
@@ -3370,7 +3373,7 @@ int Xorriso_pacifier_callback(struct XorrisO *xorriso, char *what_done,
                               int flag)
 {
  double current_time, since;
- char count_text[80];
+ char count_text[80], byte_text[80];
  
  current_time= Sfile_microtime(0);
  if(current_time - xorriso->last_update_time < xorriso->pacifier_interval
@@ -3380,6 +3383,13 @@ int Xorriso_pacifier_callback(struct XorrisO *xorriso, char *what_done,
  since= current_time - xorriso->start_time;
  if((flag&1)&&since<1.0)
    since= 1.0;
+ byte_text[0]= 0;
+ if(flag&4) {
+   strcat(byte_text, " (");
+   Sfile_scale((double) xorriso->pacifier_byte_count,
+               byte_text+strlen(byte_text), 7, 1e5, 0);
+   strcat(byte_text, ")");
+ }
  if(count<=0.0 && !(flag&2)) {
    sprintf(xorriso->info_text,
            "Thank you for being patient since %.f seconds", since);
@@ -3388,11 +3398,11 @@ int Xorriso_pacifier_callback(struct XorrisO *xorriso, char *what_done,
      sprintf(count_text, "%.f", (double) count);
    else
      Sfile_scale((double) count, count_text, 7, 1e5, 1);
-   sprintf(xorriso->info_text, "%s %s in %.f %s",
-           count_text, what_done, since, (flag&64) ? "s" : "seconds");
+   sprintf(xorriso->info_text, "%s %s%s in %.f %s",
+         count_text, what_done, byte_text, since, (flag&64) ? "s" : "seconds");
  } else {
-   sprintf(xorriso->info_text, "%.f of %.f %s in %.f seconds",
-           (double) count, (double) todo, what_done, since);
+   sprintf(xorriso->info_text, "%.f of %.f %s%s in %.f seconds",
+           (double) count, (double) todo, what_done, byte_text, since);
  }
  if(current_object[0]!=0)
    sprintf(xorriso->info_text+strlen(xorriso->info_text),
@@ -4358,7 +4368,7 @@ cannot_address:;
      goto cannot_address;
    }
 
- ret= Xorriso_iso_file_open(xorriso, iso_adr, &stream2, 0);
+ ret= Xorriso_iso_file_open(xorriso, iso_adr, NULL, &stream2, 0);
  if(ret<=0) {
    sprintf(respt, "- %s  (ISO) : cannot open() file in ISO image\n", iso_adr);
    if(!(flag&(1<<31)))
@@ -4451,6 +4461,7 @@ cannot_address:;
    }
    if(!(flag&(1<<29))) {
      xorriso->pacifier_count+= r1;
+     xorriso->pacifier_byte_count+= r1;
      if(flag&(1<<31))
        Xorriso_pacifier_callback(xorriso, "content bytes read",
                                  xorriso->pacifier_count, 0, "", 0);
@@ -8929,7 +8940,7 @@ problem_handler:;
  }
  if(xorriso->pacifier_count>0)
    Xorriso_pacifier_callback(xorriso, "files restored",xorriso->pacifier_count,
-                             xorriso->pacifier_total, "", 1);
+                             xorriso->pacifier_total, "", 1|4);
  ret= !was_failure;
 ex:;
  Xorriso_opt_args(xorriso, "-cp*x",
@@ -9303,7 +9314,7 @@ int Xorriso_option_extract(struct XorrisO *xorriso, char *iso_path,
                        (off_t) 0, (off_t) 0, (flag&32));
  if(!(flag&2))
    Xorriso_pacifier_callback(xorriso, "files restored",xorriso->pacifier_count,
-                             xorriso->pacifier_total, "", 1);
+                             xorriso->pacifier_total, "", 1|4);
  if(ret<=0)
    return(ret);
 
@@ -10414,7 +10425,7 @@ int Xorriso_option_map_l(struct XorrisO *xorriso, int argc, char **argv,
                          int *idx, int flag)
 {
  int ret, end_idx, optc= 0, was_failure= 1, i, fret, mode;
- int ns_flag= 2|4, nt_flag= 2;
+ int ns_flag= 2|4, nt_flag= 2, opt_args_flag= 2;
  char source_prefix[SfileadrL], target_prefix[SfileadrL], *cmd, **optv= NULL;
  char eff_source[SfileadrL], eff_target[SfileadrL], *source_pt, *s_wd, *t_wd;
  char sfe[5*SfileadrL];
@@ -10435,6 +10446,7 @@ int Xorriso_option_map_l(struct XorrisO *xorriso, int argc, char **argv,
    s_wd= xorriso->wdi;
    nt_flag= 2|4;
    t_wd= xorriso->wdx;
+   opt_args_flag= 0;
  }
 
  end_idx= Xorriso_end_idx(xorriso, argc, argv, *idx, 1|2);
@@ -10445,7 +10457,7 @@ int Xorriso_option_map_l(struct XorrisO *xorriso, int argc, char **argv,
    ret= 0; goto ex;
  }
  ret= Xorriso_normalize_img_path(xorriso, s_wd, argv[*idx],
-                                 source_prefix, ns_flag);
+                                 source_prefix, ns_flag | 64);
  if(ret<=0)
    goto ex;
  ret= Xorriso_normalize_img_path(xorriso, t_wd, argv[(*idx)+1],
@@ -10453,7 +10465,7 @@ int Xorriso_option_map_l(struct XorrisO *xorriso, int argc, char **argv,
  if(ret<=0)
    goto ex;
  ret= Xorriso_opt_args(xorriso, cmd, argc, argv, (*idx)+2, &end_idx,
-                       &optc, &optv, 2);
+                       &optc, &optv, opt_args_flag);
  if(ret<=0)
    goto ex;
 
@@ -10490,7 +10502,7 @@ int Xorriso_option_map_l(struct XorrisO *xorriso, int argc, char **argv,
      ret= Xorriso_option_compare(xorriso, eff_source, eff_target, 2|8);
    else if(mode==2)
      ret= Xorriso_option_update(xorriso, eff_source, eff_target, 2|8);
-   else if(mode==2)
+   else if(mode==3)
      ret= Xorriso_option_extract(xorriso, eff_source, eff_target, 2);
 
    if(ret>0 && !xorriso->request_to_abort)
@@ -10509,7 +10521,7 @@ int Xorriso_option_map_l(struct XorrisO *xorriso, int argc, char **argv,
                              xorriso->pacifier_count, 0, "", 1);
  else if(mode==3)
    Xorriso_pacifier_callback(xorriso, "files restored",xorriso->pacifier_count,
-                             xorriso->pacifier_total, "", 1);
+                             xorriso->pacifier_total, "", 1|4);
  ret= 1;
 ex:;
  (*idx)= end_idx;
