@@ -5871,8 +5871,10 @@ int Xorriso_atip(struct XorrisO *xorriso, int flag)
  if(strstr(profile_name,"DVD")==profile_name) {
    sprintf(respt, "book type:       %s (emulated booktype)\n", profile_name);
    Xorriso_result(xorriso,1);
-   sprintf(respt, "xorriso: message for sdvdbackup: \"(growisofs mode Restricted Overwrite)\"\n");
-   Xorriso_result(xorriso,1);
+   if(profile_number == 0x13) {
+     sprintf(respt, "xorriso: message for sdvdbackup: \"(growisofs mode Restricted Overwrite)\"\n");
+     Xorriso_result(xorriso,1);
+   }
  } else {
    sprintf(respt, "ATIP info from disk:\n");
    Xorriso_result(xorriso,1);
