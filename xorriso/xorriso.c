@@ -765,8 +765,10 @@ bit15= with bit1 or bit2: close depicted log file
  if(flag&(2|4))
    return(1);
  if(flag&1) {
-   if(channel_no==1 || channel_no==3)
+   if(channel_no==1 || channel_no==3) {
      printf("%s",text);
+     fflush(stdout);
+   }
    if(channel_no==2 || channel_no==3)
      fprintf(stderr,"%s",text);
    if(logfile_fp[channel_no]!=NULL) {
