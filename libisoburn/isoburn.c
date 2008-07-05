@@ -517,12 +517,15 @@ int isoburn_prepare_blind_grow(struct burn_drive *d, struct burn_disc **disc,
  int ret;
  struct isoburn *o= NULL;
 
- if(nwa >= 0) {
-   ret= isoburn_find_emulator(&o, out_drive, 0);
-   if(ret<0 || o==NULL)
-     return(-1);
+ ret= isoburn_find_emulator(&o, out_drive, 0);
+ if(ret<0 || o==NULL)
+   return(-1);
+ if(nwa >= 0)
    o->fabricated_msc2= nwa;
- }
+ if(o->nwa == o->zero_nwa)
+   o->nwa= o->zero_nwa= 0;
+ else
+   o->zero_nwa= 0;
  ret= isoburn_prepare_disc_aux(d, out_drive, disc, opts, 2);
  if (ret<=0)
    return ret;
