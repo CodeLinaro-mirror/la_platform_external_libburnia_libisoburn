@@ -474,6 +474,9 @@ growing will finally end up. It is the responsibility of the user to ensure
 this final position and the presence of the older sessions. Else the
 overall ISO image will not be mountable or will produce read errors when
 accessing file content.
+.br
+During a run of blind growing, the input drive gets released before output
+begins. The output drive gets released when writing is done.
 .TP
 \fB\-load\fR entity id
 Load a particular (possibly outdated) ISO image from a -dev or -indev which
@@ -1746,24 +1749,21 @@ as ISO 9660 image producer and cdrecord as burn program.
 xorriso does not strive for their comprehensive emulation.
 Nevertheless it is ready to perform some of its core tasks under control
 of commands which in said programs trigger comparable actions.
-The scope is for now only a single first data track to be written to blank or
-overwriteable media. If possible the media will get closed afterwards.
-Multi-session is yet only possible via xorriso's own commands.
 .TP
 \fB\-as\fR personality option [options] --
 .br
 Performs its variable length option list as sparse emulation of the program
-depicted by the personality word. This is only allowed if no image changes
-are pending. The input drive is given up.
+depicted by the personality word.
 .br
 
 Personality "\fBmkisofs\fR" accepts the options listed with:
 .br
   -as mkisofs -help --
 .br
-Among them: -R (always on), -J, -graft-points, -o, -path-list, -m, -print-size,
--V, -v, -version, pathspecs as with xorriso -add. A lot of options are not
-supported and lead to failure of the mkisofs emulation. Some are ignored,
+Among them: -R (always on), -J, -o, -M, -C, -path-list, -m, -exclude-list, -f,
+-print-size, -pad, -no-pad, -V, -v, -version, -graft-points,
+pathspecs as with xorriso -add. A lot of options are not supported and lead
+to failure of the mkisofs emulation. Some are ignored,
 but better do not rely on this tolerance.
 .br
 -graft-points is equivalent to -pathspecs on. Note that pathspecs without "="
@@ -1801,6 +1801,14 @@ track source file path or "-" for standard input as track source.
 It ignores most other options of cdrecord and cdrskin but refuses on
 -audio, -scanbus, -multi, -msinfo, --grow_overwriteable_iso,
 and on blanking modes unknown to xorriso.
+.br
+
+The scope is for now only a single first data track to be written to blank or
+overwriteable media. If possible the media will get closed afterwards.
+
+.br
+An eventually aquired input drive is given up.
+This is only allowed if no image changes are pending.
 .br
 dev= must be given as xorriso device address. Adresses like 0,0,0 or ATA:1,1,0
 are not supported.
