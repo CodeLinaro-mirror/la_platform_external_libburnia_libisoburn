@@ -7609,6 +7609,8 @@ illegal_c:;
      goto illegal_c;
    strncpy(sfe, msc, cpt-msc);
    sfe[cpt-msc]= 0;
+   if(strcmp(sfe, "16")==0) /* growisofs uses 16 to avoid a bug in mkisofs */
+     strcpy(sfe, "0");
    ret= Xorriso_option_load(xorriso, "sbsector", sfe, 0);
    if(ret<=0)
      return(ret);
