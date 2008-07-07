@@ -7615,6 +7615,12 @@ illegal_c:;
    sfe[cpt-msc]= 0;
    if(strcmp(sfe, "16")==0) /* growisofs uses 16 to avoid a bug in mkisofs */
      strcpy(sfe, "0");
+   if(indev[0]) {
+     /* give up indev before setting the load address */
+     ret= Xorriso_option_dev(xorriso, "", 1);
+     if(ret<=0)
+       return(ret);
+   }
    ret= Xorriso_option_load(xorriso, "sbsector", sfe, 0);
    if(ret<=0)
      return(ret);
@@ -9173,7 +9179,7 @@ int Xorriso_option_dev(struct XorrisO *xorriso, char *in_adr, int flag)
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
- if((flag&1) && !(flag&4)) {
+ if((flag&1) && (xorriso->in_drive_handle != NULL || adr[0]) && !(flag&4)) {
    ret= Xorriso_reassure(xorriso, (flag&2) ? "-dev" : "-indev",
                          "eventually discard the current image", 0);
    if(ret<=0)
