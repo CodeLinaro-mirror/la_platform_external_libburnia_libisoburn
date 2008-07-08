@@ -151,6 +151,14 @@ test_compare_file_LDADD =
 test_compare_file_SOURCES = test/compare_file.c
 
 
+# Install symbolic links to the xorriso binary
+#
+install-exec-hook:
+	if test -e $(bindir)/xorrisofs ; then rm $(bindir)/xorrisofs ; else echo ; fi
+	ln -s xorriso $(bindir)/xorrisofs
+	if test -e $(bindir)/osirrox ; then rm $(bindir)/osirrox ; else echo ; fi
+	ln -s xorriso $(bindir)/osirrox
+
 ## ========================================================================= ##
 
 # Indent source files
