@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Jun, 21, 2008"
+.TH XORRISO 1 "Jul, 08, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1791,6 +1791,12 @@ standard output.
 Personalites "\fBgenisoimage\fR" and "\fBgenisofs\fR"
 are aliases for "mkisofs".
 .br
+If xorriso is started with one of the leafnames "xorrisofs", "genisofs",
+"mkisofs", or "genisoimage", then it automatically prepends -as "mkisofs"
+to the command line arguments. I.e. all arguments will be interpreted mkisofs
+style until "--" is encountered. From then on, options are interpreted
+as xorriso options.
+.br
 
 Personality "\fBcdrecord\fR" accepts the options listed with:
 .br
@@ -2109,7 +2115,7 @@ first and only session to the output drive.
 .br
  -commit -eject all
 .SS
-.B Write a ISO image into a pipe (single-session only)
+.B Write a ISO image into a pipe
 \fB$\fR xorriso -outdev - \\
 .br
  ...
@@ -2124,6 +2130,26 @@ or filtering.
 \fB$\fR xorriso -as mkisofs -J -R /home/prepared_for_iso/tree | \\
 .br
  xorriso -as cdrecord -v dev=/dev/sr0 blank=fast -eject - 
+.SS
+.B Let xorriso work underneath growisofs
+growisofs expects an ISO formatter program which understands options -o, -C,
+-M. If xorriso gets started by name "xorrisofs" then it is suitable for that.
+.br
+\fB$\fR export MKISOFS="xorrisofs"
+.br
+\fB$\fR growisofs -Z /dev/dvd -R -J /some/files
+.br
+\fB$\fR growisofs -M /dev/dvd -R -J /more/files
+.br
+If no "xorrisofs" is available on your system, then you will have to create
+a link pointing to the xorriso binary and tell growisofs to use it. E.g. by:
+.br
+\fB$\fR ln -s $(which xorriso) "$HOME/xorrisofs"
+.br
+\fB$\fR export MKISOFS="$HOME/xorrisofs"
+.br
+growisofs has excellent burn capabilities with DVD and BD.
+It does not emulate session history on overwriteable media, though.
 .SS
 .B Adjust thresholds for verbosity, exit value and program abort
 Be quite verbous, exit 32 if severity "FAILURE" was encountered,
