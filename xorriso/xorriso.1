@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Jul, 08, 2008"
+.TH XORRISO 1 "Jul, 10, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1788,7 +1788,7 @@ Writing to stdout is possible only if -as "mkisofs" was among the start
 arguments or if other start arguments pointed the output drive to
 standard output.
 .br
-Personalites "\fBgenisoimage\fR" and "\fBgenisofs\fR"
+Personalites "\fBxorrisofs\fR", "\fBgenisoimage\fR", and "\fBgenisofs\fR"
 are aliases for "mkisofs".
 .br
 If xorriso is started with one of the leafnames "xorrisofs", "genisofs",
@@ -2137,9 +2137,9 @@ growisofs expects an ISO formatter program which understands options -o, -C,
 .br
 \fB$\fR export MKISOFS="xorrisofs"
 .br
-\fB$\fR growisofs -Z /dev/dvd -R -J /some/files
+\fB$\fR growisofs -Z /dev/dvd /some/files
 .br
-\fB$\fR growisofs -M /dev/dvd -R -J /more/files
+\fB$\fR growisofs -M /dev/dvd /more/files
 .br
 If no "xorrisofs" is available on your system, then you will have to create
 a link pointing to the xorriso binary and tell growisofs to use it. E.g. by:
