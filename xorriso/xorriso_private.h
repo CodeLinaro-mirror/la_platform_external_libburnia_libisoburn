@@ -26,7 +26,10 @@
 #define Xorriso_timestamP "-none-given-"
 #endif
 
-/** The binary build timestamp is to be set externally by the compiler */
+/** The binary build timestamp is to be set externally by the compiler
+    or by a macro definition in xorriso_buildstamp.h.
+*/
+#include "xorriso_buildstamp.h"
 #ifndef Xorriso_build_timestamP
 #define Xorriso_build_timestamP "-none-given-"
 #endif
