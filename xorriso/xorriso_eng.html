@@ -106,6 +106,7 @@ Changes file properties in the ISO image.
 <LI>
 Updates ISO subtrees incrementally to match given disk subtrees.
 </LI>
+
 <LI>
 Can write result as completely new image to optical media or
 filesystem objects.
@@ -114,6 +115,16 @@ filesystem objects.
 Can write result as add-on session to appendable multi-session media,
 to overwriteable media, to regular files, and to block devices.
 </LI>
+<!--
+<LI>
+Writes result as completely new image or as add-on session
+to optical media or filesystem objects.
+</LI>
+<LI>
+Can perform multi-session tasks as emulation of mkisofs and cdrecord.
+</LI>
+-->
+
 <LI>
 Can restore single files and whole trees from ISO image to disk filesystem.
 </LI>
@@ -379,8 +390,11 @@ New options -cpax, -cp_rx, -cp_rax to restore files and trees from ISO to disk
 <LI>New options -C and -M for -as mkisofs emulation</LI>
 <LI>Can serve growisofs if started as xorrisofs, genisofs, mkisofs, genisoimage
 </LI>
-<LI>make install creates xorriso aliases as symbolic links: osirrox, xorrisofs
+<LI>New options -multi and -msinfo for -as cdrecord emulation</LI>
+<LI>make install creates xorriso aliases as symbolic links:
+osirrox, xorrisofs, xorrecord
 </LI>
+<LI></LI>
 <!-- 
 <LI>- none yet -</LI>
  -->
