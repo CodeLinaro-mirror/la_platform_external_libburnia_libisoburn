@@ -67,8 +67,9 @@ xorriso binary depending on libburn.so, libisofs.so, libisoburn.so.
 After installation documentation is available via
     man xorriso
 
-Two alias links point to the xorriso binary:
+Several alias links point to the xorriso binary:
     xorrisofs  starts xorriso with -as mkisofs emulation already enabled
+    xorrecord  starts xorriso with -as cdrecord emulation already enabled
     osirrox    starts with -osirrox image-to-disk copying already enabled
 
 

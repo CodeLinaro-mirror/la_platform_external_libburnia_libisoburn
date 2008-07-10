@@ -52,6 +52,8 @@ install-exec-hook:
 	ln -s xorriso $(bindir)/xorrisofs
 	if test -e $(bindir)/osirrox ; then rm $(bindir)/osirrox ; else echo ; fi
 	ln -s xorriso $(bindir)/osirrox
+	if test -e $(bindir)/xorrecord ; then rm $(bindir)/xorrecord ; else echo ; fi
+	ln -s xorriso $(bindir)/xorrecord
 
 
 # Trying to create a build timestamp file
