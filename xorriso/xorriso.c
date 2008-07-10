@@ -12262,15 +12262,18 @@ return:
 
 next_command:;
  if(flag&2) {
+   ret= 1;
    if(xorriso->argument_emulation==1)
      ret= Xorriso_as_genisofs(xorriso, argc, argv, idx, 0);
    else if(xorriso->argument_emulation==2)
      ret= Xorriso_as_cdrskin(xorriso, argc, argv, idx, 0);
-   xorriso->argument_emulation= 0;
-   if(ret<=0)
-     goto eval_any_problems;
-   if((*idx)>=argc)
-     {ret= 1; goto ex;}
+   if(xorriso->argument_emulation>0) {
+     xorriso->argument_emulation= 0;
+     if(ret<=0)
+       goto eval_any_problems;
+     if((*idx)>=argc)
+       {ret= 1; goto ex;}
+   }
  }
 
  xorriso->prepended_wd= 0;
