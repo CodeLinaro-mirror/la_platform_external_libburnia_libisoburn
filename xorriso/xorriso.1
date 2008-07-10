@@ -1792,7 +1792,7 @@ Personalites "\fBxorrisofs\fR", "\fBgenisoimage\fR", and "\fBgenisofs\fR"
 are aliases for "mkisofs".
 .br
 If xorriso is started with one of the leafnames "xorrisofs", "genisofs",
-"mkisofs", or "genisoimage", then it automatically prepends -as "mkisofs"
+"mkisofs", or "genisoimage", then it automatically prepends -as "genisofs"
 to the command line arguments. I.e. all arguments will be interpreted mkisofs
 style until "--" is encountered. From then on, options are interpreted
 as xorriso options.
@@ -1803,16 +1803,16 @@ Personality "\fBcdrecord\fR" accepts the options listed with:
   -as cdrecord -help --
 .br
 Among them: -v, dev=, speed=, blank=, fs=, -eject, -atip, padsize=,
+-multi, -msinfo,
 track source file path or "-" for standard input as track source.
 .br
 It ignores most other options of cdrecord and cdrskin but refuses on
 -audio, -scanbus, -multi, -msinfo, --grow_overwriteable_iso,
 and on blanking modes unknown to xorriso.
 .br
-
-The scope is for now only a single first data track to be written to blank or
-overwriteable media. If possible the media will get closed afterwards.
-
+The scope is only a single data track per session to be written
+to blank, overwriteable, or appendable media. The media gets closed if 
+closing is applicable and not option -multi is present.
 .br
 An eventually aquired input drive is given up.
 This is only allowed if no image changes are pending.
@@ -1825,7 +1825,14 @@ the "cdrecord" option list.
 .br
 A much more elaborate libburn based cdrecord emulator is the program cdrskin.
 .br
-Personalites "\fBwodim\fR" and "\fBcdrskin\fR" are aliases for "cdrecord".
+Personalites  "\fBxorrecord\fR", "\fBwodim\fR", and "\fBcdrskin\fR" are aliases
+for "cdrecord".
+.br
+If xorriso is started with one of the leafnames "xorrecord", "cdrskin",
+"cdrecord", or "wodim", then it automatically prepends -as "cdrskin"
+to the command line arguments. I.e. all arguments will be interpreted cdrecord
+style until "--" is encountered and an eventual commit happens.
+From then on, options are interpreted as xorriso options.
 .TP
 .B Scripting, dialog and program control features:
 .TP

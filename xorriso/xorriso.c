@@ -2937,6 +2937,9 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
         strcmp(leafname, "mkisofs")==0 || strcmp(leafname, "genisoimage")==0) {
    m->argument_emulation= 1;
    Xorriso_protect_stdout(*xorriso, 0);
+ } else if(strcmp(leafname, "xorrecord")==0 || strcmp(leafname, "wodim")==0 ||
+           strcmp(leafname, "cdrecord")==0 || strcmp(leafname, "cdrskin")==0) {
+   m->argument_emulation= 2;
  }
  ret= Exclusions_new(&(m->disk_exclusions), 0);
  if(ret<=0)
@@ -7842,6 +7845,22 @@ int Xorriso_as_genisofs(struct XorrisO *xorriso, int argc, char **argv,
 }
 
 
+int Xorriso_as_cdrskin(struct XorrisO *xorriso, int argc, char **argv,
+                      int *idx, int flag)
+{
+ int end_idx, ret, idx_count, old_idx;
+
+ old_idx= *idx;
+ end_idx= Xorriso_end_idx(xorriso, argc, argv, *idx, 1);
+ (*idx)= end_idx;
+ idx_count= end_idx-old_idx;
+ if(end_idx<=0 || old_idx>=argc)
+   return(1);
+ ret= Xorriso_cdrskin(xorriso, "cdrskin", end_idx-old_idx, argv+old_idx, 0);
+ return(ret);
+}
+
+
 /* @param boss_iter Opaque handle to be forwarded to actions in ISO image
                     Set to NULL if calling this function from outside ISO world
    @param flag      bit2= -follow: this is not a command parameter 
@@ -8358,7 +8377,7 @@ int Xorriso_option_as(struct XorrisO *xorriso, int argc, char **argv,
    ret= 0; goto ex;
  }
  if(strcmp(argv[*idx], "cdrecord")==0 || strcmp(argv[*idx], "wodim")==0 ||
-    strcmp(argv[*idx], "cdrskin")==0) {
+    strcmp(argv[*idx], "cdrskin")==0 || strcmp(argv[*idx], "xorrecord")==0) {
    ret= Xorriso_cdrskin(xorriso, argv[*idx], end_idx-(*idx)-1, argv+(*idx)+1,
                         0);
    if(ret<=0)
@@ -12243,14 +12262,15 @@ return:
 
 next_command:;
  if(flag&2) {
-   if(xorriso->argument_emulation==1) {
+   if(xorriso->argument_emulation==1)
      ret= Xorriso_as_genisofs(xorriso, argc, argv, idx, 0);
-     xorriso->argument_emulation= 0;
-     if(ret<=0)
-       goto eval_any_problems;
-     if((*idx)>=argc)
-       {ret= 1; goto ex;}
-   }
+   else if(xorriso->argument_emulation==2)
+     ret= Xorriso_as_cdrskin(xorriso, argc, argv, idx, 0);
+   xorriso->argument_emulation= 0;
+   if(ret<=0)
+     goto eval_any_problems;
+   if((*idx)>=argc)
+     {ret= 1; goto ex;}
  }
 
  xorriso->prepended_wd= 0;
@@ -12992,7 +13012,7 @@ protect_stdout:;
 
    } else if(strcmp(cmd,"as")==0 && was_dashed) {
      if(strcmp(arg1, "mkisofs")==0 || strcmp(arg1, "genisoimage")==0 ||
-        strcmp(arg1, "genisofs")==0)
+        strcmp(arg1, "genisofs")==0 || strcmp(arg1, "xorrisofs")==0)
        goto protect_stdout;
 
    } else {

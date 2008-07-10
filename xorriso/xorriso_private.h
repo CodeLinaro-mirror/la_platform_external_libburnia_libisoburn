@@ -77,6 +77,7 @@ struct XorrisO { /* the global context of xorriso */
  /* Command line argument emulations:
       0=xorriso mode
       1=mkisofs mode
+      2=cdrecord mode
  */
  int argument_emulation;
 
