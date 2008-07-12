@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Jul, 10, 2008"
+.TH XORRISO 1 "Jul, 12, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -2146,6 +2146,10 @@ Follow-up sessions are written like this:
 \fB$\fR xorriso -as mkisofs -M /dev/sr0 -C $m prepared_for_iso/tree2 | \\
 .br
  xorriso -as cdrecord -v dev=/dev/sr0 -multi -eject -
+.br
+Always eject the drive tray between sessions. The old sessions
+get read via stdio:/dev/sr0 and thus are prone to device driver
+peculiarities.
 .SS
 .B Let xorriso work underneath growisofs
 growisofs expects an ISO formatter program which understands options -o, -C,
