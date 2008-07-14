@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Jul, 12, 2008"
+.TH XORRISO 1 "Jul, 14, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1802,12 +1802,11 @@ Personality "\fBcdrecord\fR" accepts the options listed with:
   -as cdrecord -help --
 .br
 Among them: -v, dev=, speed=, blank=, fs=, -eject, -atip, padsize=,
--multi, -msinfo,
+-isosize, -multi, -msinfo, --grow_overwriteable_iso, write_start_address=,
 track source file path or "-" for standard input as track source.
 .br
 It ignores most other options of cdrecord and cdrskin but refuses on
--audio, -scanbus, -multi, -msinfo, --grow_overwriteable_iso,
-and on blanking modes unknown to xorriso.
+-audio, -scanbus, and on blanking modes unknown to xorriso.
 .br
 The scope is only a single data track per session to be written
 to blank, overwriteable, or appendable media. The media gets closed if 
@@ -1821,6 +1820,11 @@ are not supported.
 .br
 If a track source is given, then an automatic -commit happens at the end of
 the "cdrecord" option list.
+.br
+--grow_overwriteable_iso enables emulation of multi-session on overwriteable
+media.  To enable emulation of a TOC, the first session needs -C 0,32 with
+-as mkisofs (but no -M) and --grow_overwriteable_iso write_start_address=32s
+with -as cdrecord.
 .br
 A much more elaborate libburn based cdrecord emulator is the program cdrskin.
 .br
@@ -1971,9 +1975,11 @@ Manipulating an existing ISO image on the same media
 .br
 Copy modified ISO image from one media to another
 .br
-Write a ISO image into a pipe (single-session only)
+Write a ISO image into a pipe
 .br
 Perform multi-session runs as of cdrtools traditions
+.br
+Let xorriso work underneath growisofs
 .br
 Adjust thresholds for verbosity, exit value and program abort
 .br
