@@ -989,6 +989,7 @@ int isoburn_read_iso_head_parse(struct burn_drive *d, unsigned char *data,
                  0= do not return anything in info (do not even touch it)
                  1= copy volume id to info (info needs 33 bytes)
                  2= copy 64 kB header to info (needs 65536 bytes)
+               bit13= do not read head from media but use first 64 kB from info
                bit14= check both half buffers (not only second)
                       return 2 if found in first block
                bit15= return-1 on read error
@@ -1004,13 +1005,17 @@ int isoburn_read_iso_head(struct burn_drive *d, int lba,
 
  info_mode= flag&255;
  *image_blocks= 0;
- ret = burn_read_data(d, ((off_t) lba) * (off_t) 2048, (char *) buffer,
+ if(flag&(1<<13)) {
+   memcpy(buffer, info, 64*1024);
+ } else {
+   ret = burn_read_data(d, ((off_t) lba) * (off_t) 2048, (char *) buffer,
                       (off_t) 64*1024, &data_count, 2); /* no error messages */
- if(ret<=0)
-   return(-1*!!(flag&(1<<15)));
+   if(ret<=0)
+     return(-1*!!(flag&(1<<15)));
+   if(info_mode==2)
+     memcpy(info, buffer, 64*1024);
+ }
 
- if(info_mode==2)
-   memcpy(info, buffer, 64*1024);
  if(flag&(1<<14)) {
    ret= isoburn_read_iso_head_parse(d, buffer, image_blocks, info, info_mode);
    if(ret<0)

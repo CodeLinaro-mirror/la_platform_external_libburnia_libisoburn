@@ -583,6 +583,8 @@ void isoburn_toc_disc_free(struct isoburn_toc_disc *disc);
                  1= copy volume id to info (info needs 33 bytes)
                  2= @since 0.2.2 :
                     copy 64 kB header to info (needs 65536 bytes) 
+                bit13= @since 0.2.2:
+                      do not read head from media but use first 64 kB from info
                 bit14= check both half buffers (not only second)
                        return 2 if found in first block
                 bit15= return-1 on read error
