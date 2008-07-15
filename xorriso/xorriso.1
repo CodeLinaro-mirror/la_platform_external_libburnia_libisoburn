@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Jul, 14, 2008"
+.TH XORRISO 1 "Jul, 15, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1801,7 +1801,7 @@ Personality "\fBcdrecord\fR" accepts the options listed with:
 .br
   -as cdrecord -help --
 .br
-Among them: -v, dev=, speed=, blank=, fs=, -eject, -atip, padsize=,
+Among them: -v, dev=, speed=, blank=, fs=, -eject, -atip, padsize=, tsize=,
 -isosize, -multi, -msinfo, --grow_overwriteable_iso, write_start_address=,
 track source file path or "-" for standard input as track source.
 .br
@@ -2135,7 +2135,6 @@ first and only session to the output drive.
  | gzip >image.iso.gz
 .SS
 .B Perform multi-session runs as of cdrtools traditions
-This shall illustrate how xorriso can act in either role.
 Between both processes there can be performed arbitrary transportation
 or filtering.
 .br
@@ -2151,11 +2150,15 @@ Follow-up sessions are written like this:
 .br
 \fB$\fR xorriso -as mkisofs -M /dev/sr0 -C $m prepared_for_iso/tree2 | \\
 .br
- xorriso -as cdrecord -v dev=/dev/sr0 -multi -eject -
+ xorriso -as cdrecord -v dev=/dev/sr0 -waiti -multi -eject -
 .br
 Always eject the drive tray between sessions. The old sessions
 get read via stdio:/dev/sr0 and thus are prone to device driver
 peculiarities.
+.br
+This example works for multi-session media only.
+Add cdrskin option --grow_overwriteable_iso to all -as cdrecord runs
+in order to enable multi-session emulation on overwriteable media.
 .SS
 .B Let xorriso work underneath growisofs
 growisofs expects an ISO formatter program which understands options -o, -C,

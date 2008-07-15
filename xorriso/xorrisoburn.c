@@ -5942,11 +5942,12 @@ int Xorriso_atip(struct XorrisO *xorriso, int flag)
 
 
 /* @param write_start_address  is valid if >=0    
+   @param tsize                is valid if >0
    @param flag bit0= grow_overwriteable_iso
                bit1= do_isosize
 */
 int Xorriso_burn_track(struct XorrisO *xorriso, off_t write_start_address,
-                       char *track_source, int flag)
+                       char *track_source, off_t tsize, int flag)
 {
  int ret, fd, unpredicted_size, profile_number, is_cd= 0, dummy, nwa= -1;
  int isosize= -1, i, full_size, do_isosize;
@@ -5976,9 +5977,8 @@ int Xorriso_burn_track(struct XorrisO *xorriso, off_t write_start_address,
  session= burn_session_create();
  ret= burn_disc_add_session(disc,session,BURN_POS_END);
  if(ret==0) {
-
-   /* >>> */;
-
+   sprintf(xorriso->info_text, "Cannot add session object to disc object.");
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FATAL", 0);
    goto ex;
  }
  track= burn_track_create();
@@ -6069,7 +6069,13 @@ int Xorriso_burn_track(struct XorrisO *xorriso, off_t write_start_address,
  if(isoburn_needs_emulation(drive))
    burn_write_opts_set_multi(burn_options, 0);
 
- /* >>> MULTI : if -isosize :
+ /* MULTI : tsize */
+ if(tsize > 0) {
+   fixed_size= tsize;
+   burn_track_set_size(track, fixed_size);
+ }
+
+ /* MULTI : if -isosize :
  */
  if(do_isosize) {
    ret= burn_fifo_peek_data(xorriso->pacifier_fifo, head_buffer, 64*1024, 0);
