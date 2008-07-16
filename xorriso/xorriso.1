@@ -1775,6 +1775,7 @@ Other than with the "cdrecord" personality there is no automatic -commit at
 the end of a "mkisofs" option list. Verbosity settings -v (= "UPDATE") and
 -quiet (= "SORRY") persist. The output file, eventually chosen with -o,
 persists until things happen like -commit, -rollback, -dev, or end of xorriso.
+-pacifier gets set to "mkisofs" if files are added to the image.
 .br
 If no output file was chosen before or during a "mkisofs" option list, then
 standard output (-outdev "-") will get into effect before pathspecs get
@@ -1836,6 +1837,22 @@ If xorriso is started with one of the leafnames "xorrecord", "cdrskin",
 to the command line arguments. I.e. all arguments will be interpreted cdrecord
 style until "--" is encountered and an eventual commit happens.
 From then on, options are interpreted as xorriso options.
+.TP
+\fB\-pacifier\fR behavior_code
+Control behavior of UPDATE pacifiers during write operations.
+The following behavior codes are defined:
+.br
+"xorriso" is the default format:
+.br
+Writing: sector XXXXX of YYYYYY  [fifo active, nn% fill]
+.br
+"cdrecord" looks like:
+.br
+X of Y MB written (fifo nn%) [buf mmm%]
+.br
+"mkisofs" 
+.br
+nn% done, estimate finish Tue Jul 15 20:13:28 2008
 .TP
 .B Scripting, dialog and program control features:
 .TP
