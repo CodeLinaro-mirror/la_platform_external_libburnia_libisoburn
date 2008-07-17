@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Jul, 16, 2008"
+.TH XORRISO 1 "Jul, 17, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1762,11 +1762,11 @@ Personality "\fBmkisofs\fR" accepts the options listed with:
 .br
   -as mkisofs -help --
 .br
-Among them: -R (always on), -J, -o, -M, -C, -path-list, -m, -exclude-list, -f,
--print-size, -pad, -no-pad, -V, -v, -version, -graft-points,
-pathspecs as with xorriso -add. A lot of options are not supported and lead
-to failure of the mkisofs emulation. Some are ignored,
-but better do not rely on this tolerance.
+Among them: -R (always on), -J, -o, -M, -C, -path-list, -m, -exclude-list,
+-f, -print-size, -pad, -no-pad, -V, -v, -version, -graft-points,
+pathspecs as with xorriso -add.
+A lot of options are not supported and lead to failure of the mkisofs
+emulation. Some are ignored, but better do not rely on this tolerance.
 .br
 -graft-points is equivalent to -pathspecs on. Note that pathspecs without "="
 are interpreted differently than with xorriso option -add. Directories get
@@ -1779,9 +1779,9 @@ the end of a "mkisofs" option list. Verbosity settings -v (= "UPDATE") and
 persists until things happen like -commit, -rollback, -dev, or end of xorriso.
 -pacifier gets set to "mkisofs" if files are added to the image.
 .br
-If no output file was chosen before or during a "mkisofs" option list, then
-standard output (-outdev "-") will get into effect before pathspecs get
-added. If -o points to a regular file, then it will be truncated to 0 bytes
+If pathspecs are given and if no output file was chosen before or during the
+"mkisofs" option list, then standard output (-outdev "-") will get into effect.
+If -o points to a regular file, then it will be truncated to 0 bytes
 when finally writing begins. This truncation does not happen if the drive
 is chosen by xorriso options before or after -as mkisofs.
 Directories and symbolic links are no valid -o targets.
@@ -2180,7 +2180,7 @@ Add cdrskin option --grow_overwriteable_iso to all -as cdrecord runs
 in order to enable multi-session emulation on overwriteable media.
 .SS
 .B Let xorriso work underneath growisofs
-growisofs expects an ISO formatter program which understands options -o, -C,
+growisofs expects an ISO formatter program which understands options -C and
 -M. If xorriso gets started by name "xorrisofs" then it is suitable for that.
 .br
 \fB$\fR export MKISOFS="xorrisofs"
@@ -2195,6 +2195,15 @@ a link pointing to the xorriso binary and tell growisofs to use it. E.g. by:
 \fB$\fR ln -s $(which xorriso) "$HOME/xorrisofs"
 .br
 \fB$\fR export MKISOFS="$HOME/xorrisofs"
+.br
+One may quit mkisofs emulation by argument "--" and make
+use of all xorriso commands. growisofs dislikes options which
+start with "-o" but -outdev must be set to "-".
+So use "outdev" instead:
+.br
+\fB$\fR growisofs -Z /dev/dvd -- outdev - -update_r /my/files /files
+.br 
+\fB$\fR growisofs -M /dev/dvd -- outdev - -update_r /my/files /files
 .br
 growisofs has excellent burn capabilities with DVD and BD.
 It does not emulate session history on overwriteable media, though.
