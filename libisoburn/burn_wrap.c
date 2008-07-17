@@ -1076,8 +1076,7 @@ int isoburn_emulate_toc(struct burn_drive *d, int flag)
      read_flag|= (1<<15)|((session_count>0)<<14);
    else {
 
-     /* MULTI :
-        growisofs aligns to 16 rather than 32. Overwriteable TOC emulation
+     /* growisofs aligns to 16 rather than 32. Overwriteable TOC emulation
         relies on not accidentially seeing inter-session trash data.
         But one can safely access 16 blocks earlier because a xorriso header
         would have overwritten with the unused 16 blocks at its start.
@@ -1129,8 +1128,7 @@ int isoburn_emulate_toc(struct burn_drive *d, int flag)
    item->track_blocks= track_blocks;
    lba+= track_blocks;
 
-   /* MULTI : growisofs aligns to 16 rather than 32 */;
-
+   /* growisofs aligns to 16 rather than 32 */
    growisofs_nwa= lba;
    if(growisofs_nwa % 16)
      growisofs_nwa+= 16 - (growisofs_nwa % 16);
@@ -1525,9 +1523,7 @@ not_found:;
  } else if(adr_mode==3) {
    o->fabricated_msc1= adr_num;
    if((flag & 1) && o->fabricated_msc1 >= 16) {
-
-     /* MULTI : adr_num is possibly 16 blocks too high */;
-
+     /* adr_num is possibly 16 blocks too high */
      ret= isoburn_read_iso_head(d, o->fabricated_msc1, &size,volid, 1|(1<<14));
      if(ret==2)
        o->fabricated_msc1-= 16;

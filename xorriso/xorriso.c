@@ -7284,16 +7284,6 @@ no_volunteer:;
      if(ret<=0)
        goto ex;
    } else if(strcmp(argv[i], "--grow_overwriteable_iso")==0) {
-  
-/* MULTI : allow --grow_overwriteable_iso */
-/*
-     sprintf(xorriso->info_text,
-             "-as %s: Option --grow_overwriteable_iso not supported.",
-             whom);
-     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
-     ret= 0; goto ex;
-*/
-
      do_grow= 1;
    } else if(strcmp(argv[i], "-help")==0) {
      do_help= 1;
@@ -7302,23 +7292,8 @@ no_volunteer:;
    } else if(strcmp(argv[i], "-inq")==0) {
      do_checkdrive= 2;
    } else if(strcmp(argv[i], "-msinfo")==0) {
-
-/* MULTI : allow -msinfo */
-/*
-     sprintf(xorriso->info_text, "-as %s: Option -msinfo not supported.",whom);
-     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
-     ret= 0; goto ex;
-*/
      do_msinfo= 1;
    } else if(strcmp(argv[i], "-multi")==0) {
-
-/* MULTI : allow -multi */
-/*
-     sprintf(xorriso->info_text, "-as %s: Option -multi not supported.", whom);
-     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
-     ret= 0; goto ex;
-*/
-
      do_multi= 1;
    } else if(strcmp(argv[i], "-nopad")==0) {
      xorriso->padding= 0;
@@ -7346,9 +7321,6 @@ no_volunteer:;
      do_toc= 1;
    } else if(strncmp(argv[i], "-tsize=", 7)==0 ||
              strncmp(argv[i], "tsize=", 6)==0) {
-
-/* MULTI : tsize= */
-
      cpt= strchr(argv[i], '=')+1;
      tsize= Scanf_io_size(cpt, 1);
      if(tsize > 1024.0*1024.0*1024.0*1024.0*1024.0) {
@@ -7367,9 +7339,6 @@ no_volunteer:;
    } else if(strcmp(argv[i], "-waiti")==0) {
      do_waiti= 1;
    } else if(strncmp(argv[i], "write_start_address=", 20)==0) {
-
-/* MULTI : allow write_start_address= */
-
      write_start_address= Scanf_io_size(argv[i]+20,0);
    } else if(argv[i][0]=='-' && argv[i][1]!=0) {
      sprintf(xorriso->info_text, "-as %s: Unknown option %s",
@@ -7414,11 +7383,6 @@ no_volunteer:;
    sprintf(xorriso->info_text, "xorriso: Option -waiti pausing is done.\n");
  }
  if(dev_adr[0]) {
-
-   /* MULTI :
-      if grow_overwriteable_iso :
-        consider overwriteables with ISO as appendable */
-
    hflag= 2|32;
    if(!do_grow)
      hflag|= 8; /* consider overwriteables as blank */
@@ -7458,8 +7422,6 @@ no_volunteer:;
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    ret= 0; goto ex;
  }
-
- /* MULTI : perform -msinfo */
 
  if(do_msinfo) {
    ret= Xorriso_msinfo(xorriso, &msc1, &msc2, 2 | !!do_grow);
@@ -7510,9 +7472,6 @@ no_volunteer:;
      goto ex;
  }
  if(track_source[0]) {
-
-/* MULTI : do not close if -multi */
-
    xorriso->do_close= !do_multi;
    ret= Xorriso_burn_track(xorriso, (off_t) write_start_address,
                            track_source, (off_t) tsize,
@@ -7674,8 +7633,6 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
    if(ret<=0)
      return(ret);
  }
-
-/* MULTI : */
 
  if(msc[0]) {
    cpt= strchr(msc, ',');
