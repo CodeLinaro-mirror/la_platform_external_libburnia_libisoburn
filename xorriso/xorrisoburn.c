@@ -1206,7 +1206,7 @@ int Xorriso_pacifier_loop(struct XorrisO *xorriso, struct burn_drive *drive,
          }
          time_prediction/= norm;
          if(time_prediction < 30*86400) {
-           time_prediction+= current_time;
+           time_prediction+= current_time + 1;
            Ftimetxt(time_prediction, date_text, 4);
            sprintf(xorriso->info_text+strlen(xorriso->info_text),
                    ", estimate finish %s", date_text);
@@ -6510,24 +6510,6 @@ int Xorriso_is_split(struct XorrisO *xorriso, char *path, void *node,
  if(split_parts!=NULL)
    Splitparts_destroy(&split_parts, split_count, 0);
  return(ret>0);
-}
-
-
-int Xorriso_libburn_adr(struct XorrisO *xorriso, char *path, char adr[],
-                        int flag)
-{
- int ret;
- char local_adr[BURN_DRIVE_ADR_LEN];
-
- adr[0]= 0;
- ret= burn_drive_convert_fs_adr(path, local_adr);
- Xorriso_process_msg_queues(xorriso,0);
- if(ret<=0)
-   return(ret);
- if(strlen(local_adr)>=SfileadrL)
-   return(2);
- strcpy(adr, local_adr);
- return(1);
 }
 
 
