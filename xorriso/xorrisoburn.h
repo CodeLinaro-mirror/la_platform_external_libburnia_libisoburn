@@ -14,9 +14,6 @@
 #ifndef Xorrisoburn_includeD
 #define Xorrisoburn_includeD yes
 
-struct XorrisO;
-struct FindjoB;
-struct SpotlisT;
 
 /* The minimum version of libisoburn to be used with this version of xorriso
 */
@@ -296,6 +293,16 @@ struct CheckmediajoB {
  int time_limit;     /* Number of seconds after which to abort */
 
  int item_limit;     /* Maximum number of media check list items as result */
+
+ char data_to_path[SfileadrL];
+ int data_to_fd;
+
+ char sector_map_path[SfileadrL];
+ struct SectorbitmaP *sector_map;
+
+ int retry;          /* -1= only try full read_chunk, 1=retry with 2k blocks
+                         0= retry with CD, full chunk else
+                      */
 
 };
 

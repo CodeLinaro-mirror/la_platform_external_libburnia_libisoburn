@@ -50,6 +50,7 @@ struct ExclusionS;        /* List of -not_* conditions */
 struct PermiteM;          /* Stack of temporarily altered access permissions */
 struct SpotlisT;          /* List of intervals with different read qualities */
 struct CheckmediajoB;     /* Parameters for Xorriso_check_media() */
+struct SectorbitmaP;      /* Distiniction between valid and invalid sectors */
 
 
 /* maximum number of history lines to be reported with -status:long_history */
@@ -453,6 +454,11 @@ int Xorriso_auto_chmod(struct XorrisO *xorriso, char *disk_path, int flag);
 
 int Xorriso_protect_stdout(struct XorrisO *xorriso, int flag);
 
+int Xorriso_spotlist_to_sectormap(struct XorrisO *xorriso,
+                                  struct SpotlisT *spotlist,
+                                  int sector_size,
+                                  struct SectorbitmaP **map,
+                                  int flag);
 
 int Sfile_str(char target[SfileadrL], char *source, int flag);
 
@@ -632,15 +638,35 @@ char *Spotlist__quality_name(int quality, char name[80], int flag);
 
 
 #define Xorriso_read_quality_gooD         0x7fffffff
-#define Xorriso_read_quality_sloW         0x40000000
-#define Xorriso_read_quality_off_tracK    0x08000000
-#define Xorriso_read_quality_untesteD     0x04000000
+#define Xorriso_read_quality_sloW         0x60000000
+#define Xorriso_read_quality_partiaL      0x50000000
+#define Xorriso_read_quality_valiD        0x40000000
+#define Xorriso_read_quality_invaliD      0x3fffffff
+#define Xorriso_read_quality_off_tracK    0x20000000
+#define Xorriso_read_quality_untesteD     0x10000000
 #define Xorriso_read_quality_unreadablE   0x00000000
 
 
 int Checkmediajob_new(struct CheckmediajoB **o, int flag);
 
 int Checkmediajob_destroy(struct CheckmediajoB **o, int flag);
+
+
+int Sectorbitmap_new(struct SectorbitmaP **o, int sectors, int sector_size,
+                     int flag);
+int Sectorbitmap_destroy(struct SectorbitmaP **o, int flag);
+int Sectorbitmap_from_file(struct SectorbitmaP **o, char *path, char *msg,
+                           int *os_errno, int flag);
+int Sectorbitmap_to_file(struct SectorbitmaP *o, char *path, char *msg,
+                         int *os_errno, int flag);
+int Sectorbitmap_set(struct SectorbitmaP *o, int sector, int flag);
+int Sectorbitmap_set_range(struct SectorbitmaP *o,
+                           int start_sector, int sectors, int flag);
+int Sectorbitmap_is_set(struct SectorbitmaP *o, int sector, int flag);
+
+int Sectorbitmap_get_layout(struct SectorbitmaP *o,
+                           int *sectors, int *sector_size, int flag);
+
 
 #endif /* Xorriso_private_includeD */
 
