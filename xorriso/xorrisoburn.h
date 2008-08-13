@@ -285,7 +285,7 @@ struct CheckmediajoB {
  int min_block_size; /* >>> not yet implemented:
                             granularity desired by user
                      */
- int mode;           /* >>> 0= track by track
+ int mode;           /* 0= track by track
                         1= single sweep over libisoburn media capacity
                         >>> 2= single sweep over libburn media capacity
                      */
@@ -299,6 +299,9 @@ struct CheckmediajoB {
 
  char sector_map_path[SfileadrL];
  struct SectorbitmaP *sector_map;
+ int map_with_volid;  /* 0=add quick toc to map file,
+                         1=read ISO heads for toc
+                      */
 
  int retry;          /* -1= only try full read_chunk, 1=retry with 2k blocks
                          0= retry with CD, full chunk else
