@@ -1086,7 +1086,7 @@ int isoburn_emulate_toc(struct burn_drive *d, int flag)
      if(scan_count>=10*512)
        sprintf(size_text, "%.f MB", ((double) scan_count) / 512.0);
      else
-       sprintf(size_text, "%.f MB", 2 * (double) scan_count);
+       sprintf(size_text, "%.f kB", 2 * (double) scan_count);
      sprintf(msg, "Found %d ISO sessions by scanning %s in %.f seconds",
              session_count, size_text, (double) (now - start_time));
      isoburn_msgs_submit(o, 0x00060000, msg, 0, "UPDATE", 0);
