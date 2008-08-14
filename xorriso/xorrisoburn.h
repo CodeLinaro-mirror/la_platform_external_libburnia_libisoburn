@@ -279,6 +279,8 @@ int Xorriso_msinfo(struct XorrisO *xorriso, int *msc1, int *msc2, int flag);
 
 
 struct CheckmediajoB {
+ int use_outdev;     /* 0= use indev , 1= use outdev */
+
  int min_lba;        /* if >=0 : begin checking at this address */
  int max_lba;        /* if >=0 : read up to this address, else use mode */
 
@@ -293,6 +295,8 @@ struct CheckmediajoB {
  int time_limit;     /* Number of seconds after which to abort */
 
  int item_limit;     /* Maximum number of media check list items as result */
+
+ char abort_file_path[SfileadrL];
 
  char data_to_path[SfileadrL];
  int data_to_fd;

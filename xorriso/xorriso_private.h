@@ -677,9 +677,10 @@ char *Spotlist__quality_name(int quality, char name[80], int flag);
 #define Xorriso_read_quality_sloW         0x60000000
 #define Xorriso_read_quality_partiaL      0x50000000
 #define Xorriso_read_quality_valiD        0x40000000
-#define Xorriso_read_quality_invaliD      0x3fffffff
+#define Xorriso_read_quality_untesteD     0x3fffffff
+#define Xorriso_read_quality_invaliD      0x3ffffffe
+#define Xorriso_read_quality_tao_enD      0x28000000
 #define Xorriso_read_quality_off_tracK    0x20000000
-#define Xorriso_read_quality_untesteD     0x10000000
 #define Xorriso_read_quality_unreadablE   0x00000000
 
 
