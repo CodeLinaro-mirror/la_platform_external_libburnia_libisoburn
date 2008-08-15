@@ -163,7 +163,7 @@ struct Xorriso_lsT;
 /** Maximum number of stacked redirections */
 #define Xorriso_max_outlist_stacK 32
 
-/** Enable a new redirection of info and result channel. The normal message
+/** Enable a new redirection of info and/or result channel. The normal message
     output and eventual older redirections will not see new messages until
     the redirection is ended by a call to Xorriso_pull_outlists() with the
     stack_handle value returned by this call.
@@ -173,7 +173,10 @@ struct Xorriso_lsT;
     @param stack_handle returns an id number which is unique as long as
                         its redirection is stacked. It may be re-used after
                         its redirection was pulled from the stack.
-    @param flag     unused yet, submit 0
+    @param flag         Bitfield for control purposes
+                         bit0= redirect result channel
+                         bit1= redirect info channel
+                        If bit0 and bit1 are 0, both channels get redirected.
     @return           1 on success, <=0 if failure
 */
 int Xorriso_push_outlists(struct XorrisO *xorriso, int *stack_handle,
