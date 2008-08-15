@@ -6578,7 +6578,7 @@ int Xorriso_check_interval(struct XorrisO *xorriso, struct SpotlisT *spotlist,
                            int flag)
 {
  int i, j, ret, total_count= 0, sectors= -1, sector_size= -1, skip_reading;
- int prev_quality= -1, quality= -1, retry= 0, profile_no, is_cd;
+ int prev_quality= -1, quality= -1, retry= 0, profile_no, is_cd= 0;
  int start_sec, end_sec, first_value, fret;
  char profile_name[80];
  int start_lba= 0;
@@ -6592,7 +6592,7 @@ int Xorriso_check_interval(struct XorrisO *xorriso, struct SpotlisT *spotlist,
 
  ret= Xorriso_get_drive_handles(xorriso, &dinfo, &drive,
                                 "on attempt to check media readability",
-                                !!job->use_outdev);
+                                !!job->use_dev);
  if(ret<=0)
    goto ex;
  ret= burn_disc_get_profile(drive, &profile_no, profile_name);
@@ -6812,7 +6812,7 @@ int Xorriso_check_media(struct XorrisO *xorriso, struct SpotlisT **spotlist,
 
  ret= Xorriso_get_drive_handles(xorriso, &dinfo, &drive,
                                 "on attempt to check media readability",
-                                !!job->use_outdev);
+                                !!job->use_dev);
  if(ret<=0)
    goto ex;
 
@@ -6854,10 +6854,15 @@ int Xorriso_check_media(struct XorrisO *xorriso, struct SpotlisT **spotlist,
  Xorriso_pacifier_reset(xorriso, 0);
  job->start_time= time(NULL);
  mode= job->mode;
- if(job->min_lba >= 0)
-     start_lba= job->min_lba;
+ if(job->min_lba >= 0) {
+   start_lba= job->min_lba;
+   ret= Spotlist_add_item(*spotlist, 0, job->min_lba, 
+                          Xorriso_read_quality_untesteD, 0);
+   if(ret <= 0)
+     goto ex;
+ }
  if(job->max_lba >= 0) {
-   blocks= job->max_lba - start_lba;
+   blocks= job->max_lba + 1 - start_lba;
    xorriso->pacifier_total= blocks;
    ret= Xorriso_check_interval(xorriso, *spotlist, job, start_lba, blocks,
                                read_chunk, 0);
@@ -6969,7 +6974,7 @@ ex:;
  }
  if(toc_info != NULL)
     free(toc_info);
- if(ret < 0)
+ if(ret <= 0)
    Spotlist_destroy(spotlist, 0);
  return(ret);
 }
