@@ -151,6 +151,9 @@ struct XorrisO { /* the global context of xorriso */
  int volset_change_pending; /* whether -commit would make sense */
  int no_volset_present;     /* set to 1 on first failure */
 
+ struct SectorbitmaP *in_sector_map; /* eventual sector validity bitmap */
+
+
  char outdev[SfileadrL];
  void *out_drive_handle; /* interpreted only by xorrisoburn.c */
  int dev_fd_1; /* The fd which substitutes for /dev/fd/1 and is
@@ -464,9 +467,12 @@ int Xorriso_auto_chmod(struct XorrisO *xorriso, char *disk_path, int flag);
 
 int Xorriso_protect_stdout(struct XorrisO *xorriso, int flag);
 
+
+/* @param flag bit0= mark untested areas as valid
+*/
 int Xorriso_spotlist_to_sectormap(struct XorrisO *xorriso,
                                   struct SpotlisT *spotlist,
-                                  int sector_size,
+                                  int read_chunk,
                                   struct SectorbitmaP **map,
                                   int flag);
 
@@ -630,6 +636,9 @@ int Findjob_set_start_path(struct FindjoB *o, char *start_path, int flag);
 
 int Findjob_get_start_path(struct FindjoB *o, char **start_path, int flag);
 
+int Findjob_get_lba_damage_filter(struct FindjoB *o, int *start_lba,
+                                  int *end_lba, int *damage_filter, int flag);
+
 
 struct SplitparT;
 
@@ -670,6 +679,10 @@ int Spotlist_add_item(struct SpotlisT *o, int start_lba, int blocks,
 
 int Spotlist_count(struct SpotlisT *o, int flag);
 
+int Spotlist_block_count(struct SpotlisT *o, int flag);
+
+int Spotlist_sector_size(struct SpotlisT *o, int read_chunk, int flag);
+
 int Spotlist_get_item(struct SpotlisT *o, int idx,
                       int *start_lba, int *blocks, int *quality, int flag);
 
@@ -707,6 +720,8 @@ int Sectorbitmap_is_set(struct SectorbitmaP *o, int sector, int flag);
 int Sectorbitmap_get_layout(struct SectorbitmaP *o,
                            int *sectors, int *sector_size, int flag);
 
+int Sectorbitmap_copy(struct SectorbitmaP *from, struct SectorbitmaP *to,
+                      int flag);
 
 #endif /* Xorriso_private_includeD */
 

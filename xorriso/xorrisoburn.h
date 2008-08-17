@@ -311,6 +311,10 @@ struct CheckmediajoB {
                          0= retry with CD, full chunk else
                       */
 
+ int report_mode;    /* 0= print MCL items
+                        1= print damaged files
+                     */
+
 };
 
 int Xorriso_check_media(struct XorrisO *xorriso, struct SpotlisT **spotlist,
