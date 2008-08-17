@@ -5566,7 +5566,7 @@ int Xorriso_file_eval_damage(struct XorrisO *xorriso, IsoNode *node,
                              int flag)
 {
  int start_lba, end_lba, i, sectors, sector_size, damaged= 0, ret;
- int next_good_lba, first_bad_lba= -1;
+ int next_good_lba= -1, first_bad_lba= -1;
  off_t size= 0;
  struct SectorbitmaP *map;
 
