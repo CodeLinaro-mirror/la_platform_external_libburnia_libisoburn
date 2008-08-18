@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Aug 17, 2008"
+.TH XORRISO 1 "Aug 18, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -935,6 +935,15 @@ path of the file.
 E.g.:
 .br
   -find / -damaged -exec report_damage
+.br
+"report_lba" prints files which are associated to image data blocks.
+It tells the logical block address, the block number, the byte size,
+and the path of each file. In future there may be reported more than one
+line per file if thie file is very large.
+.br
+E.g.:
+.br
+  -find / -lba_range 302000 50000 -exec report_lba
 .br
 "find" performs another run of -find on the matching file address. It accepts
 the same params as -find, except iso_rr_path.
