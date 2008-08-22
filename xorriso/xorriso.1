@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Aug 18, 2008"
+.TH XORRISO 1 "Aug 22, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -939,7 +939,7 @@ E.g.:
 "report_lba" prints files which are associated to image data blocks.
 It tells the logical block address, the block number, the byte size,
 and the path of each file. In future there may be reported more than one
-line per file if thie file is very large.
+line per file if the file is very large.
 .br
 E.g.:
 .br
@@ -1699,9 +1699,9 @@ to their read speed, save them to a file, and keep track of successfuly saved
 blocks for further tries on the same media.
 .TP
 \fB\-check_media\fR [option [option ...]] --
-Try to read data blocks from the indev drive and finally report about the
-encountered quality. Several options may be used to modify the default
-behavior.
+Try to read data blocks from the indev drive, eventually copy them to a
+disk file, and finally report about the encountered quality. Several options
+may be used to modify the default behavior.
 .br
 An option consists of a keyword, a "=" character, and a value.
 .br
@@ -1712,7 +1712,7 @@ time_limit=28800 item_limit=100000
 .br
 abort_file=/var/opt/xorriso/do_abort_check_media
 .br
-data_to='' sector_map='' map_with_volid=off report=blocks
+data_to='' sector_map='' map_with_volid=off patch_lba0=off report=blocks
 .br
 Non-default settings:
 .br
@@ -1756,6 +1756,20 @@ and their start block addresses, followed by binary bitmap data.
 .br
 "map_with_volid=on" examines tracks whether they are ISO images and eventually
 prints their volume ids into the human readable TOC of sector_map=.
+.br
+"patch_lba0=on" transfers within the data_to= file a copy of the currently
+loaded session head to the start of that file and patches it to be valid
+at that position.
+This makes the loaded session the default session of the image file
+when it gets mounted or loaded as stdio: drive. But it usually makes
+the original session 1 inaccessible.
+.br
+"patch_lba0=force" performs "patch_lba0=on" even if xorriso believes
+that the copied data are not valid.
+.br
+"patch_lba0=" may also bear a number. If it is 32 or higher it is taken as
+start address of the session to be copied. In this case it is not necessary to
+have an -indev and a loaded image. ":force" may be appended after the number.
 .br
 "use=sector_map" does not read any media but loads the file given by option
 sector_map= and processes this virtual outcome.
