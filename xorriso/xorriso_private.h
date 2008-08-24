@@ -254,6 +254,7 @@ struct XorrisO { /* the global context of xorriso */
  FILE *errfile_fp;
 
  int img_read_error_mode; /* 0=best_effort , 1=failure , 2=fatal */
+ int extract_error_mode; /* 0=(not yet: best_effort) , 1=keep , 2=delete */
 
  char return_with_text[20];
  int return_with_severity;
