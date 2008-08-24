@@ -6930,7 +6930,7 @@ int Xorriso_check_interval(struct XorrisO *xorriso, struct SpotlisT *spotlist,
 
  ret= Xorriso_get_drive_handles(xorriso, &dinfo, &drive,
                                 "on attempt to check media readability",
-                                !!job->use_dev);
+                                2 * !!job->use_dev);
  if(ret<=0)
    goto ex;
  ret= burn_disc_get_profile(drive, &profile_no, profile_name);
@@ -7150,7 +7150,7 @@ int Xorriso_check_media(struct XorrisO *xorriso, struct SpotlisT **spotlist,
 
  ret= Xorriso_get_drive_handles(xorriso, &dinfo, &drive,
                                 "on attempt to check media readability",
-                                !!job->use_dev);
+                                2 * !!job->use_dev);
  if(ret<=0)
    goto ex;
  
