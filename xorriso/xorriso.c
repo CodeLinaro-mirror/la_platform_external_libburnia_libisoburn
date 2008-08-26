@@ -1900,7 +1900,7 @@ struct FindjoB {
    19= empty_iso_dir iso_rr_equiv
    20= is_full_in_iso iso_rr_equiv
    21= report_damage
->>>22= report_lba
+   22= report_lba
  */
  int action;
  char *target;
@@ -11347,7 +11347,9 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                  min_lba=blockadr , max_lba=blockadr ,",
 "                  abort_file=path , time_limit=seconds , item_limit=number ,",
 "                  retry=on|off|default , data_to=filepath ,",
-"                  sector_map=filepath , map_with_volid=on|off",
+"                  sector_map=filepath , map_with_volid=on|off ,",
+"                  patch_lba0=on|off|force|blockadr[:force] ,",
+"                  report=blocks|files|blocks_files",
 "",
 "Compatibility emulation (argument list may be ended by --):",
 "  -as mkisofs  [-help|-version|-o|-R|-J|-V|-P|-f|-m|-exclude-list|-no-pad|",
@@ -12967,7 +12969,8 @@ bd_speed:;
 int Xorriso_option_split_size(struct XorrisO *xorriso, char *size, int flag)
 {
  double num;
- static off_t limit= ((off_t) 4) * ((off_t) 1024*1024*1024) - (off_t) 1;
+ /* At most: 100 extents with 4 GB - 2 kB each = 400 GB - 800 kB */
+ static off_t limit= ((off_t) 400) * ((off_t) 1024*1024*1024) - (off_t) 819200;
 
  num= Scanf_io_size(size, 0);
  if(num > limit) {
