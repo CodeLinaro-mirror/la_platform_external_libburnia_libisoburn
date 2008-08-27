@@ -65,6 +65,12 @@ struct SectorbitmaP;      /* Distiniction between valid and invalid sectors */
 #define Xorriso_rc_nuM 4
 
 
+/* Default setting for the size limit of single data files:
+   100 extents with 4 GB - 2 kB each = 400 GB - 800 kB */
+#define Xorriso_default_file_size_limiT \
+        (((off_t) 400) * ((off_t) 1024*1024*1024) - (off_t) 819200)
+
+
 struct XorrisO { /* the global context of xorriso */
 
  int libs_are_started;
@@ -214,6 +220,8 @@ struct XorrisO { /* the global context of xorriso */
  int do_disk_pattern;   /* 0=off, 1=on, 2=ls */
 
  int temp_mem_limit;
+
+ off_t file_size_limit;
 
  struct ExclusionS *disk_exclusions;
  int disk_excl_mode; /* bit0= on (else off)
