@@ -3227,6 +3227,8 @@ int Checkmediajob_new(struct CheckmediajoB **o, int flag)
  strcpy(m->abort_file_path, "/var/opt/xorriso/do_abort_check_media");
  m->data_to_path[0]= 0;
  m->data_to_fd= -1;
+ m->data_to_offset= 0;
+ m->data_to_limit= -1;
  m->patch_lba0= 0;
  m->patch_lba0_msc1= -1;
  m->sector_map_path[0]= 0;
@@ -10731,6 +10733,44 @@ int Xorriso_option_extract(struct XorrisO *xorriso, char *iso_path,
 }
 
 
+/* Option -extract_cut */
+int Xorriso_option_extract_cut(struct XorrisO *xorriso, char *isorr_path,
+               char *start, char *count, char *disk_path, int flag)
+{
+ int ret;
+ double num;
+ off_t startbyte, bytecount;
+ 
+ num= Scanf_io_size(start, 0);
+ if(num<0 || num > 1.0e18) { /* 10^18 = 10^3 ^ 6 < 2^10 ^ 6 = 2^60 */
+   sprintf(xorriso->info_text,
+           "-extract_cut: startbyte address negative or much too large (%s)",
+           start);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+   return(0);
+ }
+ startbyte= num;
+ num= Scanf_io_size(count, 0);
+ if(num<=0 || num > 1.0e18) {
+   sprintf(xorriso->info_text,
+           "-extract_cut: bytecount zero, negative or much too large (%s)",
+           count);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+   return(0);
+ }
+ bytecount= num;
+ sprintf(xorriso->info_text, 
+         "-extract_cut from %s , byte %.f to %.f, and store as %s",
+         disk_path, (double) startbyte, (double) (startbyte+bytecount),
+         isorr_path);
+ Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
+
+ ret= Xorriso_extract_cut(xorriso, isorr_path, disk_path,
+                          startbyte, bytecount, 0); 
+ return(ret);
+}
+
+
 /* Option -file_size_limit */
 int Xorriso_option_file_size_limit(struct XorrisO *xorriso,
                                    int argc, char **argv, int *idx, int flag)
@@ -11399,6 +11439,8 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 Perform -extract_r with each iso_rr_path.",
 "  -extract_single iso_rr_path disk_path",
 "                 Like -extract but with directory do not restore sub tree.",
+"  -extract_cut iso_rr_path byte_offset byte_count disk_path",
+"                 Copy a byte interval from iso_rr_path to disk_path.",
 "  -cpx iso_rr_path [***] disk_path",
 "                 Copy leaf file objects from ISO image to disk filesystem.",
 "  -cpax iso_rr_path [***] disk_path",
@@ -13469,7 +13511,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     ""
  };
  static char arg4_commands[][40]= {
-    "cut_out", "paste_in",
+    "cut_out","extract_cut","paste_in",
     ""
  };
  static char argn_commands[][40]= {
@@ -13760,6 +13802,17 @@ next_command:;
  } else if(strcmp(cmd,"extract")==0) {
    (*idx)+= 2;
    ret= Xorriso_option_extract(xorriso, arg1, arg2, 0);
+
+ } else if(strcmp(cmd,"extract_cut")==0) {
+   (*idx)+= 4;
+   if((*idx)>argc) {
+     sprintf(xorriso->info_text,
+            "-extract_cut: Not enough arguments. Needed are: disk_path start count so_rr_path");
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+     ret= 0;
+   } else
+     ret= Xorriso_option_extract_cut(xorriso, arg1, arg2,
+                                     argv[(*idx)-2], argv[(*idx)-1], 0);
 
  } else if(strcmp(cmd,"extract_l")==0) {
    ret= Xorriso_option_map_l(xorriso, argc, argv, idx, 3<<8);

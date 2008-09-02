@@ -310,6 +310,8 @@ struct CheckmediajoB {
 
  char data_to_path[SfileadrL];
  int data_to_fd;
+ off_t data_to_offset; /* usually 0 with image copy, negative with file copy */
+ off_t data_to_limit;  /* used with file copy */
  int patch_lba0;
  int patch_lba0_msc1;
 
@@ -332,6 +334,9 @@ struct CheckmediajoB {
 int Xorriso_check_media(struct XorrisO *xorriso, struct SpotlisT **spotlist,
                         struct CheckmediajoB *job, int flag);
 
+int Xorriso_extract_cut(struct XorrisO *xorriso,
+                        char *img_path, char *disk_path,
+                        off_t img_offset, off_t bytes, int flag);
 
 #endif /* Xorrisoburn_includeD */
 

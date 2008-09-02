@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Aug 27, 2008"
+.TH XORRISO 1 "Sep 02, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1874,6 +1874,20 @@ restored.
 \fB\-extract_l\fR iso_rr_prefix disk_prefix iso_rr_path [***]
 Performs -extract with each of the iso_rr_path arguments. disk_path will be
 composed from iso_rr_path by replacing iso_rr_prefix by disk_prefix.
+.TP
+\fB\-extract_cut\fR iso_rr_path byte_offset byte_count disk_path
+Copy a byte interval from a data file out of an ISO image into a newly created
+disk file.
+Two restrictions apply:
+.br
+The data bytes of iso_rr_path need to be already stored in the loaded ISO image
+and byte_offset must be a multiple of 2048, e.g. an integer with suffix
+s, m, or g.
+.br
+This option is implemented by a special run of -check_media.
+Its main purpose is to allow handling of large files if they are not supported
+by mount -t iso9660 and if the reading system is unable to buffer them as
+a whole.
 .TP
 \fB\-cpx\fR iso_rr_path [***] disk_path
 Extract single leaf file objects from the ISO image and store them under
