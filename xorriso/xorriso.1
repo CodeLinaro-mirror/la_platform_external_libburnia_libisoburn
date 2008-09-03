@@ -1466,10 +1466,13 @@ It issues an own FAILURE event.
 "fatal" acts like "failure" but issues the own event as FATAL.
 This is the default.
 .br
-With occasion "file_extraction" there are two behaviors:
+With occasion "file_extraction" there are three behaviors:
 .br
-"keep" maintains incompletely extracted files on disk. "delete" removes
-files which encountered errors during content extraction.
+"keep" maintains incompletely extracted files on disk. This is the default.
+.br
+"delete" removes files which encountered errors during content extraction.
+.br
+"best_effort" starts a revovery attempt by means of -extract_cut.
 .TP
 .B Dialog mode control:
 .TP
