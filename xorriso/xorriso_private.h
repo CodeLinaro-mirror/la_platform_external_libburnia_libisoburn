@@ -157,6 +157,7 @@ struct XorrisO { /* the global context of xorriso */
  int volset_change_pending; /* whether -commit would make sense */
  int no_volset_present;     /* set to 1 on first failure */
 
+ struct CheckmediajoB *check_media_default;
  struct SectorbitmaP *in_sector_map; /* eventual sector validity bitmap */
 
 
@@ -311,7 +312,7 @@ struct XorrisO { /* the global context of xorriso */
  struct PermiteM *perm_stack; /* Temporarily altered dir access permissions */
 
  /* result (stdout, R: ) */
- char result_line[5*SfileadrL];
+ char result_line[10*SfileadrL];
  int result_line_counter;
  int result_page_counter;
  int result_open_line_len;
@@ -719,6 +720,8 @@ int Checkmediajob_new(struct CheckmediajoB **o, int flag);
 
 int Checkmediajob_destroy(struct CheckmediajoB **o, int flag);
 
+int Checkmediajob_copy(struct CheckmediajoB *from, struct CheckmediajoB *to,
+                       int flag);
 
 int Sectorbitmap_new(struct SectorbitmaP **o, int sectors, int sector_size,
                      int flag);

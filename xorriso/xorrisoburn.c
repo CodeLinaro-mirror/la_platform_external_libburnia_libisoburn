@@ -7629,17 +7629,18 @@ int Xorriso_read_file_data(struct XorrisO *xorriso, IsoNode *node,
  ret= Checkmediajob_new(&job, 0);
  if(ret <= 0)
    goto ex;
+ if(xorriso->check_media_default != NULL)
+   Checkmediajob_copy(xorriso->check_media_default, job, 0);
+ job->min_lba= -1;
+ job->max_lba= -1;
+ job->sector_map_path[0]= 0;
+
  ret= Spotlist_new(&spotlist, 0);
  if(ret <= 0)
    {ret= -1; goto ex;}
 
- /* do overall job programming: 
-    >>> ??? time_limit, item_limit
-    >>> ??? abort_file_path
- */
  if(Sfile_str(job->data_to_path, disk_path, 0) <= 0)
    {ret= -1; goto ex;}
-
  Xorriso_open_job_data_to(xorriso, job, 0);
  if(ret <= 0)
    goto ex;
