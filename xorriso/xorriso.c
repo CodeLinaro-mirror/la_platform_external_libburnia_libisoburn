@@ -13735,25 +13735,25 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
  int ret, was_dashed= 0, i;
  char *cmd, cmd_data[2*SfileadrL];
  static char arg0_commands[][40]= {
-    "ban_stdio_write","commit","commit_eject","devices","end","help",
+    "ban_stdio_write","commit","devices","end","help",
     "list_formats","no_rc","print_size","pwd","pwdi","pwdx",
     "rollback","rollback_end","tell_media_space","toc","version",
     ""
  };
  static char arg1_commands[][40]= {
-    "abort_on","add_plainly","blank","cd","cdi","cdx","close","dev",
-    "dummy","dialog","disk_pattern","eject","iso_rr_pattern","follow",
+    "abort_on","add_plainly","blank","cd","cdi","cdx","close","commit_eject",
+    "dev", "dummy","dialog","disk_pattern","eject","iso_rr_pattern","follow",
     "format","fs","gid","grow_blindly",
     "history","indev","joliet","list_delimiter","mark","not_leaf",
     "not_list","not_mgt","options_from_file","osirrox","outdev","overwrite",
-    "padding","path_list","pathspecs","pkt_output","print","prompt",
-    "prog","publisher","reassure","report_about","rom_toc_scan",
+    "pacifier","padding","path_list","pathspecs","pkt_output","print","prompt",
+    "prog","prog_help","publisher","reassure","report_about","rom_toc_scan",
     "session_log","speed","split_size","status","status_history_max",
     "stream_recording","temp_mem_limit","uid","volid","use_readline",
     ""
  };
  static char arg2_commands[][40]= {
-    "alter_date","alter_date_r","boot_image","compare","compare_r",
+    "boot_image","compare","compare_r",
     "errfile_log","error_behavior","extract","extract_single",
     "load","logfile",
     "map","map_single","page","return_with","update","update_r",
@@ -13764,7 +13764,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     ""
  };
  static char argn_commands[][40]= {
-    "add","as",
+    "add","alter_date","alter_date_r","as",
     "check_media","check_media_defaults",
     "chgrp","chgrpi","chgrp_r","chgrp_ri","chmod","chmodi",
     "chmod_r","chmod_ri","chown","chowni","chown_r","chown_ri",
