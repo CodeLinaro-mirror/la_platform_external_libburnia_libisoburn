@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Sep 02, 2008"
+.TH XORRISO 1 "Sep 05, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -346,10 +346,19 @@ characters. Rock Ridge fulfills this demand.
 Commands are either actions or settings. They consist of a command word,
 followed by zero or more parameter words. If the list of parameter words
 is of variable length (indicated by "[...]" or "[***]") then it has to be
-terminated by either the word "--" or the end of argument list or an end of
-an input line.
-It is not an error if "--" appears after the parameters of a command
-with a fixed list length.
+terminated by either the list delimiter, or the end of argument list, or an
+end of an input line.
+.PP
+At program start the \fBlist delimiter\fR is the word "--". This may be changed
+by option -list_delimiter in order to allow "--" as argument in a list of
+variable length.  It is advised to reset the delimiter to "--" immediately
+afterwards.
+.br
+For brevity the list delimiter is referred as "--" throughout this text.
+.br
+The list delimiter is silently tolerated if it appears after the parameters of
+a command with a fixed list length. It is handled as normal text if it
+appears among the arguments of such a command.
 .PP
 .B Pattern expansion
 is a property of some particular commands and not a general
@@ -965,10 +974,6 @@ other file causes a FAILURE event.
 .TP
 \fB\-rmdir\fR iso_rr_path [***]
 Delete empty directories.
-.TP
-\fB\-\-\fR
-.br
-Mark end of particular action argument list.
 .TP
 \fB\-rollback\fR
 Discard the manipulated ISO image and reload it from -indev.
@@ -2089,6 +2094,11 @@ if its start matches the filter text. No wildcards.
 .TP
 \fB\-status_history_max\fR number
 Set maximum number of history lines to be reported with -status "long_history".
+.TP
+\fB\-list_delimiter\fR word
+Set the list delimiter to be used instead of "--". It has to be a single word,
+must not be empty, not longer than 80 characters, and must not contain
+quotation marks.
 .TP
 \fB\-temp_mem_limit\fR number["k"|"m"]
 Set the maximum size of temporary memory to be used for image dependent

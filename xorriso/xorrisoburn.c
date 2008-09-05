@@ -6699,7 +6699,7 @@ int Xorriso_burn_track(struct XorrisO *xorriso, off_t write_start_address,
           "Closed media with data detected. Need blank or appendable media.");
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
      if(burn_disc_erasable(drive)) {
-       sprintf(xorriso->info_text, "Try --blank_fast\n");
+       sprintf(xorriso->info_text, "Try -blank as_needed\n");
        Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "HINT", 0);
      }
    } else if(disc_state == BURN_DISC_EMPTY) {
