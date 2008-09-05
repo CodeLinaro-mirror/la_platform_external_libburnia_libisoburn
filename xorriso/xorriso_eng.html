@@ -65,7 +65,7 @@ GPL software included:<BR>
 <DD>(founded by Derek Foreman and Ben Jansens,
 furthered since August 2006 by
 Thomas Schmitt from team of libburnia-project.org)</DD>
-<DT>libisofs-0.6.6</DT>
+<DT>libisofs-0.6.7</DT>
 <DD>operates on ISO 9660 filesystem images.</DD>
 <DD>(By Vreixo Formoso and Mario Danic from team of libburnia-project.org)</DD>
 <DT>libisoburn-0.2.4</DT>
@@ -399,8 +399,13 @@ New -error_behavior occasion "file_extraction"
 </DD>
 <DD>Enhancements towards stable version 0.2.4.pl00:
 <UL>
-<LI>- none yet -</LI>
+<LI>Capability to insert and extract files far larger than 4 GB</LI>
+<LI>New option -file_size_limit, -as mkisofs now supports -iso-level 1 to 3
+</LI>
+<LI>New option -extract_cut to retrieve data from oversized files</LI>
+<LI>New option -check_media_defaults </LI>
 <!-- 
+<LI>- none yet -</LI>
  -->
 </UL>
 </DD>
@@ -418,7 +423,7 @@ installation see README)
 </DD>
 <DD>
 <A HREF="xorriso-0.2.5.tar.gz">xorriso-0.2.5.tar.gz</A>
-(1040 KB).
+(1050 KB).
 </DD>
 <DT>A dynamically linked development version of xorriso can be obtained
 from repositories of
