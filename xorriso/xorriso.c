@@ -1877,6 +1877,7 @@ struct FindjoB {
  int start_lba;
  int end_lba;
  int damage_filter; /* -1=only undamaged , 0=all , 1=only damaged */
+ int commit_filter; /* bit0= test -pending_data : uncommitted regular files */
 
  /* 0= echo
     1= rm (also rmdir)
@@ -1928,6 +1929,7 @@ int Findjob_new(struct FindjoB **o, char *start_path, int flag)
  m->start_lba= -1;
  m->end_lba= -1;
  m->damage_filter= 0;
+ m->commit_filter= 0;
  m->action= 0; /* print */
  m->target= NULL; /* a mere pointer, not managed memory */
  m->user= 0;
@@ -2048,6 +2050,22 @@ int Findjob_get_lba_damage_filter(struct FindjoB *o, int *start_lba,
  *start_lba= o->start_lba;
  *end_lba= o->end_lba;
  *damage_filter= o->damage_filter;
+ return(1);
+}
+
+
+int Findjob_set_commit_filter(struct FindjoB *o, int mask, int values,
+                              int flag)
+{
+ o->commit_filter&= ~mask;
+ o->commit_filter|= (mask & values);
+ return(1);
+}
+
+
+int Findjob_get_commit_filter(struct FindjoB *o, int *commit_filter, int flag)
+{
+ *commit_filter= o->commit_filter;
  return(1);
 }
 
@@ -11069,6 +11087,8 @@ not_enough_arguments:;
      sscanf(argv[i-1], "%d", &start_lba);
      sscanf(argv[i], "%d", &count);
      Findjob_set_lba_range(job, start_lba, count, 0);
+   } else if(strcmp(argv[i], "-pending_data")==0) {
+     Findjob_set_commit_filter(job, 1, 1, 0);
    } else if(strcmp(argv[i], "-exec")==0) {
      if(i+1>=end_idx)
        goto not_enough_arguments;
