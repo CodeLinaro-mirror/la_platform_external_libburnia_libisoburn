@@ -982,9 +982,6 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
      {ret= 0; goto ex;}
  }
 
-
-
-
  Xorriso_set_abort_severity(xorriso, 1);
  if (xorriso->grow_blindly_msc2 >= 0 &&
      xorriso->out_drive_handle != xorriso->in_drive_handle) {
@@ -4048,6 +4045,8 @@ int Xorriso_format_media(struct XorrisO *xorriso, int flag)
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
    return(0);
  }
+ if(!(flag & 1))
+   mode_flag|= 16; /* enable re-formatting */
 
  if(xorriso->do_dummy) {
    sprintf(xorriso->info_text, "-dummy mode prevents formatting of media.");
