@@ -66,9 +66,10 @@ struct SectorbitmaP;      /* Distiniction between valid and invalid sectors */
 
 
 /* Default setting for the size limit of single data files:
-   100 extents with 4 GB - 2 kB each = 400 GB - 800 kB */
+   100 extents with 4 GB - 2 kB each = 400 GB - 200 kB
+*/
 #define Xorriso_default_file_size_limiT \
-        (((off_t) 400) * ((off_t) 1024*1024*1024) - (off_t) 819200)
+        (((off_t) 400) * ((off_t) 1024*1024*1024) - (off_t) 204800)
 
 
 struct XorrisO { /* the global context of xorriso */
@@ -656,6 +657,8 @@ int Findjob_get_start_path(struct FindjoB *o, char **start_path, int flag);
 
 int Findjob_get_lba_damage_filter(struct FindjoB *o, int *start_lba,
                                   int *end_lba, int *damage_filter, int flag);
+
+int Findjob_get_commit_filter(struct FindjoB *o, int *commit_filter, int flag);
 
 
 struct SplitparT;
