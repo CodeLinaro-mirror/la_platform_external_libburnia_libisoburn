@@ -1268,7 +1268,7 @@ int Xorriso_pacifier_loop(struct XorrisO *xorriso, struct burn_drive *drive,
              current_time-start_time);
    else
      sprintf(xorriso->info_text,
-             "Thank you for being patient since %.f seconds",
+             "Thank you for being patient for %.f seconds",
              current_time-start_time);
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "UPDATE", 0);
 
