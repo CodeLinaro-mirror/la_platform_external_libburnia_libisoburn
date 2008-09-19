@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Sep 05, 2008"
+.TH XORRISO 1 "Sep 19, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -2498,7 +2498,8 @@ This makes most sense with backups on non-erasable media like CD-R,
 DVD-R, DVD+R if the full backup leaves substantial remaining capacity
 on media and if the expected changes are much smaller than the full backup.
 An update run will probably save no time but last longer than a full backup.
-Another good reason may be given if read speed is much higher than write speed.
+Other good reasons may be given if read speed is much higher than write speed
+or if file size changes happen too often within the write time of a full backup.
 .br 
 With \fBmount\fR option \fB"sbsector="\fR it is possible to access the session
 trees which represent the older backup versions. With CD media, Linux mount
