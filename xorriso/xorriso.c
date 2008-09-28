@@ -8949,6 +8949,8 @@ not_enough_args:;
    } else if(strcmp(argv[i], "-iso-level")==0) {
      i++;
      /* was already handled in first argument scan */;
+   } else if(strcmp(argv[i], "-no-emul-boot")==0) {
+     /* was already handled in first argument scan */;
    } else if(strcmp(argv[i], "-b") == 0) {
      i++;
      /* was already handled in first argument scan */;
@@ -9673,7 +9675,7 @@ int Xorriso_option_add(struct XorrisO *xorriso, int argc, char **argv,
    if(ret<=0 || xorriso->request_to_abort)
      goto problem_handler;
    sprintf(xorriso->info_text, "Added to ISO image: %s '%s'='%s'\n",
-           (ret>1 ? "directory" : "file"), target, source);
+           (ret>1 ? "directory" : "file"), (target[0] ? target : "/"), source);
    if(!(flag&1))
      Xorriso_info(xorriso, 0);
 
@@ -10664,7 +10666,8 @@ int Xorriso_option_cpri(struct XorrisO *xorriso, int argc, char **argv,
    if(ret<=0 || xorriso->request_to_abort)
      goto problem_handler;
    sprintf(xorriso->info_text, "Added to ISO image: %s '%s'='%s'\n",
-           (ret>1 ? "directory" : "file"), eff_dest, eff_origin);
+           (ret>1 ? "directory" : "file"), (eff_dest[0] ? eff_dest : "/"),
+           eff_origin);
    if(!(flag&1))
      Xorriso_info(xorriso, 0);
  continue; /* regular bottom of loop */
@@ -11663,9 +11666,9 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "  -boot_image \"any\"|\"isolinux\" \"discard\"|\"keep\"|\"patch\"|\"dir=\"",
 "                               \"bin_path=\"|\"cat_path=\"|\"load_size=\"",
 "                 Whether to discard or keep an exiting El-Torito boot image.",
-"                 isolinux can be made bootable by dir=/ or dir=/isolinux",
+"                 ISOLINUX can be made bootable by dir=/ or dir=/isolinux",
 "                 or dir=/boot/isolinux or by bin_path=... and cat_path=...",
-"                 The isolinux files need to be added to the ISO image by",
+"                 The ISOLINUX files need to be added to the ISO image by",
 "                 help of the usual commands like -map or -add.",
 "",
 "  -uid uid       User id to be used for the whole multi-session ISO image.",
@@ -12443,7 +12446,8 @@ int Xorriso_option_map(struct XorrisO *xorriso, char *disk_path,
 
  if(!(flag&1)) {
    sprintf(xorriso->info_text, "Added to ISO image: %s '%s'='%s'\n",
-           (ret>1 ? "directory" : "file"), eff_dest, eff_origin);
+           (ret>1 ? "directory" : "file"), (eff_dest[0] ? eff_dest : "/"),
+           eff_origin);
    Xorriso_info(xorriso,0);
  }
  return(1);
