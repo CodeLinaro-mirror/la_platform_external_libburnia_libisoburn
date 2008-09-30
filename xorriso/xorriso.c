@@ -9955,13 +9955,10 @@ int Xorriso_option_boot_image(struct XorrisO *xorriso, char *form,
    } else
      was_ok= 0;
  } else if(strcmp(formpt, "isolinux")==0) {
-   if(strcmp(treatpt, "patch")==0) {
+   if(strcmp(treatpt, "patch")==0 ||
+      strcmp(treatpt, "keep")==0) { /* no real "keep" with ISOLINUX */
      xorriso->keep_boot_image= 1;
      xorriso->patch_isolinux_image= 1;
-     xorriso->boot_image_bin_path[0]= 0;
-   } else if(strcmp(treatpt, "keep")==0) {
-     xorriso->keep_boot_image= 1;
-     xorriso->patch_isolinux_image= 0;
      xorriso->boot_image_bin_path[0]= 0;
    } else if(strcmp(treatpt, "discard")==0) {
      xorriso->keep_boot_image= 0;
@@ -11665,7 +11662,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 Generate Joliet info additional to Rock Ridge info.",
 "  -boot_image \"any\"|\"isolinux\" \"discard\"|\"keep\"|\"patch\"|\"dir=\"",
 "                               \"bin_path=\"|\"cat_path=\"|\"load_size=\"",
-"                 Whether to discard or keep an exiting El-Torito boot image.",
+"                 Whether to discard or keep an exiting El Torito boot image.",
 "                 ISOLINUX can be made bootable by dir=/ or dir=/isolinux",
 "                 or dir=/boot/isolinux or by bin_path=... and cat_path=...",
 "                 The ISOLINUX files need to be added to the ISO image by",
@@ -11925,7 +11922,8 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "",
 "Compatibility emulation (argument list may be ended by list delimiter --):",
 "  -as mkisofs  [-help|-version|-o|-R|-J|-V|-P|-f|-m|-exclude-list|-no-pad|",
-"                -M|-C|-graft-points|-path-list|pathspecs|-no-emul-boot|-b|-c]",
+"                -M|-C|-graft-points|-path-list|pathspecs|",
+"                -no-emul-boot|-b|-c|-boot-info-table|-boot-load-size]",
 "              Perform some mkisofs gestures, understand pathspecs as mkisofs",
 "              does. Commit happens outside emulation at usual occasions.",
 "  -as cdrecord [-help|-v|dev=|speed=|blank=|fs=|-eject|-atip|padsize=|path|-]",

@@ -643,7 +643,9 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, int flag)
  Xorriso_process_msg_queues(xorriso,0);
  isoburn_ropt_get_size_what(ropts, &size, &has_what);
  if(has_what & isoburn_ropt_has_el_torito) {
-   if(xorriso->patch_isolinux_image)
+   if(xorriso->boot_image_bin_path[0])
+     boot_fate= "replaced by an isolinux image";
+   else if(xorriso->patch_isolinux_image)
      boot_fate= "patched as isolinux image";
    else if(xorriso->keep_boot_image)
      boot_fate= "kept unchanged";
@@ -866,7 +868,6 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  IsoNode *node;
  ElToritoBootImage *bootimg;
  enum eltorito_boot_media_type emul_type= ELTORITO_NO_EMUL;
-
 
  ret= Xorriso_get_drive_handles(xorriso, &dinfo, &drive,
                                 "on attempt to write", 2);
@@ -1094,7 +1095,6 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    {ret= 0; goto ex;}
  }
-
  isoburn_igopt_get_effective_lba(sopts, &(xorriso->session_lba));
 
  ret= Xorriso_make_write_options(xorriso, drive, &burn_options, 0);
