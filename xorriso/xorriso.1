@@ -467,8 +467,8 @@ changes.
 .br
 -outdev can be performed without previous -dev or -indev. In that case an
 empty ISO image with no changes pending is created. It can either be populated
-by help of -add or it can be discarded silently if -dev or -indev are
-performed afterwards.
+by help of -map, -add et.al. or it can be discarded silently if -dev or -indev
+are performed afterwards.
 .br
 Special address string "-" means standard output, to which several restrictions
 apply. See above paragraph "Libburn drives".
@@ -1430,10 +1430,13 @@ It is possible to do this by several individual settings. E.g.
 .br
 But that should hardly be necessary.
 .br
-The El Torito object gets inserted into the ISO image at -commit time.
+A El Torito boot catalog file gets inserted into the ISO image at -commit time.
 Its location is the effective cat_path= .
 It is subject to normal -overwrite and -reassure processing if there is already
 a file with the same name.
+.br
+The setting of -boot_image will change to "isolinux" "patch" after successful
+writing of a session with -boot_image "isolinux" bootspec.
 .TP
 .B Exception processing:
 .PP
