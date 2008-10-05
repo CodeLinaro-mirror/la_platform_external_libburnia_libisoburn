@@ -5286,6 +5286,11 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
          xorriso->toc_emulation_flag&1 ? "on" : "off");
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
+ is_default= !(xorriso->toc_emulation_flag&2);
+ sprintf(line,"-rom_toc_scan %s\n",
+         xorriso->toc_emulation_flag&2 ? "nonrom_off" : "nonrom_on");
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
 
  adr_mode= xorriso->image_start_mode & 0xffff;
  if(adr_mode>=0 && adr_mode<=max_load_mode) {
@@ -11649,8 +11654,9 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "  -load \"session\"|\"track\"|\"lba\"|\"sbsector\"|\"volid\"|\"auto\" id",
 "                 Load a particular (outdated) ISO image from a -dev or",
 "                 -indev which hosts more than one session.",
-"  -rom_toc_scan \"on\"|\"off\"",
-"                 Enable scanning for ISO sessions on read-only drives/media.",
+"  -rom_toc_scan \"on\"|\"off\"|\"nonrom_on\"|\"nonrom_off\"",
+"                 Enable scanning for ISO sessions on read-only drives/media",
+"                 resp. on overwriteable media.",
 "  -ban_stdio_write",
 "                 Allow for writing only the usage of optical drives.",
 "  -blank \"fast\"|\"all\"|\"deformat\"|\"deformat_quickest\"",
@@ -13501,9 +13507,13 @@ int Xorriso_option_rollback(struct XorrisO *xorriso, int flag)
 int Xorriso_option_rom_toc_scan(struct XorrisO *xorriso, char *mode, int flag)
 {
  if(strcmp(mode, "off")==0)
-   xorriso->toc_emulation_flag= 0;
+   xorriso->toc_emulation_flag&= ~1;
  else if(strcmp(mode, "on")==0)
-   xorriso->toc_emulation_flag= 1;
+   xorriso->toc_emulation_flag|= 1;
+ else if(strcmp(mode, "nonrom_off")==0)
+   xorriso->toc_emulation_flag|= 2;
+ else if(strcmp(mode, "nonrom_on")==0)
+   xorriso->toc_emulation_flag&= ~2;
  else {
    sprintf(xorriso->info_text, "-rom_toc_scan: unknown mode '%s'", mode);
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
