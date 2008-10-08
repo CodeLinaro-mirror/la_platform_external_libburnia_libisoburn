@@ -532,7 +532,7 @@ until the next -dev or -indev. After the image has been loaded once, the
 setting is valid for -rollback until next -dev or -indev, where it
 will be reset to "auto".
 .TP
-\fB\-rom_toc_scan\fR "on"|"off"|"nonrom_on"|"nonrom_off"
+\fB\-rom_toc_scan\fR "on"|"off"[:"emul_on"|"emul_off"]
 Read-only drives do not tell the actual media type but show any media as
 ROM (e.g. as DVD-ROM). The session history of MMC multi-session media might
 be truncated to first and last session or even be completely false.
@@ -546,10 +546,10 @@ to invalid addresses and thus ugly drive behavior.
 Setting "on" enables that scan for alleged read-only media.
 .br
 On the other hand the emulation of session history on overwriteable media
-can hamper reading of partly damaged media. Setting "nonrom_off" disables
+can hamper reading of partly damaged media. Setting "off:emul_off" disables
 the elsewise trustworthy table-of-content scan for those media.
 .br
-To be in effect, -rom_toc_scan settings have to be made before the -*dev
+To be in effect, the -rom_toc_scan setting has to be made before the -*dev
 command which aquires drive and media.
 .TP
 \fB\-ban_stdio_write\fR
