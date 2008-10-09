@@ -86,15 +86,21 @@ AC_SUBST(ARCH)
 AC_SUBST(LIBBURN_ARCH_LIBS)
 
 
+AC_ARG_ENABLE(libreadline,
+[  --enable-libreadline    Enable use of libreadline by xorriso, default=yes],
+               , enable_libreadline=yes)
+if test x$enable_libreadline = xyes; then
 dnl Check whether there is readline-devel and readline-runtime.
 dnl If not, erase this macro which would enable use of readline(),add_history()
-READLINE_DEF="-DXorriso_with_readlinE"
+    READLINE_DEF="-DXorriso_with_readlinE"
 dnl The empty yes case obviously causes -lreadline to be linked
-AC_CHECK_HEADER(readline/readline.h, AC_CHECK_LIB(readline, readline, , READLINE_DEF= ), READLINE_DEF= )
+    AC_CHECK_HEADER(readline/readline.h, AC_CHECK_LIB(readline, readline, , READLINE_DEF= ), READLINE_DEF= )
 dnl The X= in the yes case prevents that -lreadline gets linked twice
-AC_CHECK_HEADER(readline/history.h, AC_CHECK_LIB(readline, add_history, X= , READLINE_DEF= ), READLINE_DEF= )
+    AC_CHECK_HEADER(readline/history.h, AC_CHECK_LIB(readline, add_history, X= , READLINE_DEF= ), READLINE_DEF= )
+else
+    READLINE_DEF=
+fi
 AC_SUBST(READLINE_DEF)
-
 
 AC_CHECK_HEADER(libburn/libburn.h)
 AC_CHECK_HEADER(libisofs/libisofs.h)
