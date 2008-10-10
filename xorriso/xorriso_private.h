@@ -207,7 +207,7 @@ struct XorrisO { /* the global context of xorriso */
                              of self-owned directories during restore
                         */
 
- int dialog;
+ int dialog;  /* 0=off , 1=single-line , 2=multi-line */
 
 
  /* Pattern matching facility. It still carries legacy from scdbackup/askme.c
