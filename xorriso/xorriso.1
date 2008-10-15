@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Oct 10, 2008"
+.TH XORRISO 1 "Oct 15, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -665,6 +665,13 @@ Like -add but read the parameter words from file disk_path
 or standard input if disk_path is "-". 
 The list must contain exactly one pathspec resp. disk_path pattern per line. 
 .TP
+\fB\-quoted_path_list\fR disk_path
+Like -path_list but with line reading rules of -dialog mode "on".
+I.e. newline characters within quotes and trailing backslashes outside quotes
+cause the next line to be appended to the pathspec resp. disk_pattern.
+Eventual newline characters get part of the line, trailing backslashes get
+discarded. Lines get split into words. Whitespace outside quotes is discarded.
+.TP
 \fB\-map\fR disk_path iso_rr_path
 Insert file object disk_path into the ISO image as iso_rr_path. If disk_path
 is a directory then its whole sub tree is inserted into the ISO image.
@@ -1190,6 +1197,14 @@ Add a single shell parser style pattern to the list of exclusions for
 disk leafnames. These patterns are evaluated when the exclusion checks are
 made.
 .TP
+\fB\-not_list\fR disk_path
+Read lines from disk_path and use them as -not_paths argument if they contain
+a / character. If not use the line as -not_leaf pattern.
+.TP
+\fB\-quoted_not_list\fR disk_path
+Like -not_list but with line reading rules of -dialog mode "on". Each word is
+handled as one argument for -not_paths resp. -not_leaf.
+.TP
 \fB\-follow\fR occasion[:occasion[...]]
 Enable or disable resolution of symbolic links and mountpoints under
 disk_paths. This applies to actions -add, -du*x, -ls*x, -findx,
@@ -1562,7 +1577,7 @@ With occasion "file_extraction" there are three behaviors:
 Enable or disable to enter dialog mode after all arguments are processed.
 In dialog mode input lines get prompted via readline or from stdin.
 .br
-Mode "on" supports input of newline characters witing quotation marks and
+Mode "on" supports input of newline characters within quotation marks and
 line continuation by trailing backslash outside quotation marks.
 Mode "single_line" does not.
 .TP
