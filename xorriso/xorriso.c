@@ -496,23 +496,6 @@ int Sfile_off_t_text(char text[80], off_t num, int flag)
 }
 
 
-int Sfile_destroy_argv(int *argc, char ***argv, int flag)
-{
- int i;
-
- if(*argc>0 && *argv!=NULL){
-   for(i=0;i<*argc;i++){
-     if((*argv)[i]!=NULL)
-       Smem_freE((*argv)[i]);
-   }
-   Smem_freE((char *) *argv);
- }
- *argc= 0;
- *argv= NULL;
- return(1);
-}
-
-
 /* Converts backslash codes into single characters:
     \a BEL 7 , \b BS 8 , \e ESC 27 , \f FF 12 , \n LF 10 , \r CR 13 ,
     \t  HT 9 , \v VT 11 , \\ \ 92 
@@ -637,6 +620,83 @@ ex:;
 }
 
 
+/* @param flag bit0= only encode inside quotes
+*/
+int Sfile_bsl_encoder(char **result, char *text, int flag)
+{
+ char *rpt, *wpt;
+ int count, sq_open= 0, dq_open= 0;
+
+ count= 0;
+ for(rpt= text; *rpt != 0; rpt++) {
+   count++;
+   if(*rpt >= 32 && *rpt <= 126 && *rpt != '\\')
+ continue;
+   if((*rpt >= 7 && *rpt <= 13) || *rpt == 27 || *rpt == '\\')
+     count++;
+   else
+     count+= 3;
+ }
+ (*result)= wpt= calloc(count + 1, 1);
+ if(wpt == NULL)
+   return(-1);
+ for(rpt= text; *rpt != 0; rpt++) {
+   if(*rpt == '\'')
+     sq_open= !(sq_open || dq_open);
+   if(*rpt == '"')
+     dq_open= !(sq_open || dq_open);
+   if((*rpt >= 32 && *rpt <= 126 && *rpt != '\\') ||
+      ((flag & 1) && !(sq_open || dq_open))) {
+     *(wpt++)= *rpt;
+ continue;
+   }
+   *(wpt++)= '\\';
+   if((*rpt >= 7 && *rpt <= 13) || *rpt == 27 || *rpt == '\\') {
+     if(*rpt == 7)
+       *(wpt++)= 'a';
+     else if(*rpt == 8)
+       *(wpt++)= 'b';
+     else if(*rpt == 9)
+       *(wpt++)= 't';
+     else if(*rpt == 10) {
+       *(wpt++)= 'n';
+     } else if(*rpt == 11)
+       *(wpt++)= 'v';
+     else if(*rpt == 12)
+       *(wpt++)= 'f';
+     else if(*rpt == 13)
+       *(wpt++)= 'c';
+     else if(*rpt == 27)
+       *(wpt++)= 'e';
+     else if(*rpt == '\\')
+       *(wpt++)= '\\';
+   } else {
+     sprintf(wpt, "%-3.3o", (unsigned int) *((unsigned char *) rpt));
+     wpt+= 3;
+   }
+ }
+ *wpt= 0;
+ return(1);
+}
+
+
+int Sfile_destroy_argv(int *argc, char ***argv, int flag)
+{
+ int i;
+
+ if(*argc>0 && *argv!=NULL){
+   for(i=0;i<*argc;i++){
+     if((*argv)[i]!=NULL)
+       Smem_freE((*argv)[i]);
+   }
+   Smem_freE((char *) *argv);
+ }
+ *argc= 0;
+ *argv= NULL;
+ return(1);
+}
+
+
 int Sfile_make_argv(char *progname, char *line, int *argc, char ***argv,
                     int flag)
 /*
@@ -691,7 +751,7 @@ int Sfile_make_argv(char *progname, char *line, int *argc, char ***argv,
          l= cpt-start; bufl= strlen(buf);
          if(l>0) {
            strncpy(buf + bufl, start, l); buf[bufl + l]= 0;
-           if(bsl_mode >= 2) {
+           if(bsl_mode >= 3) {
              ret= Sfile_bsl_interpreter(buf, l, &eaten, 0);
              if(ret <= 0)
                goto ex;
@@ -717,7 +777,7 @@ int Sfile_make_argv(char *progname, char *line, int *argc, char ***argv,
          l= cpt-start; bufl= strlen(buf);
          if(l>0) {
            strncpy(buf + bufl, start, l); buf[bufl + l]= 0;
-           if(bsl_mode >= 2) {
+           if(bsl_mode >= 3) {
              ret= Sfile_bsl_interpreter(buf, l, &eaten, 0);
              if(ret <= 0)
                goto ex;
@@ -731,7 +791,7 @@ int Sfile_make_argv(char *progname, char *line, int *argc, char ***argv,
          l= cpt-start; bufl= strlen(buf);
          if(l>0) {
            strncat(buf,start,l);buf[bufl+l]= 0;
-           if(bsl_mode >= 3) {
+           if(bsl_mode >= 2) {
              ret= Sfile_bsl_interpreter(buf + bufl, l, &eaten, 0);
              if(ret <= 0)
                goto ex;
@@ -745,7 +805,7 @@ int Sfile_make_argv(char *progname, char *line, int *argc, char ***argv,
      bufl= strlen(buf);
      if(l>0) {
        strncpy(buf + bufl, start, l); buf[bufl + l]= 0;
-       if(bsl_mode >= 2) {
+       if(bsl_mode >= 3) {
          ret= Sfile_bsl_interpreter(buf, l, &eaten, 0);
          if(ret <= 0)
            goto ex;
@@ -4175,14 +4235,15 @@ ask_for_page:;
 
 
 int Xorriso_write_to_channel(struct XorrisO *xorriso,
-                             char *text, int channel_no, int flag)
+                             char *in_text, int channel_no, int flag)
 /*
+ bit0= eventually backslash encode linefeeds
  bit1= text is the name of the log file for the given channel 
  bit2= text is the name of the consolidated packet log file for all channels 
 bit15= with bit1 or bit2: close depicted log file
 */
 {
- char *rpt,*npt;
+ char *rpt, *npt, *text;
  int ret= 1, info_redirected= 0, result_redirected= 0;
  char prefix[16];
  FILE *logfile_fp, *pktlog_fp;
@@ -4191,7 +4252,9 @@ bit15= with bit1 or bit2: close depicted log file
  static char channel_prefixes[4][4]= {".","R","I","M"};
 
  if(channel_no<0 || channel_no>=num_channels)
-   return(-1);
+   {ret= -1; goto ex;}
+
+ text= in_text; /* might change due to backslash encoding */
 
  /* Logfiles */
  logfile_fp= xorriso->logfile_fp[channel_no];
@@ -4211,11 +4274,11 @@ bit15= with bit1 or bit2: close depicted log file
    xorriso->pktlog_fp= pktlog_fp= NULL;
  }
  if(flag&(1<<15))
-   return(1);
+   {ret= 1; goto ex;}
  if((flag&2)) {
    xorriso->logfile_fp[channel_no]= logfile_fp= fopen(text,"a");
    if(logfile_fp==NULL)
-     return(0);
+     {ret= 0; goto ex;}
    fprintf(logfile_fp,
   "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! xorriso log : %s : %s\n",
            channel_prefixes[channel_no],Sfile_datestr(time(0),1|2|256));
@@ -4224,14 +4287,22 @@ bit15= with bit1 or bit2: close depicted log file
  if((flag&4)) {
    xorriso->pktlog_fp= pktlog_fp= fopen(text,"a");
    if(pktlog_fp==NULL)
-     return(0);
+     {ret= 0; goto ex;}
    fprintf(pktlog_fp,
   "I:1:!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! xorriso log : . : %s\n",
            Sfile_datestr(time(0),1|2|256));
    fflush(pktlog_fp);
  }
  if(flag&(2|4))
-   return(1);
+   {ret= 1; goto ex;}
+
+ /* Eventually perform backslash encoding of non-printable characters */
+ if(((xorriso->bsl_interpretation & 32) && channel_no == 1) ||
+    ((xorriso->bsl_interpretation & 64) && channel_no == 2)) {
+   ret= Sfile_bsl_encoder(&text, text, 1);
+   if(ret <= 0)
+     {ret= -1; goto ex;}
+ }
 
  /* Eventually perform messag redirection */
  if(xorriso->msglist_stackfill > 0) {
@@ -4245,7 +4316,7 @@ bit15= with bit1 or bit2: close depicted log file
      msglist= xorriso->result_msglists[xorriso->msglist_stackfill - 1];
      ret= Xorriso_lst_append_binary(&msglist, text, strlen(text) + 1, 0);
      if(ret <= 0)
-       return(-1);
+       {ret= -1; goto ex;}
      if(xorriso->result_msglists[xorriso->msglist_stackfill - 1] == NULL)
        xorriso->result_msglists[xorriso->msglist_stackfill - 1]= msglist;
    }
@@ -4255,7 +4326,7 @@ bit15= with bit1 or bit2: close depicted log file
      msglist= xorriso->info_msglists[xorriso->msglist_stackfill - 1];
      ret= Xorriso_lst_append_binary(&msglist, text, strlen(text) + 1, 0);
      if(ret <= 0)
-       return(-1);
+       {ret= -1; goto ex;}
      if(xorriso->info_msglists[xorriso->msglist_stackfill - 1] == NULL)
        xorriso->info_msglists[xorriso->msglist_stackfill - 1]= msglist;
    }
@@ -4263,7 +4334,7 @@ bit15= with bit1 or bit2: close depicted log file
  if((channel_no == 1 && result_redirected) ||
     (channel_no == 2 && info_redirected) ||
     (result_redirected && info_redirected))
-   return(1);
+   {ret= 1; goto ex;}
 
  /* Non-redirected output */
  if(!xorriso->packet_output) {
@@ -4278,7 +4349,7 @@ bit15= with bit1 or bit2: close depicted log file
      fflush(logfile_fp);
    }
    if(pktlog_fp==NULL)
-     return(1);
+     {ret= 1; goto ex;}
  }
  rpt= text;
  sprintf(prefix,"%s:x: ",channel_prefixes[channel_no]);
@@ -4291,41 +4362,41 @@ bit15= with bit1 or bit2: close depicted log file
    if(xorriso->packet_output) {
      ret= fwrite(prefix,5,1,stdout);
      if(ret<=0)
-       return(0);
+       {ret= 0; goto ex;}
    }
    if(pktlog_fp!=NULL) {
      ret= fwrite(prefix,5,1,pktlog_fp);
      if(ret<=0)
-       return(0);
+       {ret= 0; goto ex;}
    }
    if(npt==NULL) {
      if(xorriso->packet_output) {
        ret= fwrite(rpt,strlen(rpt),1,stdout);
        if(ret<=0)
-         return(0);
+         {ret= 0; goto ex;}
        ret= fwrite("\n",1,1,stdout);
        if(ret<=0)
-         return(0);
+         {ret= 0; goto ex;}
      }
      if(pktlog_fp!=NULL) {
        ret= fwrite(rpt,strlen(rpt),1,pktlog_fp);
        if(ret<=0)
-         return(0);
+         {ret= 0; goto ex;}
        ret= fwrite("\n",1,1,pktlog_fp);
        if(ret<=0)
-         return(0);
+         {ret= 0; goto ex;}
      }
  break;
    } else {
      if(xorriso->packet_output) {
        ret= fwrite(rpt,npt+1-rpt,1,stdout);
        if(ret<=0)
-         return(0);
+         {ret= 0; goto ex;}
      }
      if(pktlog_fp!=NULL) {
        ret= fwrite(rpt,npt+1-rpt,1,pktlog_fp);
        if(ret<=0)
-         return(0);
+         {ret= 0; goto ex;}
      }
    }
    rpt= npt+1;
@@ -4334,7 +4405,11 @@ bit15= with bit1 or bit2: close depicted log file
    fflush(stdout);
  if(pktlog_fp!=NULL)
    fflush(pktlog_fp);
- return(1);
+ ret= 1;
+ex:
+ if(text != in_text && text != NULL)
+   free(text);
+ return(ret);
 }
 
 
@@ -5265,19 +5340,35 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  strcpy(line, "-backslash_codes ");
  if(xorriso->bsl_interpretation == 0)
    strcat(line, "off");
- else if(xorriso->bsl_interpretation == (3 | 16))
+ else if(xorriso->bsl_interpretation == (3 | 16 | 32 | 64))
    strcat(line, "on");
  else {
    if((xorriso->bsl_interpretation & 3) == 1)
      strcat(line, "in_double_quotes");
    else if((xorriso->bsl_interpretation & 3) == 2)
-     strcat(line, "outside_single_quotes");
+     strcat(line, "in_quotes");
    else if((xorriso->bsl_interpretation & 3) == 3)
      strcat(line, "with_quoted_input");
    if(xorriso->bsl_interpretation & 16) {
      if(strlen(line) > 17)
        strcat(line, ":"); 
      strcat(line, "with_program_arguments");
+   }
+   if((xorriso->bsl_interpretation & (32 | 64)) == (32 | 64)) {
+     if(strlen(line) > 17)
+       strcat(line, ":"); 
+     strcat(line, "encode_output");
+   } else {
+     if(xorriso->bsl_interpretation & 32) {
+       if(strlen(line) > 17)
+         strcat(line, ":"); 
+       strcat(line, "encode_results");
+     }
+     if(xorriso->bsl_interpretation & 64) {
+       if(strlen(line) > 17)
+         strcat(line, ":"); 
+       strcat(line, "encode_infos");
+     }
    }
  }
  strcat(line, "\n");
@@ -10211,14 +10302,20 @@ int Xorriso_option_backslash_codes(struct XorrisO *xorriso, char *mode,
      xorriso->bsl_interpretation= 0;
    } else if(l == 16 && strncmp(cpt, "in_double_quotes", l)==0) {
      xorriso->bsl_interpretation= (xorriso->bsl_interpretation & ~3) | 1;
-   } else if(l == 21 && strncmp(cpt, "outside_single_quotes", l)==0) {
+   } else if(l == 9 && strncmp(cpt, "in_quotes", l)==0) {
      xorriso->bsl_interpretation= (xorriso->bsl_interpretation & ~3) | 2;
    } else if(l == 17 && strncmp(cpt, "with_quoted_input", l)==0) {
      xorriso->bsl_interpretation= (xorriso->bsl_interpretation & ~3) | 3;
    } else if(l == 22 && strncmp(cpt, "with_program_arguments", l)==0) {
      xorriso->bsl_interpretation= xorriso->bsl_interpretation | 16;
+   } else if(l == 13 && strncmp(cpt, "encode_output", l)==0) {
+     xorriso->bsl_interpretation= xorriso->bsl_interpretation | 32 | 64;
+   } else if(l == 14 && strncmp(cpt, "encode_results", l)==0) {
+     xorriso->bsl_interpretation= xorriso->bsl_interpretation | 32;
+   } else if(l == 12 && strncmp(cpt, "encode_infos", l)==0) {
+     xorriso->bsl_interpretation= xorriso->bsl_interpretation | 64;
    } else if(l == 2 && strncmp(cpt, "on", l)==0) {
-     xorriso->bsl_interpretation= 3 | 16;
+     xorriso->bsl_interpretation= 3 | 16 | 32 | 64;
    } else {
      if(l<SfileadrL)
        sprintf(xorriso->info_text, "-backslash_codes: unknown mode '%s'", cpt);
@@ -12378,9 +12475,9 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "  -history text  Copy text into libreadline history. This command",
 "              itself is not copied to the history list.",
 #endif /* Xorriso_with_readlinE */
-"  -backslash_codes \"on\"|\"off\"|\"in_double_quotes\"|",
-"                   \"outside_single_quotes\"|\"with_quoted_input\"",
-"                   [:\"with_program_arguments\"]",
+"  -backslash_codes \"on\"|\"off\"|",
+"                   \"in_double_quotes\"|\"in_quotes\"|\"with_quoted_input\"",
+"                   [:\"with_program_arguments\"][:\"encode_output\"]",
 "              Disable or enable interpretation of \\a \\b \\e \\f \\n \\r \\t \\v",
 "              \\\\ \\NNN \\xNN \\cC in input or program arguments.",
 "  -pkt_output \"on\"|\"off\"  Direct output to stdout and prefix each line",
@@ -15279,7 +15376,6 @@ int Xorriso_prescan_args(struct XorrisO *xorriso, int argc, char **argv,
 {
  int i, ret, was_dashed, num2, arg_count;
  int was_report_about= 0, was_abort_on= 0, was_return_with= 0;
- int was_backslash_codes= 0;
  char *cmd, *original_cmd, cmd_data[5*SfileadrL], *arg1, *arg2;
  char mem_list_delimiter[81];
 
@@ -15367,12 +15463,6 @@ protect_stdout:;
      ret= Xorriso_option_list_delimiter(xorriso, arg1, 0);
      if(ret <= 0)
        goto ex;
-
-   } else if(strcmp(cmd,"backslash_codes")==0) {
-     i++;
-     if(!was_backslash_codes)
-       Xorriso_option_backslash_codes(xorriso, arg1, 0);
-     was_backslash_codes= 1;
 
    } else {
      ret= Xorriso_count_args(xorriso, argc-i, argv+i, &arg_count, 1);

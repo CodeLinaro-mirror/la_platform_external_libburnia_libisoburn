@@ -218,6 +218,8 @@ struct XorrisO { /* the global context of xorriso */
                           3= everywhere
                         bit2-3= reserved as future expansion of bit0-1
                         bit4= interpretation within program start arguments
+                        bit5= perform backslash encoding with results
+                        bit6= perform backslash encoding with info texts
                      */
 
  /* Pattern matching facility. It still carries legacy from scdbackup/askme.c
