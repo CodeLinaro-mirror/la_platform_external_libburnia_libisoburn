@@ -82,6 +82,8 @@ libisofs="$libisofs $isofs"/tree.o
 libisofs="$libisofs $isofs"/util.o
 libisofs="$libisofs $isofs"/util_htable.o
 libisofs="$libisofs $isofs"/util_rbtree.o
+libisofs="$libisofs $isofs"/system_area.o
+libisofs="$libisofs $isofs"/make_isohybrid_mbr.o
 
 
 echo "Version timestamp :  $(sed -e 's/#define Xorriso_timestamP "//' -e 's/"$//' "$xorr"/xorriso_timestamp.h)"
