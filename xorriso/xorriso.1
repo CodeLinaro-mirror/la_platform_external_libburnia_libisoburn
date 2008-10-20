@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Oct 17, 2008"
+.TH XORRISO 1 "Oct 20, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -176,9 +176,10 @@ suitable for xorriso.
 .br
 Blank is the state of newly purchased optical media.
 With used CD-RW and DVD-RW it can be achieved by action -blank "as_needed".
-Overwriteable media are considered blank unless they contain an ISO image
-suitable for xorriso. Action -blank "as_needed" can be used to invalidate the
-image on overwriteable media, or to apply eventual mandatory formatting.
+Overwriteable media are considered blank if they are new or if they have
+been marked as blank by xorriso.
+Action -blank "as_needed" can be used to do this marking on overwriteable
+media, or to apply eventual mandatory formatting of new media.
 .br
 \fBAppendable\fR media accept further sessions. Either they are MMC
 multi-session media in appendable state, or they are overwriteable media
@@ -352,10 +353,16 @@ The content of the boot image files is not in the scope of El Torito.
 .br
 Most bootable Linux CDs are equipped with ISOLINUX boot images. xorriso is
 able to create or maintain an El Torito object which makes such an image
-bootable. Emulation -as mkisofs supports the example options out of the
-ISOLINUX wiki.
+bootable. For details see option -boot_image.
+Emulation -as mkisofs supports the example options out of the ISOLINUX wiki.
 .br
 The support for other boot image types is sparse.
+.br
+An MBR is generated together with the El Torito boot record if the boot image
+bears the isohybrid signature of ISOLINUX 3.72 or later. It will occupy the
+first 512 bytes of the emerging ISO image and enable booting from media which
+appear as hard disk rather than as CDROM. An MBR does not hamper CDROM booting.
+The MBR of a follow-up session can get in effect only on overwriteable media.
 .SS
 .B Command processing:
 .br
@@ -394,7 +401,7 @@ differs from the usual shell parsers. In xorriso, a quotation mark does not
 make a pattern symbol literal.
 .PP
 .B Quoted input
-combines words from text pieces which are separated by whitespace.
+converts whitespace separated text pieces into words.
 The double quotation mark " and the single quotation mark ' can be used to
 enclose whitespace and make it part of words (e.g. of file names). Each mark
 type can enclose the marks of the other type. A trailing backslash \\ outside
@@ -421,7 +428,7 @@ event which triggers the threshold of command -abort_on.
 .SS
 .B Dialog, Readline, Result pager:
 .br
-Dialog mode prompts for an input line, parses it into words, and performs
+Dialog mode prompts for a quoted input line, parses it into words, and performs
 them as commands with their parameters. It provides assisting services
 to make dialog more comfortable.
 .PP
@@ -1441,10 +1448,13 @@ boot image which is present on the input media.
 Most safe is the default: "any" "discard".
 .br
 
-On all media types it is possible to activate a set of ISOLINUX files
-for booting within the first session. In further sessions an existing boot
-image can get replaced by a new one, but depending on the media type 
-this may have few effect at boot time. See above.
+A bootspec is a word of the form name=value and is used describe the
+activation of a ISOLINUX boot image by an El Torito record and eventually
+a MBR. The names "dir" and "bin_path" lead to boot image activation.
+.br
+On all media types this is possible within the first session. In further
+sessions an existing boot image can get replaced by a new one, but depending
+on the media type this may have few effect at boot time. See above.
 .br
 The ISOLINUX files have to be added to the ISO image by normal means
 (image loading, -map, -add, ...) and should reside either in ISO image
@@ -1469,6 +1479,11 @@ An El Torito boot catalog file gets inserted into the ISO image with address
 cat_path at -commit time.
 It is subject to normal -overwrite and -reassure processing if there is already
 a file with the same name.
+.br
+Bootspec "isohybrid=off" disables MBR generation, "isohybrid=on" prevents the
+write session if not the isohybrid signature is found in the bin_path file.
+Default is "isohybrid=auto" which silently omits the MBR if the signature is
+missing. 
 .br
 The setting of -boot_image will change to "isolinux" "patch" after successful
 writing of a session with -boot_image "isolinux" bootspec.
