@@ -3628,6 +3628,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->speed= 0;
  m->fs= 4*512; /* 4 MiB */
  m->padding= 300*1024;
+ m->alignment= 0;
  m->do_stream_recording= 0;
  m->keep_boot_image= 0;
  m->patch_isolinux_image= 0;
