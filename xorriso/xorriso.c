@@ -2120,6 +2120,8 @@ struct FindjoB {
  int damage_filter; /* -1=only undamaged , 0=all , 1=only damaged */
  int commit_filter; /* bit0= test -pending_data : uncommitted regular files */
 
+ void *wanted_node; /* if not NULL, then only this node address matches */
+
  /* 0= echo
     1= rm (also rmdir)
     2= rm_r
@@ -2143,6 +2145,7 @@ struct FindjoB {
    20= is_full_in_iso iso_rr_equiv
    21= report_damage
    22= report_lba
+   23= internal:memorize path of last matching node in found_path
  */
  int action;
  char *target;
@@ -2151,10 +2154,9 @@ struct FindjoB {
  mode_t mode_and, mode_or;
  int type; /* see Xorriso_set_time flag */
  time_t date;
+ char *found_path;
  struct FindjoB *subjob;
 };
-
-int Findjob_destroy(struct FindjoB **job, int flag);
 
 
 int Findjob_new(struct FindjoB **o, char *start_path, int flag)
@@ -2171,16 +2173,18 @@ int Findjob_new(struct FindjoB **o, char *start_path, int flag)
  m->end_lba= -1;
  m->damage_filter= 0;
  m->commit_filter= 0;
+ m->wanted_node= NULL;
  m->action= 0; /* print */
  m->target= NULL; /* a mere pointer, not managed memory */
  m->user= 0;
  m->group= 0;
  m->type= 0;
  m->date= 0;
- m->subjob= NULL;
  m->start_path= strdup(start_path);
  if(m->start_path==NULL)
    goto failed;
+ m->found_path= NULL;
+ m->subjob= NULL;
  return(1);
 failed:;
  Findjob_destroy(o, 0);
@@ -2307,6 +2311,41 @@ int Findjob_set_commit_filter(struct FindjoB *o, int mask, int values,
 int Findjob_get_commit_filter(struct FindjoB *o, int *commit_filter, int flag)
 {
  *commit_filter= o->commit_filter;
+ return(1);
+}
+
+
+int Findjob_set_wanted_node(struct FindjoB *o, void *wanted_node, int flag)
+{
+ o->wanted_node= wanted_node;
+ return(1);
+}
+
+
+int Findjob_get_wanted_node(struct FindjoB *o, void **wanted_node, int flag)
+{
+ *wanted_node= o->wanted_node;
+ return(1);
+}
+
+
+int Findjob_set_found_path(struct FindjoB *o, char *path, int flag)
+{
+ if(o->found_path != NULL)
+   free(o->found_path);
+ if(path != NULL) {
+   o->found_path= strdup(path);
+   if(o->found_path == NULL)
+     return(-1);
+ } else
+   o->found_path= NULL;
+ return(1);
+}
+
+
+int Findjob_get_found_path(struct FindjoB *o, char **path, int flag)
+{
+ *path= o->found_path;
  return(1);
 }
 
@@ -2500,6 +2539,14 @@ int Findjob_set_action_subjob(struct FindjoB *o, int action,
  o->action= action;
  Findjob_destroy(&(o->subjob), 0);
  o->subjob= subjob;
+ return(1);
+}
+
+
+int Findjob_set_action_found_path(struct FindjoB *o, int flag)
+{
+ o->action= 23;
+ Findjob_set_found_path(o, NULL, 0);
  return(1);
 }
 
@@ -3157,8 +3204,6 @@ struct SectorbitmaP {
  unsigned char *map;
  int map_size;
 };
-
-int Sectorbitmap_destroy(struct SectorbitmaP **o, int flag);
 
 
 int Sectorbitmap_new(struct SectorbitmaP **o, int sectors, int sector_size,
@@ -7351,7 +7396,7 @@ int Xorriso_much_too_long(struct XorrisO *xorriso, int len, int flag)
 
 int Xorriso_no_findjob(struct XorrisO *xorriso, char *cmd, int flag)
 {
- sprintf(xorriso->info_text, "%s: cannot set create find job object", cmd);
+ sprintf(xorriso->info_text, "%s: cannot create find job object", cmd);
  Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FATAL", 0);
  return(1);
 }
