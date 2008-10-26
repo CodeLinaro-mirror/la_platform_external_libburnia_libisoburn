@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Oct 22, 2008"
+.TH XORRISO 1 "Oct 25, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1425,7 +1425,10 @@ when a follow-up session gets written. But one should not rely on the
 capability to influence the bootability of the existing sessions, unless one
 can assume overwriteable media.
 .TP
-\fB\-boot_image\fR "any"|"isolinux" "discard"|"keep"|"patch"|bootspec
+\fB\-boot_image\fR "any"|"isolinux"
+.br
+     "discard"|"keep"|"patch"|"show_status"|bootspec
+.br
 Define the handling of an eventual El Torito object which has
 been read from an existing ISO image or defines how to make a prepared
 ISOLINUX file set bootable.
@@ -1434,6 +1437,9 @@ ISOLINUX file set bootable.
 All types ("any") of El Torito boot images can be discarded or kept unaltered.
 The latter makes only sense if the format of the boot image is
 relocatable without content changes.
+.br
+With any type, "show_status" will print what is known about the loaded image
+and its designated fate.
 .br
 An existing boot image of type "isolinux" can be discarded or it can be
 patched to match its relocation. In the latter case the resulting ISO image
@@ -1445,7 +1451,7 @@ xorriso cannot recognize the inner form of boot images.
 So the user has already to know about the particular needs of the
 boot image which is present on the input media.
 .br
-Most safe is the default: "any" "discard".
+Most safe is the default: -boot_image "any" "discard".
 .br
 
 A bootspec is a word of the form name=value and is used describe the

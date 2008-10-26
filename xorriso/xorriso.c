@@ -3682,6 +3682,8 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->boot_image_cat_path[0]= 0;
  m->boot_image_load_size= 4 * 512;     /* hearsay out of libisofs/demo/iso.c */
  m->boot_image_isohybrid= 1;
+ m->loaded_boot_bin_lba= 0;
+ m->loaded_boot_cat_path[0]= 0;
  m->allow_graft_points= 0;
  m->allow_restore= 0;
  m->do_concat_split= 1;
@@ -10537,6 +10539,24 @@ int Xorriso_option_boot_image(struct XorrisO *xorriso, char *form,
      xorriso->keep_boot_image= 0;
      xorriso->patch_isolinux_image= 0;
      xorriso->boot_image_bin_path[0]= 0;
+   } else if(strcmp(treatpt, "show_status")==0) {
+show_status:;
+     sprintf(xorriso->result_line, "------------------------------------\n");
+     Xorriso_result(xorriso, 0);
+     sprintf(xorriso->result_line, "Status of loaded boot image        :\n");
+     Xorriso_result(xorriso, 0);
+     sprintf(xorriso->result_line, "------------------------------------\n");
+     Xorriso_result(xorriso, 0);
+     Xorriso_show_boot_info(xorriso, 0);
+     sprintf(xorriso->result_line, "------------------------------------\n");
+     Xorriso_result(xorriso, 0);
+     sprintf(xorriso->result_line, "Boot image settings for next commit:\n");
+     Xorriso_result(xorriso, 0);
+     sprintf(xorriso->result_line, "------------------------------------\n");
+     Xorriso_result(xorriso, 0);
+     Xorriso_status(xorriso, "-boot_image", NULL, 0);
+     sprintf(xorriso->result_line, "------------------------------------\n");
+     Xorriso_result(xorriso, 0);
    } else
      was_ok= 0;
  } else if(strcmp(formpt, "isolinux")==0) {
@@ -10549,6 +10569,8 @@ int Xorriso_option_boot_image(struct XorrisO *xorriso, char *form,
      xorriso->keep_boot_image= 0;
      xorriso->patch_isolinux_image= 0;
      xorriso->boot_image_bin_path[0]= 0;
+   } else if(strcmp(treatpt, "show_status")==0) {
+     goto show_status;
    } else if(strncmp(treatpt, "dir=", 4) == 0) {
      /* The three locations mentioned in http://syslinux.zytor.com/iso.php */
      if(strcmp(treatpt + 4, "/") == 0)
