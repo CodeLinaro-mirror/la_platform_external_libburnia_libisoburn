@@ -402,7 +402,7 @@ int Xorriso_create_empty_iso(struct XorrisO *xorriso, int flag)
    return(ret);
  /* Note: no return before isoburn_ropt_destroy() */
  isoburn_ropt_set_extensions(ropts, isoburn_ropt_pretend_blank);
- isoburn_ropt_set_input_charset(ropts, NULL);
+ isoburn_ropt_set_input_charset(ropts, xorriso->in_charset);
  isoburn_set_read_pacifier(drive, NULL, NULL);
  ret= isoburn_read_image(drive, ropts, &volset);
  Xorriso_process_msg_queues(xorriso,0);
@@ -613,7 +613,7 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, int flag)
    goto ex;
  isoburn_ropt_set_extensions(ropts, isoburn_ropt_noiso1999);
  isoburn_ropt_set_default_perms(ropts, (uid_t) 0, (gid_t) 0, (mode_t) 0555);
- isoburn_ropt_set_input_charset(ropts, NULL);
+ isoburn_ropt_set_input_charset(ropts, xorriso->in_charset);
  
  Xorriso_set_image_severities(xorriso, 1); /* No DEBUG messages */
  Xorriso_pacifier_reset(xorriso, 0);
@@ -1130,6 +1130,15 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
        Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
        {ret= 0; goto ex;}
      }
+
+#ifdef Xorriso_with_make_isohybrid_mbR
+
+     /* ??? must the boot image have a low LBA to boot from MBR ? */
+     isoburn_igopt_set_sort_files(sopts, isoburn_igopt_sort_files_by_weight);
+     iso_node_set_sort_weight(node, 0x7fffffff);
+
+#endif
+
      ret= Xorriso_node_from_path(xorriso, image, xorriso->boot_image_cat_path,
                                  &node, 1);
      if(ret > 0) {
@@ -1230,7 +1239,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  isoburn_igopt_set_sort_files(sopts, 1);
  isoburn_igopt_set_over_mode(sopts, 0, 0, (mode_t) 0, (mode_t) 0);
  isoburn_igopt_set_over_ugid(sopts, 0, 0, (uid_t) 0, (gid_t) 0);
- isoburn_igopt_set_out_charset(sopts, NULL);
+ isoburn_igopt_set_out_charset(sopts, xorriso->out_charset);
  isoburn_igopt_set_fifo_size(sopts, xorriso->fs * 2048);
 
  if(image!=NULL &&
