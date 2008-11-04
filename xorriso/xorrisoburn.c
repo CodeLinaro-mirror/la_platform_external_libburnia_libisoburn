@@ -1091,8 +1091,13 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  relax= isoburn_igopt_allow_deep_paths;
 
  xorriso->alignment= 0;
- /* Activate, adjust or discard boot image */
  image= isoburn_get_attached_image(source_drive);
+ if(image != NULL) {
+   iso_image_set_application_id(image, xorriso->application_id);
+   iso_image_set_publisher_id(image, xorriso->publisher);
+ }
+
+ /* Activate, adjust or discard boot image */
  /* >>> ??? move down to libisoburn ? */
  if(image!=NULL && !(flag&1)) {
    ret= iso_image_get_boot_image(image, &bootimg, NULL, NULL);
@@ -6645,6 +6650,8 @@ int Xorriso_get_volid(struct XorrisO *xorriso, char volid[33], int flag)
 }
 
 
+#ifdef NIX
+
 /* @param flag bit0= do not mark image as changed */
 int Xorriso_set_publisher(struct XorrisO *xorriso, char *name, int flag)
 {
@@ -6657,6 +6664,7 @@ int Xorriso_set_publisher(struct XorrisO *xorriso, char *name, int flag)
  if(ret<=0)
    return(ret);
  iso_image_set_publisher_id(volume, name);
+ 
  if(!(flag&1))
    xorriso->volset_change_pending= 1;
  Xorriso_process_msg_queues(xorriso,0);
@@ -6665,6 +6673,31 @@ int Xorriso_set_publisher(struct XorrisO *xorriso, char *name, int flag)
  Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
  return(1);
 }
+
+
+/* @param flag bit0= do not mark image as changed */
+int Xorriso_set_application_id(struct XorrisO *xorriso, char *name, int flag)
+{
+ int ret;
+ IsoImage *volume;
+
+ if(xorriso->in_volset_handle == NULL)
+   return(2);
+ ret= Xorriso_get_volume(xorriso, &volume, 0);
+ if(ret<=0)
+   return(ret);
+ iso_image_set_application_id(volume, name);
+ 
+ if(!(flag&1))
+   xorriso->volset_change_pending= 1;
+ Xorriso_process_msg_queues(xorriso,0);
+ sprintf(xorriso->info_text,"Application id: '%s'",
+         iso_image_get_application_id(volume));
+ Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
+ return(1);
+}
+
+#endif /* NIX */
 
 
 /* @param flag bit0=prepare for a burn run */

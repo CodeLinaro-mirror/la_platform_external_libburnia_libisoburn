@@ -3647,6 +3647,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->loaded_volid[0]= 0;
  m->volid_default= 1;
  m->publisher[0]= 0;
+ m->application_id[0]= 0;
  m->session_logfile[0]= 0;
  m->session_lba= -1;
  m->session_blocks= 0;
@@ -5350,7 +5351,7 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
               -options_from_file:${resume_state_file}_pos
 */
 {
- int is_default, no_defaults, i, ret, adr_mode, bin_path_in_use= 0;
+ int is_default, no_defaults, i, ret, adr_mode, bin_path_in_use= 0, do_single;
  char *line, sfe[5 * SfileadrL + 80], mode[80], *form, *treatment;
  char *in_pt, *out_pt;
  static char channel_prefixes[4][4]= {".","R","I","M"};
@@ -5662,6 +5663,12 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
+ is_default= (xorriso->application_id[0]==0);
+ sprintf(line,"-application_id %s\n",
+         Text_shellsafe(xorriso->application_id,sfe,0));
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
  is_default= (xorriso->do_joliet==0);
  sprintf(line,"-joliet %s\n", (xorriso->do_joliet == 1 ? "on" : "off"));
  if(!(is_default && no_defaults))
@@ -5844,21 +5851,30 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  out_pt= "";
  if(xorriso->out_charset != NULL)
    out_pt= xorriso->out_charset;
- if(strcmp(in_pt, out_pt) == 0 &&
-    strncmp(filter, "-in_charset", 11) != 0 &&
-    strncmp(filter, "-out_charset", 12) != 0) {
+ do_single= 0;
+ if(filter != NULL)
+   if(strncmp(filter, "-in_charset", 11) == 0 ||
+      strncmp(filter, "-out_charset", 12) == 0)
+     do_single= 1;
+ if(strcmp(in_pt, out_pt) == 0 && !do_single) {
    sprintf(line, "-charset %s\n", Text_shellsafe(in_pt, sfe, 0));
-   Xorriso_status_result(xorriso, filter, fp, flag & 2);
+   if(!(is_default && no_defaults))
+     Xorriso_status_result(xorriso, filter, fp, flag & 2);
  } else {
    sprintf(line, "-in_charset %s\n", Text_shellsafe(in_pt, sfe, 0));
-   Xorriso_status_result(xorriso, filter, fp, flag & 2);
+   if(!(is_default && no_defaults))
+     Xorriso_status_result(xorriso, filter, fp, flag & 2);
    sprintf(line, "-out_charset %s\n", Text_shellsafe(out_pt, sfe, 0));
-   Xorriso_status_result(xorriso, filter, fp, flag & 2);
+   if(!(is_default && no_defaults))
+     Xorriso_status_result(xorriso, filter, fp, flag & 2);
  }
  
- if(strcmp(xorriso->indev, xorriso->outdev) == 0 &&
-    strncmp(filter, "-indev", 6) != 0 &&
-    strncmp(filter, "-outdev", 7) != 0) {
+ do_single= 0;
+ if(filter != NULL)
+   if(strncmp(filter, "-indev", 6) == 0 ||
+      strncmp(filter, "-outdev", 7) == 0)
+     do_single= 1;
+ if(strcmp(xorriso->indev, xorriso->outdev) == 0 && !do_single) {
    sprintf(line,"-dev %s\n", Text_shellsafe(xorriso->indev,sfe,0));
    Xorriso_status_result(xorriso,filter,fp,flag&2);
  } else {
@@ -10342,6 +10358,28 @@ ex:;
 }
 
 
+/* Option -application_id */
+int Xorriso_option_application_id(struct XorrisO *xorriso, char *name,
+                                  int flag)
+{
+ if(strlen(name)>=sizeof(xorriso->application_id)) {
+   sprintf(xorriso->info_text,
+           "Name too long with option -application_id (%d > %d)",
+           (int) strlen(name), (int) sizeof(xorriso->application_id)-1);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   return(0);
+ }
+
+#ifdef NIX
+ Xorriso_set_application_id(xorriso, name, 0);
+#endif
+
+ if(Sfile_str(xorriso->application_id,name,0)<=0)
+   return(-1);
+ return(1);
+}
+
+
 /* Option -as */
 /* @param flag bit0=do not report the added item
                bit1=do not reset pacifier, no final pacifier message
@@ -12373,6 +12411,12 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "  -rom_toc_scan \"on\"|\"off\"[:\"emul_on\"|\"emul_off\"]",
 "                 Enable scanning for ISO sessions on read-only drives/media",
 "                 resp. on overwriteable media with emulated TOC.",
+"  -charset name  Set the character set name to be use for file name",
+"                 conversion from and to media.",
+"  -in_charset name",
+"                 Like -charset but only for conversion from media.",
+"  -out_charset name",
+"                 Like -charset but only for conversion to media.",
 "  -ban_stdio_write",
 "                 Allow for writing only the usage of optical drives.",
 "  -blank \"fast\"|\"all\"|\"deformat\"|\"deformat_quickest\"",
@@ -12383,6 +12427,8 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 Specifies the volume ID text. (32 chars out of [A-Z0-9_])",
 "  -publisher name",
 "                 Specifies the publisher name. (128 chars)",
+"  -application_id name",
+"                 Specifies the application id. (128 chars)",
 "  -joliet \"on\"|\"off\"",
 "                 Generate Joliet info additional to Rock Ridge info.",
 "  -boot_image \"any\"|\"isolinux\" \"discard\"|\"keep\"|\"patch\"|\"dir=\"",
@@ -14037,7 +14083,9 @@ int Xorriso_option_prompt(struct XorrisO *xorriso, char *text, int flag)
 /* Option -publisher */
 int Xorriso_option_publisher(struct XorrisO *xorriso, char *name, int flag)
 {
+#ifdef NIX
  int ret;
+#endif
 
  if(strlen(name)>=sizeof(xorriso->publisher)) {
    sprintf(xorriso->info_text,
@@ -14046,9 +14094,13 @@ int Xorriso_option_publisher(struct XorrisO *xorriso, char *name, int flag)
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
    return(0);
  }
+
+#ifdef NIX
  ret= Xorriso_set_publisher(xorriso, name, 0);
  if(ret<=0)
    return(ret);
+#endif /* NIX */
+
  if(Sfile_str(xorriso->publisher,name,0)<=0)
    return(-1);
  return(1);
@@ -14759,7 +14811,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     ""
  };
  static char arg1_commands[][40]= {
-    "abort_on","add_plainly","backslash_codes","blank",
+    "abort_on","add_plainly","application_id","backslash_codes","blank",
     "cd","cdi","cdx","charset","close","commit_eject",
     "dev", "dummy","dialog","disk_pattern","eject","iso_rr_pattern","follow",
     "format","fs","gid","grow_blindly",
@@ -14930,6 +14982,10 @@ next_command:;
    (*idx)+= 2;
    ret= Xorriso_option_alter_date(xorriso, arg1, arg2, argc, argv, idx,
                                   strlen(cmd)>10);
+
+ } else if(strcmp(cmd,"application_id")==0) {
+   (*idx)++;
+   ret= Xorriso_option_application_id(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"as")==0) {
    ret= Xorriso_option_as(xorriso, argc, argv, idx, 0);
