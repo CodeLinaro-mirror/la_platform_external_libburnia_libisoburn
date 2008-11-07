@@ -11258,6 +11258,8 @@ int Xorriso_option_commit(struct XorrisO *xorriso, int flag)
  xorriso->no_volset_present= 0;
  if(flag&1)
    return(1);
+ if(Sregex_string(&(xorriso->in_charset), xorriso->out_charset, 0) <= 0)
+   return(-1);
  strcpy(newdev, xorriso->outdev);
  if(xorriso->grow_blindly_msc2>=0)
    ret= Xorriso_option_dev(xorriso, "", 3|4);

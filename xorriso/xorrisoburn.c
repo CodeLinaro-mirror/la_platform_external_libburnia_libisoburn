@@ -8167,7 +8167,7 @@ cannot:;
  }
  sprintf(xorriso->info_text, "Local character set is now assumed as: %s",
          Text_shellsafe(name, sfe, 0));
- Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, errno, "NOTE", 0);
+ Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
  return(1);
 }
 
