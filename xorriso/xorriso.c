@@ -14228,6 +14228,7 @@ int Xorriso_option_return_with(struct XorrisO *xorriso, char *severity,
  if(Sfile_str(xorriso->return_with_text,severity,0)<=0)
    return(-1);
  xorriso->return_with_severity= sev;
+ xorriso->return_with_value= exit_value;
  return(1);
 }
 
