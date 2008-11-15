@@ -3649,6 +3649,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->split_size= 0;
  strcpy(m->list_delimiter, "--");
  m->do_joliet= 0;
+ m->do_always_gmt= 1;             /* to avoid a timezone sign bug in FreeBSD */
  m->do_follow_pattern= 1;
  m->do_follow_param= 0;
  m->do_follow_links= 0;

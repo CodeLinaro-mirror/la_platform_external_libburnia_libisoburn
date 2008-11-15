@@ -1221,7 +1221,8 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  }
  isoburn_igopt_set_level(sopts, 3);
  isoburn_igopt_set_extensions(sopts, 1|((!!xorriso->do_joliet)<<1));
- isoburn_igopt_set_relaxed(sopts, isoburn_igopt_allow_deep_paths);
+ isoburn_igopt_set_relaxed(sopts, isoburn_igopt_allow_deep_paths |
+                          (xorriso->do_always_gmt * isoburn_igopt_always_gmt));
  isoburn_igopt_set_sort_files(sopts, 1);
  isoburn_igopt_set_over_mode(sopts, 0, 0, (mode_t) 0, (mode_t) 0);
  isoburn_igopt_set_over_ugid(sopts, 0, 0, (uid_t) 0, (gid_t) 0);

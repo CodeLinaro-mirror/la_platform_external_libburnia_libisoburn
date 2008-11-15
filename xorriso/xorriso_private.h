@@ -104,6 +104,7 @@ struct XorrisO { /* the global context of xorriso */
  /* >>> put libisofs aspects here <<< */
 
  int do_joliet;
+ int do_always_gmt;
  int do_follow_pattern;
  int do_follow_param;
  int do_follow_links;
