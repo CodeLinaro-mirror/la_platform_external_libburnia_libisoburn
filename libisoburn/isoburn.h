@@ -357,6 +357,11 @@ struct isoburn_imgen_opts {
      */
     unsigned int joliet_longer_paths :1;
 
+    /**
+     * Store timestamps as GMT rather than in local time.
+     */
+    unsigned int always_gmt :1;
+
     unsigned int sort_files:1;
                 /**< If files should be sorted based on their weight. */
 
