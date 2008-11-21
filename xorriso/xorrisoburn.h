@@ -357,6 +357,14 @@ int Xorriso_extract_cut(struct XorrisO *xorriso,
                         off_t img_offset, off_t bytes, int flag);
 
 
+int Xorriso_relax_compliance(struct XorrisO *xorriso, char *mode,
+                                    int flag);
+
+/* @return 1=ok  2=ok, is default setting */
+int Xorriso_get_relax_text(struct XorrisO *xorriso, char mode[1024],
+                           int flag);
+
+
 /* A pseudo file type for El-Torito bootsectors as in man 2 stat :
    For now take the highest possible value.
 */

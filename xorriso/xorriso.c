@@ -3649,7 +3649,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->split_size= 0;
  strcpy(m->list_delimiter, "--");
  m->do_joliet= 0;
- m->do_always_gmt= 1;             /* to avoid a timezone sign bug in FreeBSD */
+ m->relax_compliance= 0;
  m->do_follow_pattern= 1;
  m->do_follow_param= 0;
  m->do_follow_links= 0;
@@ -3804,6 +3804,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  ret= Exclusions_new(&(m->disk_exclusions), 0);
  if(ret<=0)
    goto failure;
+ Xorriso_relax_compliance(m, "default", 0);
 
  return(1);
 failure:;
@@ -5685,6 +5686,11 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
 
  is_default= (xorriso->do_joliet==0);
  sprintf(line,"-joliet %s\n", (xorriso->do_joliet == 1 ? "on" : "off"));
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
+ is_default= (Xorriso_get_relax_text(xorriso, sfe, 0) == 2);
+ sprintf(line,"-relax_compliance %s\n", sfe);
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
@@ -12473,6 +12479,9 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 Specifies the application id. (128 chars)",
 "  -joliet \"on\"|\"off\"",
 "                 Generate Joliet info additional to Rock Ridge info.",
+"  -relax_compliance rule[:rule...]",
+"                 Allow more or less harmless deviations from strict standards",
+"                 compliance.",
 "  -boot_image \"any\"|\"isolinux\" \"discard\"|\"keep\"|\"patch\"|\"dir=\"",
 "                               \"bin_path=\"|\"cat_path=\"|\"load_size=\"",
 "                 Whether to discard or keep an exiting El Torito boot image.",
@@ -14191,6 +14200,14 @@ int Xorriso_option_reassure(struct XorrisO *xorriso, char *mode, int flag)
 }
 
 
+/* Option -relax_compliance */
+int Xorriso_option_relax_compliance(struct XorrisO *xorriso, char *mode,
+                                    int flag)
+{
+ return(Xorriso_relax_compliance(xorriso, mode, 0));
+}
+
+
 /* Option -report_about */
 int Xorriso_option_report_about(struct XorrisO *xorriso, char *severity,
                                 int flag)
@@ -14863,7 +14880,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "options_from_file","osirrox","outdev","out_charset","overwrite",
     "pacifier","padding","path_list","pathspecs","pkt_output","print","prompt",
     "prog","prog_help","publisher","quoted_not_list","quoted_path_list",
-    "reassure","report_about","rom_toc_scan",
+    "reassure","relax_compliance","report_about","rom_toc_scan",
     "session_log","speed","split_size","status","status_history_max",
     "stream_recording","temp_mem_limit","uid","volid","use_readline",
     ""
@@ -15429,6 +15446,10 @@ next_command:;
  } else if(strcmp(cmd,"reassure")==0) {
    (*idx)++;
    ret= Xorriso_option_reassure(xorriso, arg1, 0);
+
+ } else if(strcmp(cmd,"relax_compliance")==0) {
+   (*idx)++;
+   Xorriso_option_relax_compliance(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"report_about")==0) {
    (*idx)++;
