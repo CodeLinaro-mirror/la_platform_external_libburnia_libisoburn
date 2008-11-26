@@ -14756,7 +14756,7 @@ int Xorriso_option_use_readline(struct XorrisO *xorriso, char *mode, int flag)
 int Xorriso_option_version(struct XorrisO *xorriso, int flag)
 {
  sprintf(xorriso->result_line,
-         "xorriso %s : RockRidge filesystem manipulator\n",
+         "xorriso %s : RockRidge filesystem manipulator and burn program\n",
          Xorriso_program_versioN);
  sprintf(xorriso->result_line+strlen(xorriso->result_line),
 "Copyright (C) 2008, Thomas Schmitt <scdbackup@gmx.net>, libburnia project\n");
