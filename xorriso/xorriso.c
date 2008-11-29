@@ -10604,11 +10604,9 @@ unusable_index:;
  if(ret==0)
    return(ret);
  strcpy(drive_name, xorriso->outdev);
- if(ret!=2) {
-   if(ret<=0)
-     aq_flag= 0;
-   aq_ret= Xorriso_reaquire_outdev(xorriso, aq_flag);
-   if(ret<=0 && ret<aq_ret)
+ if(ret <= 0) { /* in case of success, above functions will have re-aquired */
+   aq_ret= Xorriso_reaquire_outdev(xorriso, 0); /* actually give up drive */
+   if(ret<aq_ret)
      return(ret);
    if(aq_ret<=0)
      return(aq_ret);
