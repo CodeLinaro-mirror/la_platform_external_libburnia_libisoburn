@@ -6551,10 +6551,6 @@ int Xorriso_obtain_pattern_files_x(
  struct stat stbuf;
  dev_t dir_dev;
  char *path;
-
-#ifdef Xorriso_fat_local_meM
- char adr[SfileadrL], name[SfileadrL], path_data[SfileadrL];
-#else /* Xorriso_fat_local_meM */
  char *adr= NULL, *name= NULL, *path_data= NULL;
 
  adr= malloc(SfileadrL);
@@ -6564,8 +6560,6 @@ int Xorriso_obtain_pattern_files_x(
    Xorriso_no_malloc_memory(xorriso, &adr, 0);
    {ret= -1; goto ex;}
  }
-#endif /* ! Xorriso_fat_local_meM */
-
  follow_mount= (xorriso->do_follow_mount || xorriso->do_follow_pattern);
  follow_links= (xorriso->do_follow_links || xorriso->do_follow_pattern);
  if(!(flag&2))
@@ -6649,16 +6643,12 @@ int Xorriso_obtain_pattern_files_x(
  } 
  ret= 1;
 ex:;
-
-#ifndef Xorriso_fat_local_meM
  if(adr!=NULL)
    free(adr);
  if(name!=NULL)
    free(name);
  if(path_data!=NULL)
    free(path_data);
-#endif /* ! Xorriso_fat_local_meM */
-
  Dirseq_destroy(&dirseq,0);
  if(flag&2)
    (*dive_count)--;
@@ -6897,7 +6887,7 @@ int Xorriso_warn_of_wildcards(struct XorrisO *xorriso, char *path, int flag)
    } else {
      sprintf(xorriso->info_text,
             "Pattern expansion of wildcards \"*?[\" is disabled by command %s",
-            (flag&2) ? "-disk_pattern" : "-iso_rr_pattern");
+            (flag&2) ? "-disk_pattern or -pathspecs" : "-iso_rr_pattern");
    }
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
    sprintf(xorriso->info_text,"Pattern seen: %s\n", path);
@@ -7565,10 +7555,6 @@ int Xorriso_show_dux_subs(struct XorrisO *xorriso,
  struct stat stbuf;
  dev_t dir_dev;
  struct LinkiteM *own_link_stack;
-
-#ifdef Xorriso_fat_local_meM
- char path[SfileadrL], show_path[SfileadrL], name[SfileadrL], sfe[5*SfileadrL];
-#else /* Xorriso_fat_local_meM */
  char *path= NULL, *show_path= NULL, *name= NULL, *sfe= NULL;
  
  sfe= malloc(5*SfileadrL);
@@ -7579,9 +7565,6 @@ int Xorriso_show_dux_subs(struct XorrisO *xorriso,
    Xorriso_no_malloc_memory(xorriso, &sfe, 0);
    {ret= -1; goto ex;}
  }
-
-#endif /* ! Xorriso_fat_local_meM */
-
  own_link_stack= link_stack;
  namept= name;
  *size= 0;
@@ -7788,8 +7771,6 @@ revoke_sorting:;
 
  ret= 1;
 ex:;
-
-#ifndef Xorriso_fat_local_meM
  if(sfe!=NULL)
    free(sfe);
  if(path!=NULL)
@@ -7798,8 +7779,6 @@ ex:;
    free(show_path);
  if(name!=NULL)
    free(name);
-#endif /* ! Xorriso_fat_local_meM */
-
  Linkitem_reset_stack(&own_link_stack, link_stack, 0);
  Dirseq_destroy(&dirseq, 0);
  if(filev!=NULL) {
@@ -8441,11 +8420,6 @@ int Xorriso_findx(struct XorrisO *xorriso, struct FindjoB *job,
  struct stat stbuf;
  struct LinkiteM *own_link_stack;
  char *abs_dir_path, *namept;
-
-#ifdef Xorriso_fat_local_meM
- char name[SfileadrL], path[SfileadrL], sfe[5*SfileadrL];
- char abs_dir_path_data[SfileadrL], abs_path[SfileadrL];
-#else /* Xorriso_fat_local_meM */
  char *name= NULL, *path= NULL, *sfe= NULL;
  char *abs_dir_path_data= NULL, *abs_path= NULL;
 
@@ -8459,8 +8433,6 @@ int Xorriso_findx(struct XorrisO *xorriso, struct FindjoB *job,
    Xorriso_no_malloc_memory(xorriso, &sfe, 0);
    {ret= -1; goto ex;}
  }
-#endif /* ! Xorriso_fat_local_meM */
-
  own_link_stack= link_stack;
  abs_dir_path= abs_dir_parm;
  if(abs_dir_path[0]==0) {
@@ -8577,8 +8549,6 @@ int Xorriso_findx(struct XorrisO *xorriso, struct FindjoB *job,
 
  ret= 1;
 ex:;
-
-#ifndef Xorriso_fat_local_meM
  if(sfe!=NULL)
    free(sfe);
  if(name!=NULL)
@@ -8589,8 +8559,6 @@ ex:;
    free(abs_dir_path_data);
  if(abs_path!=NULL)
    free(abs_path);
-#endif /* ! Xorriso_fat_local_meM */
-
  Dirseq_destroy(&dirseq, 0);
  return(ret);
 }
