@@ -6843,8 +6843,11 @@ int Xorriso_expand_disk_pattern(struct XorrisO *xorriso,
    if(patterns[i][0]=='/' || abs_adr) {
      strcpy(dir_adr, "/");
      abs_adr= 4;
-   } else 
+   } else {
      strcpy(dir_adr, xorriso->wdx);
+     if(dir_adr[0]==0)
+       strcpy(dir_adr, "/");
+   }
 
    was_filec= *filec;
    ret= Xorriso_obtain_pattern_files_x(xorriso, "", dir_adr, filec, *filev,
