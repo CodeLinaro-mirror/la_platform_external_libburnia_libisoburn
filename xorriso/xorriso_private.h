@@ -593,6 +593,11 @@ int Xorriso_open_job_data_to(struct XorrisO *xorriso,
 int Xorriso_no_findjob(struct XorrisO *xorriso, char *cmd, int flag);
 
 
+int Xorriso_make_mount_cmd(struct XorrisO *xorriso, char *cmd,
+                           int lba, int track, int session, char *volid,
+                           char *devadr, char result[SfileadrL], int flag);
+
+
 int Sfile_str(char target[SfileadrL], char *source, int flag);
 
 double Sfile_microtime(int flag);

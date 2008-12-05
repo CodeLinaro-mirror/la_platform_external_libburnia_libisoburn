@@ -1598,6 +1598,124 @@ int Sregex_string(char **handle, char *text, int flag)
  return(ret);
 }
 
+
+/*
+  vars[][0] points to the variable names, vars[][1] to their contents. 
+  start marks the begin of variable names. It must be non-empty. esc before
+  start disables this meaning. start and esc may be equal but else they must
+  have disjoint character sets.
+  end marks the end of a variable name. It may be empty but if non-empty it
+  must not appear in vars[][0].
+  @param flag bit0= Substitute unknown variables by empty text
+                    (else copy start,name,end unaltered to result).
+                    Parameter end must be non-empty for that.
+*/
+int Sregex_resolve_var(char *form, char *vars[][2], int num_vars,
+                       char *start, char *end, char *esc,
+                       char *result, int result_size, int flag)
+{
+ int l_e, l_v, l_s, l_esc, i, start_equals_esc;
+ char *rpt, *wpt, *spt, *npt, *ept;
+
+ if(start[0] == 0) /* It is not allowed to have no start marker */
+   return(-1);
+ l_s= strlen(start);
+ l_e= strlen(end);
+ l_esc= strlen(esc);
+ start_equals_esc= !strcmp(start, esc);
+ rpt= form;
+ wpt= result;
+ wpt[0]= 0;
+ while(1) {
+
+   /* look for start mark */
+   spt= strstr(rpt, start);
+   if(spt == NULL) {
+     if((wpt - result) + strlen(rpt) >= result_size)
+       return(0);
+     strcpy(wpt, rpt);
+     wpt+= strlen(wpt);
+ break;
+   }
+
+   /* copy cleartext part up to next variable */
+   if((wpt - result) + (spt - rpt) >= result_size)
+     return(0);
+   strncpy(wpt, rpt, spt - rpt);
+   wpt+= spt - rpt;
+   *wpt= 0;
+   rpt= spt;
+   npt= spt + l_s;
+
+   /* handle eventual escape */
+   if(start_equals_esc) {
+     if(strncmp(spt + l_s, esc, l_esc) == 0) {
+       /* copy esc and start */
+       if((wpt - result) + l_esc + l_s >= result_size)
+         return(0);
+       strncpy(wpt, spt, l_esc + l_s);
+       wpt+= l_esc + l_s;
+       rpt+= l_esc + l_s;
+       *wpt= 0;
+ continue;
+     }
+   } else {
+     /* escape would be already copied */
+     if(l_esc > 0 && spt - form >= l_esc) {
+       if(strncmp(spt - l_esc, esc, l_esc) == 0) {
+         /* copy start */
+         if((wpt - result) + l_s >= result_size)
+           return(0);
+         strncpy(wpt, spt, l_s);
+         wpt+= l_s;
+         rpt+= l_s;
+       *wpt= 0;
+ continue;
+       }
+     }
+   }
+
+   /* Memorize eventual end mark for default handling */;
+   ept= NULL;
+   if(l_e > 0)
+     ept= strstr(npt, end);
+
+   /* Look for defined variable name */
+   for(i = 0; i < num_vars; i++) {
+     if(strncmp(npt, vars[i][0], strlen(vars[i][0])) == 0
+        && (l_e == 0 || strncmp(npt + strlen(vars[i][0]), end, l_e) == 0))
+   break;
+   }
+   if(i < num_vars) {
+     /* substitute found variable */
+     l_v= strlen(vars[i][0]);
+     if((wpt - result) + strlen(vars[i][1]) >= result_size)
+       return(0);
+     strcpy(wpt, vars[i][1]);
+     rpt= npt + strlen(vars[i][0]) + l_e;
+   } else if((flag & 1) && ept != NULL) {
+     /* skip up to end mark */
+     rpt= ept + l_e;
+   } else if(ept != NULL) {
+     /* copy start,name,end */
+     if((wpt - result) + (ept - rpt) + l_e >= result_size)
+       return(0);
+     strncpy(wpt, rpt, (ept - rpt) + l_e);
+     rpt= ept + l_e;
+   } else {
+     /* copy start marker only */
+     if((wpt - result) + l_s >= result_size)
+       return(0);
+     strncpy(wpt, rpt, l_s);
+     rpt= rpt + l_s;
+   }
+   wpt+= strlen(wpt);
+   *wpt= 0;
+ }
+ return(1);
+}
+
+
 #endif /*  Xorriso_sregex_externaL */
 
 
@@ -10195,6 +10313,133 @@ int Xorriso_open_job_data_to(struct XorrisO *xorriso,
 }
 
 
+int Xorriso_make_mount_cmd(struct XorrisO *xorriso, char *cmd,
+                           int lba, int track, int session, char *volid,
+                           char *devadr, char result[SfileadrL], int flag)
+{
+ int ret, reg_file= 0, is_safe= 0, sys_code= 0;
+ char form[6*SfileadrL], session_text[12], track_text[12], lba_text[12];
+ char *vars[5][2], sfe[5*SfileadrL], volid_sfe[5*80+1], *cpt;
+ struct stat stbuf;
+
+ if(strlen(cmd) > SfileadrL) {
+/*
+too_long:;
+*/
+   /* >>> complain about argument too long */;
+
+   return(0);
+ }
+ ret= stat(devadr, &stbuf);
+ if(ret != -1)
+   if(S_ISREG(stbuf.st_mode))
+     reg_file= 1;
+ if(strncmp(cmd, "linux:", 6) == 0) {
+   cpt= cmd + 6;
+   sys_code= 1;
+ } else if(strncmp(cmd, "freebsd:", 8) == 0) {
+   cpt= cmd + 8;
+   sys_code= 2;
+ } else if(strncmp(cmd, "shell:", 6) == 0) {
+   cpt= cmd + 6;
+   strcpy(form, cpt);
+ } else {
+   cpt= cmd;
+#ifdef __FreeBSD__
+   sys_code= 2;
+#else
+   sys_code= 1;
+#endif
+ }
+
+ if(sys_code == 1) { /* Linux */
+   sprintf(form,
+           "mount -t iso9660 -o %snodev,noexec,nosuid,ro,sbsector=%%sbsector%% %%device%% %s",
+           (reg_file ? "loop," : ""), Text_shellsafe(cpt, sfe, 0));
+   is_safe= 1;
+ } else if(sys_code == 2) { /* FreeBSD */
+   /* eventually create vnode as of J.R. Oldroyd <fbsd@opal.com>, 20 Nov 2008:
+      # mdconfig -a -t vnode -f xfburn.iso
+      /dev/md0
+      (Real CD drives look like /dev/cd0)
+   */
+   if(reg_file) {
+     strcpy(form, "n=$(mdconfig -a -t vnode -f %device%)");
+     sprintf(form + strlen(form),
+          " && mount -t cd9660 -o noexec,nosuid -s %%sbsector%% \"$n\" %s",
+          Text_shellsafe(cmd+8, sfe, 0));
+   } else
+     sprintf(form,
+          "mount -t cd9660 -o noexec,nosuid -s %%sbsector%% %%device%% %s",
+          Text_shellsafe(cmd+8, sfe, 0));
+   is_safe= 1;
+ }
+ sprintf(session_text, "%d", session);
+ sprintf(track_text, "%d", track);
+ sprintf(lba_text, "%d", lba);
+ vars[0][0]= "sbsector";
+ vars[0][1]= lba_text;
+ vars[1][0]= "track";
+ vars[1][1]= track_text;
+ vars[2][0]= "session";
+ vars[2][1]= session_text;
+ vars[3][0]= "volid";
+ vars[3][1]= Text_shellsafe(volid, volid_sfe, 0);
+ vars[4][0]= "device";
+ vars[4][1]= Text_shellsafe(devadr, sfe, 0);
+ ret= Sregex_resolve_var(form, vars, 5, "%", "%", "%", result, SfileadrL, 0);
+ if(ret <= 0)
+   return(ret);
+ return(1 + is_safe);
+}
+
+
+int Xorriso_decode_load_adr(struct XorrisO *xorriso, char *cmd,
+                            char *adr_mode, char *adr_value,
+                            int *entity_code, char entity_id[81],
+                            int flag)
+{
+ double num;
+ int l;
+
+ if(strcmp(adr_mode, "auto")==0)
+   *entity_code= 0;
+ else if(strcmp(adr_mode, "session")==0)
+   *entity_code= 1;
+ else if(strcmp(adr_mode, "track")==0)
+   *entity_code= 2;
+ else if(strcmp(adr_mode, "lba")==0 || strcmp(adr_mode, "sbsector")==0)
+   *entity_code= 3 | ((flag&1) << 16);
+ else if(strcmp(adr_mode, "volid")==0)
+   *entity_code= 4;
+ else {
+   sprintf(xorriso->info_text, "%s: unknown address mode '%s'", cmd, adr_mode);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+   return(0);
+ }
+ l= strlen(adr_value);
+ if(l==0)
+   *entity_code= 0;
+
+ if(*entity_code>=1 && *entity_code<= 3) {
+   num= Scanf_io_size(adr_value, 0);
+   if(*entity_code==3 &&
+      (adr_value[l-1]<'0' || adr_value[l-1]>'9'))
+     num/= 2048.0;
+   sprintf(entity_id, "%.f", num);
+ } else {
+   if(strlen(adr_value)>80) {
+     sprintf(xorriso->info_text, "%s: address value too long (80 < %d)",
+             cmd, (int) strlen(adr_value));
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+     return(0);
+   }
+   strcpy(entity_id, adr_value);
+ }
+ return(1);
+}
+
+
 /* ---------------------------- Options API ------------------------ */
 
 
@@ -12494,6 +12739,10 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "",
 "  -toc           Show media specific table of content (sessions).",
 "",
+"  -mount_cmd drive entity id \"linux:\"path|\"freebsd:\"path|\"shell:\"form",
+"                 Print to result channel a command suitable to mount the",
+"                 depicted entity (see -load) at the given directory path.",
+"",
 "  -list_formats  Show media specific list of format descriptors.",
 "",
 "  -print_size    Print the foreseeable consumption by next -commit.",
@@ -12728,6 +12977,9 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 Like -cp_rx but trying to restore timestamps and ownership.",
 "  -paste_in iso_rr_path disk_path byte_offset byte_count",
 "                 Copy ISO file content into a byte interval of a disk file.",
+"  -mount drive entity id \"linux:\"path|\"freebsd:\"path|\"shell:\"form",
+"                 Like -mount_cmd but actually performing that command if it",
+"                 is not from a shell:form and no setuid or setgid is active.",
 "",
 "Evaluation of readability:",
 "  -check_media [options] --",
@@ -12975,8 +13227,7 @@ int Xorriso_option_list_formats(struct XorrisO *xorriso, int flag)
 int Xorriso_option_load(struct XorrisO *xorriso, char *adr_mode,
                           char *adr_value, int flag)
 {
- double num;
- int ret, l;
+ int ret;
 
  if(xorriso->volset_change_pending) {
    sprintf(xorriso->info_text,
@@ -12987,6 +13238,20 @@ int Xorriso_option_load(struct XorrisO *xorriso, char *adr_mode,
  ret= Xorriso_reassure(xorriso, "-load", "loads an alternative image", 0);
  if(ret<=0)
    return(2);
+
+#ifndef NIX
+
+ ret= Xorriso_decode_load_adr(xorriso, "-load", adr_mode, adr_value,
+                              &(xorriso->image_start_mode),
+                              xorriso->image_start_value, 0);
+ if(ret <= 0)
+   return(ret);
+
+#else 
+
+ double num;
+ int l;
+
  if(strcmp(adr_mode, "auto")==0)
    xorriso->image_start_mode= 0;
  else if(strcmp(adr_mode, "session")==0)
@@ -13021,6 +13286,9 @@ int Xorriso_option_load(struct XorrisO *xorriso, char *adr_mode,
    }
    strcpy(xorriso->image_start_value, adr_value);
  }
+
+#endif /* NIX */
+
  xorriso->image_start_mode|= (1<<30); /* enable non-default msc1 processing */
  if(strlen(xorriso->indev)>0) {
    ret= Xorriso_option_rollback(xorriso, 1); /* Load image, no -reassure */
@@ -13434,6 +13702,41 @@ ex:;
  if(ret<=0)
    return(ret);
  return(!was_failure);
+}
+
+
+/* Option -mount */
+/* @param bit0= print mount command to result channel rather than performing it
+*/
+int Xorriso_option_mount(struct XorrisO *xorriso, char *dev, char *adr_mode,
+                         char *adr, char *cmd, int flag)
+{
+ int ret, entity_code= 0;
+ char entity_id[81], *mnt;
+
+ if(flag & 1)
+   mnt= "-mount_cmd";
+ else {
+   mnt= "-mount";
+   if(!xorriso->allow_restore) {
+     sprintf(xorriso->info_text,
+          "-mount: image-to-disk features are not enabled by option -osirrox");
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+     return(0);
+   }
+   if(xorriso->volset_change_pending) {
+     sprintf(xorriso->info_text,
+             "%s: Image changes pending. -commit or -rollback first", mnt);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+     return(0);
+   }
+ }
+ ret= Xorriso_decode_load_adr(xorriso, mnt, adr_mode, adr,
+                              &entity_code, entity_id, 0);
+ if(ret <= 0)
+   return(ret);
+ ret= Xorriso_mount(xorriso, dev, entity_code, entity_id, cmd, flag & 1);
+ return(ret);
 }
 
 
@@ -14890,7 +15193,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     ""
  };
  static char arg4_commands[][40]= {
-    "cut_out","extract_cut","paste_in",
+    "cut_out","extract_cut","mount","mount_cmd","paste_in",
     ""
  };
  static char argn_commands[][40]= {
@@ -15316,6 +15619,18 @@ next_command:;
  } else if(strcmp(cmd,"mark")==0) {
    (*idx)++;
    ret= Xorriso_option_mark(xorriso, arg1, 0);
+
+ } else if(strcmp(cmd, "mount") == 0 || strcmp(cmd, "mount_cmd") == 0) {
+   (*idx)+= 4;
+   if((*idx)>argc) {
+     sprintf(xorriso->info_text,
+         "-mount: Not enough arguments. Needed are: device entity id command");
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+     ret= 0;
+   } else
+     ret= Xorriso_option_mount(xorriso, arg1, arg2,
+                               argv[(*idx)-2], argv[(*idx)-1],
+                               (strcmp(cmd, "mount_cmd") == 0));
 
  } else if(strcmp(cmd,"mv")==0 || strcmp(cmd,"mvi")==0) {
    ret= Xorriso_option_mvi(xorriso, argc, argv, idx, 0);
