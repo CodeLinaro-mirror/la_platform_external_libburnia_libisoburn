@@ -90,6 +90,7 @@ or
 #include <pwd.h>
 #include <grp.h>
 #include <signal.h>
+#include <sys/utsname.h>
 
 /* for -charset */
 #include <iconv.h>
@@ -1529,6 +1530,31 @@ int Wait_for_input(int fd, int microsec, int flag)
  return(0);
 }
 
+
+int System_uname(char **sysname, char **release, char **version,
+                 char **machine, int flag)
+{
+ int ret;
+ static struct utsname uts;
+ static int initialized= 0;
+ 
+ if(initialized == 0) {
+   ret= uname(&uts);
+   if(ret != 0)
+     initialized = -1;
+ }
+ if(initialized == -1)
+   return(0);
+ if(sysname != NULL)
+   *sysname= uts.sysname;
+ if(release != NULL)
+   *release= uts.release;
+ if(version != NULL)
+   *version= uts.version;
+ if(machine != NULL)
+   *machine= uts.machine;
+ return(1);
+}
 
 /* ------------------------------------------------------------------------ */
 
@@ -10319,7 +10345,7 @@ int Xorriso_make_mount_cmd(struct XorrisO *xorriso, char *cmd,
 {
  int ret, reg_file= 0, is_safe= 0, sys_code= 0;
  char form[6*SfileadrL], session_text[12], track_text[12], lba_text[12];
- char *vars[5][2], sfe[5*SfileadrL], volid_sfe[5*80+1], *cpt;
+ char *vars[5][2], sfe[5*SfileadrL], volid_sfe[5*80+1], *cpt, *sysname;
  struct stat stbuf;
 
  if(strlen(cmd) > SfileadrL) {
@@ -10345,11 +10371,22 @@ too_long:;
    strcpy(form, cpt);
  } else {
    cpt= cmd;
-#ifdef __FreeBSD__
-   sys_code= 2;
-#else
-   sys_code= 1;
-#endif
+   ret= System_uname(&sysname, NULL, NULL, NULL, 0);
+   if(ret <= 0) {
+     Xorriso_msgs_submit(xorriso, 0,
+                         "-mount*: Cannot determine current system type",
+                         0, "FAILURE", 0);
+     return(0);
+   } else if(strcmp(sysname, "FreeBSD") == 0) {
+     sys_code= 2;
+   } else if(strcmp(sysname, "Linux") == 0) {
+     sys_code= 1;
+   } else {
+     sprintf(xorriso->info_text, "-mount*: Unsupported system type %s",
+             Text_shellsafe(sysname, sfe, 0));
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+     return(0);
+   }
  }
 
  if(sys_code == 1) { /* Linux */
@@ -10364,10 +10401,19 @@ too_long:;
       (Real CD drives look like /dev/cd0)
    */
    if(reg_file) {
+/*  <<<
      strcpy(form, "n=$(mdconfig -a -t vnode -f %device%)");
      sprintf(form + strlen(form),
-          " && mount -t cd9660 -o noexec,nosuid -s %%sbsector%% \"$n\" %s",
-          Text_shellsafe(cmd+8, sfe, 0));
+         " && mount -t cd9660 -o noexec,nosuid -s %%sbsector%% /dev/\"$n\" %s",
+         Text_shellsafe(cmd+8, sfe, 0));
+*/
+     Xorriso_msgs_submit(xorriso, 0, 
+           "Detected regular file as mount device with FreeBSD style command.",
+           0, "FAILURE", 0);
+     Xorriso_msgs_submit(xorriso, 0,
+"Command mdconfig -a -t vnode -f can create a device node which uses the file",
+                         0, "HINT", 0);
+     return(0);
    } else
      sprintf(form,
           "mount -t cd9660 -o noexec,nosuid -s %%sbsector%% %%device%% %s",
