@@ -9364,6 +9364,8 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
 "  -f, -follow-links           Follow symbolic links",
 "  -graft-points               Allow to use graft points for filenames",
 "  -help                       Print option help",
+"  -input-charset CHARSET      Local input charset for file name conversion",
+"  -output-charset CHARSET     Output charset for file name conversion",
 "  -iso-level LEVEL            Set ISO9660 conformance level (1..3)",
 "  -J, -joliet                 Generate Joliet directory information",
 "  -o FILE, -output FILE       Set output file name",
@@ -9509,6 +9511,28 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
    } else if(strncmp(argv[i], "isolinux_mbr=", 13)==0) {
      sprintf(sfe, "isohybrid=%s", argv[i] + 13);
      ret= Xorriso_option_boot_image(xorriso, "isolinux", sfe, 0);
+     if(ret <= 0)
+       goto problem_handler_1;
+   } else if(strcmp(argv[i], "-input-charset")==0) {
+     if(i+1>=argc)
+       goto not_enough_args;
+     i++;
+     /* -local_charset */
+     if(strcmp(argv[i], "default") == 0)
+       ret= Xorriso_option_charset(xorriso, "ISO-8859-1", 4);
+     else
+       ret= Xorriso_option_charset(xorriso, argv[i], 4);
+     if(ret <= 0)
+       goto problem_handler_1;
+   } else if(strcmp(argv[i], "-output-charset")==0) {
+     if(i+1>=argc)
+       goto not_enough_args;
+     i++;
+     /* -charset */
+     if(strcmp(argv[i], "default") == 0)
+       ret= Xorriso_option_charset(xorriso, "ISO-8859-1", 3);
+     else
+       ret= Xorriso_option_charset(xorriso, argv[i], 3);
      if(ret <= 0)
        goto problem_handler_1;
    } else
@@ -9709,6 +9733,12 @@ not_enough_args:;
      /* was already handled in first argument scan */;
    } else if(strcmp(argv[i], "-boot-info-table")==0) {
      ;
+   } else if(strcmp(argv[i], "-input-charset")==0) {
+     i++;
+     /* was already handled in first argument scan */;
+   } else if(strcmp(argv[i], "-output-charset")==0) {
+     i++;
+     /* was already handled in first argument scan */;
    } else if(argv[i][0]=='-' && argv[i][1]!=0) {
      sprintf(xorriso->info_text, "-as %s: Unknown option %s",
              whom, Text_shellsafe(argv[i], sfe, 0));
