@@ -120,6 +120,8 @@ struct XorrisO { /* the global context of xorriso */
  char volid[33];
  int volid_default;
  char loaded_volid[33];
+ char assert_volid[SfileadrL];
+ char assert_volid_sev[80];
 
  char publisher[129];
  char application_id[129];
@@ -819,6 +821,10 @@ int Sectorbitmap_copy(struct SectorbitmaP *from, struct SectorbitmaP *to,
 
 /* bit0= append (text!=NULL) */
 int Sregex_string(char **handle, char *text, int flag);
+
+/* @param flag bit0= only test expression whether compilable
+*/
+int Sregex_match(char *pattern, char *text, int flag);
 
 #endif /* Xorriso_private_includeD */
 
