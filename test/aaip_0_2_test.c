@@ -8,7 +8,7 @@
 
  test/aaip_0_2_test.c - Main program for test binary
 
- Compile: cc -g -Wall -o test/aaip test/aaip_0_2.c test/aaip_0_2_test.c
+ Compile: cc -g -Wall -o test/aaip test/aaip_0_2.c test/aaip_0_2_test.c -lacl
    
  Usage:            ./aaip name value
  Long parameters   ./aaip -name"x100" -value"x100"
@@ -23,11 +23,88 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include <errno.h>
+
+#include <sys/acl.h>
 
 #include "aaip_0_2.h"
 
 #define Aaip_test_name_sizE 1024
 #define Aaip_test_value_sizE 1024
+
+
+static int print_result(unsigned char *result, size_t result_len, int flag)
+{
+ int i;
+
+ printf(
+     " - - - - - - 0 - - 1 - - 2 - - 3 - - 4 - - 5 - - 6 - - 7 - - 8 - - 9\n");
+ printf("\n");
+ printf("%4u :     ", 0);
+ for(i= 0; i < result_len; i++) {
+   if(result[i] >= 32 && result[i] <= 126)
+     printf("'%c'   ", result[i]);
+   else
+     printf("%3u   ", (unsigned int) ((unsigned char *) result)[i]);
+   if((i % 10) == 9)
+     printf("\n%4u :     ", (unsigned int) (i + 1));
+ }
+ printf("\n\n");
+ printf(
+     " - - - - - - 0 - - 1 - - 2 - - 3 - - 4 - - 5 - - 6 - - 7 - - 8 - - 9\n");
+ printf("\n");
+ return(1);
+}
+
+
+static int test_acl(char *path, int flag)
+{
+ int ret;
+ acl_t acl= NULL;
+ char *acl_text= NULL;
+ unsigned char *result= NULL;
+ size_t result_len;
+
+ acl= acl_get_file(path, ACL_TYPE_ACCESS);
+ if(acl == NULL) {
+   fprintf(stderr, "acl_get_file failed: %d  %s\n",
+           errno, errno != 0 ? strerror(errno) : "");
+   ret= 0; goto ex;
+ }
+ acl_text= acl_to_text(acl, NULL);
+ if(acl_text  == NULL) {
+   fprintf(stderr, "acl_to_text failed: %d  %s\n",
+           errno, errno != 0 ? strerror(errno) : "");
+   ret= 0; goto ex;
+ }
+ printf("--- ACL:\n%s--- end of ACL\n\n", acl_text);
+ ret= aaip_encode_acl(acl_text, &result_len, &result, 0);
+ if(ret <= 0) {
+   fprintf(stderr, "aaip_encode_acl(text) failed: ret= %d\n", ret);
+   ret= 0; goto ex;
+ }
+ print_result(result, result_len, 0);
+ free(result); result= NULL;
+ ret= aaip_encode_acl(acl_text, &result_len, &result, 2);
+ if(ret <= 0) {
+   fprintf(stderr, "aaip_encode_acl(num) failed: ret= %d\n", ret);
+   ret= 0; goto ex;
+ }
+ print_result(result, result_len, 0);
+ 
+
+ /* >>> */;
+ 
+ ret= 1;
+ex:;
+ if(acl_text != NULL)
+   acl_free(acl_text);
+ if(acl != NULL)
+   acl_free(acl);
+ if(result != NULL)
+   free(result);
+ return(ret);
+}
 
 int main(int argc, char **argv)
 {
@@ -47,6 +124,10 @@ int main(int argc, char **argv)
  int submit_data, is_done;
  unsigned char *rpt;
  unsigned int skipped, was_skipped= 0;
+
+
+ test_acl("/u/test/acl", 0);
+ 
 
  if(argc < 3 || (argc % 2) == 0) {
    fprintf(stderr, "usage: %s [-]name[xNNN] [-]value[xNNN] ...\n", argv[0]);
@@ -91,23 +172,7 @@ int main(int argc, char **argv)
    fprintf(stderr, "%s : aaip_encode failed with ret= %d\n", argv[0], ret);
    exit(2);
  }
- printf(
-     " - - - - - - 0 - - 1 - - 2 - - 3 - - 4 - - 5 - - 6 - - 7 - - 8 - - 9\n");
- printf("\n");
- printf("%4u :     ", 0);
- for(i= 0; i < result_len; i++) {
-   if(result[i] >= 32 && result[i] <= 126)
-     printf("'%c'   ", result[i]);
-   else
-     printf("%3u   ", (unsigned int) ((unsigned char *) result)[i]);
-   if((i % 10) == 9)
-     printf("\n%4u :     ", (unsigned int) (i + 1));
- }
- printf("\n\n");
- printf(
-     " - - - - - - 0 - - 1 - - 2 - - 3 - - 4 - - 5 - - 6 - - 7 - - 8 - - 9\n");
- printf("\n");
-
+ print_result(result, result_len, 0);
 
  aaip_init(aaip, "AA", 0);
  rpt= result;

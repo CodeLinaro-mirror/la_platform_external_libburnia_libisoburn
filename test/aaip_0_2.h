@@ -37,7 +37,22 @@ unsigned int aaip_encode(char aa_name[2],
                          size_t *result_len, unsigned char **result, int flag);
 
 
-/* >>> Encoder for ACLs */;
+/* Convert an ACL text as of acl_to_text(3) into the value of an Arbitrary
+   Attribute. According to AAIP 0.2 this value is to be stored together with
+   an empty name.
+   @param acl_text      The ACL in long text form
+   @param result_len    Number of bytes in the resulting value
+   @param result        *result will point to the start of the result string.
+                        This is malloc() memory which needs to be freed when
+                        no longer needed
+   @param flag          Bitfield for control purposes
+                        bit0= count only
+                        bit1= use numeric qualifiers rather than names
+   @return              >0 means ok
+                        0 means error
+*/
+int aaip_encode_acl(char *acl_text,
+                    size_t *result_len, unsigned char **result, int flag);
 
 
 /* --------------------------------- Decoder ---------------------------- */
