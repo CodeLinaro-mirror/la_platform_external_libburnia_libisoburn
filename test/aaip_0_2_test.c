@@ -57,7 +57,63 @@ static int print_result(unsigned char *result, size_t result_len, int flag)
 }
 
 
-static int test_acl(char *path, int flag)
+static int decode_acl(unsigned char *result, size_t result_len,
+                      char *out_path, int flag)
+{
+ int ret;
+ size_t consumed, text_fill;
+ char *text= NULL;
+ acl_t out_acl= NULL;
+ FILE *fp;
+
+ ret= aaip_decode_acl(result, result_len, &consumed, NULL, 0, &text_fill, 1);
+ if(ret <= 0) {
+   fprintf(stderr, "aaip_decode_acl(,1) failed: ret= %d\n", ret);
+   ret= 0; goto ex;
+ }
+ text= calloc(text_fill, 1);
+ ret= aaip_decode_acl(result, result_len, &consumed, text, text_fill,
+                      &text_fill, 0);
+ if(ret <= 0) {
+   fprintf(stderr, "aaip_decode_acl(,0) failed: ret= %d\n", ret);
+   ret= 0; goto ex;
+ }
+ printf("--- ret= %d , text=\n%s--- end of text\n\n", ret, text);
+
+ if(out_path == NULL)
+   {ret= 1; goto ex;}
+
+ out_acl= acl_from_text(text);
+ if(out_acl == NULL) {
+   fprintf(stderr, "acl_from_text failed: %d  %s\n",
+           errno, errno != 0 ? strerror(errno) : "");
+   ret= 0; goto ex;
+ }
+ fp= fopen(out_path, "a");
+ if(fp == NULL) {
+   fprintf(stderr, "fopen(\"%s\") failed: %d  %s\n",
+           out_path, errno, errno != 0 ? strerror(errno) : "");
+   ret= 0; goto ex;
+ }
+ fclose(fp);
+ 
+ ret= acl_set_file(out_path, ACL_TYPE_ACCESS, out_acl);
+ if(ret == -1) {
+   fprintf(stderr, "acl_set_file(\"%s\") failed: %d  %s\n",
+           out_path, errno, errno != 0 ? strerror(errno) : "");
+   ret= 0; goto ex;
+ } 
+ ret= 1;
+ex:
+ if(out_acl != NULL)
+   acl_free(out_acl);
+ if(text != NULL)
+   free(text);
+ return(ret);
+}
+
+
+static int test_acl(char *in_path, char *out_path, int flag)
 {
  int ret;
  acl_t acl= NULL;
@@ -65,7 +121,7 @@ static int test_acl(char *path, int flag)
  unsigned char *result= NULL;
  size_t result_len;
 
- acl= acl_get_file(path, ACL_TYPE_ACCESS);
+ acl= acl_get_file(in_path, ACL_TYPE_ACCESS);
  if(acl == NULL) {
    fprintf(stderr, "acl_get_file failed: %d  %s\n",
            errno, errno != 0 ? strerror(errno) : "");
@@ -78,23 +134,28 @@ static int test_acl(char *path, int flag)
    ret= 0; goto ex;
  }
  printf("--- ACL:\n%s--- end of ACL\n\n", acl_text);
+
  ret= aaip_encode_acl(acl_text, &result_len, &result, 0);
  if(ret <= 0) {
    fprintf(stderr, "aaip_encode_acl(text) failed: ret= %d\n", ret);
    ret= 0; goto ex;
  }
  print_result(result, result_len, 0);
+ ret= decode_acl(result, result_len, out_path, 0);
+ if(ret <= 0)
+   goto ex;
  free(result); result= NULL;
+
  ret= aaip_encode_acl(acl_text, &result_len, &result, 2);
  if(ret <= 0) {
    fprintf(stderr, "aaip_encode_acl(num) failed: ret= %d\n", ret);
    ret= 0; goto ex;
  }
  print_result(result, result_len, 0);
- 
+ ret= decode_acl(result, result_len, out_path, 0);
+ if(ret <= 0)
+   goto ex;
 
- /* >>> */;
- 
  ret= 1;
 ex:;
  if(acl_text != NULL)
@@ -126,7 +187,7 @@ int main(int argc, char **argv)
  unsigned int skipped, was_skipped= 0;
 
 
- test_acl("/u/test/acl", 0);
+ test_acl("/u/test/acl", "/u/test/out_acl", 0);
  
 
  if(argc < 3 || (argc % 2) == 0) {
