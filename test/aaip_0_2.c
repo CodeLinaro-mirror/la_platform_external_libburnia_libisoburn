@@ -7,8 +7,6 @@
  See test/aaip_0_2.h
      http://libburnia-project.org/wiki/AAIP
 
- >>> ACLs
-
 */
 
 #include <ctype.h>
@@ -54,8 +52,8 @@ static int aaip_encode_pair(char *name, size_t attr_length, char *attr,
    @param aa_name       The 2 byte SUSP Signature Word of the fields
    @param num_attrs     Number of attributes
    @param names         Array of pointers to 0 terminated name strings
-   @param attr_lengths  Array of byte lengths for each attribute payload
-   @param attrs         Array of pointers to the attribute payload bytes
+   @param value_lengths Array of byte lengths for each value
+   @param values        Array of pointers to the value bytes
    @param result_len    Number of bytes in the resulting SUSP field string
    @param result        *result will point to the start of the result string.
                         This is malloc() memory which needs to be freed when
@@ -67,7 +65,7 @@ static int aaip_encode_pair(char *name, size_t attr_length, char *attr,
 */
 unsigned int aaip_encode(char aa_name[2],
                          unsigned int num_attrs, char **names,
-                         size_t *attr_lengths, char **attrs, 
+                         size_t *value_lengths, char **values, 
                          size_t *result_len, unsigned char **result, int flag)
 {
  size_t mem_size= 0, comp_size;
@@ -76,7 +74,7 @@ unsigned int aaip_encode(char aa_name[2],
  /* Predict memory needs, number of SUSP fields and component records */
  *result_len= 0;
  for(i= 0; i < num_attrs; i++) {
-   ret= aaip_encode_pair(names[i], attr_lengths[i], attrs[i],
+   ret= aaip_encode_pair(names[i], value_lengths[i], values[i],
                          &num_recs, &comp_size, NULL, (size_t) 0, 1);
    if(ret <= 0)
      return(ret);
@@ -96,7 +94,7 @@ unsigned int aaip_encode(char aa_name[2],
 
  /* Encode pairs into result */
  for(i= 0; i < num_attrs; i++) {
-   ret= aaip_encode_pair(names[i], attr_lengths[i], attrs[i],
+   ret= aaip_encode_pair(names[i], value_lengths[i], values[i],
                          &num_recs, &comp_size, *result, *result_len, 0);
    if(ret <= 0)
      return(ret);
@@ -460,6 +458,20 @@ struct aaip_state {
   int pair_status;
   unsigned int pairs_skipped;
 
+  /* status of aaip_decode_attrs() */
+  size_t list_mem_used;
+  size_t list_size;
+  size_t list_num_attrs;
+  char   **list_names;
+  size_t *list_value_lengths;
+  char   **list_values;
+  char *name_buf;
+  size_t name_buf_size;
+  size_t name_buf_fill;
+  char *value_buf;
+  size_t value_buf_size;
+  size_t value_buf_fill;
+  int list_pending_pair;
 };
 
 
@@ -472,7 +484,7 @@ size_t aaip_sizeof_aaip_state(void)
 }
 
 
-int aaip_init(struct aaip_state *aaip, char aa_name[2], int flag)
+int aaip_init_aaip_state(struct aaip_state *aaip, char aa_name[2], int flag)
 {
  aaip->aa_name[0]= aa_name[0];
  aaip->aa_name[1]= aa_name[1];
@@ -497,6 +509,19 @@ int aaip_init(struct aaip_state *aaip, char aa_name[2], int flag)
  aaip->pair_status= 2;
  aaip->pairs_skipped= 0;
 
+ aaip->list_mem_used= 0;
+ aaip->list_size= 0;
+ aaip->list_num_attrs= 0;
+ aaip->list_names= NULL;
+ aaip->list_value_lengths= NULL;
+ aaip->list_values= NULL;
+ aaip->name_buf= NULL;
+ aaip->name_buf_size= 0;
+ aaip->name_buf_fill= 0;
+ aaip->value_buf= NULL;
+ aaip->value_buf_size= 0;
+ aaip->value_buf_fill= 0;
+ aaip->list_pending_pair= 0;
  return(1);
 }
 
@@ -998,7 +1023,11 @@ int aaip_skip_component(struct aaip_state *aaip, int flag)
 }
 
 
+/* -------------------------  Pair Level Interface  ------------------------ */
+
 /*
+   @param flag          Bitfield for control purposes
+                        bit0= do not skip oversized component but return -2
    @return  see aaip_decode_pair
 */
 static int aaip_advance_pair(struct aaip_state *aaip,
@@ -1020,6 +1049,8 @@ retry:;
  }
  ret= aaip_fetch_data(aaip, wpt, size, &num, 0);
  if(ret == -2) {                                 /* insufficient result size */
+   if(flag & 1)
+     return(-2);
    ret= aaip_skip_component(aaip, 0);
    *name_fill= *value_fill= 0;
    aaip->pairs_skipped++;
@@ -1074,8 +1105,12 @@ retry:;
    @param value         Buffer to build the value string
    @param value_size    Maximum number of bytes in value
    @param value_fill    Holds the current buffer fill of value
-   @param flag          Bitfield for control purposes - submit 0 for now
+   @param flag          Bitfield for control purposes
+                        bit0= do not skip oversized pair but return -2
    @return <0 error
+           -3 buffer full (program error)
+           -2 insufficient result_size (only with flag bit0)
+           -1 non-AA field detected
             0 data not accepted, first fetch pending pairs with num_data == 0
             1 name and value are not valid yet, submit more data
             2 name and value are valid, submit more data
@@ -1120,7 +1155,7 @@ int aaip_decode_pair(struct aaip_state *aaip,
    {ret= -1; goto ex;}
  } else if(ret == 0) { /* buffer overflow */;
    /* should not happen with correct usage */ 
-   {ret= -2; goto ex;}
+   {ret= -3; goto ex;}
  } else if(ret == 1) { /* no component record complete */
    goto ex;
  } else if(ret == 2) { /* component record complete, may be delivered */
@@ -1134,7 +1169,7 @@ int aaip_decode_pair(struct aaip_state *aaip,
 
  *consumed= num_data;
  ret= aaip_advance_pair(aaip, name, name_size, name_fill,
-                        value, value_size, value_fill, 0);
+                        value, value_size, value_fill, flag & 1);
  if(aaip->aa_ends == 3) {
    if(ret >= 2 && ret <= 4)
      ret= 4;
@@ -1150,6 +1185,299 @@ ex:;
 unsigned int aaip_get_pairs_skipped(struct aaip_state *aaip, int flag)
 {
  return(aaip->pairs_skipped);
+}
+
+
+/* -------------------------  List Level Interface  ------------------------ */
+
+
+#define Aaip_initial_name_leN 256
+#define Aaip_initial_value_leN 256
+#define Aaip_initial_list_sizE  2
+#define Aaip_list_enlargeR     1.5
+
+
+/*
+   @param flag          Bitfield for control purposes
+                        bit0=  do not update *buf_size
+*/
+static int aaip_enlarge_buf(struct aaip_state *aaip, size_t memory_limit,
+                      size_t item_size, char **buf, size_t *buf_size, int flag)
+{
+ size_t new_size;
+ char *new_buf;
+
+ new_size= *buf_size * Aaip_list_enlargeR;
+ if(aaip->list_mem_used + (new_size - *buf_size) * item_size >= memory_limit)
+   return(3);
+ aaip->list_mem_used+= (new_size - *buf_size) * item_size;
+ new_buf= realloc(*buf, new_size * item_size);
+ if(new_buf == NULL)
+   return(-1);
+ *buf= new_buf;
+ if(!(flag & 1))
+   *buf_size= new_size;
+ return(1);
+}
+
+
+/* Accept raw input data and collect arrays of name pointers, value lengths
+   and value pointers. A handle object will emerge which finally has to be
+   be freed by a call with bit 15.
+   @param handle        The decoding context.
+                        It will be created by this call with flag bit 0 or if
+                        *handle == NULL. This handle has to be the same as long
+                        as decoding goes on and finally has to be freed by a
+                        call with bit15.
+   @param aa_name       The Signature Word (advised is "AA")
+   @param memory_limit  Maximum number of bytes to allocate
+   @param num_attr_limit  Maximum number of name-value pairs to allocate
+   @param data          The raw data to decode
+   @param num_data      Number of data bytes provided
+   @param consumed      Returns the number of consumed data bytes
+   @param flag          Bitfield for control purposes
+                        bit0=  this is the first call with the given handle
+                               (also in effect if *handle is NULL)
+                        bit15= end decoding :
+                               Free handle and its intermediate list memory.
+   @return <=0 error
+            -3 program error, unexpected reply from lower layers
+            -2 non-AA-field detected, arrays are complete,
+               call aaip_get_decoded_attrs()
+            -1 out of memory
+             1 not complete yet, submit more data
+             2 arrays are complete, call aaip_get_decoded_attrs()
+             3 limit exceeded, not complete yet,
+               enlarge memory_limit or call with bit15 and give up
+             4 limit exceeded, call aaip_get_decoded_attrs() and try again
+*/
+int aaip_decode_attrs(struct aaip_state **handle, char aa_name[2],
+                      size_t memory_limit, size_t num_attr_limit,
+                      unsigned char *data, size_t num_data, size_t *consumed, 
+                      int flag)
+{
+ int ret, was_non_aa= 0;
+ struct aaip_state *aaip;
+ size_t h_num, *h_lengths, i, new_mem;
+ char **h_names, **h_values;
+
+ if(flag & (1 << 15)) {
+   if(*handle == NULL)
+     return(0);
+   ret= aaip_get_decoded_attrs(handle, &h_num, &h_names, &h_lengths, &h_values,
+                               0);
+   if(ret > 0)
+     aaip_get_decoded_attrs(handle, &h_num, &h_names, &h_lengths, &h_values,
+                            1 << 15);
+   if((*handle)->name_buf != NULL)
+     free((*handle)->name_buf);
+   if((*handle)->value_buf != NULL)
+     free((*handle)->value_buf);
+   free((char *) *handle);
+   *handle= NULL;
+   return(1);
+ }
+
+ aaip= *handle;
+ if(aaip == NULL || (flag & 1)) {
+   aaip= *handle= calloc(1, sizeof(struct aaip_state));
+   if(*handle == NULL)
+     return(-1);
+   aaip_init_aaip_state(*handle, aa_name, 0);
+ }
+ if(aaip->list_names == NULL || aaip->list_values == NULL ||
+    aaip->list_value_lengths == NULL) {
+   /* Initialize arrays */
+   aaip->list_size= Aaip_initial_list_sizE;
+   if(num_attr_limit > 0  && num_attr_limit < aaip->list_size)
+     aaip->list_size= num_attr_limit;
+   new_mem= aaip->list_size * (2*sizeof(char *) + sizeof(size_t)) +
+            Aaip_initial_name_leN + Aaip_initial_value_leN;
+   if(aaip->list_mem_used + new_mem >= memory_limit)
+     return(3);
+   aaip->list_mem_used+= new_mem;
+   aaip->list_names= calloc(sizeof(char *), aaip->list_size);
+   aaip->list_value_lengths= calloc(sizeof(size_t), aaip->list_size);
+   aaip->list_values= calloc(sizeof(char *), aaip->list_size);
+   if(aaip->list_names == NULL || aaip->list_value_lengths == NULL ||
+      aaip->list_values == NULL)
+     return(-1);
+   for(i= 0; i < aaip->list_size; i++) {
+     aaip->list_names[i]= NULL;
+     aaip->list_value_lengths[i]= 0;
+     aaip->list_values[i]= NULL;
+   }
+ }
+ if(aaip->name_buf == NULL || aaip->value_buf == NULL) {
+   new_mem= Aaip_initial_name_leN + Aaip_initial_value_leN;
+   if(aaip->list_mem_used >= memory_limit)
+     return(3);
+   aaip->list_mem_used+= new_mem;
+   aaip->name_buf= calloc(sizeof(char *), Aaip_initial_name_leN);
+   aaip->value_buf= calloc(sizeof(char *), Aaip_initial_value_leN);
+   if(aaip->name_buf == NULL || aaip->value_buf == NULL)
+     return(-1);
+   aaip->name_buf_size= Aaip_initial_name_leN;
+   aaip->value_buf_size= Aaip_initial_name_leN;
+ }
+
+ while(1) {
+   if(aaip->list_pending_pair > 0) {
+    /* the buffer holds a complete pair from a previous memory limit refusal */
+     ret= aaip->list_pending_pair;
+     aaip->list_pending_pair= 0;
+   } else {
+     ret= aaip_decode_pair(aaip, data, num_data, consumed,
+                  aaip->name_buf, aaip->name_buf_size, &aaip->name_buf_fill,
+                  aaip->value_buf, aaip->value_buf_size, &aaip->value_buf_fill,
+                  1);
+   }
+   if(ret == -2) { /* insufficient result_size */
+     if(aaip->first_is_name)
+       ret= aaip_enlarge_buf(aaip, memory_limit, (size_t) 1, &(aaip->name_buf),
+                             &(aaip->name_buf_size), 0);
+     else
+       ret= aaip_enlarge_buf(aaip, memory_limit, (size_t) 1,
+                             &(aaip->value_buf), &(aaip->value_buf_size), 0);
+     if(ret != 1)
+       return(ret);
+
+   } else if(ret == -1) { /* non-AA field detected */
+     was_non_aa= 1;
+
+   } else if(ret < 0) { /* other error */
+     return(-3);
+
+   } else if(ret == 0) { /* first fetch pending pairs with num_data == 0 */
+     /* should not happen, fetch more pairs */;
+
+   } else if(ret == 1) {
+                       /* name and value are not valid yet, submit more data */
+     return(1);
+
+   } else if(ret == 2 || ret == 3 || ret == 4) {
+                               /* name and value are valid, submit more data */
+        /* name and value are valid, pairs pending, fetch with num_data == 0 */
+                          /* name and value are valid, no more data expected */
+     aaip->list_pending_pair= ret;
+
+     if(aaip->list_num_attrs >= aaip->list_size) {
+       ret= aaip_enlarge_buf(aaip, memory_limit, sizeof(char *),
+                         (char **) &(aaip->list_names), &(aaip->list_size), 1);
+       if(ret != 1)
+         return(ret);
+       ret= aaip_enlarge_buf(aaip, memory_limit, sizeof(char *),
+                       (char **)  &(aaip->list_values), &(aaip->list_size), 1);
+       if(ret != 1)
+         return(ret);
+       ret= aaip_enlarge_buf(aaip, memory_limit, sizeof(size_t),
+                 (char **) &(aaip->list_value_lengths), &(aaip->list_size), 0);
+       if(ret != 1)
+         return(ret);
+     }
+
+     /* Allocate name and value in list */;
+     if(aaip->list_mem_used + aaip->name_buf_fill + aaip->value_buf_fill + 2
+        > memory_limit) {
+       return(3);
+     }
+     aaip->list_mem_used+= aaip->name_buf_fill + aaip->value_buf_fill + 2;
+     i= aaip->list_num_attrs;
+     aaip->list_names[i]= calloc(aaip->name_buf_fill + 1, 1);
+     aaip->list_values[i]= calloc(aaip->value_buf_fill + 1, 1);
+     memcpy(aaip->list_names[i], aaip->name_buf, aaip->name_buf_fill);
+     aaip->list_names[i][aaip->name_buf_fill]= 0;
+     memcpy(aaip->list_values[i], aaip->value_buf, aaip->value_buf_fill);
+     aaip->list_values[i][aaip->value_buf_fill]= 0;
+     aaip->list_value_lengths[i]= aaip->value_buf_fill;
+     aaip->list_num_attrs++;
+     aaip->name_buf_fill= aaip->value_buf_fill= 0;
+
+     aaip->list_pending_pair= 0;
+
+     if(ret == 2) 
+        return(1);
+     if(ret == 4) 
+ break;
+
+   } else if(ret == 5)
+ break;
+   else
+     return(-2);
+
+   num_data= 0; /* consume pending pairs */
+ }
+ aaip->list_pending_pair= 5;
+ return(2);
+}
+
+
+/* Obtain the resulting attributes when aaip_decode_attrs() indicates to
+   be done or to have the maximum possible amount of result ready.
+   The returned data objects finally have to be freed by a call with flag
+   bit 15.
+   @param handle        The decoding context created by aaip_decode_attrs()
+   @param num_attrs     Will return the number of name-value pairs
+   @param names         Will return an array of pointers to 0-terminated names
+   @param value_lengths Will return an arry with the lenghts of values
+   @param values        Will return an array of pointers to 8-bit values
+   @param flag          Bitfield for control purposes
+                        bit15= free memory of names, value_lengths, values
+   @return              <0 error
+                        0  no attribute list ready 
+                        1  ok
+*/
+int aaip_get_decoded_attrs(struct aaip_state **handle, size_t *num_attrs,
+                         char ***names, size_t **value_lengths, char ***values,
+                         int flag)
+{
+ size_t i;
+ struct aaip_state *aaip;
+
+ aaip= *((struct aaip_state **) handle);
+ if(flag & (1 << 15)) {
+   if(*names != NULL) {
+     for(i= 0; i < *num_attrs; i++) {
+       if((*names)[i] != NULL)
+         free((*names)[i]);
+       (*names)[i]= NULL;
+     }
+     free(*names);
+     *names= NULL;
+   }
+   if(*values != NULL) {
+     for(i= 0; i < *num_attrs; i++) {
+       if((*values)[i] != NULL)
+         free((*values)[i]);
+       (*values)[i]= NULL;
+     }
+     free(*values);
+     *values= NULL;
+   }
+   if(*value_lengths != NULL)
+     free(*value_lengths);
+   *value_lengths= NULL;
+   *num_attrs= 0;
+   return(1);
+ }
+
+ /* Check whether decoding is finished yet */
+ if(aaip->list_pending_pair != 5)
+   return(0);
+
+ *num_attrs= aaip->list_num_attrs;
+ *names= aaip->list_names;
+ *value_lengths= aaip->list_value_lengths;
+ *values= aaip->list_values;
+
+ /* Now the memory is owned by the caller */
+ aaip->list_num_attrs= 0;
+ aaip->list_names= NULL;
+ aaip->list_value_lengths= NULL;
+ aaip->list_values= NULL;
+ aaip->list_size= 0;
+ aaip->list_pending_pair= 0;
+ return(1);
 }
 
 
@@ -1338,4 +1666,18 @@ int aaip_decode_acl(unsigned char *data, size_t num_data, size_t *consumed,
    *acl_text_fill= w_size + 1;
  return(1);
 }
+
+
+/* ----------------------- Adapter for operating systems ----------------- */
+
+
+#ifdef __FreeBSD__
+
+#include "aaip-os-freebsd.c"
+
+#else
+
+#include "aaip-os-linux.c"
+
+#endif
 

@@ -5,6 +5,7 @@
  Demonstration program for encoding and decoding EA and ACL.
 
  See http://libburnia-project.org/wiki/AAIP
+ or  doc/susp_aaip_0_2.txt
 
  test/aaip_0.2.h - Public declarations
 
@@ -20,8 +21,8 @@
    @param aa_name       The 2 byte SUSP Signature Word of the fields
    @param num_attrs     Number of attributes
    @param names         Array of pointers to 0 terminated name strings
-   @param attr_lengths  Array of byte lengths for each attribute payload
-   @param attrs         Array of pointers to the attribute payload bytes
+   @param value_lengths Array of byte lengths for each value
+   @param values        Array of pointers to the value bytes
    @param result_len    Number of bytes in the resulting SUSP field string
    @param result        *result will point to the start of the result string.
                         This is malloc() memory which needs to be freed when
@@ -33,9 +34,11 @@
 */
 unsigned int aaip_encode(char aa_name[2],
                          unsigned int num_attrs, char **names,
-                         size_t *attr_lengths, char **attrs, 
+                         size_t *value_lengths, char **values, 
                          size_t *result_len, unsigned char **result, int flag);
 
+
+/* ------ ACL representation ------ */
 
 /* Convert an ACL from long text form into the value of an Arbitrary
    Attribute. According to AAIP 0.2 this value is to be stored together with
@@ -55,14 +58,62 @@ int aaip_encode_acl(char *acl_text,
                     size_t *result_len, unsigned char **result, int flag);
 
 
+/* ------ OS interface ------ */
+
+/* Obtain the ACL of the given file in long text form.
+   @param path          Path to the file
+   @param text          Will hold the result. This is a managed object which
+                        finally has to be freed by a call to this function
+                        with bit15 of flag.
+   @param flag          Bitfield for control purposes
+                        bit0=  obtain default ACL rather than access ACL
+                        bit15= free text and return 1
+   @return              > 0 ok
+                        -1  failure of system ACL service (see errno)
+*/
+int aaip_get_acl_text(char *path, char **text, int flag);
+
+
+/* Obtain the Extended Attributes and/or the ACLs of the given file in a form
+   that is ready for aaip_encode(). The returned data objects finally have
+   to be freed by a call with flag bit 15.
+   @param path          Path to the file
+   @param num_attrs     Will return the number of name-value pairs
+   @param names         Will return an array of pointers to 0-terminated names
+   @param value_lengths Will return an arry with the lenghts of values
+   @param values        Will return an array of pointers to 8-bit values
+   @param flag          Bitfield for control purposes
+                        bit0=  obtain ACLs (access and eventually default) via
+                               system ACL API and encode 
+                        bit1=  use numeric ACL qualifiers rather than names
+                        bit2=  do not obtain attributes other than ACLs
+                        bit3=  do not ignore eventual ACL attribute
+                               (e.g. system.posix_acl_access)
+                        bit15= free memory of names, value_lengths, values
+   @return              >0  ok
+                        <=0 error
+*/
+int aaip_get_attr_list(char *path, size_t *num_attrs, char ***names,
+                       size_t **value_lengths, char ***values, int flag);
+
+
 /* --------------------------------- Decoder ---------------------------- */
 
 /*
-   The AAIP decoder avoids the use of dynamic memory. It rather provides a
-   stateful decoding context with a small buffer which delivers results to
-   caller provided memory locations.
-   This may be done stream-like via the Component Level Interface or to
-   fixly sized storage for name and value via the Pair Level Interface.
+   The AAIP decoder offers several levels of abstraction of which the
+   lower two avoid the use of dynamic memory. It provides a stateful decoding
+   context with a small buffer which delivers results to caller provided
+   memory locations.
+
+   The lowest level is the stream-like Component Level Interface. It allows
+   to decode very many very long attributes.
+ 
+   Next is the Pair Level Interface which delivers to fixly sized storage for
+   name and value. It allows to decode very many attributes. 
+
+   The List Level Interface uses dynamic memory allocation to provide arrays
+   of names, values and value lengths. It is intended for moderately sized
+   attribute lists but may also be used as alternative to Pair Level.
 */
 
 
@@ -79,17 +130,22 @@ size_t aaip_sizeof_aaip_state(void);
 /* Initialize a AAIP decoder context.
    This has to be done before the first AA field of a node is processed.
    The caller has to provide the storage of the struct aaip_state.
+   @param aaip          The AAIP decoder context to be initialized
+   @param aa_name       The Signature Word (advised is "AA")
+   @param flag          Bitfield for control purposes
+                        submit 0
+   @return <=0 error , >0 ok
 */
-int aaip_init(struct aaip_state *aaip, char aa_name[2], int flag);
+int aaip_init_aaip_state(struct aaip_state *aaip, char aa_name[2], int flag);
 
 
-/* ------------------------------------------------------------------------- */
-/* Component Level Interface
+/* -------------------------  Component Level Interface  ------------------- */
+/* 
    Provides support for unlimited component size but demands the caller
    to have a growing storage facility resp. to do own oversize handling.
 
    This interface expects moderatly sized input pieces and will hand out
-   moderately sized result pieces. The number of ransactions is virtually
+   moderately sized result pieces. The number of transactions is virtually
    unlimited. 
 */
 
@@ -148,8 +204,8 @@ int aaip_fetch_data(struct aaip_state *aaip,
 int aaip_skip_component(struct aaip_state *aaip, int flag);
 
 
-/* ------------------------------------------------------------------------- */
-/* Pair Level Interface
+/* -------------------------  Pair Level Interface  ------------------------ */
+/*
    Provides support for names and values of limited size. The limits are
    given by the caller who has to provide the storage for name and value.
 
@@ -161,7 +217,7 @@ int aaip_skip_component(struct aaip_state *aaip, int flag);
 
 
 /* Accept raw input data and collect a pair of name and value.
-   The return value iwill indicate whether the pair is complete, whether more
+   The return value will indicate whether the pair is complete, whether more
    pairs are complete or whether more data are desired. No input data will be
    accepted as long as complete pairs are pending. The end of the attribute
    list will be indicated.
@@ -200,6 +256,65 @@ int aaip_decode_pair(struct aaip_state *aaip,
 unsigned int aaip_get_pairs_skipped(struct aaip_state *aaip, int flag);
 
 
+/* -------------------------  List Level Interface  ------------------------ */
+/*
+   Provides support for names and values of limited size. The limits are
+   given for total memory consumption and for number of attributes.
+
+   Iterated decoding is supported as long as no single attribute exceeds
+   the memory limit.
+*/
+
+/* Accept raw input data and collect arrays of name pointers, value lengths
+   and value pointers. A handle object will emerge which finally has to be
+   be freed by a call with bit 15.
+   @param handle        The decoding context.
+                        It will be created by this call with flag bit 0 or if
+                        *handle == NULL. This handle has to be the same as long
+                        as decoding goes on and finally has to be freed by a
+                        call with bit15.
+   @param aa_name       The Signature Word (advised is "AA")
+   @param memory_limit  Maximum number of bytes to allocate
+   @param num_attr_limit  Maximum number of name-value pairs to allocate
+   @param data          The raw data to decode
+   @param num_data      Number of data bytes provided
+   @param consumed      Returns the number of consumed data bytes
+   @param flag          Bitfield for control purposes
+                        bit0=  this is the first call for a file object
+                        bit15= end decoding :
+                               Free handle and its intermediate list memory.
+   @return <=0 error
+             1 not complete yet, submit more data
+             2 arrays are complete, call aaip_get_decoded_attrs()
+             3 limit exceeded, not complete yet, call with bit15 and give up
+             4 limit exceeded, call aaip_get_decoded_attrs() and try again
+*/
+int aaip_decode_attrs(struct aaip_state **handle, char aa_name[2],
+                      size_t memory_limit, size_t num_attr_limit,
+                      unsigned char *data, size_t num_data, size_t *consumed, 
+                      int flag);
+
+
+/* Obtain the resulting attributes when aaip_decode_attrs() indicates to
+   be done or to have the maximum possible amount of result ready.
+   The returned data objects get detached from handle making it ready for
+   the next round of decoding with possibly a different input source. The
+   returned data objects finally have to be freed by a call with flag bit 15.
+   @param handle        The decoding context created by aaip_decode_attrs()
+   @param num_attrs     Will return the number of name-value pairs
+   @param names         Will return an array of pointers to 0-terminated names
+   @param value_lengths Will return an arry with the lenghts of values
+   @param values        Will return an array of pointers to 8-bit values
+   @param flag          Bitfield for control purposes
+                        bit15= free memory of names, value_lengths, values
+*/
+int aaip_get_decoded_attrs(struct aaip_state **handle, size_t *num_attrs,
+                         char ***names, size_t **value_lengths, char ***values,
+                         int flag);
+
+
+/* ------ ACL representation ------ */
+
 /* Convert an AAIP 0.2 ACL attribute value into the long text form of ACL.
    @param data          The raw data to decode
    @param num_data      Number of data bytes provided
@@ -225,6 +340,42 @@ int aaip_decode_acl(unsigned char *data, size_t num_data, size_t *consumed,
                     char *acl_text, size_t acl_text_size,
                     size_t *acl_text_fill, int flag);
 
+
+/* ------ OS interface ------ */
+
+/* Set the ACL of the given file to a given list in long text form.
+   @param path          Path to the file
+   @param text          The input text (0 terminated, ACL long text form)
+   @param flag          Bitfield for control purposes
+                        bit0=  set default ACL rather than access ACL
+   @return              > 0 ok
+                        -1  failure of system ACL service (see errno)
+*/
+int aaip_set_acl_text(char *path, char *text, int flag);
+
+
+/* Bring the given attributes and/or ACLs into effect with the given file.
+   @param path          Path to the file
+   @param num_attrs     Number of attributes
+   @param names         Array of pointers to 0 terminated name strings
+   @param value_lengths Array of byte lengths for each attribute payload
+   @param values        Array of pointers to the attribute payload bytes
+   @param flag          Bitfield for control purposes
+                        bit0= decode and set ACLs
+                        bit1= first clear all existing attributes of the file
+                        bit2= do not set attributes other than ACLs
+                        bit3= do not ignore eventual ACL attribute
+                              (e.g. system.posix_acl_access)
+   @return              1 success
+                       -1 error memory allocation
+                       -2 error with decoding of ACL
+                       -3 error with setting ACL
+                       -4 error with setting attribute
+                       -5 error with deleting attributes
+
+*/
+int aaip_set_attr_list(char *path, size_t num_attrs, char **names,
+                       size_t *value_lengths, char **values, int flag);
 
 #endif /* ! Aaip_h_is_includeD */
 
