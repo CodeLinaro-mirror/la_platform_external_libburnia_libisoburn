@@ -25,7 +25,7 @@ or
 /* Command line oriented batch and dialog tool which creates, loads,
    manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2008 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2009 Thomas Schmitt, <scdbackup@gmx.net>
 
    Initial code of this program was derived from program src/askme.c out
    of scdbackup-0.8.8, Copyright 2007 Thomas Schmitt, BSD-License.
@@ -9247,7 +9247,7 @@ no_volunteer:;
  /* Perform actions */
  Xorriso_option_report_about(xorriso, "NOTE", 0);
  if(do_version) {
-   sprintf(xorriso->result_line, "Cdrecord 2.01-Emulation Copyright (C) 2008 see libburnia-project.org xorriso\n");
+   sprintf(xorriso->result_line, "Cdrecord 2.01-Emulation Copyright (C) 2009 see libburnia-project.org xorriso\n");
    Xorriso_result(xorriso, 1);
    Xorriso_option_version(xorriso, 0);
    ret= 1; goto ex;
@@ -9484,7 +9484,7 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
  continue;
    if(strcmp(argv[i], "-version")==0) {
      sprintf(xorriso->result_line,
-"mkisofs 2.01-Emulation Copyright (C) 2008 see libburnia-project.org xorriso\n"
+"mkisofs 2.01-Emulation Copyright (C) 2009 see libburnia-project.org xorriso\n"
             );
      fd= xorriso->dev_fd_1;
      if(fd<0)
@@ -13335,7 +13335,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "  -paste_in iso_rr_path disk_path byte_offset byte_count",
 "                 Copy ISO file content into a byte interval of a disk file.",
 "  -mount drive entity id path",
-"                 Like -mount_cmd but actually performing that command if it",
+"                 Like -mount_cmd but actually performing that command if",
 "                 not setuid or setgid is active.",
 "",
 "Evaluation of readability:",
@@ -15424,7 +15424,7 @@ int Xorriso_option_version(struct XorrisO *xorriso, int flag)
          "xorriso %s : RockRidge filesystem manipulator and burn program\n",
          Xorriso_program_versioN);
  sprintf(xorriso->result_line+strlen(xorriso->result_line),
-"Copyright (C) 2008, Thomas Schmitt <scdbackup@gmx.net>, libburnia project\n");
+"Copyright (C) 2009, Thomas Schmitt <scdbackup@gmx.net>, libburnia project\n");
  Xorriso_result(xorriso, 0);
  sprintf(xorriso->result_line,
          "xorriso version   :  %s\n", Xorriso_program_versioN);
