@@ -13002,7 +13002,7 @@ int Xorriso_option_getfacl(struct XorrisO *xorriso,
      /* >>> set up findjob and run it */;
 
    } else {
-     ret= Xorriso_getfacl(xorriso, optv[i], 0);
+     ret= Xorriso_getfacl(xorriso, optv[i], NULL, 0);
    }
    if(ret>0 && !xorriso->request_to_abort)
  continue; /* regular bottom of loop */
