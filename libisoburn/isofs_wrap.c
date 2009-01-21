@@ -166,6 +166,8 @@ create_blank_image:;
        iso_image_ref(*image); /*protects object from premature free*/
      }
    }
+   iso_image_set_ignore_aclea(*image,
+                         (!!(read_opts->noacl)) | ((!!read_opts->noea) << 1) );
    return 1;
  }
  
@@ -200,7 +202,7 @@ create_blank_image:;
  iso_read_opts_set_no_rockridge(ropts, read_opts->norock);
 
 #ifdef Libisofs_with_aaiP
- iso_read_opts_set_no_aaip(ropts, read_opts->noaaip);
+ iso_read_opts_set_no_aaip(ropts, read_opts->noacl && read_opts->noea);
 #endif /* Libisofs_with_aaiP */
 
  iso_read_opts_set_no_joliet(ropts, read_opts->nojoliet);
