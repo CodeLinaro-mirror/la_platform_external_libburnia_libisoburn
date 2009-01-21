@@ -100,6 +100,9 @@ struct XorrisO { /* the global context of xorriso */
  /* >>> put libisofs aspects here <<< */
 
  int do_joliet;
+
+ int do_aaip; /* bit0= ACL in , bit1= ACL out , bit2= EA in , bit3= EA out */
+
  int relax_compliance;        /* opaque bitfield to be set by xorrisoburn */
  int do_follow_pattern;
  int do_follow_param;
