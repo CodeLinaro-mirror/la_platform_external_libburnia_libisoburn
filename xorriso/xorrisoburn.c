@@ -676,6 +676,10 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, int flag)
    goto ex;
 
  ext= isoburn_ropt_noiso1999;
+#ifdef isoburn_ropt_noaaip
+ if(!(xorriso->do_aaip & (1 | 4))) 
+    ext|= isoburn_ropt_noaaip; 
+#endif
 #ifdef isoburn_ropt_noacl
  if(!(xorriso->do_aaip & 1)) 
     ext|= isoburn_ropt_noacl; 
