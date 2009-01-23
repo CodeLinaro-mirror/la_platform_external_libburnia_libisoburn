@@ -476,8 +476,11 @@ Enhancements towards previous stable version xorriso-0.3.0.pl00:
 </DD>
 <DD>Enhancements towards stable version 0.3.2.pl00:
 <UL>
-<LI>- none yet -</LI>
+<LI>New option -acl controls import and export of ACLs</LI>
+<LI>New options -getfacl and -getfacl_r</LI>
+<LI>New -find tests -has_acl, -has_no_acl, new action getfacl</LI>
 <!-- 
+<LI>- none yet -</LI>
  -->
 </UL>
 </DD>
@@ -494,8 +497,14 @@ libburnia libraries.
 installation see README)
 </DD>
 <DD>
+<B>
+Important Notice: This development version depends on libacl and libacl-devel
+if build for Linux and has not been tested with FreeBSD at all.
+</B>
+</DD>
+<DD>
 <A HREF="xorriso-0.3.3.tar.gz">xorriso-0.3.3.tar.gz</A>
-(1100 KB).
+(1150 KB).
 </DD>
 <DT>A dynamically linked development version of xorriso can be obtained
 from repositories of
