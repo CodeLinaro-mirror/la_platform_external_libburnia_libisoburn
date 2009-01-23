@@ -382,16 +382,21 @@ int Xorriso_auto_driveadr(struct XorrisO *xorriso, char *adr, char *result,
                           int flag);
 
 
-/* @param acl_text  if acl_text is not NULL, then *acl_text will be set to the
+/* @param node      Opaque handle to IsoNode which is to be inquired instead of
+                    path if it is not NULL.
+   @param path      is used as address if node is NULL.
+   @param acl_text  if acl_text is not NULL, then *acl_text will be set to the
                     ACL text (without comments) of the file object. In this
                     case it finally has to be freed by the caller.
    @param flag      bit0= do not report to result but only retrieve ACL text
+                    bit1= just check for existence of ACL, do not allocate and
+                          set acl_text but return 1 or 2
    @return          2 ok, no ACL available, eventual *acl_text will be NULL
                     1 ok, ACL available, eventual *acl_text stems from malloc()
                   <=0 error
 */
-int Xorriso_getfacl(struct XorrisO *xorriso, char *path, char **acl_text,
-                    int flag);
+int Xorriso_getfacl(struct XorrisO *xorriso, void *node,
+                    char *path, char **acl_text, int flag);
 
 
 /* Calls iso_image_set_ignore_aclea() according to  xorriso->do_aaip */

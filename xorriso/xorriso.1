@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Jan 22, 2008"
+.TH XORRISO 1 "Jan 23, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1990,6 +1990,10 @@ format of shell command getfacl. If a file has no ACL then it gets fabricated
 from the -chmod settings. A file may have a real ACL if it was introduced into
 the ISO image while option -acl was set to "on".
 .TP
+\fB\-getfacl_r\fR iso_rr_pattern [***]
+Like -gefacl but listing recursively the whole file trees underneath eventual
+directories.
+.TP
 \fB\-du\fR iso_rr_pattern [***]
 Recursively list size of directories and files in the ISO image
 which match one of the patterns.
@@ -2959,7 +2963,7 @@ the newly written session (here for mount point /mnt):
 Options -mount_cmd and -mount are also able to produce the mount commands for
 older sessions in the table-of-content. E.g. as superuser:
 .br
- \fB$\fR osirrox -mount /dev/sr0 "volid" '*2008_12_05*' /mnt
+ \fB#\fR osirrox -mount /dev/sr0 "volid" '*2008_12_05*' /mnt
 .br
 Sessions on multi-session media are separated by several MB of unused blocks.
 So with small sessions the payload capacity can become substantially lower
