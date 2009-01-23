@@ -16,9 +16,10 @@ xorriso_xorriso_CPPFLAGS = -I./libburn -I./libisofs -I./libisoburn -I./xorriso
 
 # No readline in the vanilla version because the necessary headers
 # are in a separate readline-development package.
-xorriso_xorriso_CFLAGS = -DXorriso_standalonE -DXorriso_with_maiN $(READLINE_DEF)
+xorriso_xorriso_CFLAGS = -DXorriso_standalonE -DXorriso_with_maiN \
+                         $(READLINE_DEF) $(LIBACL_DEF) $(XATTR_DEF)
 
-xorriso_xorriso_LDADD = $(THREAD_LIBS) -lacl
+xorriso_xorriso_LDADD = $(THREAD_LIBS)
 
 
 # This looks quite ugly with make install: xorriso.c is compiled twice again
