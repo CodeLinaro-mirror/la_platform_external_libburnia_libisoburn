@@ -8439,6 +8439,12 @@ int Xorriso_relax_compliance(struct XorrisO *xorriso, char *mode,
    } else if(l == 13 && strncmp(cpt, "rec_mtime_off", l) == 0) {
      xorriso->relax_compliance&= ~isoburn_igopt_dir_rec_mtime;
 
+   } else if((l == 14 && strncmp(cpt, "aaip_susp_1_10", l) == 0) ||
+             (l == 17 && strncmp(cpt, "aaip_susp_1_10_on", l) == 0)) {
+     xorriso->relax_compliance|= isoburn_igopt_aaip_susp_1_10;
+   } else if(l == 18 && strncmp(cpt, "aaip_susp_1_10_off", l) == 0) {
+     xorriso->relax_compliance&= ~isoburn_igopt_aaip_susp_1_10;
+
    } else if((l ==  8 && strncmp(cpt, "iso_9660", l) == 0) ||
              (l == 11 && strncmp(cpt, "iso_9660_on", l) == 0)) {
      /* may have a meaning in future */;
@@ -8498,6 +8504,8 @@ int Xorriso_get_relax_text(struct XorrisO *xorriso, char mode[1024],
    strcat(mode, ":old_rr");
  if(r & isoburn_igopt_dir_rec_mtime)
    strcat(mode, ":rec_mtime");
+ if(r & isoburn_igopt_aaip_susp_1_10)
+   strcat(mode, ":aaip_susp_1_10");
  return(1 + (r == Xorriso_relax_compliance_defaulT));
 }
 

@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Jan 23, 2008"
+.TH XORRISO 1 "Jan 25, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -932,6 +932,35 @@ For octal numbers see man 2 stat.
 \fB\-chmod_r\fR mode iso_rr_path [***]
 Like -chmod but affecting all files below eventual directories.
 .TP
+\fB\-setfacl\fR acl_text iso_rr_path [***]
+Attach the given ACL to the given iso_rr_paths after deleting their eventually
+existing ACLs.
+If acl_text is empty, or contains the text "clear" or the text
+"--remove-all", then the existing ACLs will be removed and no new ones will be
+attached. Any other content of acl_text will be interpreted as a list of
+ACL entries. It may be in the long format as put out by -getfacl but may also
+be abbreviated as follows:
+.br
+ACL entries are separated by comma or newline. If an entry is empty text or
+begins with "#" then it will be gracefully ignored. A valid entry has to begin
+by a letter out of {ugom} for "user", "group", "other", "mask". It has to
+contain two colons ":". A non-empty text between those two gives a user id
+resp. group id. After the second ":" there may be letters out of {rwx-}.
+Letter "-" is ignored. The other three give read, write resp.
+execute permission.
+Letter "X" or any other letters are not supported. Examples:
+.br
+  g:toolies:rw,u:lisa:rw,u:1001:rw,u::wr,g::r,o::r,m::rw
+.br
+  group:toolies:rw-,user::rw-,group::r--,other::r--,mask::rw-
+.br
+A valid entry may be prefixed by "d", some following characters and ":".
+This indicates that the entry goes to the "default" ACL rather than to the
+"access" ACL.
+.TP
+\fB\-setfacl_r\fR acl_text iso_rr_path [***]
+Like -setfacl but affecting all files below eventual directories.
+.TP
 \fB\-alter_date\fR type timestring iso_rr_path [***]
 Alter the date entries of a file in the ISO image. type is
 one of "a", "m", "b" for access time, modification time,
@@ -1079,6 +1108,19 @@ different extent number in column "xt".
 E.g.:
 .br
   -find / -lba_range 302000 50000 -exec report_lba
+.br
+"getfacl" prints access permissions in ACL text form to the result channel.
+.br
+E.g.:
+.br
+  -find / -has_acl -exec getfacl
+.br
+"setfacl" attaches ACLs after removing eventually exiting ones. The new
+ACL is given in text form as defined with option -setfacl.
+.br
+E.g.:
+.br
+  -find /workgroup -exec setfacl u:lisa:rw,u::rw,g::r,o::-,m::rw
 .br
 "find" performs another run of -find on the matching file address. It accepts
 the same params as -find, except iso_rr_path.
@@ -1448,6 +1490,10 @@ system does not recognize Rock Ridge 1.12 signature).
 .br
 "rec_mtime" record with ISO files the disk file's mtime and not the
 creation time of the image.
+.br
+"aaip_susp_1_10" allows AAIP to be written as inofficial extension of RRIP
+rather than as official extension under SUSP-1.12. Try this if a reader program
+dislikes the official form.
 .br
 Default setting is "clear:deep_paths:long_paths:always_gmt".
 .br
