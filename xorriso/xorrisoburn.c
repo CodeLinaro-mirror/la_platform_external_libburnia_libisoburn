@@ -20,7 +20,7 @@
 #include <time.h>
 #include <fcntl.h>
 #include <utime.h>
-#include <wait.h>
+#include <sys/wait.h>
 #include <pwd.h>
 #include <grp.h>
 
