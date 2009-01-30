@@ -15603,10 +15603,10 @@ int Xorriso_option_setfacli(struct XorrisO *xorriso, char *acl_text,
      Findjob_destroy(&job, 0);
    } else {
      ret= 1;
-     if(access_acl_text == NULL || access_acl_text[0])
-       ret= Xorriso_setfacl(xorriso, NULL, optv[i], access_acl_text, 0);
-     if(ret > 0 && (default_acl_text == NULL || default_acl_text[0]))
-       ret= Xorriso_setfacl(xorriso, NULL, optv[i], default_acl_text, 1);
+     if(access_acl_text == NULL || access_acl_text[0] ||
+        default_acl_text == NULL || default_acl_text[0])
+       ret= Xorriso_setfacl(xorriso, NULL, optv[i],
+                            access_acl_text, default_acl_text, 0);
    }
    if(ret>0 && !xorriso->request_to_abort)
  continue; /* regular bottom of loop */
