@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Jan 28, 2008"
+.TH XORRISO 1 "Feb 02, 2008"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -624,10 +624,17 @@ will be copied to -in_charset.
 .TP
 \fB\-acl\fR "on"|"off"
 Enable or disable processing of ACLs.
-If enabled then xorriso will obtain ACLs from disk file objects,
+If enabled, then xorriso will obtain ACLs from disk file objects,
 store ACLs in the ISO image using the libisofs specific AAIP format,
 load AAIP data from ISO images, and restore ACLs to disk files when
-extracting them from ISO images.
+extracting them from ISO images. See also options -getfacl, -setfacl.
+.TP
+\fB\-xattr\fR "on"|"off"
+Enable or disable processing of XFS style Extended Attributes. These are
+pairs of name and value. The names are 0-terminated strings. Values can
+be arbitrary binary data.
+If enabled, then xorriso will import and export xattr similar to ACL.
+See also option -getfattr.
 .TP
 \fB\-rom_toc_scan\fR "on"|"off"[:"emul_on"|"emul_off"]
 Read-only drives do not tell the actual media type but show any media as
@@ -2013,11 +2020,11 @@ This resembles shell command ls -d.
 .TP
 \fB\-lsl\fR iso_rr_pattern [***]
 Like -ls but also list some of the file attributes. 
-Output format resembles shell command ls -ln.
+The output format resembles shell command ls -ln.
 .TP
 \fB\-lsdl\fR iso_rr_pattern [***]
 Like -lsd but also list some of the file attributes. 
-Output format resembles shell command ls -dln.
+The output format resembles shell command ls -dln.
 .TP
 \fB\-lsx\fR disk_pattern [***]
 List files on local filesystem which match shell patterns. Patterns which do
@@ -2048,6 +2055,14 @@ the ISO image while option -acl was set to "on".
 .TP
 \fB\-getfacl_r\fR iso_rr_pattern [***]
 Like -gefacl but listing recursively the whole file trees underneath eventual
+directories.
+.TP
+\fB\-getfattr\fR iso_rr_pattern [***]
+Print the XFS style Extended Attributes of the given files in the ISO image.
+If the file has no such xattr then noting is printed.
+.TP
+\fB\-getfattr_r\fR iso_rr_pattern [***]
+Like -gefattr but listing recursively the whole file trees underneath eventual
 directories.
 .TP
 \fB\-du\fR iso_rr_pattern [***]

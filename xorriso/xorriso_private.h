@@ -660,7 +660,7 @@ int Sfile_type(char *filename, int flag);
                bit3= encode in any case shellsafe:
                      <=42 , 59, 60, 62, 63, 92, 94, 96, >=123
 */
-int Sfile_bsl_encoder(char **result, char *text, int flag);
+int Sfile_bsl_encoder(char **result, char *text, size_t text_len, int flag);
 
 
 char *Text_shellsafe(char *in_text, char *out_text, int flag);
@@ -750,6 +750,10 @@ int Findjob_get_lba_damage_filter(struct FindjoB *o, int *start_lba,
 int Findjob_get_commit_filter(struct FindjoB *o, int *commit_filter, int flag);
 
 int Findjob_get_acl_filter(struct FindjoB *o, int *acl_filter, int flag);
+
+int Findjob_get_xattr_filter(struct FindjoB *o, int *xattr_filter, int flag);
+
+int Findjob_get_aaip_filter(struct FindjoB *o, int *aaip_filter, int flag);
 
 int Findjob_set_wanted_node(struct FindjoB *o, void *wanted_node, int flag);
 
