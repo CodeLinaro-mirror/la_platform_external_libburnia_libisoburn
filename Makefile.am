@@ -50,7 +50,7 @@ xorriso_xorriso_CFLAGS = -DXorriso_with_maiN \
                          $(READLINE_DEF) $(LIBACL_DEF) $(XATTR_DEF)
 
 xorriso_xorriso_LDADD = libisoburn/libisoburn.la -lisofs -lburn \
-		$(THREAD_LIBS)
+		$(THREAD_LIBS) $(LIBBURN_ARCH_LIBS)
 
 xorriso_xorriso_SOURCES = \
 	xorriso/xorriso.h \
