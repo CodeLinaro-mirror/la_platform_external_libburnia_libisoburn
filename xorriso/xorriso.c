@@ -8349,7 +8349,7 @@ int Xorriso_lsx_filev(struct XorrisO *xorriso, char *wd,
                       int filec, char **filev, off_t boss_mem, int flag)
 {
  int i, ret, was_error= 0, dfilec= 0, pass, passes;
- char sfe[5*SfileadrL], sfe2[5*SfileadrL], path[SfileadrL];
+ char sfe[5*SfileadrL], sfe2[5*SfileadrL], path[SfileadrL], *acl_text= NULL;
  char *rpt, link_target[SfileadrL], **dfilev= NULL;
  off_t size;
  struct stat stbuf;
@@ -8430,7 +8430,9 @@ int Xorriso_lsx_filev(struct XorrisO *xorriso, char *wd,
    link_target[0]= 0;
    rpt[0]= 0;
    if((flag&5)==1) {
-     ret= Xorriso_format_ls_l(xorriso, &stbuf, 0);
+     ret= Xorriso_local_getfacl(xorriso, path, &acl_text, 16);
+     ret= Xorriso_format_ls_l(xorriso, &stbuf, (acl_text != NULL) << 1);
+     Xorriso_local_getfacl(xorriso, path, &acl_text, 1 << 15);
      if(ret<=0)
  continue;
      if(S_ISLNK(stbuf.st_mode)) {
