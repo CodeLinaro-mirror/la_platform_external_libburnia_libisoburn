@@ -477,9 +477,11 @@ Enhancements towards previous stable version xorriso-0.3.0.pl00:
 <DD>Enhancements towards stable version 0.3.2.pl00:
 <UL>
 <LI>New option -acl controls import and export of ACLs</LI>
-<LI>New options -getfacl and -getfacl_r</LI>
-<LI>New options -setfacl , -setfacl_ri , setfacl_list</LI>
+<LI>New options -getfacl, -getfacl_r, -setfacl , -setfacl_r , -setfacl_list</LI>
 <LI>New -find tests -has_acl, -has_no_acl, new -find actions getfacl, setfacl
+<LI>New option -xattr controls import and export of Extended Attributes</LI>
+<LI>New options -getfattr, -getfattr_r, -setfattr, -setfattr_r</LI>
+<LI>New -find tests -has_xattr, -has_aaip, new -find actions getfattr, setfattr
 </LI>
 <!-- 
 <LI>- none yet -</LI>
@@ -499,14 +501,15 @@ libburnia libraries.
 installation see README)
 </DD>
 <DD>
-<B>Important Notice:</B>
-On Linux the ACL features of this development version depends
+On Linux the system-side ACL features of this development version depend
 on <B>libacl</B> and <B>libacl-devel</B>.
-This version has not been tested with FreeBSD at all.
+On FreeBSD the system ACL features are part of libc.
+The availability of ACL features depends on the individual filesystems
+and on their mount options.
 </DD>
 <DD>
 <A HREF="xorriso-0.3.3.tar.gz">xorriso-0.3.3.tar.gz</A>
-(1150 KB).
+(1160 KB).
 </DD>
 <DT>A dynamically linked development version of xorriso can be obtained
 from repositories of
