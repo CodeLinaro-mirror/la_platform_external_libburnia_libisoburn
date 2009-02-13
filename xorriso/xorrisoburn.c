@@ -9105,9 +9105,9 @@ ex:;
 }
 
 
-/* @param in_node   Opaque handle to IsoNode which is to be manipulated
-                    instead of path if it is not NULL.
-   @param path      is used as address if node is NULL.
+/* @param in_node       Opaque handle to IsoNode which is to be manipulated
+                        instead of path if it is not NULL.
+   @param path          is used as address if node is NULL.
    @param num_attrs     Number of attributes
    @param names         Array of pointers to 0 terminated name strings
    @param value_lengths Array of byte lengths for each attribute payload
@@ -9182,10 +9182,12 @@ int Xorriso_local_getfacl(struct XorrisO *xorriso, char *disk_path,
 #ifdef Xorriso_with_aaiP
  ret= iso_local_get_acl_text(disk_path, text,
                              flag & (1 | 16 | 32 | (1 << 15)));
+ Xorriso_process_msg_queues(xorriso,0);
 #else
  ret= 0;
 #endif
- Xorriso_process_msg_queues(xorriso,0);
+
  return(ret);
 }
+
 

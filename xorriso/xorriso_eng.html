@@ -50,6 +50,7 @@ and to MMC-5 for DVD or BD).
 <DD>With kernel 2.6 the drive should not be under ide-scsi.</DD>
 <DT>or FreeBSD (with libc, of course) :</DT>
 <DD>ATAPI/CAM support has to be enabled in the kernel, see atapicam(4).</DD>
+<DD>libiconv has to be installed.</DD>
 <DT>libpthread</DT>
 <DD>is supposed to be a standard system component.</DD>
 <DT>libreadline and libreadline-dev</DT>
@@ -305,7 +306,9 @@ ISO session  :  76 ,    820384 ,     11035s , PROJECTS_MAIL_2009_01_04_191150
 Then become superuser and let xorriso mount the session of August 14, 2008
 to directory /mnt:
 </DT>
-<DD>#<KBD>&nbsp;xorriso -mount /dev/sr0 volid '*_2008_08_14_*' /mnt </KBD></DD>
+<DD>#<KBD>
+&nbsp;xorriso -osirrox on -mount /dev/sr0 volid '*_2008_08_14_*' /mnt
+</KBD></DD>
 <DT>
 To be later unmounted by: <KBD>umount /mnt</KBD>
 </DT>
@@ -479,8 +482,10 @@ Enhancements towards previous stable version xorriso-0.3.0.pl00:
 <LI>New option -acl controls import and export of ACLs</LI>
 <LI>New options -getfacl, -getfacl_r, -setfacl , -setfacl_r , -setfacl_list</LI>
 <LI>New -find tests -has_acl, -has_no_acl, new -find actions getfacl, setfacl
+</LI>
 <LI>New option -xattr controls import and export of Extended Attributes</LI>
-<LI>New options -getfattr, -getfattr_r, -setfattr, -setfattr_r</LI>
+<LI>New options -getfattr, -getfattr_r, -setfattr, -setfattr_r, -setfattr_list
+</LI>
 <LI>New -find tests -has_xattr, -has_aaip, new -find actions getfattr, setfattr
 </LI>
 <!-- 
