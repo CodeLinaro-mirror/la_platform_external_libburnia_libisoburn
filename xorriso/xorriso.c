@@ -9940,6 +9940,10 @@ not_enough_args:;
    } else if(strcmp(argv[i], "-output-charset")==0) {
      i++;
      /* was already handled in first argument scan */;
+   } else if(strcmp(argv[i], "--acl")==0) {
+     /* was already handled in first argument scan */;
+   } else if(strcmp(argv[i], "--xattr")==0) {
+     /* was already handled in first argument scan */;
    } else if(argv[i][0]=='-' && argv[i][1]!=0) {
      sprintf(xorriso->info_text, "-as %s: Unknown option %s",
              whom, Text_shellsafe(argv[i], sfe, 0));
