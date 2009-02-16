@@ -399,7 +399,7 @@ int Xorriso_getfacl(struct XorrisO *xorriso, void *node,
                     char *path, char **acl_text, int flag);
 
 int Xorriso_getfattr(struct XorrisO *xorriso, void *in_node, char *path,
-                     int flag);
+                     char **attr_text, int flag);
 
 /* Calls iso_image_set_ignore_aclea() according to  xorriso->do_aaip */
 int Xorriso_set_ignore_aclea(struct XorrisO *xorriso, int flag);
@@ -416,9 +416,14 @@ int Xorriso_set_ignore_aclea(struct XorrisO *xorriso, int flag);
 int Xorriso_setfacl(struct XorrisO *xorriso, void *in_node, char *path,
                     char *access_text, char *default_text, int flag);
 
+int Xorriso_get_attrs(struct XorrisO *xorriso, void *in_node, char *path,
+                      size_t *num_attrs, char ***names,
+                      size_t **value_lengths, char ***values, int flag);
+
 int Xorriso_setfattr(struct XorrisO *xorriso, void *in_node, char *path,
                      size_t num_attrs, char **names,
                      size_t *value_lengths, char **values, int flag);
+
 
 int Xorriso_local_getfacl(struct XorrisO *xorriso, char *disk_path,
                           char **text, int flag);
