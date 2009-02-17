@@ -120,6 +120,13 @@ Can perform multi-session tasks as emulation of mkisofs and cdrecord.
 <LI>
 Can restore single files and whole trees from ISO image to disk filesystem.
 </LI>
+
+<!--
+<LI>
+Can record and restore ACL of disk files.
+</LI>
+-->
+
 <LI>
 Can issue commands to mount older sessions on Linux or FreeBSD.
 </LI>
@@ -487,6 +494,8 @@ Enhancements towards previous stable version xorriso-0.3.0.pl00:
 <LI>New options -getfattr, -getfattr_r, -setfattr, -setfattr_r, -setfattr_list
 </LI>
 <LI>New -find tests -has_xattr, -has_aaip, new -find actions getfattr, setfattr
+</LI>
+<LI>New option -disk_dev_ino can substantially accelerate incremental backups
 </LI>
 <!-- 
 <LI>- none yet -</LI>

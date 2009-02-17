@@ -6347,11 +6347,16 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
      Xorriso_status_result(xorriso, filter, fp, flag & 2);
  }
 
- is_default= (xorriso->do_aaip==0);
+ is_default= ((xorriso->do_aaip & (1 | 4)) == 0);
  sprintf(line,"-acl %s\n", (xorriso->do_aaip & 1 ? "on" : "off"));
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
+ is_default= ((xorriso->do_aaip & (2 | 8)) == 0);
  sprintf(line,"-xattr %s\n", (xorriso->do_aaip & 4 ? "on" : "off"));
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+ is_default= ((xorriso->do_aaip & (16 | 32 | 64)) == 0);
+ sprintf(line,"-disk_dev_ino %s\n", (xorriso->do_aaip & 16 ? "on" : "off"));
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
@@ -6698,7 +6703,8 @@ cannot_address:;
               bit18= incomplete chunk collection encountered
               bit19= ACL differs (this condition sets also bit2)
               bit20= xattr differ
-        >>>   bit21= mismatch of recorded dev,inode
+              bit21= mismatch of recorded dev,inode
+              bit22= no recorded dev,inode found in node
    @param flag bit0= compare atime
                bit1= compare ctime
                bit2= check only existence of both file objects
@@ -6716,6 +6722,7 @@ int Xorriso_compare_2_files(struct XorrisO *xorriso, char *disk_adr,
 {
  struct stat s1, s2, stbuf;
  int ret, missing= 0, is_split= 0, i, was_error= 0, diff_count= 0;
+ int content_shortcut= 0;
  char *respt;
  char a[5*SfileadrL], sfe[5*SfileadrL];
  char ttx1[40], ttx2[40];
@@ -6941,11 +6948,45 @@ int Xorriso_compare_2_files(struct XorrisO *xorriso, char *disk_adr,
    }
  }
 
+ if(xorriso->do_aaip & 32) {
+   /* dev,inode comparison. Eventually skip content comparison */
+   ret= Xorriso_record_dev_inode(xorriso, "", s1.st_dev, s1.st_ino, NULL,
+                                 iso_adr, 1 | 2 | ((flag & (1 << 28)) >> 23));
+   if(ret < 0) {
+     ret= -1; goto ex;
+   } else if(ret == 0) { /* match */
+     if((xorriso->do_aaip & 64) && S_ISREG(s1.st_mode) && S_ISREG(s2.st_mode)){
+       content_shortcut= 1;
+       if((*result) & (8 | 128 | 256 | 512 | 1024)) {
+         (*result)|= (1 << 15); /* content bytes differ */
+         sprintf(respt,
+          "%s content  :  assuming inequality due to size or timestamps\n", a);
+         if(!(flag&(1<<31)))
+           Xorriso_result(xorriso,0);
+       }
+     }
+   } else if(ret == 1) { /* mismatch */
+     (*result)|= (1 << 21);
+     sprintf(respt, "%s dev_ino  :  differing\n", a);
+     if(!(flag&(1<<31)))
+       Xorriso_result(xorriso,0);
+     if((xorriso->do_aaip & 64) && S_ISREG(s1.st_mode) && S_ISREG(s2.st_mode)){
+       content_shortcut= 1;
+       (*result)|= (1 << 15); /* content bytes differ */
+       sprintf(respt,
+             "%s content  :  assuming inequality after dev_ino mismatch\n", a);
+       if(!(flag&(1<<31)))
+         Xorriso_result(xorriso,0);
+     }
+   } else {
+     sprintf(respt, "%s dev_ino  :  no dev_ino stored with image node\n", a);
+     if(!(flag&(1<<31)))
+       Xorriso_result(xorriso,0);
+     (*result)|= (1 << 22);
+   }
+ }
 
- /* >>> dev,inode comparison. Eventually skip content comparison */
-
-
- if(S_ISREG(s1.st_mode) && S_ISREG(s2.st_mode)) {
+ if(S_ISREG(s1.st_mode) && S_ISREG(s2.st_mode) && !content_shortcut) {
    /* Content */
    if(is_split) { 
      for(i= 0; i<split_count; i++) {
@@ -10352,7 +10393,7 @@ delete:;
          goto ex;
      }
      /* Copy file attributes to iso_rr_path, augment r-perms by x-perms */
-     ret= Xorriso_copy_properties(xorriso, disk_path, iso_rr_path, 2); 
+     ret= Xorriso_copy_properties(xorriso, disk_path, iso_rr_path, 2 | 4);
      if(ret<=0)
        goto ex;
    } else {
@@ -10363,8 +10404,9 @@ delete:;
    }
    sprintf(xorriso->info_text, "Added/overwrote ");
 
- } else if(compare_result&(4|16|32|256|512|1024|(1<<19)|(1<<20))) {
-   /* access permissions, user id, group id, mtime, atime, ctime, ACL, xattr */
+ } else if(compare_result&(4|16|32|256|512|1024|(1<<19)|(1<<20)|(1<<22))) {
+   /* access permissions, user id, group id, mtime, atime, ctime, ACL, xattr,
+      dev_ino missing */
 
    if(is_split) {
      ret= Xorriso_identify_split(xorriso, iso_rr_path, NULL,
@@ -10380,16 +10422,18 @@ delete:;
                                strlen(iso_rr_path)+strlen(part_path)+1, 2);
          {ret= -1; goto ex;}
        }
-       ret= Xorriso_copy_properties(xorriso, disk_path, part_path, 0); 
+       ret= Xorriso_copy_properties(xorriso, disk_path, part_path,
+                                    4 * !(compare_result & (1<<21))); 
+                             /* do not update eventually mismatching dev_ino */
        if(ret<=0)
          goto ex;
      }
      /* Copy file attributes to iso_rr_path, augment r-perms by x-perms */
-     ret= Xorriso_copy_properties(xorriso, disk_path, iso_rr_path, 2); 
+     ret= Xorriso_copy_properties(xorriso, disk_path, iso_rr_path, 2 | 4); 
      if(ret<=0)
        goto ex;
    } else
-     ret= Xorriso_copy_properties(xorriso, disk_path, iso_rr_path, 0); 
+     ret= Xorriso_copy_properties(xorriso, disk_path, iso_rr_path, 4); 
    sprintf(xorriso->info_text, "Adjusted attributes of ");
 
  } else
@@ -12974,6 +13018,22 @@ int Xorriso_option_dialog(struct XorrisO *xorriso, char *mode, int flag)
 }
 
 
+/* Option -disk_dev_ino "on"|"off" */
+int Xorriso_option_disk_dev_ino(struct XorrisO *xorriso, char *mode, int flag)
+{
+ if(strcmp(mode, "on") == 0)
+   xorriso->do_aaip|= 16 | 32 | 64;
+ else if(strcmp(mode, "off") == 0)
+   xorriso->do_aaip &= ~(16 | 32 | 64);
+ else {
+   sprintf(xorriso->info_text, "-disk_dev_ino: unknown mode '%s'", mode);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   return(0);
+ }
+ return(1);
+}
+
+
 /* Option -disk_pattern "on"|"ls"|"off" */
 int Xorriso_option_disk_pattern(struct XorrisO *xorriso, char *mode, int flag)
 {
@@ -13845,6 +13905,9 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 Enable resp. disable reading and writing of ACLs.",
 "  -xattr \"on\"|\"off\"",
 "                 Enable resp. disable reading and writing of xattr.",
+"  -disk_dev_ino \"on\"|\"off\"",
+"                 Enable resp. disable recording of disk file dev_t and ino_t",
+"                 and their use in file comparison.",
 "  -ban_stdio_write",
 "                 Allow for writing only the usage of optical drives.",
 "  -blank \"fast\"|\"all\"|\"deformat\"|\"deformat_quickest\"",
@@ -16707,8 +16770,8 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
  static char arg1_commands[][40]= {
     "abort_on","acl","add_plainly","application_id","backslash_codes","blank",
     "cd","cdi","cdx","charset","close","commit_eject","compliance",
-    "dev", "dummy","dialog","disk_pattern","eject","iso_rr_pattern","follow",
-    "format","fs","gid","grow_blindly",
+    "dev","dialog","disk_dev_ino","disk_pattern","dummy","eject",
+    "iso_rr_pattern","follow","format","fs","gid","grow_blindly",
     "history","indev","in_charset","joliet","list_delimiter","local_charset",
     "mark","not_leaf","not_list","not_mgt",
     "options_from_file","osirrox","outdev","out_charset","overwrite",
@@ -17005,25 +17068,29 @@ next_command:;
  } else if(strcmp(cmd,"devices")==0) {
    ret= Xorriso_option_devices(xorriso, 0);
 
- } else if(strcmp(cmd,"drive_class")==0) {
-   (*idx)+= 2;
-   ret= Xorriso_option_drive_class(xorriso, arg1, arg2, 0);
-
- } else if(strcmp(cmd,"dummy")==0) {
-   (*idx)++;
-   ret= Xorriso_option_dummy(xorriso, arg1, 0);
-
  } else if(strcmp(cmd,"dialog")==0) {
    (*idx)++;
    ret= Xorriso_option_dialog(xorriso, arg1, 0);
+
+ } else if(strcmp(cmd,"disk_dev_ino")==0) {
+   (*idx)++;
+   ret= Xorriso_option_disk_dev_ino(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"disk_pattern")==0) {
    (*idx)++;
    ret= Xorriso_option_disk_pattern(xorriso, arg1, 0);
 
+ } else if(strcmp(cmd,"drive_class")==0) {
+   (*idx)+= 2;
+   ret= Xorriso_option_drive_class(xorriso, arg1, arg2, 0);
+
  } else if(strcmp(cmd,"du")==0   || strcmp(cmd,"dui")==0 ||
            strcmp(cmd,"dus")==0 || strcmp(cmd,"dusi")==0) {
    ret= Xorriso_option_lsi(xorriso, argc, argv, idx, (cmd[2]!='s')|4);
+
+ } else if(strcmp(cmd,"dummy")==0) {
+   (*idx)++;
+   ret= Xorriso_option_dummy(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"dux")==0 || strcmp(cmd,"dusx")==0) {
    ret= Xorriso_option_lsx(xorriso, argc, argv, idx, (cmd[2]!='s')|4);
@@ -17430,12 +17497,8 @@ next_command:;
    ret= Xorriso_option_temp_mem_limit(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"test")==0) { /* This option does not exist. */
-   time_t t;
 
-   (*idx)++;
-   Decode_timestring(arg1, &t, 0);
-   sprintf(xorriso->result_line, "%.f\n", (double) t);
-   Xorriso_result(xorriso, 0);
+   /* install temporary test code here */;
 
  } else if(strcmp(cmd,"toc")==0) {
    Xorriso_option_toc(xorriso, 0);
