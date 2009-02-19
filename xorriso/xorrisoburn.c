@@ -63,9 +63,7 @@
 
 #endif /* Xorriso_standalonE */
 
-#ifdef Libisofs_with_aaiP
 #define Xorriso_with_aaiP yes
-#endif /* Libisofs_with_aaiP */
 
 /* Some private in advance declarations */
 int  Xorriso_pacifier_loop(struct XorrisO *xorriso, struct burn_drive *drive,
