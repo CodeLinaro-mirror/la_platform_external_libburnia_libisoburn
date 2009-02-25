@@ -6356,7 +6356,9 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
  is_default= ((xorriso->do_aaip & (16 | 32 | 64)) == 0);
- sprintf(line,"-disk_dev_ino %s\n", (xorriso->do_aaip & 16 ? "on" : "off"));
+ sprintf(line,"-disk_dev_ino %s\n",
+         (xorriso->do_aaip & 16 ? (xorriso->do_aaip & 128 ? "ino_only" : "on" )
+                                : "off"));
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
@@ -6951,7 +6953,7 @@ int Xorriso_compare_2_files(struct XorrisO *xorriso, char *disk_adr,
  if(xorriso->do_aaip & 32) {
    /* dev,inode comparison. Eventually skip content comparison */
    ret= Xorriso_record_dev_inode(xorriso, "", s1.st_dev, s1.st_ino, NULL,
-                                 iso_adr, 1 | 2 | ((flag & (1 << 28)) >> 23));
+       iso_adr, 1 | 2 | ((flag & (1 << 28)) >> 23) | (xorriso->do_aaip & 128));
    if(ret < 0) {
      ret= -1; goto ex;
    } else if(ret == 0) { /* match */
@@ -13018,13 +13020,15 @@ int Xorriso_option_dialog(struct XorrisO *xorriso, char *mode, int flag)
 }
 
 
-/* Option -disk_dev_ino "on"|"off" */
+/* Option -disk_dev_ino "on"|"ino_only"|"off" */
 int Xorriso_option_disk_dev_ino(struct XorrisO *xorriso, char *mode, int flag)
 {
  if(strcmp(mode, "on") == 0)
-   xorriso->do_aaip|= 16 | 32 | 64;
+   xorriso->do_aaip= (xorriso->do_aaip & ~128) | 16 | 32 | 64;
+ else if(strcmp(mode, "ino_only") == 0)
+   xorriso->do_aaip|= 16 | 32 | 64 | 128;
  else if(strcmp(mode, "off") == 0)
-   xorriso->do_aaip &= ~(16 | 32 | 64);
+   xorriso->do_aaip &= ~(16 | 32 | 64 | 128);
  else {
    sprintf(xorriso->info_text, "-disk_dev_ino: unknown mode '%s'", mode);
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
@@ -13905,7 +13909,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 Enable resp. disable reading and writing of ACLs.",
 "  -xattr \"on\"|\"off\"",
 "                 Enable resp. disable reading and writing of xattr.",
-"  -disk_dev_ino \"on\"|\"off\"",
+"  -disk_dev_ino \"on\"|\"ino_only\"|\"off\"",
 "                 Enable resp. disable recording of disk file dev_t and ino_t",
 "                 and their use in file comparison.",
 "  -ban_stdio_write",
