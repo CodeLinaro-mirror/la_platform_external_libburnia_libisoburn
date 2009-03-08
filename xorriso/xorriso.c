@@ -3383,7 +3383,8 @@ int Permstack_pop(struct PermiteM **o, struct PermiteM *stopper,
      if(xorriso!=NULL) {
        sprintf(xorriso->info_text,
              "Cannot change access permissions of disk directory: chmod %o %s",
-             m->stbuf.st_mode & 07777, Text_shellsafe(m->disk_path, sfe, 0));
+             (unsigned int) (m->stbuf.st_mode & 07777),
+             Text_shellsafe(m->disk_path, sfe, 0));
        Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, errno, "FAILURE",
                            0);
      }
@@ -6820,7 +6821,8 @@ int Xorriso_compare_2_files(struct XorrisO *xorriso, char *disk_adr,
  if(s1.st_mode != s2.st_mode) {
    if((s1.st_mode&~S_IFMT)!=(s2.st_mode&~S_IFMT)) {
      sprintf(respt, "%s st_mode  :  %7.7o  <>  %7.7o\n",
-             a, s1.st_mode, s2.st_mode);
+             a, (unsigned int) (s1.st_mode & ~S_IFMT),
+                (unsigned int) (s2.st_mode & ~S_IFMT));
      if(!(flag&(1<<31)))
        Xorriso_result(xorriso,0);
      (*result)|= 4;
@@ -10585,7 +10587,7 @@ int Xorriso_auto_chmod(struct XorrisO *xorriso, char *disk_path, int flag)
  if(ret==-1) {
    sprintf(xorriso->info_text,
            "Cannot change access permissions of disk directory: chmod %o %s",
-           mode & 07777, Text_shellsafe(path_pt, sfe, 0));
+           (unsigned int) (mode & 07777), Text_shellsafe(path_pt, sfe, 0));
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, errno, "SORRY", 0);
  }
  ret= Permstack_push(&(xorriso->perm_stack), path_pt, &stbuf, 0);
