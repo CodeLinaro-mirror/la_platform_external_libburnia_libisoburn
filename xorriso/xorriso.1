@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Mar 01, 2009"
+.TH XORRISO 1 "Mar 12, 2009"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1591,7 +1591,8 @@ ACLs will be written according to the setting of option -acl.
 If enabled by "on", generate Joliet info additional to Rock Ridge info.
 .TP
 \fB\-compliance\fR rule[:rule...]
-Adjust the compliance to specifications of ISO 9660 and its extensions. In some
+Adjust the compliance to specifications of ISO 9660 and its contemporary
+extensions. In some
 cases it is worth to deviate a bit in order to circumvent bugs of the intended
 reader system or to get inofficial extra features.
 .br
@@ -1624,13 +1625,15 @@ Rule keywords are:
 "rec_mtime" record with ISO files the disk file's mtime and not the
 creation time of the image.
 .br
-"old_rr" use Rock Ridge version 1.10 (needed if the intended reader
-system does not recognize Rock Ridge 1.12 signature). This implies also 
+"new_rr" use Rock Ridge version 1.12 (suitable for Linux but not for older
+FreeBSD or for Solaris). This implies "aaip_susp_1_10_off" which may be changed
+by subsequent "aaip_susp_1_10".
+.br
+Default is "old_rr" which uses Rock Ridge version 1.10. This implies also 
 "aaip_susp_1_10" which may be changed by subsequent "aaip_susp_1_10_off".
 .br
 "aaip_susp_1_10" allows AAIP to be written as inofficial extension of RRIP
-rather than as official extension under SUSP-1.12. Try this if a reader program
-dislikes the official form.
+rather than as official extension under SUSP-1.12.
 .br
 Default setting is "clear:deep_paths:long_paths:always_gmt".
 .br
