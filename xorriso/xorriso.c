@@ -5280,7 +5280,7 @@ int Xorriso_prepare_regex(struct XorrisO *xorriso, char *adr, int flag)
          goto next_adr_part;
        if(adr_part[0]=='.' && adr_part[1]=='.' && adr_part[2]==0) {
          /* delete previous part */
-         if(xorriso->re_fill<=1) {
+         if(xorriso->re_fill <= 0) {
            bonked= 1;
            goto next_adr_part;
          } 
