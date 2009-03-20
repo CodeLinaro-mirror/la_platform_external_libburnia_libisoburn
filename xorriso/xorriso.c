@@ -6382,6 +6382,10 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
    if(!(is_default && no_defaults))
      Xorriso_status_result(xorriso, filter, fp, flag & 2);
  }
+ is_default= ((xorriso->do_aaip & (256 | 512)) == 0);
+ sprintf(line,"-auto_charset %s\n", (xorriso->do_aaip & 256 ? "on" : "off"));
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
 
  is_default= ((xorriso->do_aaip & (1 | 4)) == 0);
  sprintf(line,"-acl %s\n", (xorriso->do_aaip & 1 ? "on" : "off"));
@@ -11762,6 +11766,22 @@ int Xorriso_option_assert_volid(struct XorrisO *xorriso, char *pattern,
 }
 
 
+/* Option -auto_charset "on"|"off" */
+int Xorriso_option_auto_charset(struct XorrisO *xorriso, char *mode, int flag)
+{
+ if(strcmp(mode, "off")==0)
+   xorriso->do_aaip&= ~(256 | 512);
+ else if(strcmp(mode, "on")==0)
+   xorriso->do_aaip|= (256 | 512);
+ else {
+   sprintf(xorriso->info_text, "-auto_charset: unknown mode '%s'", mode);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+   return(0);
+ }
+ return(1);
+}
+
+
 /* Option -backslash_codes */
 int Xorriso_option_backslash_codes(struct XorrisO *xorriso, char *mode,
                                    int flag)
@@ -13939,6 +13959,8 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 conversion from and to media.",
 "  -in_charset name",
 "                 Like -charset but only for conversion from media.",
+"  -auto_charset \"on\"|\"off\"",
+"                 Enable writing and reading of character set name in image.",
 "  -out_charset name",
 "                 Like -charset but only for conversion to media.",
 "  -local_charset name",
@@ -16823,7 +16845,8 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     ""
  };
  static char arg1_commands[][40]= {
-    "abort_on","acl","add_plainly","application_id","backslash_codes","blank",
+    "abort_on","acl","add_plainly","application_id","auto_charset",
+    "backslash_codes","blank",
     "cd","cdi","cdx","charset","close","commit_eject","compliance",
     "dev","dialog","disk_dev_ino","disk_pattern","dummy","eject",
     "iso_rr_pattern","follow","format","fs","gid","grow_blindly",
@@ -17014,6 +17037,10 @@ next_command:;
  } else if(strcmp(cmd,"assert_volid")==0) {
    (*idx)+= 2;
    ret= Xorriso_option_assert_volid(xorriso, arg1, arg2, 0);
+
+ } else if(strcmp(cmd,"auto_charset")==0) {
+   (*idx)++;
+   ret= Xorriso_option_auto_charset(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"backslash_codes")==0) {
    (*idx)++;

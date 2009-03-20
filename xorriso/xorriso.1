@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Mar 12, 2009"
+.TH XORRISO 1 "Mar 20, 2009"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -657,6 +657,16 @@ image. This has eventually to be done before specifying -dev , -indev or
 When loading the written image after -commit the setting of -out_charset
 will be copied to -in_charset.
 .TP
+\fB\-auto_charset\fR "on"|"off"
+Enable or disable recording of the output character set name in an xattr
+attribute of the image root directory. If enabled then use an eventual
+recorded character set name as input character set when reading an image.
+.br
+Note that the default output charset is the local character set of the
+terminal where xorriso runs. Before attributing this one to the produced
+ISO image, it is necessary to check whether the terminal properly displays
+all intended filenames. Check especially the exotic national characters.
+.TP
 \fB\-acl\fR "on"|"off"
 Enable or disable processing of ACLs.
 If enabled, then xorriso will obtain ACLs from disk file objects,
@@ -1035,8 +1045,8 @@ Since -getfacl and getfacl -R strip leading "/" from file paths, the setting of
 \fB\-setfattr\fR [-]name value iso_rr_path [***]
 Attach the given xattr pair of name and value to the given iso_rr_paths.
 If the given name is prefixed by "-", then the pair with that name gets
-removed from the xattr list. If name is "--remove-all" then the whole xattr
-list of the given iso_rr_paths is deleted. In case of deletion, value must
+removed from the xattr list. If name is "--remove-all" then all user namespace
+xattr of the given iso_rr_paths get deleted. In case of deletion, value must
 be an empty text.
 .br
 Only names from the user namespace are allowed. I.e. a name has to begin with
@@ -1635,7 +1645,9 @@ Default is "old_rr" which uses Rock Ridge version 1.10. This implies also
 "aaip_susp_1_10" allows AAIP to be written as inofficial extension of RRIP
 rather than as official extension under SUSP-1.12.
 .br
-Default setting is "clear:deep_paths:long_paths:always_gmt".
+Default setting is
+.br
+ "clear:deep_paths:long_paths:always_gmt:old_rr".
 .br
 Note: The term "ISO file" means the plain ISO 9660 names wnd attributes
 which get visible if the reader ignores Rock Ridge.
