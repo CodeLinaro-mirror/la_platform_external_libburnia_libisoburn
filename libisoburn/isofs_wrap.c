@@ -216,9 +216,9 @@ create_blank_image:;
  iso_read_opts_set_default_gid(ropts, read_opts->gid);
  iso_read_opts_set_input_charset(ropts, read_opts->input_charset);
 
- /* <<< experimental API call of libisofs
- iso_read_opts_set_error_behavior(ropts, 1);
- */
+#ifdef Libisofs_has_auto_input_charseT
+ iso_read_opts_auto_input_charset(ropts, read_opts->auto_input_charset);
+#endif
 
  ds = isoburn_data_source_new(d);
  if(o->iso_data_source!=NULL)
