@@ -3199,6 +3199,7 @@ int Exclusions_destroy(struct ExclusionS **o, int flag)
    regfree((regex_t *) s->text);
    Xorriso_lst_destroy(&s, 0);
  }
+ free((char *) *o);
  (*o)= NULL;
  return(1);
 }
@@ -4149,7 +4150,9 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->problem_status= 0;
  m->problem_status_text[0]= 0;
  m->errfile_log[0]= 0;
+ m->errfile_mode= 0;
  m->errfile_fp= NULL;
+ 
  m->img_read_error_mode= 2;         /* abort faulty image reading with FATAL */
  m->extract_error_mode= 1;          /* keep extracted files after read error */
  strcpy(m->return_with_text, "SORRY");
