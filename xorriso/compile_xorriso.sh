@@ -11,6 +11,7 @@
 #   $isofs $isoburn $burn $xorr
 
 isofs=./nglibisofs-develop/libisofs/libisofs_libisofs_la-
+isofs_filter=./nglibisofs-develop/libisofs/filters/libisofs_libisofs_la-
 burn=./libburn-develop/libburn
 isoburn=./libisoburn-develop/libisoburn
 xorr=./libisoburn-develop/xorriso
@@ -85,6 +86,8 @@ libisofs="$libisofs $isofs"util_rbtree.o
 libisofs="$libisofs $isofs"system_area.o
 libisofs="$libisofs $isofs"make_isohybrid_mbr.o
 libisofs="$libisofs $isofs"aaip_0_2.o
+libisofs="$libisofs $isofs"filter.o
+libisofs="$libisofs $isofs_filter"external.o
 
 echo "Version timestamp :  $(sed -e 's/#define Xorriso_timestamP "//' -e 's/"$//' "$xorr"/xorriso_timestamp.h)"
 
