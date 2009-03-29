@@ -156,7 +156,7 @@ useful to store intermediate states and to continue with image manipulations.
 .B Media types and states:
 There are two families of media in the MMC standard:
 .br
-\fBMulti-session media\fR are CD-R, CD-RW, DVD-R, DVD+R, DVD+R/DL, and
+\fBMulti-session media\fR are CD-R, CD-RW, DVD-R, DVD+R, DVD+R/DL, BD-R, and
 unformatted DVD-RW. These media provide a table of content which
 describes their existing sessions. See option \fB-toc\fR.
 .br
@@ -1151,7 +1151,8 @@ matches only files which use data blocks outside the areas marked as damaged.
 -lba_range start_lba block_count
 .br
 matches only files which use data blocks within the range of start_lba
-and start_lba+block_count-1.
+and start_lba+block_count-1. A negative start_lba matches those files which
+would not match the range given by its positive counter part.
 .br
 -has_acl , -has_no_acl
 .br
