@@ -101,9 +101,13 @@ struct XorrisO { /* the global context of xorriso */
 
  int do_joliet;
 
- int do_aaip; /* bit0= ACL in , bit1= ACL out , bit2= EA in , bit3= EA out
-                 bit4= record dev,inode , bit5= check dev,inode
-                 bit6= omit content check if dev,inode check is conclusive
+ int do_aaip; /* bit0= ACL in
+                 bit1= ACL out
+                 bit2= EA in
+                 bit3= EA out
+                 bit4= record dev,inode per node, isofs_st_out in root
+                 bit5= check dev,inode,isofs_st_in
+                 bit6= omit content check if bit5 check is conclusive
                  bit7= omit dev check with bit5
                  bit8= store output charset in xattr "isofs.cs"
                  bit9= allow to set input charset from xattr "isofs.cs"
@@ -174,6 +178,11 @@ struct XorrisO { /* the global context of xorriso */
  void *in_drive_handle;  /* interpreted only by xorrisoburn.c */
  void *in_volset_handle; /* interpreted only by xorrisoburn.c */
  char *in_charset;       /* The charset to interpret the filename bytes */
+ time_t isofs_st_out;    /* A time point at least 1 second before image
+                            composition began. To be stored with image as
+                            xattr "isofs.st". */
+ time_t isofs_st_in;     /* That time point as read from "isofs.st" of the
+                            loaded image. */
 
  int volset_change_pending; /* whether -commit would make sense */
  int no_volset_present;     /* set to 1 on first failure */
