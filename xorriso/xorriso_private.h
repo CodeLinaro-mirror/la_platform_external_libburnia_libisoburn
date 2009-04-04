@@ -128,6 +128,7 @@ struct XorrisO { /* the global context of xorriso */
  mode_t global_file_mode;
 
  struct Xorriso_lsT *filters;
+ int filter_list_closed;
 
  int do_overwrite; /* 0=off, 1=on, 2=nondir */
  int do_reassure;  /* 0=off, 1=on, 2=tree */

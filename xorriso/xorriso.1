@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Apr 03, 2009"
+.TH XORRISO 1 "Apr 04, 2009"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1124,6 +1124,13 @@ Examples:
 \fB\-unregister_filter\fR name
 Remove an -external_filter registration. This is only possible if the filter
 is not applied to any file in the ISO image.
+.TP
+\fB\-close_filter_list\fR
+Irrevocably ban commands -external_filter and -unregister_filter,
+but not -set_filter. Use this to prevent external filtering in general or
+when all intended filters are registered.
+External filters may also be banned totally at compile time of xorriso.
+By default they are banned if xorriso runs under setuid permission.
 .TP
 \fB\-set_filter\fR name iso_rr_path [***]
 Apply an -external_filter to the given data files in the ISO image.
