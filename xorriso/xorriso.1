@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Apr 04, 2009"
+.TH XORRISO 1 "Apr 05, 2009"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -2514,10 +2514,11 @@ of -overwrite "nondir". I.e. directories cannot be deleted.
 Access permissions of files in the ISO image do not restrict restoring.
 The directory permissions on disk have to allow rwx.
 .TP
-\fB\-osirrox\fR "on"|"device_files"|"off"[:option:...]
+\fB\-osirrox\fR "on"|"device_files"|"off"|"banned"|[:option:...]
 Setting "off" disables disk filesystem manipulations. This is the default
 unless the program was started with leafname "osirrox". Elsewise
 the capability to restore files can be enabled explicitly by -osirrox "on".
+It can be irrevocably disabled by -osirrox "banned".
 .br
 To enable restoring of special files by "device_files" is potentially
 dangerous.
