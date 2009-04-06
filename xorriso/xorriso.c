@@ -13808,6 +13808,8 @@ not_enough_arguments:;
          Xorriso_pacifier_reset(xorriso, 0);
          mem_lut= xorriso->last_update_time;
        }
+     } else if(strcmp(cpt, "show_stream")==0) {
+       Findjob_set_action_target(job, 29, NULL, 0);
      } else {
        sprintf(xorriso->info_text, "-find -exec: unknown action %s",
                Text_shellsafe(argv[i], sfe, 0));
@@ -14241,7 +14243,8 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 Action may be one of: echo, chown, chown_r, chgrp, chgrp_r",
 "                 chmod, chmod_r, alter_date, alter_date_r, lsdl, compare,",
 "                 rm, rm_r, compare, update, report_damage, report_lba,",
-"                 getfacl, setfacl, getfattr, setfattr, set_filter, find.",
+"                 getfacl, setfacl, getfattr, setfattr, set_filter,",
+"                 show_stream, find.",
 "                 params are their arguments except iso_rr_path.",
 "                 echo, lsdl, rm, rm_r, report_damage have no params at all.",
 "  -mkdir iso_rr_path [...]",
@@ -14382,10 +14385,15 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "  -compare disk_path iso_rr_path",
 "                 compare attributes and in case of regular data files the",
 "                 content of filesystem object and ISO object.",
-"  -compare_r disk_path iso_rr_path ",
+"  -compare_r disk_path iso_rr_path",
 "                 Like -compare but affecting all files below directories.",
 "  -compare_l disk_prefix iso_rr_prefix disk_path [***]",
 "                 Performs -compare_r with each disk_path.",
+"",
+"  -show_stream iso_rr_path [***]",
+"                 Show content stream chain of data files in the ISO image.",
+"  -show_stream_r iso_rr_path [***]",
+"                 Like -show_stream but affecting all files below directories.",
 "",
 "Restore options which copy file objects from ISO image to disk filesystem:",
 "  -osirrox \"on\"|\"device_files\"|\"off\"|\"banned\"",
@@ -16497,9 +16505,10 @@ out_of_mem:;
 }
 
 
-/* Options -set_filter , -set_filter_r */
+/* Options -set_filter , -set_filter_r , -show_stream , -show_stream_r */
 /* @param flag   bit0=recursive -set_filter_r
                  bit1= do not reset pacifier, no final pacifier message
+                 bit2= -show_stream rather than -set_filter
 */
 int Xorriso_option_set_filter(struct XorrisO *xorriso, char *name,
                               int argc, char **argv, int *idx, int flag)
@@ -16509,8 +16518,16 @@ int Xorriso_option_set_filter(struct XorrisO *xorriso, char *name,
  char **optv= NULL;
  struct FindjoB *job= NULL;
  struct stat dir_stbuf;
+ char *cmd= "-set_filter";
 
- ret= Xorriso_opt_args(xorriso, "-set_filter",
+ switch(flag & 5) {
+ case 0: cmd= "-set_filter";
+ break; case 1: cmd= "-set_filter_r";
+ break; case 4: cmd= "-show_stream";
+ break; case 5: cmd= "-show_stream_r";
+ }
+
+ ret= Xorriso_opt_args(xorriso, cmd,
                        argc, argv, *idx, &end_idx, &optc, &optv, 0);
  if(ret <= 0)
    goto ex;
@@ -16521,17 +16538,20 @@ int Xorriso_option_set_filter(struct XorrisO *xorriso, char *name,
    if(flag&1) {
      ret= Findjob_new(&job, optv[i], 0);
      if(ret<=0) {
-       Xorriso_no_findjob(xorriso, "-set_filter_r", 0);
+       Xorriso_no_findjob(xorriso, cmd, 0);
        {ret= -1; goto ex;}
      }
-     Findjob_set_action_target(job, 28, name, 0);
+     Findjob_set_action_target(job, ((flag & 4) ? 29 : 28), name, 0);
      Findjob_set_file_type(job, 'f', 0);
      ret= Xorriso_findi(xorriso, job, NULL, (off_t) 0,
                         NULL, optv[i], &dir_stbuf, 0, 0);
      Findjob_destroy(&job, 0);
    } else {
      ret= 1;
-     ret= Xorriso_set_filter(xorriso, NULL, optv[i], name, 0);
+     if(flag & 4)
+       ret= Xorriso_show_stream(xorriso, NULL, optv[i], 0);
+     else
+       ret= Xorriso_set_filter(xorriso, NULL, optv[i], name, 0);
    }
    if(ret>0 && !xorriso->request_to_abort)
  continue; /* regular bottom of loop */
@@ -16547,7 +16567,7 @@ int Xorriso_option_set_filter(struct XorrisO *xorriso, char *name,
  ret= 1;
 ex:;
  (*idx)= end_idx;
- Xorriso_opt_args(xorriso, "-set_filter", argc, argv, *idx, &end_idx,
+ Xorriso_opt_args(xorriso, cmd, argc, argv, *idx, &end_idx,
                   &optc, &optv, 256);
  Findjob_destroy(&job, 0);
  if(ret<=0)
@@ -17109,7 +17129,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "setfacl","setfacli","setfacl_list","setfacl_listi",
     "setfacl_r","setfacl_ri","setfattr","setfattri",
     "setfattr_list","setfattr_listi","setfattr_r","setfattr_ri",
-    "set_filter","set_filter_r",
+    "set_filter","set_filter_r","show_stream","show_stream_r",
     ""
  };
 
@@ -17783,6 +17803,10 @@ next_command:;
    (*idx)+= 1;
    ret= Xorriso_option_set_filter(xorriso, arg1, argc, argv, idx,
                                   strcmp(cmd,"set_filter_r")==0);
+
+ } else if(strcmp(cmd,"show_stream")==0 || strcmp(cmd,"show_stream_r")==0) {
+   ret= Xorriso_option_set_filter(xorriso, "", argc, argv, idx,
+                                  (strcmp(cmd,"show_stream_r")==0) | 2 | 4);
 
  } else if(strcmp(cmd,"speed")==0) {
    (*idx)++;
