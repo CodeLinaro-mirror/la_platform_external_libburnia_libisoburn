@@ -794,6 +794,8 @@ int Findjob_get_xattr_filter(struct FindjoB *o, int *xattr_filter, int flag);
 
 int Findjob_get_aaip_filter(struct FindjoB *o, int *aaip_filter, int flag);
 
+int Findjob_get_filter_filter(struct FindjoB *o, int *value, int flag);
+
 int Findjob_set_wanted_node(struct FindjoB *o, void *wanted_node, int flag);
 
 int Findjob_get_wanted_node(struct FindjoB *o, void **wanted_node, int flag);

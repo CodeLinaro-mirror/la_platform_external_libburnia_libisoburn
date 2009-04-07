@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Apr 06, 2009"
+.TH XORRISO 1 "Apr 07, 2009"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1246,6 +1246,10 @@ from user namespace.
 -has_aaip , -has_no_aaip
 .br
 match files which have ACL or any xattr resp. have neither of them.
+.br
+-has_filter , -has_no_filter
+.br
+match files which are filtered by -set_filter resp. are not.
 .br
 
 Default action is "echo",
