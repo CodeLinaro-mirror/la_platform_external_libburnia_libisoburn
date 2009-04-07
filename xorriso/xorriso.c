@@ -5641,29 +5641,11 @@ int Xorriso_status_result(struct XorrisO *xorriso, char *filter, FILE *fp,
 bit1= do only report to fp
 */
 {
-
-#ifdef NIX
-
- int ret,l;
-
- if(filter!=NULL)
-   if(filter[0]=='-') {
-     l= strlen(filter);
-     if(strncmp(filter,xorriso->result_line,l)!=0)
-       return(2);
-   }
-
-#else
-
  int ret;
 
  ret= Xorriso_status_filter(xorriso, filter, xorriso->result_line, 0);
  if(ret <= 0)
    return(2);
-
-#endif /* NIX */
-
-
  if(!(flag&2))
    Xorriso_result(xorriso,0);
  if(fp!=NULL) {
@@ -15051,12 +15033,6 @@ int Xorriso_option_map_l(struct XorrisO *xorriso, int argc, char **argv,
      source_pt+= strlen(source_prefix);
    }
    strcat(eff_target, source_pt);
-
-#ifdef NIX
-   if(1)
-     fprintf(stderr, "xorriso_debug: %s %s %s\n", cmd, eff_source, eff_target);
-   else
-#endif
 
    if(mode==0)
      ret= Xorriso_option_map(xorriso, eff_source, eff_target, 2);
