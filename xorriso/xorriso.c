@@ -4122,6 +4122,8 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->global_file_mode= 0444;
  m->filters= NULL;
  m->filter_list_closed= 0;
+ m->zlib_level_default= m->zlib_level= 6;
+ m->zisofs_block_size= m->zisofs_block_size_default= (1 << 15);
  m->do_overwrite= 2;
  m->do_reassure= 0;
  m->drive_blacklist= NULL;
@@ -6228,6 +6230,7 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  }
 
  Xorriso_status_extf(xorriso, filter, fp, flag & 2);
+ Xorriso_status_zisofs(xorriso, filter, fp, flag & 3);
 
  is_default= !xorriso->allow_graft_points;
  sprintf(line,"-pathspecs %s\n", xorriso->allow_graft_points ? "on" : "off");
@@ -14311,7 +14314,14 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "       E.g. by ./configure option --enable-external-filters",
 
 #endif /* ! Xorriso_allow_external_filterS */
-
+"",
+"zisofs is a compression format which is recognized by some Linux kernels.",
+"xorriso supports it by builtin filter \"--zisofs\" which is to be applied by",
+"the user, and by \"--zisofs-decode\" which is applied automatically when",
+"compressed content is detected with a file in the ISO image.",
+"  -zisofs option[:options]",
+"                 Set global zisofs parameters:",
+"                   level=0|...|9 , block_size=32k|64k|128k",
 "",
 "Write-to-media options:",
 "  -rollback      Discard the manipulated ISO image and reload it.",
@@ -17037,6 +17047,75 @@ int Xorriso_option_xattr(struct XorrisO *xorriso, char *mode, int flag)
 }
 
 
+/* Option -zisofs */
+int Xorriso_option_zisofs(struct XorrisO *xorriso, char *mode, int flag)
+{
+ int was_level, was_blocksize, ret, l;
+ double num;
+ char *cpt, *npt, text[16];
+
+ was_level= xorriso->zlib_level;
+ was_blocksize= xorriso->zisofs_block_size;
+ npt= cpt= mode;
+ for(cpt= mode; npt!=NULL; cpt= npt+1) {
+   npt= strchr(cpt,':');
+   if(npt==NULL)
+     l= strlen(cpt);
+   else
+     l= npt-cpt;
+   if(l==0)
+     goto unknown_mode;
+
+   if(strncmp(cpt, "level=", 6) == 0) {
+     sscanf(cpt + 6, "%lf", &num);
+     if(num < 0 || num > 9) {
+       sprintf(xorriso->info_text,
+               "-zisofs: Wrong zlib compression level '%s' (allowed 0...9)",
+               cpt + 6);
+       goto sorry_ex;
+     }
+     xorriso->zlib_level= num;
+
+   } else if(strncmp(cpt, "ziso_used=", 10) == 0 ||
+             strncmp(cpt, "osiz_used=", 10) == 0) {
+     /* (ignored info from -status) */;
+
+   } else if(strncmp(cpt, "block_size=", 11)==0) {
+     num= 0.0;
+     if(l > 11 && l < 27) {
+       strncpy(text, cpt + 11, l - 11);
+       text[l - 11]= 0;
+       num= Scanf_io_size(text, 0);
+     }
+     if (num != (1 << 15) && num != (1 << 16) && num != (1 << 17)) {
+       sprintf(xorriso->info_text,
+               "-zisofs: Unsupported block size (allowed 32k, 64k, 128k)");
+       goto sorry_ex;
+     }
+     xorriso->zisofs_block_size= num;
+
+   } else if(strncmp(cpt, "default", l)==0) {
+     xorriso->zlib_level= xorriso->zlib_level_default;
+     xorriso->zisofs_block_size= xorriso->zisofs_block_size_default;
+
+   } else {
+unknown_mode:;
+     if(l<SfileadrL)
+       sprintf(xorriso->info_text, "-zisofs: unknown mode '%s'", cpt);
+     else
+       sprintf(xorriso->info_text, "-zisofs: oversized mode parameter (%d)",l);
+sorry_ex:
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+     xorriso->zlib_level= was_level;
+     xorriso->zisofs_block_size= was_blocksize;
+     return(0);
+   }
+ }
+ ret= Xorriso_set_zisofs_params(xorriso, 0);
+ return(ret);
+}
+
+
 /* ---------------------------- End Options API ------------------------ */
 
 
@@ -17104,7 +17183,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "reassure","report_about","rom_toc_scan",
     "session_log","speed","split_size","status","status_history_max",
     "stream_recording","temp_mem_limit",
-    "uid","unregister_filter","use_readline","volid","xattr",
+    "uid","unregister_filter","use_readline","volid","xattr","zisofs",
     ""
  };
  static char arg2_commands[][40]= {
@@ -17881,6 +17960,10 @@ next_command:;
  } else if(strcmp(cmd,"xattr")==0) {
    (*idx)++;
    ret= Xorriso_option_xattr(xorriso, arg1, 0);
+
+ } else if(strcmp(cmd,"zisofs")==0) {
+   (*idx)++;
+   ret= Xorriso_option_zisofs(xorriso, arg1, 0);
 
  } else if(strcmp(cmd, xorriso->list_delimiter)==0){
    /* tis ok */;
