@@ -9971,10 +9971,11 @@ int Xorriso_set_filter(struct XorrisO *xorriso, void *in_node,
    }
    filter_ret= 1;
  } else if (internal_filter == 1 || internal_filter == 2) {
-   filter_ret = iso_file_add_zisofs_filter(file, internal_filter & 2);
+   filter_ret = iso_file_add_zisofs_filter(file, 1 | (internal_filter & 2));
    if(filter_ret < 0) {
      Xorriso_process_msg_queues(xorriso,0);
-     Xorriso_report_iso_error(xorriso, "", filter_ret,
+     if(!(internal_filter == 2 && filter_ret == ISO_ZISOFS_WRONG_INPUT))
+       Xorriso_report_iso_error(xorriso, "", filter_ret,
                     "Error when setting filter to ISO node", 0, "FAILURE", 1);
    }
  } else {
