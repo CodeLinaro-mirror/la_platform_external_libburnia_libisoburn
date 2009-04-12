@@ -58,37 +58,22 @@ There will be no direct operation of optical drives, but only POSIX i/o
 with objects of the local filesystem.
 </DD>
 <DD>
-Might work with DVD-RAM, DVD+RW, BD-RE but not with CD, DVD-R, DVD+R, BD-R.
+Might work with DVD-RAM, DVD+RW, BD-RE
+but rather not with CD, DVD-R, DVD+R, BD-R.
 </DD>
-<DT>libreadline and libreadline-dev</DT>
-<DD>are optional and eventually make dialog more convenient.</DD>
-<DT>libacl and libacl-devel</DT>
-<DD>are optional and eventually allow on Linux to get and set ACLs.</DD>
 </DL>
-</P>
 
-<P>
-<H2>
-GPL software included:<BR>
-</H2>
+<H3>Optional software:</H2>
 <DL>
-<DT>libburn-0.6.5</DT>
-<DD>reads and writes data from and to CD, DVD, BD.</DD>
-<DD>(founded by Derek Foreman and Ben Jansens,
-developed and maintained since August 2006 by
-Thomas Schmitt from team of libburnia-project.org)</DD>
-<DT>libisofs-0.6.16</DT>
-<DD>operates on ISO 9660 filesystem images.</DD>
-<DD>(By Vreixo Formoso, Mario Danic and Thomas Schmitt
-from team of libburnia-project.org)</DD>
-<DT>libisoburn-0.3.6</DT>
-<DD>coordinates libburn and libisofs, emulates multi-session where needed.</DD>
-<DD>(By Vreixo Formoso and Thomas Schmitt
-from team of libburnia-project.org)</DD>
+<DT>libreadline and libreadline-dev</DT>
+<DD>eventually make dialog more convenient.</DD>
+<DT>libacl and libacl-devel</DT>
+<DD>eventually allow on Linux to get and set ACLs.</DD>
+<!--
+<DT>zlib and zlib-devel</DT>
+<DD>eventually allow zisofs compression.</DD>
+-->
 </DL>
-<DD>The source code of this software is independent of 
-cdrecord and mkisofs.</A>
-</DD>
 </P>
 
 <P>
@@ -108,7 +93,8 @@ ISO 9660 formatter and burner for CD, DVD, BD are fixely integrated.
 Operates on an existing ISO image or creates a new one.
 </LI>
 <LI>
-Copies files from filesystem into the ISO image.
+Copies files from filesystem into the ISO image and vice versa,
+with ACL and xattr.
 </LI>
 <LI>
 Changes file properties, renames or deletes file objects in the ISO image.
@@ -126,12 +112,11 @@ Can activate ISOLINUX boot images by El Torito boot record and by MBR.
 <LI>
 Can perform multi-session tasks as emulation of mkisofs and cdrecord.
 </LI>
+<!--
 <LI>
-Can restore single files and whole trees from ISO image to disk filesystem.
+Content may get zisofs compressed or filtered by external processes.
 </LI>
-<LI>
-Can record and restore ACL and xattr of disk files.
-</LI>
+-->
 <LI>
 Can issue commands to mount older sessions on Linux or FreeBSD.
 </LI>
@@ -479,6 +464,32 @@ New -stream_recording modes with start address or "data". "on" is now 32s.
 <HR>
 
 <P>
+<H3>
+Library copies included in xorriso tarballs:
+</H3>
+<DL>
+<DT>libburn-0.6.5</DT>
+<DD>reads and writes data from and to CD, DVD, BD.</DD>
+<DD>(founded by Derek Foreman and Ben Jansens,
+developed and maintained since August 2006 by
+Thomas Schmitt from team of libburnia-project.org)</DD>
+<DT>libisofs-0.6.16</DT>
+<DD>operates on ISO 9660 filesystem images.</DD>
+<DD>(By Vreixo Formoso, Mario Danic and Thomas Schmitt
+from team of libburnia-project.org)</DD>
+<DT>libisoburn-0.3.6</DT>
+<DD>coordinates libburn and libisofs, emulates multi-session where needed.</DD>
+<DD>(By Vreixo Formoso and Thomas Schmitt
+from team of libburnia-project.org)</DD>
+<DD>&nbsp;</DD>
+<DT>The source code of this software is independent of 
+cdrecord and mkisofs.</DT>
+</DL>
+</P>
+
+<HR>
+
+<P>
 <DL>
 <DT><H3>Development snapshot, version 0.3.7 :</H3></DT>
 <DD>Bug fixes towards xorriso-0.3.6.pl00:
@@ -491,10 +502,16 @@ New -stream_recording modes with start address or "data". "on" is now 32s.
 <DD>Enhancements towards stable version 0.3.6.pl00:
 <UL>
 <LI>
-New option -auto_charset based on xattr "isofs.cs"
+New option -auto_charset based on xattr "isofs.cs" and "isofs.st"
 </LI>
 <LI>
 New options -external_filter , -unregister_filter , -close_filter_list , -set_filter , -set_filter_r
+</LI>
+<LI>
+New option -zisofs, builtin filters --zisofs and --zisofs-decode
+</LI>
+<LI>
+New options -show_stream, -show_stream_r
 </LI>
 <LI>
 New -osirrox mode "banned"
@@ -518,7 +535,7 @@ installation see README)
 </DD>
 <DD>
 <A HREF="xorriso-0.3.7.tar.gz">xorriso-0.3.7.tar.gz</A>
-(1200 KB).
+(1220 KB).
 </DD>
 <DT>A dynamically linked development version of xorriso can be obtained
 from repositories of
@@ -533,7 +550,9 @@ versions for dynamic linking. Only release versions are safe for that.
 </KBD></DD>
 <DD>Install: <KBD><B>cd libburn ; ./bootstrap ; ./configure --prefix /usr ; make ; make install</B>
 </KBD></DD>
-<DD>Download: <KBD><B>bzr branch lp:libisofs</B></KBD></DD>
+<DD>Download:
+<KBD><B>bzr branch lp:~libburnia-team/libisofs/scdbackup</B></KBD>
+</DD>
 <DD>Install: <KBD><B>cd libisofs ; ./bootstrap ; ./configure --prefix /usr ; make ; make install</B>
 </KBD></DD>
 <DD>Download: <KBD><B>svn co http://svn.libburnia-project.org/libisoburn/trunk libisoburn</B>
