@@ -699,11 +699,6 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, int flag)
  if(!(xorriso->do_aaip & 4))
     ext|= isoburn_ropt_noea; 
 #endif
-#ifdef Libisofs_has_auto_input_charseT
-
- /* >>> eventually allow iso_read_opts_auto_input_charset() */
-
-#endif
  isoburn_ropt_set_extensions(ropts, ext);
 
  isoburn_ropt_set_default_perms(ropts, (uid_t) 0, (gid_t) 0, (mode_t) 0555);
