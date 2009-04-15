@@ -103,6 +103,7 @@ xorriso_xorriso_SOURCES = \
         libisofs/filter.c \
         libisofs/filters/external.c \
         libisofs/filters/zisofs.c \
+        libisofs/filters/gzip.c \
         libisofs/system_area.h \
         libisofs/system_area.c \
         libisofs/make_isohybrid_mbr.c \

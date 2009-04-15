@@ -14311,11 +14311,6 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 Undefine an external filter.",
 "  -close_filter_list",
 "                 Irrevocably ban -external_filter and -unregister_filter.",
-"  -set_filter name iso_rr_path [***]",
-"                 Apply a defined filter to the given data files.",
-"                 Special name \"--remove-all-filters\" revokes filtering.",
-"  -set_filter_r name iso_rr_path [***]",
-"                 Like -set_filter but affecting all files below directories.",
 
 #else
 
@@ -14323,6 +14318,13 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "       E.g. by ./configure option --enable-external-filters",
 
 #endif /* ! Xorriso_allow_external_filterS */
+
+"  -set_filter name iso_rr_path [***]",
+"                 Apply a defined filter to the given data files.",
+"                 Special name \"--remove-all-filters\" revokes filtering.",
+"                 Builtin filters are --gzip , --gunzip, --zisofs .",
+"  -set_filter_r name iso_rr_path [***]",
+"                 Like -set_filter but affecting all files below directories.",
 "",
 "zisofs is a compression format which is recognized by some Linux kernels.",
 "xorriso supports it by builtin filter \"--zisofs\" which is to be applied by",
