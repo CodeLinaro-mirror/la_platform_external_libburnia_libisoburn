@@ -2611,7 +2611,7 @@ int Exprnode_is_defined(struct ExprnodE *fnode, int flag)
 
 
 int Exprnode_own_value(struct XorrisO *xorriso, struct ExprnodE *fnode, 
-                       void *node, char *name,
+                       void *node, char *name, char *path,
                        struct stat *boss_stbuf, struct stat *stbuf, int flag)
 /*
 flag:
@@ -2629,9 +2629,10 @@ return: (also from Exprtest_match() and Exprnode_tree_value() )
    return(1);
  if(fnode->sub!=NULL) {
    ret= Exprnode_tree_value(xorriso, fnode->sub, -1,
-                            node, name, boss_stbuf, stbuf, 0);
+                            node, name, path, boss_stbuf, stbuf, 0);
  } else {
-   ret= Exprtest_match(xorriso, fnode->test, node, name, boss_stbuf, stbuf, 0);
+   ret= Exprtest_match(xorriso, fnode->test, node, name, path,
+                       boss_stbuf, stbuf, 0);
  }
  if(ret<0)
    return(ret);
@@ -2656,7 +2657,7 @@ int Exprnode_op(int value1, int value2, int op, int flag)
 
 
 int Exprnode_tree_value(struct XorrisO *xorriso, struct ExprnodE *fnode,
-                        int left_value, void *node, char *name,
+                        int left_value, void *node, char *name, char *path,
                         struct stat *boss_stbuf, struct stat *stbuf, int flag)
 /*
  bit0-7= testmode: 0=head , 1=filename
@@ -2686,7 +2687,7 @@ return: (also from Nntpftest_match() and Nntpfnode_own_value() )
    }
  }
  fnode->composed_value= fnode->own_value= 
-     Exprnode_own_value(xorriso, fnode, node, name, boss_stbuf, stbuf, 0);
+    Exprnode_own_value(xorriso, fnode, node, name, path, boss_stbuf, stbuf, 0);
  if(fnode->own_value < 0 || fnode->own_value > 1)
    return(fnode->own_value);
 
@@ -2707,7 +2708,7 @@ return: (also from Nntpftest_match() and Nntpfnode_own_value() )
        }  
      }
      value= Exprnode_tree_value(xorriso, fnode->right,fnode->composed_value,
-                               node, name, boss_stbuf, stbuf, 0);
+                               node, name, path, boss_stbuf, stbuf, 0);
      if(value<0 || value>1)
        return(value);
      fnode->composed_value= value;
@@ -2725,7 +2726,7 @@ return: (also from Nntpftest_match() and Nntpfnode_own_value() )
        }
      }
      value= Exprnode_tree_value(xorriso, fnode->right,fnode->own_value,
-                               node, name, boss_stbuf, stbuf, 0);
+                               node, name, path, boss_stbuf, stbuf, 0);
      if(value<0||value>1)
        return(value);
    } else
@@ -2746,7 +2747,7 @@ ex:
      branch= fnode->false_branch;
    if(branch!=NULL) {
      ret= Exprnode_tree_value(xorriso, branch, -1,
-                              node, name, boss_stbuf, stbuf, 0);
+                              node, name, path, boss_stbuf, stbuf, 0);
      if(ret<0)
        return(ret);
      if(ret>1)
@@ -2775,6 +2776,7 @@ int Findjob_new(struct FindjoB **o, char *start_path, int flag)
  m->invert= 0;
  m->use_shortcuts= 1;
  m->action= 0; /* print */
+ m->prune= 0;
  m->target= NULL; /* a mere pointer, not managed memory */
  m->text_2= NULL; /* a mere pointer, not managed memory */
  m->user= 0;
@@ -3153,6 +3155,8 @@ improper_range:;
 }
 
 
+/* @param flag bit0= -wholename rather than -name
+*/
 int Findjob_set_name_expr(struct FindjoB *o, char *name_expr, int flag)
 {
  char regexpr[2*SfileadrL+2];
@@ -3167,7 +3171,7 @@ int Findjob_set_name_expr(struct FindjoB *o, char *name_expr, int flag)
  if(ret <= 0)
    return(ret);
  t= o->cursor->test;
- t->test_type= 1;
+ t->test_type= (flag & 1 ? 13 : 1);
  name_re= (regex_t *) calloc(1, sizeof(regex_t));
  if(name_re == NULL)
    return(-1);
@@ -3365,6 +3369,15 @@ int Findjob_set_false(struct FindjoB *o, int value, int flag)
 }
 
 
+int Findjob_set_prune(struct FindjoB *o, int flag)
+{
+ int ret;
+
+ ret= Findjob_set_prop_filter(o, 12, 0, 0);
+ return(ret);
+}
+
+
 int Findjob_set_found_path(struct FindjoB *o, char *path, int flag)
 {
  if(o->found_path != NULL)
@@ -3414,13 +3427,13 @@ int Findjob_get_action_parms(struct FindjoB *o, char **target, char **text_2,
 
 
 int Findjob_test_2(struct XorrisO *xorriso, struct FindjoB *o,
-                   void *node, char *name,
+                   void *node, char *name, char *path,
                    struct stat *boss_stbuf, struct stat *stbuf, int flag)
 {
  int ret;
 
  ret= Exprnode_tree_value(xorriso, o->test_tree, -1,
-                          node, name, boss_stbuf, stbuf, 0);
+                          node, name, path, boss_stbuf, stbuf, 0);
  if(ret == 3)
    ret= 1;
  else if(ret == 2)
@@ -10328,7 +10341,8 @@ int Xorriso_findx(struct XorrisO *xorriso, struct FindjoB *job,
 
 #ifdef Xorriso_findjob_on_expR
 
-   ret= Findjob_test_2(xorriso, job, NULL, namept, NULL, dir_stbuf, 0);
+   ret= Findjob_test_2(xorriso, job, NULL, namept, dir_path, NULL, dir_stbuf,
+                       0);
 
 #else /* Xorriso_findjob_on_expR */
 
@@ -10401,7 +10415,7 @@ int Xorriso_findx(struct XorrisO *xorriso, struct FindjoB *job,
 
 #ifdef Xorriso_findjob_on_expR
 
-   ret= Findjob_test_2(xorriso, job, NULL, name, dir_stbuf, &stbuf, 0);
+   ret= Findjob_test_2(xorriso, job, NULL, name, path, dir_stbuf, &stbuf, 0);
 
 #else /* Xorriso_findjob_on_expR */
 
@@ -14753,7 +14767,7 @@ int Xorriso_option_find(struct XorrisO *xorriso, int argc, char **argv,
      if(i+1>=end_idx) {
 not_enough_arguments:;
        sprintf(xorriso->info_text,
-               "-find[ix]: not enough arguments with -exec %s",
+               "-find[ix]: not enough arguments with test %s",
                Text_shellsafe(argv[i], sfe, 0));
        goto sorry_ex;
      }
@@ -14761,6 +14775,17 @@ not_enough_arguments:;
      ret= Findjob_set_name_expr(job, argv[i], 0);
      if(ret<=0) {
        sprintf(xorriso->info_text, "-find[ix]: cannot set -name expression %s",
+               Text_shellsafe(argv[i], sfe, 0));
+       goto sorry_ex;
+     }
+   } else if(strcmp(argv[i], "-wholename")==0) {
+     if(i+1>=end_idx)
+       goto not_enough_arguments;
+     i++;
+     ret= Findjob_set_name_expr(job, argv[i], 1);
+     if(ret<=0) {
+       sprintf(xorriso->info_text,
+               "-find[ix]: cannot set -wholename expression %s",
                Text_shellsafe(argv[i], sfe, 0));
        goto sorry_ex;
      }
@@ -14824,7 +14849,8 @@ not_enough_arguments:;
        goto not_enough_arguments;
      i++;
      ret= Findjob_set_decision(job, argv[i], 0);
-
+   } else if(strcmp(argv[i], "-prune") == 0) {
+     ret= Findjob_set_prune(job, 0);
    } else if(strcmp(argv[i], "-sub") == 0 || strcmp(argv[i], "(") == 0) {
      ret= Findjob_open_bracket(job, 0);
    } else if(strcmp(argv[i], "-subend") == 0 || strcmp(argv[i], ")") == 0) {
@@ -14849,8 +14875,13 @@ not_enough_arguments:;
 #endif /* Xorriso_findjob_on_expR */
 
    } else if(strcmp(argv[i], "-exec")==0) {
-     if(i+1>=end_idx)
-       goto not_enough_arguments;
+     if(i+1>=end_idx) {
+not_enough_exec_arguments:;
+       sprintf(xorriso->info_text,
+               "-find[ix]: not enough arguments with -exec %s",
+               Text_shellsafe(argv[i], sfe, 0));
+       goto sorry_ex;
+     }
      i++;
      cpt= argv[i];
      if(*cpt=='-')
@@ -14868,14 +14899,14 @@ not_enough_arguments:;
 /* >>> not implemented yet */;
      } else if(strcmp(cpt, "mv")==0) {
        if(i+1>=end_idx)
-         goto not_enough_arguments;
+         goto not_enough_exec_arguments;
        i++;
        Findjob_set_action_target(job, 3, argv[i], 0);
 #endif
 
      } else if(strcmp(cpt, "chown")==0 || strcmp(cpt, "chown_r")==0) {
        if(i+1>=end_idx)
-         goto not_enough_arguments;
+         goto not_enough_exec_arguments;
        i++;
        ret= Xorriso_convert_uidstring(xorriso, argv[i], &user, 0);
        if(ret<=0)
@@ -14887,7 +14918,7 @@ not_enough_arguments:;
        }
      } else if(strcmp(cpt, "chgrp")==0 || strcmp(cpt, "chgrp_r")==0) {
        if(i+1>=end_idx)
-         goto not_enough_arguments;
+         goto not_enough_exec_arguments;
        i++;
        ret= Xorriso_convert_gidstring(xorriso, argv[i], &group, 0);
        if(ret<=0)
@@ -14899,7 +14930,7 @@ not_enough_arguments:;
        }
      } else if(strcmp(cpt, "chmod")==0 || strcmp(cpt, "chmod_r")==0) {
        if(i+1>=end_idx)
-         goto not_enough_arguments;
+         goto not_enough_exec_arguments;
        i++;
        ret= Xorriso_convert_modstring(xorriso, "-find -exec chmod",
                                       argv[i], &mode_and, &mode_or, 0);
@@ -14912,7 +14943,7 @@ not_enough_arguments:;
        }
      } else if(strcmp(cpt, "alter_date")==0 || strcmp(cpt, "alter_date_r")==0){
        if(i+2>=end_idx)
-         goto not_enough_arguments;
+         goto not_enough_exec_arguments;
        i+= 2;
        ret= Xorriso_convert_datestring(xorriso, "-find -exec alter_date",
                                        argv[i-1], argv[i], &type, &date, 0);
@@ -14937,7 +14968,7 @@ not_enough_arguments:;
 
      } else if(strcmp(cpt, "compare")==0 || strcmp(cpt, "update")==0) {
        if(i+1>=end_idx)
-         goto not_enough_arguments;
+         goto not_enough_exec_arguments;
        i++;
        action= 14;
        if(strcmp(cpt, "update")==0)
@@ -14961,7 +14992,7 @@ not_enough_arguments:;
                strcmp(cpt, "empty_iso_dir")==0 ||
                strcmp(cpt, "is_full_in_iso")==0) {
        if(i+1>=end_idx)
-         goto not_enough_arguments;
+         goto not_enough_exec_arguments;
        i++;
        ret= Xorriso_make_abs_adr(xorriso, xorriso->wdi, argv[i],
                                  other_path_start, 1|2|4);
@@ -14992,7 +15023,7 @@ not_enough_arguments:;
        Findjob_set_action_target(job, 24, NULL, 0);
      } else if(strcmp(cpt, "setfacl")==0) {
        if(i+1>=end_idx)
-         goto not_enough_arguments;
+         goto not_enough_exec_arguments;
        i++;
        ret= Xorriso_normalize_acl_text(xorriso, argv[i],
                                        &access_acl_text, &default_acl_text, 0);
@@ -15004,7 +15035,7 @@ not_enough_arguments:;
        Findjob_set_action_target(job, 26, NULL, 0);
      } else if(strcmp(cpt, "setfattr")==0) {
        if(i + 2 >= end_idx)
-         goto not_enough_arguments;
+         goto not_enough_exec_arguments;
        i+= 2;
        /* check input */
        ret= Xorriso_path_setfattr(xorriso, NULL, "", argv[i - 1],
@@ -15014,7 +15045,7 @@ not_enough_arguments:;
        Findjob_set_action_text_2(job, 27, argv[i - 1], argv[i], 0);
      } else if(strcmp(cpt, "set_filter")==0) {
        if(i + 1 >= end_idx)
-         goto not_enough_arguments;
+         goto not_enough_exec_arguments;
        i+= 1;
        Findjob_set_action_target(job, 28, argv[i], 0);
        if(!(flag&2)) {
@@ -15447,9 +15478,10 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "  -find iso_rr_path [test [op] [test ...]] [-exec action [params]]",
 "                 performs an action on files below the given directory in",
 "                 the ISO image. Tests:",
-"                   -name pattern, -type b|c|d|p|f|l|s|e, -pending_data,",
-"                   -lba_range start count, -damaged, -has_acl, -has_xattr,",
-"                   -has_aaip, -has_filter, -decision yes|no",
+"                   -name pattern, -wholename pattern, -type b|c|d|p|f|l|s|e,",
+"                   -pending_data, -lba_range start count, -damaged,",
+"                   -has_acl, -has_xattr, -has_aaip, -has_filter,",
+"                   -prune, -decision yes|no, -true, -false",
 "                 Operators: -not, -or, -and, -sub, (, -subend, ),",
 "                   -if, -then, -elseif, -else, -endif",
 "                 Action may be one of: echo, chown, chown_r, chgrp, chgrp_r",
@@ -15458,7 +15490,6 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 getfacl, setfacl, getfattr, setfattr, set_filter,",
 "                 show_stream, find.",
 "                 params are their arguments except iso_rr_path.",
-"                 echo, lsdl, rm, rm_r, report_damage have no params at all.",
 "  -mkdir iso_rr_path [...]",
 "                 Create empty directories if they do not exist yet.",
 "  -rmdir iso_rr_path [***]",
@@ -15599,9 +15630,9 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "",
 "  -findx disk_path [-name pattern] [-type t] [-exec action [params]]",
 "                 Like -find but operating on local filesystem. Most -exec",
-"                 actions are defaulted to action is always echo. Supported",
-"                 actions are: in_iso, not_in_iso, is_full_in_iso,",
-"                 add_missing, empty_iso_dir.",
+"                 actions are defaulted to action echo. Supported actions are:",
+"                  in_iso, not_in_iso, is_full_in_iso, add_missing,",
+"                  empty_iso_dir",
 "",
 "  -compare disk_path iso_rr_path",
 "                 compare attributes and in case of regular data files the",

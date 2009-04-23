@@ -763,7 +763,9 @@ struct ExprtesT {
    8= -has_filter
    9= -wanted_node IsoNode *arg1 (for internal use, arg1 not allocated)
   10= -pending_data
-  11= -decision *arg1 ("y", "1", "n", "0")
+  11= -decision char *arg1 ("yes", "no")
+  12= -prune
+  13= -wholename char *arg1 (regex_t in *arg2)
  */
  int test_type;
 
@@ -864,6 +866,7 @@ struct FindjoB {
    29= show_stream
  */
  int action;
+ int prune;
 
  /* action specific parameters */
  char *target;
@@ -890,14 +893,14 @@ struct FindjoB {
 
 
 int Exprtest_match(struct XorrisO *xorriso, struct ExprtesT *ftest,
-                   void *node_pt, char *name,
+                   void *node_pt, char *name, char *path,
                    struct stat *boss_stbuf, struct stat *stbuf, int flag);
 
 
 int Exprnode_destroy(struct ExprnodE **fnode, int flag);
 
 int Exprnode_tree_value(struct XorrisO *xorriso, struct ExprnodE *fnode,
-                        int left_value, void *node, char *name,
+                        int left_value, void *node, char *name, char *path,
                         struct stat *boss_stbuf, struct stat *stbuf, int flag);
 
 
@@ -939,7 +942,7 @@ int Findjob_elseif(struct FindjoB *job, int flag);
 int Findjob_endif(struct FindjoB *job, int flag);
 
 int Findjob_test_2(struct XorrisO *xorriso, struct FindjoB *o, 
-                   void *node, char *name,
+                   void *node, char *name, char *path,
                    struct stat *boss_stbuf, struct stat *stbuf, int flag);
 
 int Findjob_set_action_found_path(struct FindjoB *o, int flag);
