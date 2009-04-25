@@ -223,6 +223,9 @@ LIBISOBURN_MISCONFIGURATION_ = 0;
  /* ??? >>> do we want united queues ? */
  /* burn_set_messenger(iso_get_messenger()); */
 
+ isoburn_set_msgs_submit(Xorriso_msgs_submit_void, (void *) xorriso,
+                         (3<<2) | 128 , 0);
+
  sprintf(handler_prefix, "%s : ", xorriso->progname);
  burn_set_signal_handling(handler_prefix, NULL, 0);
 
@@ -584,8 +587,6 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, int flag)
  }
 
  if(dinfo==NULL) {
-   isoburn_set_msgs_submit(Xorriso_msgs_submit_void, (void *) xorriso,
-                           (3<<2) | 128 , 0);
    aquire_flag= 1 | ((flag&(8|4))>>1) | ((xorriso->toc_emulation_flag & 3)<<3);
    if(!(xorriso->do_aaip & 1))
      aquire_flag|= 32;
