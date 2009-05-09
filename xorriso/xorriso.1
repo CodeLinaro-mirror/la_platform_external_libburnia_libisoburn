@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Apr 23, 2009"
+.TH XORRISO 1 "May 09, 2009"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -669,6 +669,23 @@ Note that the default output charset is the local character set of the
 terminal where xorriso runs. Before attributing this local character set
 to the produced ISO image, check whether the terminal properly displays
 all intended filenames, especially exotic national characters.
+.TP
+\fB\-hardlinks\fR "on"|"off"
+Enable or disable loading and recording of hardlink relations.
+.br
+In default mode "off", iso_rr files lose their inode numbers at image load
+time. Each iso_rr file object which has no inode number at image generation
+time will get a new unique inode number if -compliance is set to -new_rr.
+.br
+Mode "on" preserves eventual inode numbers from the loaded image.
+When committing a session it searches for families of iso_rr files
+which stem from the same disk file, have identical content and have
+identical properties. The family members all get the same inode number.
+.br
+Mode "on" automatically enables \fB\-compliance new_rr\fR. This may be
+overridden by a following -compliance old_rr . In this case the resulting
+image will violate the RRIP-1.10 specs for entry PX in the same way as
+mkisofs does.
 .TP
 \fB\-acl\fR "on"|"off"
 Enable or disable processing of ACLs.

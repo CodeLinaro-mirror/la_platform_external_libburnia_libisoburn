@@ -5231,6 +5231,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->add_plainly= 0;
  m->split_size= 0;
  strcpy(m->list_delimiter, "--");
+ m->ino_behavior= 3;
  m->do_joliet= 0;
  m->do_aaip= 0;
  m->relax_compliance= 0;
@@ -7351,11 +7352,6 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
- is_default= (Xorriso_get_relax_text(xorriso, sfe, 0) == 2);
- sprintf(line,"-compliance %s\n", sfe);
- if(!(is_default && no_defaults))
-   Xorriso_status_result(xorriso,filter,fp,flag&2);
-
  if(xorriso->do_global_uid) {
    sprintf(line,"-uid %lu\n", (unsigned long) xorriso->global_uid);
    Xorriso_status_result(xorriso,filter,fp,flag&2);
@@ -7574,6 +7570,17 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
+ is_default= ((xorriso->ino_behavior & (1 | 2)) == 3);
+ switch (xorriso->ino_behavior & 3) {
+ case 0: form= "on";
+ break; case 1: form= "new_ino";
+ break; case 2: form= "no_hardlinks";
+ break; default: form= "off";
+ }
+ sprintf(line,"-hardlinks %s\n", form); 
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
  is_default= ((xorriso->do_aaip & (1 | 4)) == 0);
  sprintf(line,"-acl %s\n", (xorriso->do_aaip & 1 ? "on" : "off"));
  if(!(is_default && no_defaults))
@@ -7586,6 +7593,11 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  sprintf(line,"-disk_dev_ino %s\n",
          (xorriso->do_aaip & 16 ? (xorriso->do_aaip & 128 ? "ino_only" : "on" )
                                 : "off"));
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
+ is_default= (Xorriso_get_relax_text(xorriso, sfe, 0) == 2);
+ sprintf(line,"-compliance %s\n", sfe);
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
@@ -15280,6 +15292,25 @@ int Xorriso_option_grow_blindly(struct XorrisO *xorriso, char *msc2, int flag)
 }
 
 
+/* Option -hardlinks "on"|"off" */
+int Xorriso_option_hardlinks(struct XorrisO *xorriso, char *mode, int flag)
+{
+ if(strcmp(mode, "off")==0) {
+   xorriso->ino_behavior|= 1 | 2;
+ } else if(strcmp(mode, "on")==0) {
+   xorriso->ino_behavior&= ~(1 | 2);
+ } else {
+   sprintf(xorriso->info_text, "-hardlinks: unknown mode '%s'", mode);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+   return(0);
+ }
+ if(xorriso->ino_behavior & 2)
+   Xorriso_option_compliance(xorriso, "new_rr", 0);
+
+ return(1);
+}
+
+
 /* Option -help and part of -prog_help */
 int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 {
@@ -16352,7 +16383,7 @@ ex:;
 }
 
 
-/* Options -mount , -mount_mds , -session_string */
+/* Options -mount , -mount_cmd , -session_string */
 /* @param bit0= -mount_cmd: print mount command to result channel rather
                             than performing it
           bit1= preform -session_string rather than -mount_cmd
@@ -18413,7 +18444,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "backslash_codes","blank",
     "cd","cdi","cdx","charset","close","commit_eject","compliance",
     "dev","dialog","disk_dev_ino","disk_pattern","dummy","eject",
-    "iso_rr_pattern","follow","format","fs","gid","grow_blindly",
+    "iso_rr_pattern","follow","format","fs","gid","grow_blindly","hardlinks",
     "history","indev","in_charset","joliet","list_delimiter","local_charset",
     "mark","not_leaf","not_list","not_mgt",
     "options_from_file","osirrox","outdev","out_charset","overwrite",
@@ -18835,6 +18866,10 @@ next_command:;
  } else if(strcmp(cmd,"grow_blindly")==0) {
    (*idx)++;
    ret= Xorriso_option_grow_blindly(xorriso,arg1,0);
+
+ } else if(strcmp(cmd,"hardlinks")==0) {
+   (*idx)++;
+   ret= Xorriso_option_hardlinks(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"help")==0) {
    Xorriso_option_help(xorriso,0);
