@@ -258,6 +258,9 @@ struct isoburn_read_opts {
     unsigned int noacl:1;    /* Do not read ACL from external file objects */
     unsigned int noea:1;     /* Do not read XFS-style EA from externals */
 
+    /* ts A90508 */
+    unsigned int noino:1;    /* Discard eventual PX inode numbers */
+
     unsigned int preferjoliet:1; 
                 /*< When both Joliet and RR extensions are present, the RR
                  *  tree is used. If you prefer using Joliet, set this to 1. */
@@ -319,8 +322,11 @@ struct isoburn_imgen_opts {
     unsigned int joliet :1;
     unsigned int iso1999 :1;
 
-    /* ts A90121 */
-    unsigned int aaip:1;   /* Write eventual AAIP info containing ACL and EA */
+    /* Whether to mark suitable IsoNode as hardlinks in RRIP PX */
+    unsigned int hardlinks :1;
+
+    /* Write eventual AAIP info containing ACL and EA */
+    unsigned int aaip :1;
 
     /* relaxed constraints */
 
