@@ -14693,8 +14693,8 @@ int Xorriso_option_extract_cut(struct XorrisO *xorriso, char *iso_rr_path,
  bytecount= num;
  sprintf(xorriso->info_text, 
          "-extract_cut from %s , byte %.f to %.f, and store as %s",
-         disk_path, (double) startbyte, (double) (startbyte+bytecount),
-         iso_rr_path);
+         iso_rr_path, (double) startbyte, (double) (startbyte+bytecount),
+         disk_path);
  Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
 
  ret= Xorriso_extract_cut(xorriso, iso_rr_path, disk_path,
