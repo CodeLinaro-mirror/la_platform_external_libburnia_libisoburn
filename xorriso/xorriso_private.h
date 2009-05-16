@@ -383,6 +383,10 @@ struct XorrisO { /* the global context of xorriso */
 
  int find_compare_result; /* 1=everything matches , 0=mismatch , -1=error */ 
 
+ int node_counter;
+ int node_array_size;
+ void **node_array;
+
  struct PermiteM *perm_stack; /* Temporarily altered dir access permissions */
 
  /* result (stdout, R: ) */
@@ -605,6 +609,7 @@ int Xorriso_path_setfattr(struct XorrisO *xorriso, void *in_node, char *path,
 int Xorriso_status_result(struct XorrisO *xorriso, char *filter, FILE *fp,
                           int flag);
 
+int Xorriso_destroy_node_array(struct XorrisO *xorriso, int flag);
 
 int Sfile_str(char target[SfileadrL], char *source, int flag);
 
@@ -864,13 +869,15 @@ struct FindjoB {
    20= is_full_in_iso iso_rr_equiv
    21= report_damage
    22= report_lba
-   23= internal:memorize path of last matching node in found_path
+   23= internal: memorize path of last matching node in found_path
    24= getfacl
    25= setfacl access_acl default_acl
    26= getfattr
    27= setfattr
    28= set_filter name
    29= show_stream
+   30= internal: count by xorriso->node_counter
+   31= internal: register in xorriso->node_array
  */
  int action;
  int prune;
