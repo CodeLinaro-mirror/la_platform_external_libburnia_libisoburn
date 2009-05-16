@@ -2471,7 +2471,11 @@ cannot_lstat:;
 
    if(node==NULL) {
 
-     if(S_ISLNK(stbuf.st_mode)) {
+     /* A90516 : <<< iso_tree_add_new_symlink does not record the disk inode
+                     number.
+                 So now iso_tree_add_new_node() must take care of symlinks.
+      */
+     if(0 && S_ISLNK(stbuf.st_mode)) {
 
        /* ??? NG : A80107 : is this solved now ? */
        /* <<< One should rather change libisofs so that iso_tree_add_node()
