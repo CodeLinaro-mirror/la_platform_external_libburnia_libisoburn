@@ -181,7 +181,7 @@ int Xorriso_findi(struct XorrisO *xorriso, struct FindjoB *job,
                bit1= do not perform job->action on resulting node array
 */
 int Xorriso_findi_sorted(struct XorrisO *xorriso, struct FindjoB *job,
-                         int filec, char **filev, int flag);
+                         off_t boss_mem, int filec, char **filev, int flag);
 
 /* @param flag bit0= do not mark image as changed */
 int Xorriso_set_volid(struct XorrisO *xorriso, char *volid, int flag);
@@ -304,6 +304,15 @@ int Xorriso_get_local_charset(struct XorrisO *xorriso, char **name, int flag);
 
 int Xorriso_set_local_charset(struct XorrisO *xorriso, char *name, int flag);
 
+int Xorriso_destroy_node_array(struct XorrisO *xorriso, int flag);
+
+int Xorriso_new_node_array(struct XorrisO *xorriso, off_t mem_limit, int flag);
+
+int Xorriso_sort_node_array(struct XorrisO *xorriso, int flag);
+
+/* @param flag bit0= allocate xorriso->node_targets too
+*/
+int Xorriso_restore_node_array(struct XorrisO *xorriso, int flag);
 
 
 struct CheckmediajoB {

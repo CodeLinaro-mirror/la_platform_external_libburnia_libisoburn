@@ -88,11 +88,16 @@ int Xorriso_read_file_data(struct XorrisO *xorriso, IsoNode *node,
                            off_t img_offset, off_t disk_offset,
                            off_t bytes, int flag);
 
+int Xorriso_path_from_node(struct XorrisO *xorriso, IsoNode *in_node,
+                           char path[SfileadrL], int flag);
+
 int Xorriso_node_from_path(struct XorrisO *xorriso, IsoImage *volume,
                            char *path, IsoNode **node, int flag);
 
 int Xorriso_path_from_lba(struct XorrisO *xorriso, IsoNode *node, int lba,
                           char path[SfileadrL], int flag);
+
+int Xorriso__node_lba_cmp(const void *node1, const void *node2);
 
 
 #define LIBISO_ISDIR(node) (iso_node_get_type(node) == LIBISO_DIR)
@@ -119,6 +124,139 @@ int Xorriso_path_from_lba(struct XorrisO *xorriso, IsoNode *node, int lba,
          isoburn_igopt_always_gmt | \
          isoburn_igopt_rrip_version_1_10 | isoburn_igopt_aaip_susp_1_10 )
 
+
+
+/* ------------------------------------------------------------------------ */
+
+
+int Xorriso_destroy_node_array(struct XorrisO *xorriso, int flag)
+{
+ int i;
+
+ if(xorriso->node_array != NULL) {
+   for(i= 0; i < xorriso->node_counter; i++)
+     iso_node_unref((IsoNode *) xorriso->node_array[i]);
+   free(xorriso->node_array);
+ }
+ if(xorriso->node_targets != NULL) {
+   for(i= 0; i < xorriso->node_counter; i++)
+     if(xorriso->node_targets[i] != NULL)
+       free(xorriso->node_targets[i]);
+   free(xorriso->node_targets);
+ }
+ xorriso->node_array= NULL;
+ xorriso->node_targets= NULL;
+ xorriso->node_targets_availmem= 0;
+ xorriso->node_counter= xorriso->node_array_size= 0;
+ Xorriso_lst_destroy_all(&(xorriso->node_disk_prefixes), 0);
+ Xorriso_lst_destroy_all(&(xorriso->node_img_prefixes), 0);
+ return(1);
+}
+
+
+/* @param flag bit0= allocate xorriso->node_targets too
+*/
+int Xorriso_new_node_array(struct XorrisO *xorriso, off_t mem_limit, int flag)
+{
+ int i;
+
+ xorriso->node_array= calloc(xorriso->node_counter, sizeof(IsoNode *));
+ if(xorriso->node_array == NULL) {
+   Xorriso_no_malloc_memory(xorriso, NULL, 0);
+   return(-1);
+ }
+ for(i= 0; i < xorriso->node_counter; i++)
+   xorriso->node_array[i]= NULL;
+ if(flag & 1) {
+   xorriso->node_targets= calloc(xorriso->node_counter, sizeof(char *));
+   if(xorriso->node_array == NULL) {
+     free(xorriso->node_array);
+     xorriso->node_array= NULL;
+     Xorriso_no_malloc_memory(xorriso, NULL, 0);
+     return(-1);
+   }
+   for(i= 0; i < xorriso->node_counter; i++)
+     xorriso->node_targets[i]= NULL;
+   xorriso->node_targets_availmem= mem_limit
+                                   - xorriso->node_counter * sizeof(void *)
+                                   - xorriso->node_counter * sizeof(char *);
+   if(xorriso->node_targets_availmem < 0)
+     xorriso->node_targets_availmem= 0;
+ }
+ xorriso->node_array_size= xorriso->node_counter;
+ xorriso->node_counter= 0;
+ return(1);
+}
+
+
+int Xorriso__findi_sorted_ino_cmp(const void *p1, const void *p2)
+{
+ int ret;
+ IsoNode *n1, *n2;
+
+ n1= *((IsoNode **) p1);
+ n2= *((IsoNode **) p2);
+
+ ret= Xorriso__node_lba_cmp(&n1, &n2);
+ if(ret)
+   return (ret > 0 ? 1 : -1);
+ ret= iso_node_cmp_ino(n1, n2, 0);
+ return(ret);
+}
+
+
+int Xorriso__findi_sorted_cmp(const void *p1, const void *p2)
+{
+ int ret;
+
+ ret= Xorriso__findi_sorted_ino_cmp(p1, p2);
+ if(ret)
+   return (ret > 0 ? 1 : -1);
+ if(p1 != p2)
+   return(p1 < p2 ? -1 : 1);
+ return(0);
+}
+
+
+int Xorriso_sort_node_array(struct XorrisO *xorriso, int flag)
+{
+ if(xorriso->node_counter <= 0)
+   return(0);
+ qsort(xorriso->node_array, xorriso->node_counter, sizeof(IsoNode *),
+       Xorriso__findi_sorted_cmp);
+ return(1);
+}
+
+
+int Xorriso_search_in_node_array(struct XorrisO *xorriso,
+                                 void *node, int *idx, int flag)
+{
+ int ret, l, r, p, n;
+
+ if(xorriso->node_array_size <= 0 || xorriso->node_array == NULL)
+   return(0);
+ n= xorriso->node_counter;
+ if(n == 0)
+   return(0);
+ l= 0;
+ r= n + 1;
+ while(1) {
+   p= (r - l) / 2;
+   if(p == 0)
+ break;
+   p+= l;
+   ret= Xorriso__findi_sorted_ino_cmp(&(xorriso->node_array[p - 1]), &node);
+   if(ret < 0)
+     l= p;
+   else if(ret > 0)
+     r= p;
+   else {
+     *idx= p - 1;
+     return(1);
+   }
+ }
+ return(0);
+}
 
 
 /* ------------------------------------------------------------------------ */
@@ -3187,8 +3325,11 @@ int Xorriso_is_plain_image_file(struct XorrisO *xorriso, IsoNode *node,
                bit2= This is not a parameter. Do not report if ignored
                bit3= do not restore properties
                bit4= issue pacifier messages with long lasting copying
+               bit7= return 4 if restore fails from denied permission
+                     do not issue error message
    @return <0 severe error , 0 failure , 1 success ,
            2 regularly not installed (disallowed device, UNIX domain socket)
+           4 with bit7: permission to restore was denied
 */
 int Xorriso_tree_restore_node(struct XorrisO *xorriso, IsoNode *node,
                               char *img_path, off_t img_offset,
@@ -3220,6 +3361,8 @@ int Xorriso_tree_restore_node(struct XorrisO *xorriso, IsoNode *node,
      goto ex;
    open_path_pt= disk_path;
    ret= stat(open_path_pt, &stbuf);
+   if(ret == -1 && errno == EACCES && (flag & 128))
+     {ret= 4; goto ex;}
    if(flag&2) {
      if(ret!=-1 && !S_ISREG(stbuf.st_mode)) {
        sprintf(xorriso->info_text,
@@ -3244,8 +3387,9 @@ int Xorriso_tree_restore_node(struct XorrisO *xorriso, IsoNode *node,
      }
      if(ret==2) {
        /* Extract to temporary file and rename only after copying */
-       ret= Xorriso_make_tmp_path(xorriso, disk_path, temp_path, &write_fd, 0);
-       if(ret<=0)
+       ret= Xorriso_make_tmp_path(xorriso, disk_path, temp_path, &write_fd,
+                                  128);
+       if(ret <= 0 || ret == 4)
          goto ex;
        open_path_pt= temp_path;
      }
@@ -3256,6 +3400,8 @@ int Xorriso_tree_restore_node(struct XorrisO *xorriso, IsoNode *node,
        open_flags|= O_EXCL;
      write_fd= open(open_path_pt, open_flags, S_IRUSR|S_IWUSR);
      l_errno= errno;
+     if(write_fd == -1 && errno == EACCES && (flag & 128))
+       {ret= 4; goto ex;}
      if(write_fd==-1)
        goto cannot_restore;
    }
@@ -3422,6 +3568,8 @@ probably_damaged:;
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
    ret= 0; goto ex;
  }
+ if(ret == -1 && l_errno == EACCES && (flag & 128))
+   {ret= 4; goto ex;}
  if(ret==-1) {
 cannot_restore:;
    sprintf(xorriso->info_text,
@@ -3454,6 +3602,7 @@ ex:;
    @param node  intended source of overwriting or NULL
    @param flag
                bit4= return 3 on rejection by exclusion or user
+               bit6= permission to call Xorriso_make_accessible()
 */
 int Xorriso_restore_overwrite(struct XorrisO *xorriso,
                               IsoNode *node, char *img_path,
@@ -3474,7 +3623,7 @@ int Xorriso_restore_overwrite(struct XorrisO *xorriso,
    if(ret>0) /* will be handled properly by restore functions */
      ret= Xorriso_reassure_restore(xorriso, path, 8);
    else
-     ret= Xorriso_rmx(xorriso, (off_t) 0, path, 8);
+     ret= Xorriso_rmx(xorriso, (off_t) 0, path, 8 | (flag & 64));
    if(ret<=0)
      return(ret);
    if(ret==3) {
@@ -3495,13 +3644,178 @@ int Xorriso_restore_overwrite(struct XorrisO *xorriso,
 }
 
 
+/* @param flag bit0= do not accept node_targets[i] != NULL as *node_idx
+               bit1= use *node_idx as found index rather than searching it
+*/
+int Xorriso_search_hardlinks(struct XorrisO *xorriso, IsoNode *node,
+                             int *node_idx, int *min_hl, int *max_hl, int flag)
+{
+ int idx, ret, i;
+ void *np;
+
+ *min_hl= *max_hl= -1;
+ np= node;
+ if(flag & 2) {
+   idx= *node_idx;
+ } else {
+   *node_idx= -1;
+   ret= Xorriso_search_in_node_array(xorriso, np, &idx, 0);
+   if(ret <= 0)
+     return(ret);
+ }
+ for(i= idx - 1; i >= 0 ; i--)
+   if(Xorriso__findi_sorted_ino_cmp(&(xorriso->node_array[i]), &np) != 0)
+ break;
+ *min_hl= i + 1;
+ for(i= idx + 1; i < xorriso->node_counter; i++) 
+   if(Xorriso__findi_sorted_ino_cmp(&(xorriso->node_array[i]), &np) != 0)
+ break;
+ *max_hl= i - 1;
+
+ /* Search for *node_idx */
+ if(flag & 2)
+   return(1);
+ for(i= *min_hl; i <= *max_hl; i++)
+   if(xorriso->node_array[i] == np) {
+     if((flag & 1) && xorriso->node_targets != NULL)
+       if(xorriso->node_targets[i] != NULL)
+ continue;
+     *node_idx= i;
+ break;
+   }
+ return(1);
+}
+
+
+/*
+   @return <0 error,
+           bit0= hardlink created
+           bit1= siblings with target NULL found
+           bit2= siblings with non-NULL target found
+*/
+int Xorriso_restore_target_hl(struct XorrisO *xorriso, IsoNode *node,
+                           char *disk_path, int *node_idx, int flag)
+{
+ int ret, min_hl, max_hl, i, null_target_sibling= 0, link_sibling= 0;
+
+ if(xorriso->node_targets == NULL)
+   return(0);
+ ret= Xorriso_search_hardlinks(xorriso, node, node_idx, &min_hl, &max_hl, 1);
+ if(ret < 0)
+   return(ret);
+ if(ret == 0 || *node_idx < 0 || min_hl == max_hl)
+   return(0);
+ for(i= min_hl; i <= max_hl; i++) {
+   if(xorriso->node_targets[i] == NULL) {
+     if(i != *node_idx)
+       null_target_sibling= 1;
+ continue;
+   }
+   link_sibling= 1;
+   ret= Xorriso_restore_make_hl(xorriso, xorriso->node_targets[i], disk_path,
+                                0);
+   if(ret > 0)
+     return(1);
+ }
+ return((null_target_sibling << 1) | (link_sibling << 2));
+}
+
+
+/*
+   @return <0 error,
+           bit0= hardlink created
+           bit2= siblings lower index found
+*/
+int Xorriso_restore_prefix_hl(struct XorrisO *xorriso, IsoNode *node,
+                              char *disk_path, int node_idx, int flag)
+{
+ int ret, min_hl, max_hl, i, link_sibling= 0, hflag;
+ char old_path[SfileadrL], img_path[SfileadrL];
+ struct Xorriso_lsT *img_prefixes= NULL, *disk_prefixes= NULL;
+
+ ret= Xorriso_search_hardlinks(xorriso, node, &node_idx, &min_hl, &max_hl,
+                               1 | 2);
+ if(ret < 0)
+   return(ret);
+ if(ret == 0 || min_hl == max_hl)
+   return(0);
+
+ for(i= min_hl; i < node_idx; i++) {
+   link_sibling= 1;
+   ret= Xorriso_path_from_node(xorriso, xorriso->node_array[i], img_path, 0);
+   if(ret < 0)
+     return(ret);
+   if(ret == 0)
+ continue; /* Node is deleted from tree (Should not happen here) */
+   hflag= 1;
+   if(i == min_hl) {
+     hflag= 0;
+   } else if(xorriso->node_array[i] != xorriso->node_array[i - 1]) {
+     hflag= 0;
+   }
+   if(hflag == 0) {
+     img_prefixes= xorriso->node_img_prefixes;
+     disk_prefixes= xorriso->node_disk_prefixes;
+   }
+   ret= Xorriso_make_restore_path(xorriso, &img_prefixes, &disk_prefixes,
+                                  img_path, old_path, hflag);
+   if(ret <= 0)
+     return(ret);
+   ret= Xorriso_restore_make_hl(xorriso, old_path, disk_path, 1);
+   if(ret > 0)
+     return(1);
+ }
+ return(link_sibling << 2);
+}
+
+
+/* @return <0 = error , 0 = availmem exhausted first time , 1 = ok
+                        2 = availmem exhausted repeated
+*/ 
+int Xorriso_register_node_target(struct XorrisO *xorriso, int node_idx,
+                                 char *disk_path, int flag)
+{
+ int l;
+
+ if(xorriso->node_targets_availmem == 0)
+   return(2);
+ if(xorriso->node_targets == NULL || node_idx < 0 ||
+    node_idx >= xorriso->node_array_size || node_idx >= xorriso->node_counter)
+   return(0);
+ if(xorriso->node_targets[node_idx] != NULL) {
+   xorriso->node_targets_availmem+= strlen(xorriso->node_targets[node_idx]) +1;
+   free(xorriso->node_targets[node_idx]);
+ }
+ l= strlen(disk_path);
+ if(xorriso->node_targets_availmem <= l + 1) {
+   sprintf(xorriso->info_text,
+ "Hardlink target buffer exceeds -temp_mem_limit. Hardlinks may get divided.");
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+   xorriso->node_targets_availmem= 0;
+   return(0);
+ }
+ xorriso->node_targets[node_idx]= strdup(disk_path);
+ if(xorriso->node_targets[node_idx] == NULL) {
+   Xorriso_no_malloc_memory(xorriso, NULL, 0);
+   return(-1);
+ }
+ xorriso->node_targets_availmem-= (l + 1);
+ return(1);
+}
+
+
 /*
    @param flag bit0= offset and bytes is valid for writing to regular file
                bit1= do not report copied files
                bit2= -follow, -not_*: this is not a command parameter
                bit3= keep directory open: keep owner, allow rwx for owner
+               bit4= do not look for hardlinks even if enabled
                bit6= this is a copy action: do not fake times and ownership
+               bit7= return 4 if restore fails from denied permission
+                     do not issue error message
    @return <=0 = error , 1 = added leaf file object , 2 = added directory ,
+             3= regularly not installed (disallowed device, UNIX domain socket)
+             4 = with bit7: permission to restore was denied
 */
 int Xorriso_restore_disk_object(struct XorrisO *xorriso,
                                 char *img_path, IsoNode *node,
@@ -3509,6 +3823,7 @@ int Xorriso_restore_disk_object(struct XorrisO *xorriso,
                                 off_t offset, off_t bytes, int flag)
 {
  int ret, i, split_count= 0, partno, total_parts, leaf_is_split= 0;
+ int record_hl_path= 0, node_idx, cannot_register= 0;
  off_t total_bytes, was_byte_count;
  char *part_name, part_path[SfileadrL], *img_path_pt;
  char sfe[5*SfileadrL], sfe2[5*SfileadrL];
@@ -3546,10 +3861,12 @@ int Xorriso_restore_disk_object(struct XorrisO *xorriso,
      if(offset+bytes>total_bytes)
              bytes= total_bytes-offset;
      ret= Xorriso_tree_restore_node(xorriso, part_node, part_path, (off_t) 0,
-                         disk_path, offset, bytes,
-                         (!!(flag&64)) | 2 | (flag&4) | 8 | ( 16 * !(flag&2)));
+               disk_path, offset, bytes,
+               (!!(flag&64)) | 2 | (flag & (4 | 128)) | 8 | ( 16 * !(flag&2)));
      if(ret<=0)
        goto restoring_failed;
+     if(ret == 4)
+       goto ex;
    }
    if(first_part_node!=NULL)
      Xorriso_restore_properties(xorriso, disk_path, first_part_node,
@@ -3570,9 +3887,32 @@ int Xorriso_restore_disk_object(struct XorrisO *xorriso,
 
    img_path_pt= img_path;
 
+ if(!((xorriso->ino_behavior & 4) || (flag & (1 || 16)) ||
+      LIBISO_ISDIR(node))) {
+   /* Try to restore as hardlink */
+   ret= Xorriso_restore_target_hl(xorriso, node, disk_path, &node_idx, 0);
+   if(ret < 0) {
+     goto ex;
+   } else if(ret & 1) {
+     /* Success, hardlink was created */
+     goto went_well;
+   } else if(ret & 2) {
+     /* Did not establish hardlink. Hardlink siblings with target NULL found.*/
+     record_hl_path= 1;
+   }
+   if(ret & 4) {
+     /* Found siblings with non-NULL target, but did not link. */
+     ret= Xorriso_eval_problem_status(xorriso, 1, 0);
+     if(ret < 0)
+       {ret= 0; goto ex;}
+   }
+ }
+
  ret= Xorriso_tree_restore_node(xorriso, node, img_path_pt, (off_t) 0,
-             disk_path, offset, bytes,
-             (flag&(4|8)) | (!!(flag&64)) | ((flag&1)<<1) | ( 16 * !(flag&2)));
+                                disk_path, offset, bytes,
+     (flag&(4 | 8 | 128)) | (!!(flag&64)) | ((flag&1)<<1) | ( 16 * !(flag&2)));
+ if(ret == 4)
+   goto ex;
  if(ret>0 && (flag&8))
    ret= Xorriso_restore_properties(xorriso, disk_path, node, 2 | !!(flag&64));
  if(ret<=0) {
@@ -3584,6 +3924,14 @@ restoring_failed:;
  }
  if(ret==2)
    {ret= 3; goto ex;}
+ if(record_hl_path) { /* Start of a disk hardlink family */
+   ret= Xorriso_register_node_target(xorriso, node_idx, disk_path, 0);
+   if(ret < 0)
+     goto ex;
+   if(ret == 0)
+     cannot_register= 1;
+ }
+
 went_well:;
  xorriso->pacifier_count++;
  if(!(flag&2))
@@ -3594,11 +3942,14 @@ went_well:;
 ex:;
  if(split_parts!=NULL) 
    Splitparts_destroy(&split_parts, split_count, 0);
+ if(ret > 0 && cannot_register)
+   ret= 0;
  return(ret);
 }
 
 
 /* @param flag bit0= source is a directory and not to be restored as split file
+           >>> bit6= permission to call Xorriso_make_accessible()
    @return <=0 error , 1=collision handled , 2=no collision , 3=revoked by user
 */
 int Xorriso_handle_collision(struct XorrisO *xorriso,
@@ -3606,19 +3957,38 @@ int Xorriso_handle_collision(struct XorrisO *xorriso,
                              char *disk_path, char *nominal_disk_path,
                              int *stbuf_ret, int flag)
 {
- int ret, target_is_dir= 0, target_is_link= 0, stat_ret;
+ int ret, target_is_dir= 0, target_is_link= 0, stat_ret, made_accessible= 0;
  struct stat target_stbuf, lt_stbuf;
+ struct PermiteM *perm_stack_mem;
+
+ perm_stack_mem= xorriso->perm_stack;
 
  /* does a disk file exist with this name ? */
  *stbuf_ret= lstat(disk_path, &target_stbuf);
-
- if(*stbuf_ret==-1)
-   return(2);
-
+ if(*stbuf_ret==-1) {
+   if((flag & 64) && errno == EACCES) {
+     ret= Xorriso_make_accessible(xorriso, disk_path, 0);
+     if(ret < 0)
+       goto ex;
+     made_accessible= 1;
+     *stbuf_ret= lstat(disk_path, &target_stbuf);
+   }
+   if(*stbuf_ret==-1)
+     {ret= 2; goto ex;}
+ }
  target_is_link= S_ISLNK(target_stbuf.st_mode);
  if(target_is_link) {
    stat_ret= stat(disk_path, &lt_stbuf);
-   if(stat_ret!=-1)
+   if(stat_ret == -1) {
+     if((flag & 64) && errno == EACCES && !made_accessible) {
+       ret= Xorriso_make_accessible(xorriso, disk_path, 0);
+       if(ret < 0)
+         goto ex;
+       made_accessible= 1;
+       stat_ret= stat(disk_path, &lt_stbuf);
+     }
+   }
+   if(stat_ret != -1)
      target_is_dir= S_ISDIR(lt_stbuf.st_mode);
  } else {
    target_is_dir= S_ISDIR(target_stbuf.st_mode);
@@ -3630,26 +4000,39 @@ int Xorriso_handle_collision(struct XorrisO *xorriso,
    strcat(xorriso->info_text, " by ISO file ");
    Text_shellsafe(img_path, xorriso->info_text+strlen(xorriso->info_text), 0);
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
-   return(0);
+   ret= 0; goto ex;
  }
 
  if(!(target_is_dir && (flag&1))) {
    Xorriso_process_msg_queues(xorriso,0);
    ret= Xorriso_restore_overwrite(xorriso, node, img_path, disk_path,
-                                  nominal_disk_path, &target_stbuf, 16);
+                           nominal_disk_path, &target_stbuf, 16 | (flag & 64));
    if(ret==3)
-     return(3);
+     {ret= 3; goto ex;}
    if(ret<=0) 
-     return(ret);
+     goto ex;
    *stbuf_ret= -1; /* It might still exist but will be handled properly */
  }
- return(1);
+ ret= 1;
+ex:;
+ if(made_accessible)
+   Permstack_pop(&(xorriso->perm_stack), perm_stack_mem, xorriso, 0);
+ return(ret);
 }
 
 
 /* @param flag bit0= recursion is active
                bit1= do not report restored files
                bit6= this is a copy action: do not fake times and ownership
+               bit8= only register non-directory nodes in xorriso->node_array
+               bit7+8=
+                     0= direct operation
+                     1= create only directories,
+                        count nodes in xorriso->node_counter
+                     2= only register non-directory nodes in
+                        xorriso->node_array
+                     3= count nodes in xorriso->node_counter,
+                        create no directory
 */
 int Xorriso_restore_tree(struct XorrisO *xorriso, IsoDir *dir,
                          char *img_dir_path, char *disk_dir_path,
@@ -3670,8 +4053,14 @@ int Xorriso_restore_tree(struct XorrisO *xorriso, IsoDir *dir,
  off_t mem;
  struct PermiteM *perm_stack_mem;
  struct stat stbuf;
+ int dir_create= 0, node_register= 0, do_node_count= 0;
 
  perm_stack_mem= xorriso->perm_stack;
+ switch((flag >> 7) & 3) {
+ case 1: dir_create= 1;
+ break; case 2: node_register= 1;
+ break; case 3: do_node_count= 1;
+ }
 
  /* Avoiding large local memory objects in order to save stack space */
  sfe= malloc(5*SfileadrL);
@@ -3786,6 +4175,9 @@ much_too_long:;
 
 #ifdef Osirrox_not_yeT
 
+   /* ??? Link following in the image would cause severe problems
+          with Xorriso_path_from_node() */
+
    if(xorriso->do_follow_links && source_is_link) {
      /* Xorriso_hop_link checks for wide link loops */
      ret= Xorriso_hop_link(xorriso, srcpt, &own_link_stack, &hstbuf, 0);
@@ -3819,10 +4211,16 @@ much_too_long:;
      source_is_split= Xorriso_is_split(xorriso, img_path, node, 1|2);
    if(source_is_split)
      do_not_dive= 1;
-   ret= Xorriso_handle_collision(xorriso, node, img_path, disk_path, disk_path,
-                              &stbuf_ret, (source_is_dir && !source_is_split));
-   if(ret<=0 || ret==3)
-     goto was_problem;
+
+   if(source_is_dir || !(dir_create || do_node_count || node_register)) {
+     ret= Xorriso_handle_collision(xorriso, node, img_path,
+                                   disk_path, disk_path, &stbuf_ret,
+                                   (source_is_dir && !source_is_split));
+     if(ret<=0 || ret==3)
+       goto was_problem;
+   } else {
+     stbuf_ret= -1;
+   }
 
    if(stbuf_ret!=-1) { /* (Can only happen with directory) */
      Xorriso_auto_chmod(xorriso, disk_path, 0);
@@ -3830,18 +4228,29 @@ much_too_long:;
      hflag= 4 | (flag & (2|64));
      if(source_is_dir && !do_not_dive)
        hflag|= 8; /* keep directory open for user */
-     ret= Xorriso_restore_disk_object(xorriso, img_path, node, disk_path,
-                                      (off_t) 0, (off_t) 0, hflag);
+     if((dir_create || do_node_count) && !source_is_dir) {
+       xorriso->node_counter++;
+     } else if(node_register && !source_is_dir) {
+       if(xorriso->node_counter < xorriso->node_array_size) {
+         xorriso->node_array[xorriso->node_counter++]= (void *) node;
+         iso_node_ref(node);
+       }
+     } else if(node_register || do_node_count) {
+       ret= 1;
+     } else {
+       ret= Xorriso_restore_disk_object(xorriso, img_path, node, disk_path,
+                                        (off_t) 0, (off_t) 0, hflag);
+     }
      if(ret<=0)
        goto was_problem;
    }
    if(source_is_dir && !do_not_dive) {
      ret= Xorriso_restore_tree(xorriso, (IsoDir *) node,
-                                 img_path, disk_path, mem,
-                                 own_link_stack, 1|(flag&2));
+                               img_path, disk_path, mem,
+                               own_link_stack, 1 | (flag & (2 | (3 << 7))));
      /* eventually restore exact access permissions of directory */
      hret= Permstack_pop(&(xorriso->perm_stack), perm_stack_mem, xorriso,
-                     !!(flag&64));
+                         !!(flag&64));
      if(hret<=0 && hret<ret)
        ret= hret;
      if(ret<=0)
@@ -3896,6 +4305,15 @@ ex:
                bit4= return 3 on rejection by exclusion or user
                bit5= if directory then do not add sub tree
                bit6= this is a copy action: do not fake times and ownership
+               bit7+8= operation mode
+                     0= direct operation
+                     1= create only directories,
+                        count nodes in xorriso->node_counter
+                     2= only register non-directory nodes in
+                        xorriso->node_array
+                     3= count nodes in xorriso->node_counter,
+                        create no directory
+               bit9= with operation mode 1 do net register prefixes
    @return <=0 = error , 1 = added leaf file object , 2 = added directory ,
                          3 = rejected 
 */
@@ -3907,11 +4325,28 @@ int Xorriso_restore(struct XorrisO *xorriso,
  char path[SfileadrL], *apt, *npt, sfe[5*SfileadrL];
  IsoNode *node= NULL;
  int done= 0, is_dir= 0, ret, source_is_dir, stbuf_ret, hret;
+ int dir_create= 0, node_count= 0, node_register= 0;
  int leaf_is_split= 0, source_is_split= 0, new_dir_made= 0;
  struct stat stbuf;
  struct PermiteM *perm_stack_mem;
 
  perm_stack_mem= xorriso->perm_stack;
+ switch((flag >> 7) & 3) {
+ case 1: dir_create= 1;
+ break; case 2: node_register= 1;
+ break; case 3: node_count= 1;
+ }
+
+ if(dir_create && !(flag & (1 << 9))) {
+   ret= Xorriso_lst_append_binary(&(xorriso->node_disk_prefixes),
+                                  disk_path, strlen(disk_path) + 1, 0);
+   if(ret <= 0)
+     goto ex; 
+   ret= Xorriso_lst_append_binary(&(xorriso->node_img_prefixes),
+                                  img_path, strlen(img_path) + 1, 0);
+   if(ret <= 0)
+     goto ex; 
+ }
 
  ret= Xorriso_path_is_excluded(xorriso, disk_path, !(flag&4));
  if(ret<0)
@@ -3934,6 +4369,9 @@ int Xorriso_restore(struct XorrisO *xorriso,
        is_dir= 1;
 
 #ifdef Osirrox_not_yeT
+
+     /* ??? this would cause severe problems with Xorriso_path_from_node() */
+
      else if((stbuf.st_mode&S_IFMT)==S_IFLNK &&
              (xorriso->do_follow_links ||
               (xorriso->do_follow_param && !(flag&4)))) {
@@ -3975,12 +4413,13 @@ int Xorriso_restore(struct XorrisO *xorriso,
    source_is_dir= (is_dir || (flag&1) || !done);
    source_is_split= done && leaf_is_split;
 
+   stbuf_ret= -1;
    if((flag&8) && done) {
 
      /* ??? move down from Xorriso_paste_in() :
             check whether target does not exist or both are regular */;
 
-   } else {
+   } else if(source_is_dir || !(dir_create || node_count || node_register)) {
      ret= Xorriso_handle_collision(xorriso, node, img_path, path, disk_path,
                               &stbuf_ret, (source_is_dir && !source_is_split));
      if(ret<=0 || ret==3)
@@ -3988,7 +4427,8 @@ int Xorriso_restore(struct XorrisO *xorriso,
    }
 
    new_dir_made= 0;
-   if(stbuf_ret==-1 && (source_is_dir && !source_is_split)) {
+   if(stbuf_ret==-1 && (source_is_dir && !source_is_split) &&
+      !(node_count || node_register)) {
                                                          /* make a directory */
      ret= mkdir(path, 0777);
      if(ret==-1) {
@@ -4005,8 +4445,9 @@ int Xorriso_restore(struct XorrisO *xorriso,
                                            img_path, 4);
      }
      new_dir_made= 1;
-   } else if(source_is_dir && !source_is_split) {
-     Xorriso_auto_chmod(xorriso, path, 0);
+   } else if((source_is_dir && !source_is_split)) {
+     if(!(node_count || node_register))
+       Xorriso_auto_chmod(xorriso, path, 0);
    }
    if(done) {
 attach_source:;
@@ -4015,11 +4456,15 @@ attach_source:;
        /* directory was created above */;
 
      } else if(is_dir && !source_is_split) {
-       if(new_dir_made) /* keep open and push to Permstack */
-         Xorriso_restore_properties(xorriso, disk_path, node, 2 | !!(flag&64));
+
+       if(!node_register) {
+         if(new_dir_made) /* keep open and push to Permstack */
+           Xorriso_restore_properties(xorriso, disk_path, node,
+                                      2 | !!(flag&64));
+       }
        if(!(flag&32)) {
          ret= Xorriso_restore_tree(xorriso, (IsoDir *) node, img_path, path,
-                                   (off_t) 0, NULL, flag&(2|64));
+                                  (off_t) 0, NULL, flag & (2 | 64 | (3 << 7)));
          if(ret<=0)
            goto ex;
          if(new_dir_made && !(flag&64))
@@ -4027,10 +4472,19 @@ attach_source:;
            Xorriso_restore_properties(xorriso, disk_path, node, 2);
        }
      } else {
-       ret= Xorriso_restore_disk_object(xorriso, img_path, node, path,
+       if(dir_create || node_count) {
+         xorriso->node_counter++;
+       } else if(node_register) {
+         if(xorriso->node_counter < xorriso->node_array_size) {
+           xorriso->node_array[xorriso->node_counter++]= (void *) node;
+           iso_node_ref(node);
+         }
+       } else {
+         ret= Xorriso_restore_disk_object(xorriso, img_path, node, path,
                                 offset, bytes, (flag & (2|4|64)) | !!(flag&8));
-       if(ret<=0)
-         goto ex;
+         if(ret<=0)
+           goto ex;
+       }
      }
    } else
      *npt= '/';
@@ -4043,6 +4497,106 @@ ex:;
                      2 | !!(flag&64));
  if(hret<=0 && hret<ret)
    ret= hret;
+ return(ret);
+}
+
+
+int Xorriso_restore_node_array(struct XorrisO *xorriso, int flag)
+{
+ int i, ret, was_failure= 0, fret, hflag, stbuf_ret, faulty_family= 0;
+ struct PermiteM *perm_stack_mem;
+ char img_path[SfileadrL], disk_path[SfileadrL];
+ IsoNode *node;
+ struct Xorriso_lsT *img_prefixes= NULL, *disk_prefixes= NULL;
+
+ perm_stack_mem= xorriso->perm_stack;
+
+ Xorriso_sort_node_array(xorriso, 0);
+
+ disk_path[0]= 0;
+ for(i= 0; i < xorriso->node_counter; i++) {
+   node= (IsoNode *) xorriso->node_array[i];
+   ret= Xorriso_path_from_node(xorriso, node, img_path, 0);
+   if(ret < 0)
+     goto ex;
+   if(ret == 0)
+ continue; /* Node is deleted from tree (Should not happen here) */
+   hflag= 1;
+   if(i == 0) {
+     hflag= 0;
+   } else if(node != xorriso->node_array[i - 1]) {
+     hflag= 0;
+   }
+   if(hflag == 0) {
+     img_prefixes= xorriso->node_img_prefixes;
+     disk_prefixes= xorriso->node_disk_prefixes;
+   }
+   ret= Xorriso_make_restore_path(xorriso, &img_prefixes, &disk_prefixes,
+                                  img_path, disk_path, hflag);
+   if(ret<=0)
+     goto was_problem;
+ 
+   ret= Xorriso_handle_collision(xorriso, node, img_path, disk_path, disk_path,
+                                 &stbuf_ret, 64);
+   if(ret<=0 || ret==3)
+     goto was_problem;
+  
+   if(i > 0 && !(xorriso->ino_behavior & 4)) {
+     if(Xorriso__findi_sorted_ino_cmp(&(xorriso->node_array[i-1]),
+                                      &(xorriso->node_array[i])) == 0) {
+       if(faulty_family) {
+         sprintf(xorriso->info_text, "Hardlinking omitted with ");
+         Text_shellsafe(disk_path, xorriso->info_text, 1);
+         Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
+       } else {
+         /* Try to install hardlink to a sibling */
+         ret= Xorriso_restore_prefix_hl(xorriso, node, disk_path, i, 0);
+         if(ret < 0) {
+           goto was_problem;
+         } else if(ret & 1) {
+           /* Success, hardlink was created */
+           xorriso->pacifier_count++;
+ continue;
+         }
+         if(ret & 4) {
+           /* Found elder siblings, but did not link. */
+           ret= Xorriso_eval_problem_status(xorriso, 1, 0);
+           if(ret < 0)
+             {ret= 0; goto ex;}
+         }
+       }
+     } else
+       faulty_family= 0;
+   }
+
+   ret= Xorriso_restore_disk_object(xorriso, img_path, node, disk_path,
+                                    (off_t) 0, (off_t) 0, 4 | 128);
+   if(ret<=0)
+     goto was_problem;
+   if(ret == 4) {
+     /* Failed from lack of permission */
+     ret= Xorriso_make_accessible(xorriso, disk_path, 0);
+     if(ret < 0)
+       goto ex;
+     ret= Xorriso_restore_disk_object(xorriso, img_path, node, disk_path,
+                                      (off_t) 0, (off_t) 0, 4);
+     if(ret<=0)
+       goto was_problem;
+     Permstack_pop(&(xorriso->perm_stack), perm_stack_mem, xorriso, 0);
+   }
+
+ continue; /* regular bottom of loop */
+was_problem:;
+   faulty_family= 1;
+   was_failure= 1;
+   fret= Xorriso_eval_problem_status(xorriso, ret, 1|2);
+   if(fret<0)
+     goto ex;
+   Permstack_pop(&(xorriso->perm_stack), perm_stack_mem, xorriso, 0);
+ }
+ ret= 1;
+ex:;
+ Permstack_pop(&(xorriso->perm_stack), perm_stack_mem, xorriso, 0);
  return(ret);
 }
 
@@ -6676,8 +7230,11 @@ int Xorriso_findi_action(struct XorrisO *xorriso, struct FindjoB *job,
  } else if(action == 30) { /* internal: count */
    xorriso->node_counter++;
  } else if(action == 31) { /* internal: register */
-   if(xorriso->node_counter < xorriso->node_array_size)
+   if(xorriso->node_counter < xorriso->node_array_size) {
      xorriso->node_array[xorriso->node_counter++]= (void *) node;
+     iso_node_ref(node); /* In case node gets deleted from tree during
+                            the lifetime of xorriso->node_array */
+   }
  } else { /* includes : 15 in_iso */
    sprintf(xorriso->result_line, "%s\n", Text_shellsafe(show_path, sfe, 0));
    Xorriso_result(xorriso, 0);
@@ -7241,6 +7798,8 @@ int Xorriso_path_from_node(struct XorrisO *xorriso, IsoNode *in_node,
    parent= (IsoNode *) iso_node_get_parent(node);
    if(parent == node)
  break;
+   if(parent == NULL)
+     return(0); /* Node is not in the tree (any more) */
    comp_count++;
  }
  if(comp_count == 0) {
@@ -7325,24 +7884,9 @@ int Xorriso_path_from_lba(struct XorrisO *xorriso, IsoNode *node, int lba,
 }
 
 
-int Xorriso__findi_sorted_cmp(const void *p1, const void *p2)
-{
- int ret;
- IsoNode *n1, *n2;
-
- n1= *((IsoNode **) p1);
- n2= *((IsoNode **) p2);
-
- ret= Xorriso__node_lba_cmp(&n1, &n2);
- if(ret)
-   return (ret > 0 ? 1 : -1);
- ret= iso_node_cmp_ino(n1, n2, 0);
- return(ret);
-}
-
-
 /* @param flag bit0= do not dive into trees
                bit1= do not perform job->action on resulting node array
+               bit2= do not free node_array after all actions are done
 */
 int Xorriso_findi_sorted(struct XorrisO *xorriso, struct FindjoB *job,
                          off_t boss_mem, int filec, char **filev, int flag)
@@ -7413,12 +7957,9 @@ int Xorriso_findi_sorted(struct XorrisO *xorriso, struct FindjoB *job,
  }
 
  /* Copy matching nodes into allocated array */
- xorriso->node_array_size= xorriso->node_counter;
- xorriso->node_array= calloc(xorriso->node_array_size, sizeof(IsoNode *));
- if(xorriso->node_array == NULL) {
-   Xorriso_no_malloc_memory(xorriso, NULL, 0);
-   return(-1);
- }
+ ret= Xorriso_new_node_array(xorriso, xorriso->temp_mem_limit, 0);
+ if(ret <= 0)
+   goto ex;
  array_job.action= 31; /* internal: register */
  xorriso->node_counter= 0;
  for(i= 0; i < filec; i++) {
@@ -7426,9 +7967,10 @@ int Xorriso_findi_sorted(struct XorrisO *xorriso, struct FindjoB *job,
      ret= Xorriso_get_node_by_path(xorriso, filev[i], NULL, &node, 0);
      if(ret <= 0)
        goto ex;
-     if(xorriso->node_counter < xorriso->node_array_size)
+     if(xorriso->node_counter < xorriso->node_array_size) {
        xorriso->node_array[xorriso->node_counter++]= (void *) node;
-
+       iso_node_ref(node);
+     }
  continue;
    }
    ret= Findjob_set_start_path(proxy_job, filev[i], 0);
@@ -7439,9 +7981,8 @@ int Xorriso_findi_sorted(struct XorrisO *xorriso, struct FindjoB *job,
    if(ret <= 0)
      goto ex;
  }
- qsort(xorriso->node_array, xorriso->node_counter, sizeof(IsoNode *),
-       Xorriso__findi_sorted_cmp);
 
+ Xorriso_sort_node_array(xorriso, 0);
  if(flag & 2)
    {ret= 1; goto ex;}
 
@@ -7449,8 +7990,11 @@ int Xorriso_findi_sorted(struct XorrisO *xorriso, struct FindjoB *job,
  for(i= 0; i < xorriso->node_counter; i++) {
    node= xorriso->node_array[i];
    ret= Xorriso_path_from_node(xorriso, node, abs_path, 0);
-   if(ret <= 0)
+   if(ret < 0)
      goto ex;
+   if(ret == 0)
+ continue; /* node is deleted from tree meanwhile */
+
    ret= Xorriso_findi_action(xorriso, hindmost, NULL, (off_t) 0,
                              abs_path, abs_path, node, 0, 1);
    if(ret <= 0)
@@ -7460,6 +8004,8 @@ int Xorriso_findi_sorted(struct XorrisO *xorriso, struct FindjoB *job,
 
  ret= 1;
 ex:;
+ if(!(flag & (2 | 4)))
+   Xorriso_destroy_node_array(xorriso, 0);
  if(hmboss != NULL)
    hmboss->subjob= hindmost;
  if(array_job.start_path != NULL)
