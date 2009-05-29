@@ -4053,11 +4053,12 @@ int Xorriso_restore_tree(struct XorrisO *xorriso, IsoDir *dir,
  off_t mem;
  struct PermiteM *perm_stack_mem;
  struct stat stbuf;
- int dir_create= 0, node_register= 0, do_node_count= 0;
+ int dir_create= 0, node_register= 0, do_node_count= 0, normal_mode= 0;
 
  perm_stack_mem= xorriso->perm_stack;
  switch((flag >> 7) & 3) {
- case 1: dir_create= 1;
+ case 0: normal_mode= 1;
+ break; case 1: dir_create= 1;
  break; case 2: node_register= 1;
  break; case 3: do_node_count= 1;
  }
@@ -4119,7 +4120,8 @@ int Xorriso_restore_tree(struct XorrisO *xorriso, IsoDir *dir,
 
  mem= boss_mem;
  ret= Xorriso_findi_iter(xorriso, dir, &mem, &iter, &node_array, &node_count,
-                         &node_idx, &node, 1|4);
+                         &node_idx, &node,
+                         1 | 4 * (normal_mode && (xorriso->ino_behavior & 4)));
  if(ret<=0)
    goto ex;
 
