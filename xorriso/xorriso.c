@@ -10730,9 +10730,9 @@ int Xorriso_cdrskin(struct XorrisO *xorriso, char *whom, int argc, char **argv,
 "\t-isosize\tUse iso9660 file system size for next data track",
 "\t-pad\t\tpadsize=30k",
 "\t-nopad\t\tDo not pad",
-"\t--grow_overwriteable_iso\temulate multi-session on DVD+RW",
-"\twrite_start_address=#\t\twrite to given byte address on DVD+RW",
-"\tstream_recording=on\t\ttry to get full speed DVD-RAM and BD-RE",
+"\t--grow_overwriteable_iso\temulate multi-session on DVD+RW, BD-RE",
+"\twrite_start_address=#\t\twrite to byte address on DVD+RW, BD-RE",
+"\tstream_recording=on\t\ttry to get full speed on DVD-RAM, BD",
 "\t-help\t\tprint this text to stderr and exit emulation",
 "Actually this is the integrated ISO RockRidge filesystem manipulator xorriso",
 "lending its libburn capabilities to a very limited cdrecord emulation. Only",
@@ -11155,6 +11155,7 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
 "  -print-size                 Print estimated filesystem size and exit",
 "  -quiet                      Run quietly",
 "  -R, -rock                   Generate Rock Ridge directory information",
+"  --hardlinks                 Record eventual hard link relations of files",
 "  --acl                       Record eventual ACLs of files",
 "  --xattr                     Record eventual user space xattr of files",
 "  -V ID, -volid ID            Set Volume ID",
@@ -11312,6 +11313,8 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
        ret= Xorriso_option_charset(xorriso, argv[i], 3);
      if(ret <= 0)
        goto problem_handler_1;
+   } else if(strcmp(argv[i], "--hardlinks")==0) {
+     Xorriso_option_hardlinks(xorriso, "on", 0);
    } else if(strcmp(argv[i], "--acl")==0) {
      Xorriso_option_acl(xorriso, "on", 0);
    } else if(strcmp(argv[i], "--xattr")==0) {
@@ -11522,6 +11525,8 @@ not_enough_args:;
      /* was already handled in first argument scan */;
    } else if(strcmp(argv[i], "-output-charset")==0) {
      i++;
+     /* was already handled in first argument scan */;
+   } else if(strcmp(argv[i], "--hardlinks")==0) {
      /* was already handled in first argument scan */;
    } else if(strcmp(argv[i], "--acl")==0) {
      /* was already handled in first argument scan */;
@@ -15660,11 +15665,13 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "  -local_charset name",
 "                 Override system assumption of the local character set name.",
 "  -hardlinks \"on\"|\"off\"",
-"                  Enable resp. disable recording and restoring of hardlinks.",
+"                  Enable resp. disable recording and restoring of hard links.",
 "  -acl \"on\"|\"off\"",
 "                 Enable resp. disable reading and writing of ACLs.",
 "  -xattr \"on\"|\"off\"",
 "                 Enable resp. disable reading and writing of xattr.",
+"  -for_backup",
+"                 Shortcut for: -hardlinks on -acl on -xattr on",
 "  -disk_dev_ino \"on\"|\"ino_only\"|\"off\"",
 "                 Enable resp. disable recording of disk file dev_t and ino_t",
 "                 and their use in file comparison.",
@@ -15673,7 +15680,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "  -blank \"fast\"|\"all\"|\"deformat\"|\"deformat_quickest\"",
 "                 Blank media resp. invalidate ISO image on media.",
 "  -format \"as_needed\"|\"full\"|\"fast\"|\"by_index_#\"|\"by_size_#\"",
-"                 Format BD-RE, DVD-RAM, DVD-RW, DVD+RW.",
+"                 Format BD-RE, BD-R, DVD-RAM, DVD-RW, DVD+RW.",
 "  -volid volume_id",
 "                 Specifies the volume ID text. (32 chars out of [A-Z0-9_])",
 "  -publisher name",
@@ -15904,7 +15911,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "  -speed number[\"k/s\"|\"m/s\"|\"[x]CD\"|\"[x]DVD\"|\"[x]BD\"]",
 "                 Set the burn speed. Default is 0 = maximum speed.",
 "  -stream_recording \"on\"|\"off\"",
-"                 Try to circumvent slow checkread on DVD-RAM and BD-RE.",
+"                 Try to circumvent slow checkread on DVD-RAM, BD-RE, BD-R.",
 "  -fs number[\"k\"|\"m\"]",
 "                 Set the size of the fifo buffer. (Default is 4m)",
 "  -eject \"in\"|\"out\"|\"all\"",
@@ -18780,7 +18787,8 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
  int ret, was_dashed= 0, i;
  char *cmd, cmd_data[2*SfileadrL];
  static char arg0_commands[][40]= {
-    "ban_stdio_write","close_filter_list","commit","devices","end","help",
+    "ban_stdio_write","close_filter_list","commit","devices","end",
+    "for_backup", "help",
     "list_formats","no_rc","print_size","pwd","pwdi","pwdx",
     "rollback","rollback_end","tell_media_space","toc","version",
     ""
@@ -19184,6 +19192,13 @@ next_command:;
  } else if(strcmp(cmd,"follow")==0) {
    (*idx)++;
    ret= Xorriso_option_follow(xorriso, arg1, 0);
+
+ } else if(strcmp(cmd,"for_backup")==0) {
+   ret= Xorriso_option_hardlinks(xorriso, "on", 0);
+   if(ret > 0)
+     ret= Xorriso_option_acl(xorriso, "on", 0);
+   if(ret > 0)
+     ret= Xorriso_option_xattr(xorriso, "on", 0);
 
  } else if(strcmp(cmd,"format")==0) {
    (*idx)++;

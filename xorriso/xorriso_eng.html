@@ -238,16 +238,21 @@ Important: -indev and -outdev have to be different drives.
 </DT>
 
 <DT>Dialog mode accepts one or more options per line. An option and all its
-arguments have to be given in one single line. Command -end stops the program
-run. It will write eventually pending changes to media, if that has not
-already been done by a previous -commit.</DT>
+arguments have to be given in one single line. Backslash may be used to mark
+a line as incomplete so it gets continued by the next input line.
+<BR>
+Command -end stops the program run. It will write eventually pending changes
+to media, if that has not already been done by a previous -commit.</DT>
 <DD>$<KBD>&nbsp;xorriso -dialog on</KBD></DD>
 <DD><KBD>enter option and arguments :</KBD></DD>
 <DD><KBD><B>-dev /dev/sr0</B></KBD></DD>
 <DD><KBD>enter option and arguments :</KBD></DD>
 <DD><KBD><B>-map /home/me/prepared_for_dvd/sounds_dummy /sounds</B></KBD></DD>
 <DD><KBD>enter option and arguments :</KBD></DD>
-<DD><KBD><B>-map /home/me/prepared_for_dvd/movies /movies</B></KBD></DD>
+<DD><KBD><B>-map /home/me/prepared_for_dvd/movies \</B></KBD></DD>
+<DD><KBD>Trailing backslash  : Enter rest of line (or @@@ to clear it) :
+</KBD></DD>
+<DD><KBD><B> /movies</B></KBD></DD>
 <DD>Available navigation commands: -cd, -ls, -du, -find</DD>
 <DD><KBD>enter option and arguments :</KBD></DD>
 <DD><KBD><B>-commit</B></KBD></DD>
@@ -285,7 +290,7 @@ Files with names ending by ".o" or ".swp" are excluded by options -not_leaf.
 To apply zisofs compression to those data files which get newly copied from
 the local filesystem, perform immediately before -commit :
 <DD>
-<KBD>&nbsp;&nbsp; -find / -type f -lba_range -1 2000000000 -exec set_filter --zisofs -- \</KBD></DD>
+<KBD>&nbsp;&nbsp; -find / -type f -pending_data -exec set_filter --zisofs -- \</KBD></DD>
 </DD>
 </DT>
 
@@ -353,7 +358,11 @@ Be cautious not to overwrite your hard disk instead of your USB stick:
 
 <DT>In batch mode it is possible to operate xorriso in a pipeline
 with an external consumer of the generated ISO image. Any message
-output will be redirected to stderr in this case.</DT>
+output will be redirected to stderr in this case.
+Examples for consumers are cdrecord or growisofs on operating systems
+where xorriso cannot operate the burner drive directly,
+or a ssh pipe to another system which has the desired drive
+and a suitable burn program.</DT>
 <DD>$<KBD>&nbsp;xorriso -outdev - ...other.options... | consumer</KBD></DD>
 
 
@@ -412,6 +421,7 @@ files or trees to disk:
 <DD><A HREF="xorriso-0.3.8.pl00.tar.gz">xorriso-0.3.8.pl00.tar.gz</A>
 (1220 KB).
 </DD>
+<DD>(Released 19 Apr 2009)</DD>
 </DL>
 </DD>
 </DL>
@@ -503,14 +513,23 @@ cdrecord and mkisofs.</DT>
 <DT><H3>Development snapshot, version 0.3.9 :</H3></DT>
 <DD>Bug fixes towards xorriso-0.3.8.pl00:
 <UL>
-<LI>- none yet -</LI>
+<LI>SIGSEGV by dereferencing NULL with option -status and no search string</LI>
+<LI>-load volid did not perform pattern search</LI>
 <!-- 
+<LI>- none yet -</LI>
  -->
 </UL>
 </DD>
 <DD>Enhancements towards stable version 0.3.8.pl00:
 <UL>
-<LI>Operators with option -find : -not, -or, -and, brackets, -if, -then, -else</LI>
+<LI>New option -hardlinks for recording and restoring of hard link relations
+</LI>
+<LI>New option -for_backup as shortcut for -acl -xattr -hardlinks
+</LI>
+<LI>Improved read performance with -update_r and -extract
+</LI>
+<LI>Operators with option -find : -not, -or, -and, (, ), -if, -then, -else</LI>
+<LI>New -find tests -wholename, -prune, -sort_lba</LI>
 <!-- 
 <LI>- none yet -</LI>
  -->
@@ -530,7 +549,7 @@ installation see README)
 </DD>
 <DD>
 <A HREF="xorriso-0.3.9.tar.gz">xorriso-0.3.9.tar.gz</A>
-(1220 KB).
+(1250 KB).
 </DD>
 <DT>A dynamically linked development version of xorriso can be obtained
 from repositories of
