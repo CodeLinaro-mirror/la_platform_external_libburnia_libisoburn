@@ -7593,7 +7593,7 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
- is_default= ((xorriso->ino_behavior & (1 | 2)) == 7);
+ is_default= ((xorriso->ino_behavior & 7) == 7);
  switch (xorriso->ino_behavior & 7) {
  case 0: form= "on";
  break; default: form= "off";
