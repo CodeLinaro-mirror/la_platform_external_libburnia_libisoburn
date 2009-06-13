@@ -200,6 +200,7 @@ AC_SUBST(EXTF_SUID_DEF)
 AC_CONFIG_FILES([
 	Makefile
 	version.h
-	xorriso.pc
 	])
 AC_OUTPUT
+
+#	xorriso.pc

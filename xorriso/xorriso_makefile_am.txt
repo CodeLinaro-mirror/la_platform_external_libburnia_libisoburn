@@ -219,8 +219,8 @@ indent: $(indent_files)
 ## ========================================================================= ##
 
 # Extra things
-nodist_pkgconfig_DATA = \
-	xorriso.pc
+# nodist_pkgconfig_DATA = \
+#	xorriso.pc
 
 man_MANS = xorriso/xorriso.1
 
