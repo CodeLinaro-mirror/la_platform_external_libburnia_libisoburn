@@ -306,6 +306,8 @@ int Xorriso_set_local_charset(struct XorrisO *xorriso, char *name, int flag);
 
 int Xorriso_destroy_node_array(struct XorrisO *xorriso, int flag);
 
+int Xorriso_destroy_di_array(struct XorrisO *xorriso, int flag);
+
 int Xorriso_new_node_array(struct XorrisO *xorriso, off_t mem_limit, int flag);
 
 int Xorriso_sort_node_array(struct XorrisO *xorriso, int flag);
@@ -457,6 +459,20 @@ int Xorriso_set_zisofs_params(struct XorrisO *xorriso, int flag);
 
 int Xorriso_status_zisofs(struct XorrisO *xorriso, char *filter, FILE *fp,
                           int flag);
+
+/* @param flag bit0= overwrite existing di_array (else return 2)
+*/
+int Xorriso_make_di_array(struct XorrisO *xorriso, int flag);
+
+/*
+   @param flag      bit2= -follow: this is not a command parameter
+   @return -1= severe error
+            0= not applicable for hard links
+            1= go on with processing
+            2= iso_rr_path is fully updated
+*/
+int Xorriso_hardlink_update(struct XorrisO *xorriso, int *compare_result,
+                            char *disk_path, char *iso_rr_path, int flag);
 
 
 /* A pseudo file type for El-Torito bootsectors as in man 2 stat :
