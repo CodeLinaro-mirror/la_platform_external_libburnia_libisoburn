@@ -306,11 +306,15 @@ int Xorriso_set_local_charset(struct XorrisO *xorriso, char *name, int flag);
 
 int Xorriso_destroy_node_array(struct XorrisO *xorriso, int flag);
 
+int Xorriso_destroy_hln_array(struct XorrisO *xorriso, int flag);
+
 int Xorriso_destroy_di_array(struct XorrisO *xorriso, int flag);
 
 int Xorriso_new_node_array(struct XorrisO *xorriso, off_t mem_limit, int flag);
 
 int Xorriso_sort_node_array(struct XorrisO *xorriso, int flag);
+
+int Xorriso_new_hln_array(struct XorrisO *xorriso, off_t mem_limit, int flag);
 
 /* @param flag bit0= allocate xorriso->node_targets too
 */
@@ -463,6 +467,10 @@ int Xorriso_status_zisofs(struct XorrisO *xorriso, char *filter, FILE *fp,
 /* @param flag bit0= overwrite existing di_array (else return 2)
 */
 int Xorriso_make_di_array(struct XorrisO *xorriso, int flag);
+
+/* @param flag bit0= overwrite existing hln_array (else return 2)
+*/
+int Xorriso_make_hln_array(struct XorrisO *xorriso, int flag);
 
 /*
    @param flag      bit2= -follow: this is not a command parameter
