@@ -482,6 +482,8 @@ int Xorriso_make_hln_array(struct XorrisO *xorriso, int flag);
 int Xorriso_hardlink_update(struct XorrisO *xorriso, int *compare_result,
                             char *disk_path, char *iso_rr_path, int flag);
 
+int Xorriso_finish_hl_update(struct XorrisO *xorriso, int flag);
+
 
 /* A pseudo file type for El-Torito bootsectors as in man 2 stat :
    For now take the highest possible value.
