@@ -12017,6 +12017,8 @@ ex:;
 }
 
 
+/* @param flag bit0= do not destroy di_array
+*/
 int Xorriso_finish_hl_update(struct XorrisO *xorriso, int flag)
 {
  int ret, zero= 0;
@@ -12041,7 +12043,8 @@ int Xorriso_finish_hl_update(struct XorrisO *xorriso, int flag)
  }
  ret= 1;
 ex:;
- Xorriso_destroy_di_array(xorriso, 0);
+ if(!(flag & 1))
+   Xorriso_destroy_di_array(xorriso, 0);
  return(ret);
 }
 

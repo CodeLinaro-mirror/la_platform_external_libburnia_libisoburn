@@ -15723,20 +15723,23 @@ int Xorriso_option_hardlinks(struct XorrisO *xorriso, char *mode, int flag)
  int ret;
 
  if(strcmp(mode, "off") == 0) {
+   Xorriso_finish_hl_update(xorriso, 0);
    xorriso->ino_behavior|= 1 | 2 | 4;
    xorriso->ino_behavior&= ~8;
  } else if(strcmp(mode, "on") == 0) {
    xorriso->ino_behavior&= ~(1 | 2 | 4 | 8);
  } else if(strcmp(mode, "without_update") == 0) {
+   Xorriso_finish_hl_update(xorriso, 0);
    xorriso->ino_behavior&= ~(1 | 2 | 4);
    xorriso->ino_behavior|= 8;
-   Xorriso_finish_hl_update(xorriso, 0);
  } else if(strcmp(mode, "start_update") == 0) {
    xorriso->ino_behavior&= ~(1 | 2 | 4 | 8);
    ret= Xorriso_make_di_array(xorriso, 1);
    if(ret <= 0)
      return(ret);
  } else if(strcmp(mode, "end_update") == 0) {
+   Xorriso_finish_hl_update(xorriso, 0);
+ } else if(strcmp(mode, "perform_update") == 0) {
    Xorriso_finish_hl_update(xorriso, 0);
  } else if(strcmp(mode, "start_extract") == 0) {
    xorriso->do_restore_sort_lba= 0;
@@ -16850,8 +16853,13 @@ ex:;
  i= optc;
  Sfile_destroy_argv(&i, &eff_tgt_array, 0);
  (*idx)= end_idx;
+
+#ifdef NIX
+ /* <<< */
  if(made_di_array)
    Xorriso_finish_hl_update(xorriso, 0);
+#endif
+
  if(made_hln_array)
    Xorriso_destroy_hln_array(xorriso, 0);
  Xorriso_opt_args(xorriso, cmd, argc, argv, *idx, &end_idx, &optc, &optv, 256);
@@ -18762,10 +18770,15 @@ report_outcome:;
    Xorriso_info(xorriso,0);
 
 ex:;
+
+#ifdef NIX
+ /* <<< */
  if(made_di_array) {
    /* Dispose all-image node array sorted by isofs.di */
    Xorriso_finish_hl_update(xorriso, 0);
  }
+#endif
+
  if(ret < 0)
    return(ret);
  return(1);
@@ -20158,15 +20171,26 @@ char *Xorriso__get_version_text(int flag)
 #ifdef Xorriso_with_maiN
 
 
+#ifdef Xorriso_without_subS
+
+/* xorriso consists only of a main() stub which has an own version to match
+   the version of libxorriso header and runtime code.
+*/
 #define Xorriso_main_program_versioN "0.3.9"
 
+#else /* Xorriso_without_subS */
 
-static int yell_xorriso()
+/* Make sure that both version tests always match. */
+#define Xorriso_main_program_versioN Xorriso_program_versioN
+
+#endif /* ! Xorriso_without_subS */
+
+
+static void yell_xorriso()
 {
  fprintf(stderr,
        "xorriso %s : RockRidge filesystem manipulator, libburnia project.\n\n",
        Xorriso_main_program_versioN);
- return(1);
 }
 
 
@@ -20214,12 +20238,13 @@ int main(int argc, char **argv)
 
  yell_xorriso();
 
+ /* The following functions are allowed only after this initialization */
  ret= Xorriso_startup_libraries(xorriso, 0);
  if(ret <= 0)
    exit(4);
  Xorriso_process_msg_queues(xorriso, 0);
 
- /* Interpret startup file */
+ /* Interpret startup files */
  ret= Xorriso_read_rc(xorriso, 0);
  if(ret == 3)
    goto end_sucessfully;
@@ -20236,7 +20261,8 @@ int main(int argc, char **argv)
    goto end_sucessfully;
  if(ret <= 0)
    exit(5);
- 
+
+ /* Enter dialog mode if it has been activated meanwhile */
  ret= Xorriso_dialog(xorriso, 0);
  if(ret <= 0)
    exit(6);
