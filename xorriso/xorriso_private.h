@@ -431,6 +431,14 @@ struct XorrisO { /* the global context of xorriso */
 
 };
 
+int Xorriso_prescan_args(struct XorrisO *xorriso, int argc, char **argv,
+                         int flag);
+
+int Xorriso_read_rc(struct XorrisO *xorriso, int flag);
+
+int Xorriso_dialog(struct XorrisO *xorriso, int flag);
+
+int Xorriso_make_return_value(struct XorrisO *xorriso, int flag);
 
 int Xorriso_prepare_regex(struct XorrisO *xorriso, char *adr, int flag);
 
@@ -439,11 +447,6 @@ int Xorriso_result(struct XorrisO *xorriso, int flag);
 int Xorriso_info(struct XorrisO *xorriso, int flag);
 
 int Xorriso_request_confirmation(struct XorrisO *xorriso, int flag);
-
-int Xorriso_prescan_args(struct XorrisO *xorriso, int argc, char **argv,
-                         int flag);
-
-int Xorriso_execute_option(struct XorrisO *xorriso, char *line, int flag);
 
 /* @return 0=match , else no match
 */
@@ -710,6 +713,8 @@ int Sfile_type(char *filename, int flag);
                      <=42 , 59, 60, 62, 63, 92, 94, 96, >=123
 */
 int Sfile_bsl_encoder(char **result, char *text, size_t text_len, int flag);
+
+int Sfile_argv_bsl(int argc, char ***argv, int flag);
 
 
 struct Xorriso_lsT {
