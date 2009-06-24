@@ -18671,12 +18671,12 @@ int Xorriso_option_update(struct XorrisO *xorriso, char *disk_path,
            do_register= 0;
      }
      if(do_register) {
-       ret= Xorriso_lst_append_binary(&(xorriso->di_disk_paths), eff_origin,
-                                      strlen(eff_origin) + 1, 0);
+       ret= Xorriso_lst_new(&(xorriso->di_disk_paths), eff_origin,
+                            xorriso->di_disk_paths, 1);
        if(ret <= 0)
          goto ex;
-       ret= Xorriso_lst_append_binary(&(xorriso->di_iso_paths), eff_dest,
-                                      strlen(eff_dest) + 1, 0);
+       ret= Xorriso_lst_new(&(xorriso->di_iso_paths), eff_dest,
+                            xorriso->di_iso_paths, 1);
        if(ret <= 0)
          goto ex;
      }
