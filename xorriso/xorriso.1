@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Jun 23, 2009"
+.TH XORRISO 1 "Jun 27, 2009"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -668,8 +668,7 @@ terminal where xorriso runs. Before attributing this local character set
 to the produced ISO image, check whether the terminal properly displays
 all intended filenames, especially exotic national characters.
 .TP
-\fB\-hardlinks\fR "on" | "off" | "without_update" | "perform_update" | "start_extract" | "end_extract"
-.br
+\fB\-hardlinks\fR mode[:mode...]
 Enable or disable loading and recording of hardlink relations.
 .br
 In default mode "off", iso_rr files lose their inode numbers at image load
@@ -691,15 +690,15 @@ automatic last minute changes before the session gets written. Command
 Mode "without_update" avoids hardlink processing during update commands.
 .br
 xorriso commands which extract files from an ISO image try to hardlink files
-with identical inode number. Normally this applies only to files which
-get extracted during execution of that same command. One may surround a group
-of extraction commands by -hardlinks "start_extract" and
--hardlinks "end_extract" to allow hard linking among their extracted files.
--osirrox "sort_lba_on" and -hardlinks "start_extract" mutually disable
-each other.
+with identical inode number. The normal scope of this operation is from
+image load to image load. One may give up the accumulated hard link addresses
+by -hardlinks "discard_extract". 
 .br
 A large number of hardlink families may exhaust -temp_mem_limit
-if not -osirrox option "sort_lba_on" is in effect.
+if not -osirrox "sort_lba_on" and -hardlinks "cheap_sorted_extract"
+are both in effect. This restricts hard linking to other files restored by
+the same single extract command. -hardlinks "normal_extract" re-enables
+wide and expensive hardlink accumulation.
 .br
 Hardlink processing automatically enables \fB\-compliance new_rr\fR.
 This may be overridden by a following -compliance old_rr . In this case

@@ -7627,13 +7627,15 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
- is_default= ((xorriso->ino_behavior & 15) == 7);
+ is_default= ((xorriso->ino_behavior & 31) == 7);
  switch (xorriso->ino_behavior & 15) {
  case 0: form= "on";
  break; case 8: form= "without_update";
  break; default: form= "off";
  }
- sprintf(line,"-hardlinks %s\n", form); 
+ sprintf(line,"-hardlinks %s:%s\n", form,
+         xorriso->ino_behavior & 16 ?
+         "cheap_sorted_extract" : "normal_extract"); 
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
@@ -12145,7 +12147,7 @@ int Xorriso_restore_make_hl(struct XorrisO *xorriso,
  Text_shellsafe(new_path, xorriso->info_text, 1);
  strcat(xorriso->info_text, " -> ");
  Text_shellsafe(old_path, xorriso->info_text, 1);
- Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
+ Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, errno, "WARNING", 0);
  return(0);
 }
 
@@ -12973,25 +12975,23 @@ int Xorriso_restore_sorted(struct XorrisO *xorriso, int count,
 {
  int i, ret, with_node_array= 0, hflag= 0, hret;
 
- if(xorriso->do_restore_sort_lba ||
-    !((xorriso->ino_behavior & 4) || (flag & 1) ||
-      xorriso->hln_array != NULL)) {
+ if(xorriso->hln_array == NULL &&
+    !(((xorriso->ino_behavior & 16) && xorriso->do_restore_sort_lba) ||
+      (xorriso->ino_behavior & 4) || (flag & 1))) {
+   ret= Xorriso_make_hln_array(xorriso, 0);
+   if(ret<=0)
+     goto ex;
+ }
+ if(xorriso->do_restore_sort_lba) {
    /* Count affected nodes */
    Xorriso_destroy_node_array(xorriso, 0);
    for(i= 0; i < count; i++) {
      if(src_array[i] == NULL || tgt_array[i] == NULL)
    continue;
-     if(xorriso->do_restore_sort_lba) {
-       /* sort_lba : Make directories plus node_array and then
-                     run array extractor (with eventual hardlink detection)
-       */
-       hflag= (1 << 7) | ((!!(flag & 2)) << 9);
-     } else {
-       /* Hardlink detection: Have a sorted node_array with list of pathnames
-                              for binary lookup in Xorriso_restore()
-       */
-       hflag= 3 << 7;
-     }
+     /* sort_lba : Make directories plus node_array and then
+                   run array extractor (with eventual hardlink detection)
+     */
+     hflag= (1 << 7) | ((!!(flag & 2)) << 9);
      ret= Xorriso_restore(xorriso, src_array[i], tgt_array[i],
                           (off_t) 0, (off_t) 0, hflag);
      if(ret <= 0) {
@@ -13021,21 +13021,6 @@ int Xorriso_restore_sorted(struct XorrisO *xorriso, int count,
        if(ret < 0)
          goto ex;
      }
-   }
-
-   if(xorriso->hln_array == NULL && !xorriso->do_restore_sort_lba) {
-     /* Unsorted restore is desired and no long term hln array was installed:
-        Take over node array as hln array for this single run. */
-     Xorriso_sort_node_array(xorriso, 0);
-     xorriso->hln_array= xorriso->node_array;
-     xorriso->node_array= NULL;
-     xorriso->node_array_size= 0;
-     xorriso->hln_count= xorriso->node_counter;
-     xorriso->node_counter= 0;
-     /* Allocate new hln_targets array */
-     ret= Xorriso_new_hln_array(xorriso, xorriso->temp_mem_limit, 1);
-     if(ret<=0)
-       goto ex;
    }
  }
 
@@ -14458,7 +14443,7 @@ ex:;
 int Xorriso_option_cpx(struct XorrisO *xorriso, int argc, char **argv,
                          int *idx, int flag)
 {
- int i, ret, is_dir= 0, was_failure= 0, fret, end_idx_dummy, was_hln_array;
+ int i, ret, is_dir= 0, was_failure= 0, fret, end_idx_dummy;
  char eff_origin[SfileadrL], eff_dest[SfileadrL];
  char dest_dir[SfileadrL], leafname[SfileadrL], sfe[5*SfileadrL];
  char **eff_src_array= NULL, **eff_tgt_array= NULL;
@@ -14467,7 +14452,6 @@ int Xorriso_option_cpx(struct XorrisO *xorriso, int argc, char **argv,
  char **optv= NULL;
  struct stat stbuf;
 
- was_hln_array= (xorriso->hln_array != NULL);
  ret= Xorriso_cpmv_args(xorriso, "-cp*x", argc, argv, idx,
                         &optc, &optv, eff_dest, 1|4);
  if(ret<=0)
@@ -14577,8 +14561,6 @@ ex:;
  Sfile_destroy_argv(&i, &eff_tgt_array, 0);
  Xorriso_opt_args(xorriso, "-cp*x",
                   argc, argv, *idx, &end_idx_dummy, &optc, &optv, 256);
- if(!was_hln_array)
-   Xorriso_destroy_hln_array(xorriso, 0);
  return(ret);
 }
 
@@ -15022,10 +15004,9 @@ int Xorriso_option_external_filter(struct XorrisO *xorriso,
 int Xorriso_option_extract(struct XorrisO *xorriso, char *iso_path,
                            char *disk_path, int flag)
 {
- int ret, was_hln_array;
+ int ret;
  char eff_origin[SfileadrL], eff_dest[SfileadrL], *ipth, *eopt[1], *edpt[1];
 
- was_hln_array= (xorriso->hln_array != NULL);
  if(xorriso->allow_restore <= 0) {
    sprintf(xorriso->info_text,
           "-extract: image-to-disk copies are not enabled by option -osirrox");
@@ -15070,8 +15051,6 @@ int Xorriso_option_extract(struct XorrisO *xorriso, char *iso_path,
 ex:;
  if(!(flag & (4 | 32)))
    Xorriso_destroy_node_array(xorriso, 0);
- if(!was_hln_array)
-   Xorriso_destroy_hln_array(xorriso, 0);
  return(ret);
 }
 
@@ -15721,38 +15700,59 @@ int Xorriso_option_grow_blindly(struct XorrisO *xorriso, char *msc2, int flag)
 int Xorriso_option_hardlinks(struct XorrisO *xorriso, char *mode, int flag)
 {
  int ret;
+ char what_data[SfileadrL], *what, *what_next;
 
- if(strcmp(mode, "off") == 0) {
-   Xorriso_finish_hl_update(xorriso, 0);
-   xorriso->ino_behavior|= 1 | 2 | 4;
-   xorriso->ino_behavior&= ~8;
- } else if(strcmp(mode, "on") == 0) {
-   xorriso->ino_behavior&= ~(1 | 2 | 4 | 8);
- } else if(strcmp(mode, "without_update") == 0) {
-   Xorriso_finish_hl_update(xorriso, 0);
-   xorriso->ino_behavior&= ~(1 | 2 | 4);
-   xorriso->ino_behavior|= 8;
- } else if(strcmp(mode, "start_update") == 0) {
-   xorriso->ino_behavior&= ~(1 | 2 | 4 | 8);
-   ret= Xorriso_make_di_array(xorriso, 1);
-   if(ret <= 0)
-     return(ret);
- } else if(strcmp(mode, "end_update") == 0) {
-   Xorriso_finish_hl_update(xorriso, 0);
- } else if(strcmp(mode, "perform_update") == 0) {
-   Xorriso_finish_hl_update(xorriso, 0);
- } else if(strcmp(mode, "start_extract") == 0) {
-   xorriso->do_restore_sort_lba= 0;
-   xorriso->ino_behavior&= ~(1 | 2 | 4);
-   ret= Xorriso_make_hln_array(xorriso, 1);
-   if(ret <= 0)
-     return(ret);
- } else if(strcmp(mode, "end_extract") == 0) {
-   Xorriso_destroy_hln_array(xorriso, 0);
- } else {
-   sprintf(xorriso->info_text, "-hardlinks: unknown mode '%s'", mode);
+ if(Sfile_str(what_data, mode, 0)<=0) {
+   sprintf(xorriso->info_text,
+           "-hardlinks: mode string is much too long (%d)",
+           (int) strlen(mode));
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
+ } 
+ for(what= what_data; what != NULL; what= what_next) {
+   what_next= strchr(what, ':');
+   if(what_next != NULL) {
+     *what_next= 0;
+     what_next++;
+   }
+   if(strcmp(what, "off") == 0) {
+     Xorriso_finish_hl_update(xorriso, 0);
+     xorriso->ino_behavior|= 1 | 2 | 4;
+     xorriso->ino_behavior&= ~8;
+   } else if(strcmp(what, "on") == 0) {
+     xorriso->ino_behavior&= ~(1 | 2 | 4 | 8);
+   } else if(strcmp(what, "without_update") == 0) {
+     Xorriso_finish_hl_update(xorriso, 0);
+     xorriso->ino_behavior&= ~(1 | 2 | 4);
+     xorriso->ino_behavior|= 8;
+   } else if(strcmp(what, "start_update") == 0) {
+     xorriso->ino_behavior&= ~(1 | 2 | 4 | 8);
+     ret= Xorriso_make_di_array(xorriso, 1);
+     if(ret <= 0)
+       return(ret);
+   } else if(strcmp(what, "end_update") == 0) {
+     Xorriso_finish_hl_update(xorriso, 0);
+   } else if(strcmp(what, "perform_update") == 0) {
+     Xorriso_finish_hl_update(xorriso, 0);
+   } else if(strcmp(what, "start_extract") == 0) {
+     xorriso->ino_behavior&= ~(1 | 2 | 4);
+     ret= Xorriso_make_hln_array(xorriso, 1);
+     if(ret <= 0)
+       return(ret);
+   } else if(strcmp(what, "end_extract") == 0) {
+     Xorriso_destroy_hln_array(xorriso, 0);
+   } else if(strcmp(what, "discard_extract") == 0) {
+     Xorriso_destroy_hln_array(xorriso, 0);
+   } else if(strcmp(what, "normal_extract") == 0) {
+     xorriso->ino_behavior&= ~16;
+   } else if(strcmp(what, "cheap_sorted_extract") == 0) {
+     xorriso->ino_behavior|= 16;
+   } else {
+     sprintf(xorriso->info_text, "-hardlinks: unknown mode '%s' in '%s'",
+             what, mode);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+     return(0);
+   }
  }
  if(xorriso->ino_behavior & 2)
    Xorriso_option_compliance(xorriso, "new_rr", 0);
@@ -15810,12 +15810,11 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 Like -charset but only for conversion to media.",
 "  -local_charset name",
 "                 Override system assumption of the local character set name.",
-"  -hardlinks \"on\"|\"off\"|\"start_update\"|\"end_update\"|\"without_update\"",
-"             \"start_extract\"|\"end_extract\"",
-"                 Enable resp. disable recording and restoring of hard links,",
-"                 resp. prepare for -update_r, resp. release prepared memory,",
-"                 resp. disable hardlink detection with -update_r, resp.",
-"                 prepare for -extract, resp. release prepared memory.",
+"  -hardlinks mode[:mode ...]",
+"                 Enable resp. disable recording and restoring of hard links.",
+"                 Modes are \"on\", \"off\", \"perform_update\",",
+"                 \"without_update\", \"discard_extract\",",
+"                 \"cheap_sorted_extract\", \"normal_extract\"",
 "  -acl \"on\"|\"off\"",
 "                 Enable resp. disable reading and writing of ACLs.",
 "  -xattr \"on\"|\"off\"",
@@ -16702,7 +16701,7 @@ int Xorriso_option_map(struct XorrisO *xorriso, char *disk_path,
 int Xorriso_option_map_l(struct XorrisO *xorriso, int argc, char **argv,
                          int *idx, int flag)
 {
- int ret, end_idx, optc= 0, was_failure= 1, i, fret, mode, made_hln_array= 0;
+ int ret, end_idx, optc= 0, was_failure= 1, i, fret, mode;
  int ns_flag= 2|4, nt_flag= 2, opt_args_flag= 2, made_di_array= 0;
  char source_prefix[SfileadrL], target_prefix[SfileadrL], *cmd, **optv= NULL;
  char eff_source[SfileadrL], eff_target[SfileadrL], *source_pt, *s_wd, *t_wd;
@@ -16758,14 +16757,6 @@ int Xorriso_option_map_l(struct XorrisO *xorriso, int argc, char **argv,
    }
    for(i= 0; i < optc; i++)
      eff_src_array[i]= eff_tgt_array[i]= NULL;
-   if(xorriso->hln_array == NULL &&
-      !(xorriso->do_restore_sort_lba || (xorriso->ino_behavior & 4))) {
-     /* Create all-image node array sorted by iso image inode number */
-     ret= Xorriso_make_hln_array(xorriso, 1);
-     if(ret <= 0)
-       goto ex;
-     made_hln_array= (xorriso->hln_array == NULL);
-   }
  }
  if(mode == 2 && !((xorriso->ino_behavior & 2) || (flag & 16) ||
                    xorriso->di_array != NULL)) {
@@ -16853,15 +16844,6 @@ ex:;
  i= optc;
  Sfile_destroy_argv(&i, &eff_tgt_array, 0);
  (*idx)= end_idx;
-
-#ifdef NIX
- /* <<< */
- if(made_di_array)
-   Xorriso_finish_hl_update(xorriso, 0);
-#endif
-
- if(made_hln_array)
-   Xorriso_destroy_hln_array(xorriso, 0);
  Xorriso_opt_args(xorriso, cmd, argc, argv, *idx, &end_idx, &optc, &optv, 256);
  if(ret<=0)
    return(ret);
@@ -18770,15 +18752,6 @@ report_outcome:;
    Xorriso_info(xorriso,0);
 
 ex:;
-
-#ifdef NIX
- /* <<< */
- if(made_di_array) {
-   /* Dispose all-image node array sorted by isofs.di */
-   Xorriso_finish_hl_update(xorriso, 0);
- }
-#endif
-
  if(ret < 0)
    return(ret);
  return(1);
