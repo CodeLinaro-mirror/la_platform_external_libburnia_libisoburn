@@ -74,6 +74,8 @@ fi
 dnl If iconv(3) is in an extra lib, then it gets added to variable LIBS.
 dnl If not, then no -liconv will be added.
 AC_CHECK_LIB(iconv, iconv, , )
+dnl GNU iconv has no function iconv() but libiconv() and a macro iconv()
+AC_CHECK_LIB(iconv, libiconv, , )
 
 AC_PROG_LIBTOOL
 AC_SUBST(LIBTOOL_DEPS)
