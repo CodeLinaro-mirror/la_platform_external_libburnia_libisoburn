@@ -430,7 +430,7 @@ int Sfile_scale(double value, char *result, int siz, double thresh, int flag)
  bit2= no fraction (if it would fit at all)
 */
 {
- char scale_c,scales[6],form[80], *negpt= NULL, *cpt;
+ char scale_c,scales[7],form[80], *negpt= NULL, *cpt;
  int i,dec_siz= 0,avail_siz= 1;
 
  if(value<0) {
