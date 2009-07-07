@@ -119,7 +119,7 @@ dnl So for now it seems to be best to do the same configuration for libisoburn
 dnl and xorriso as for libisofs.
  
 AC_ARG_ENABLE(libacl,
-[  --enable-libacl    Enable use of libacl by libisofs, default=yes],
+[  --enable-libacl         Enable use of libacl by libisofs, default=yes],
                , enable_libacl=yes)
 if test x$enable_libacl = xyes; then
 dnl Check whether there is libacl-devel and libacl-runtime.
@@ -134,7 +134,7 @@ AC_SUBST(LIBACL_DEF)
 
 
 AC_ARG_ENABLE(xattr,
-[  --enable-xattr     Enable use of xattr by libisofs, default=yes],
+[  --enable-xattr          Enable use of xattr by libisofs, default=yes],
                , enable_xattr=yes)
 if test x$enable_xattr = xyes; then
 dnl Check whether there is the header for Linux xattr. 
@@ -152,7 +152,7 @@ dnl Same situation as with xattr and ACL: libisoburn does not depend directly
 dnl on zlib. But if it is enabled in libisofs then it seems wise to link it
 dnl with libisoburn apps.
 AC_ARG_ENABLE(zlib,
-[  --enable-zlib     Enable use of zlib by libisofs, default=yes],
+[  --enable-zlib           Enable use of zlib by libisofs, default=yes],
                , enable_zlib=yes)
 if test x$enable_zlib = xyes; then
 dnl Check whether there is the header for zlib. 
@@ -167,7 +167,7 @@ AC_SUBST(ZLIB_DEF)
 
 
 AC_ARG_ENABLE(external-filters,
-[  --enable-external-filters     Enable use of external filter programs by xorriso, default=yes],
+[  --enable-external-filters   Enable use of external filter programs by xorriso, default=yes],
                , enable_external_filters=yes)
 if test x"$enable_external_filters" = xyes; then
     EXTF_DEF="-DXorriso_allow_external_filterS"
@@ -179,7 +179,7 @@ fi
 AC_SUBST(EXTF_DEF)
 
 AC_ARG_ENABLE(external-filters-setuid,
-[  --enable-external-filters-setuid     Enable xorriso external filter programs under setuid, default=no],
+[  --enable-external-filters-setuid   Enable xorriso external filter programs under setuid, default=no],
                , enable_external_filters_setuid=no)
 if test x$enable_external_filters_setuid = xyes; then
     EXTF_SUID_DEF="-DXorriso_allow_extf_suiD"
