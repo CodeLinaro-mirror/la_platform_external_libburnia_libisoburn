@@ -16428,7 +16428,7 @@ int Xorriso_option_load(struct XorrisO *xorriso, char *adr_mode,
    return(2);
  ret= Xorriso_decode_load_adr(xorriso, "-load", adr_mode, adr_value,
                               &(xorriso->image_start_mode),
-                              xorriso->image_start_value, 0);
+                              xorriso->image_start_value, flag & 1);
  if(ret <= 0)
    return(ret);
  xorriso->image_start_mode|= (1<<30); /* enable non-default msc1 processing */
