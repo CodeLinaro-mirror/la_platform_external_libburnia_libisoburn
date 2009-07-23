@@ -91,6 +91,7 @@ libisofs="$libisofs $isofs"filter.o
 libisofs="$libisofs $isofs_filter"external.o
 libisofs="$libisofs $isofs_filter"zisofs.o
 libisofs="$libisofs $isofs_filter"gzip.o
+libisofs="$libisofs $isofs"md5.o
 
 echo "Version timestamp :  $(sed -e 's/#define Xorriso_timestamP "//' -e 's/"$//' "$xorr"/xorriso_timestamp.h)"
 

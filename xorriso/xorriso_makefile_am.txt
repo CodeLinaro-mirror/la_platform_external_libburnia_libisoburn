@@ -109,6 +109,8 @@ xorriso_xorriso_SOURCES = \
         libisofs/make_isohybrid_mbr.c \
 	libisofs/aaip_0_2.h \
 	libisofs/aaip_0_2.c \
+	libisofs/md5.h \
+	libisofs/md5.c \
 	\
 	libburn/async.c \
 	libburn/async.h \
