@@ -5419,6 +5419,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->hln_count= 0;
  m->hln_array= NULL; 
  m->hln_targets= NULL;
+ m->hln_change_pending= 0;
  m->di_do_widen= NULL;
  m->di_disk_paths= NULL;
  m->di_iso_paths= NULL;
@@ -5521,6 +5522,14 @@ int Xorriso_destroy(struct XorrisO **xorriso, int flag)
 
  free((char *) m);
  *xorriso= NULL;
+ return(1);
+}
+
+
+int Xorriso_set_change_pending(struct XorrisO *xorriso, int flag)
+{
+ xorriso->volset_change_pending= 1;
+ xorriso->hln_change_pending= 1;
  return(1);
 }
 
@@ -12975,8 +12984,7 @@ int Xorriso_restore_sorted(struct XorrisO *xorriso, int count,
 {
  int i, ret, with_node_array= 0, hflag= 0, hret;
 
- if(xorriso->hln_array == NULL &&
-    !(((xorriso->ino_behavior & 16) && xorriso->do_restore_sort_lba) ||
+ if(!(((xorriso->ino_behavior & 16) && xorriso->do_restore_sort_lba) ||
       (xorriso->ino_behavior & 4) || (flag & 1))) {
    ret= Xorriso_make_hln_array(xorriso, 0);
    if(ret<=0)
@@ -13007,7 +13015,7 @@ int Xorriso_restore_sorted(struct XorrisO *xorriso, int count,
    /* Allocate and fill node array */
    if(xorriso->node_counter <= 0)
      {ret= 2; goto ex;}
-   ret= Xorriso_new_node_array(xorriso, xorriso->temp_mem_limit,
+   ret= Xorriso_new_node_array(xorriso, xorriso->temp_mem_limit, 0,
                                !xorriso->do_restore_sort_lba);
    if(ret<=0)
      goto ex;
