@@ -1122,10 +1122,12 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, int flag)
    ext|= isoburn_ropt_noacl; 
  if(!(xorriso->do_aaip & 4))
    ext|= isoburn_ropt_noea; 
-
-#ifdef isoburn_ropt_noino
- if (xorriso->ino_behavior & 1)
+ if(xorriso->ino_behavior & 1)
    ext|= isoburn_ropt_noino;
+
+#ifdef isoburn_ropt_nomd5
+ if(!(xorriso->do_md5 & 1))
+   ext|= isoburn_ropt_nomd5;
 #endif
 
  isoburn_ropt_set_extensions(ropts, ext);
@@ -1787,7 +1789,11 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
       ((!!xorriso->do_joliet) * isoburn_igopt_joliet) |
       (( !(xorriso->ino_behavior & 2)) * isoburn_igopt_hardlinks) |
       (( (!(xorriso->ino_behavior & 2)) ||
-         (xorriso->do_aaip & (2 | 8 | 16 | 256))) * isoburn_igopt_aaip);
+         (xorriso->do_aaip & (2 | 8 | 16 | 256)) ||
+         (xorriso->do_md5 & (2 | 4))
+       ) * isoburn_igopt_aaip) |
+      ((!!(xorriso->do_md5 & 2)) * isoburn_igopt_session_md5) |
+      ((!!(xorriso->do_md5 & 4)) * isoburn_igopt_file_md5);
  isoburn_igopt_set_extensions(sopts, ext);
  isoburn_igopt_set_relaxed(sopts, relax);
  isoburn_igopt_set_sort_files(sopts, 1);
