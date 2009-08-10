@@ -310,7 +310,8 @@ int Xorriso_destroy_hln_array(struct XorrisO *xorriso, int flag);
 
 int Xorriso_destroy_di_array(struct XorrisO *xorriso, int flag);
 
-int Xorriso_new_node_array(struct XorrisO *xorriso, off_t mem_limit, int flag);
+int Xorriso_new_node_array(struct XorrisO *xorriso, off_t mem_limit,
+                           int addon_nodes, int flag);
 
 int Xorriso_sort_node_array(struct XorrisO *xorriso, int flag);
 
@@ -483,6 +484,9 @@ int Xorriso_hardlink_update(struct XorrisO *xorriso, int *compare_result,
                             char *disk_path, char *iso_rr_path, int flag);
 
 int Xorriso_finish_hl_update(struct XorrisO *xorriso, int flag);
+
+int Xorriso_get_md5(struct XorrisO *xorriso, void *in_node, char *path,
+                    char md5[16], int flag);
 
 
 /* A pseudo file type for El-Torito bootsectors as in man 2 stat :
