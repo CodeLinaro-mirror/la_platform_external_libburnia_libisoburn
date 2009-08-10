@@ -201,13 +201,9 @@ create_blank_image:;
  iso_read_opts_set_start_block(ropts, ms_block);
  iso_read_opts_set_no_rockridge(ropts, read_opts->norock);
  iso_read_opts_set_no_aaip(ropts, read_opts->noaaip);
-
- /* <<< #ifdef  shall be removed when libisofs-0.6.20 is released */
-#ifdef Libisofs_hardlink_prooF
+ iso_read_opts_set_no_md5(ropts, read_opts->nomd5);
 
  iso_read_opts_set_new_inos(ropts, read_opts->noino);
-
-#endif /* Libisofs_hardlink_prooF */
 
  iso_read_opts_set_no_joliet(ropts, read_opts->nojoliet);
  iso_read_opts_set_no_iso1999(ropts, read_opts->noiso1999);

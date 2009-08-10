@@ -261,6 +261,9 @@ struct isoburn_read_opts {
     /* ts A90508 */
     unsigned int noino:1;    /* Discard eventual PX inode numbers */
 
+    /* ts A90810 */
+    unsigned int nomd5:1;    /* Do not read eventual MD5 array */
+
     unsigned int preferjoliet:1; 
                 /*< When both Joliet and RR extensions are present, the RR
                  *  tree is used. If you prefer using Joliet, set this to 1. */
@@ -327,6 +330,12 @@ struct isoburn_imgen_opts {
 
     /* Write eventual AAIP info containing ACL and EA */
     unsigned int aaip :1;
+
+    /* Produce and write a MD5 checksum of the whole session stream. */
+    unsigned int session_md5 :1;
+
+    /* Produce and write MD5 checksums for each single IsoFile. */
+    unsigned int file_md5 :1;
 
     /* relaxed constraints */
 

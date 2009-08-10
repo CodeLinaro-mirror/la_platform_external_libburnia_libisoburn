@@ -739,6 +739,9 @@ int isoburn_ropt_destroy(struct isoburn_read_opts **o, int flag);
                      giving all family members the same inode number. libisofs
                      keeps the PX inode numbers unaltered when IsoNode objects
                      get written into an ISO image.
+               bit9= nomd5
+                     @since 0.4.2
+                     Do not load the eventual MD5 checksum array.
     @return    1 success, <=0 failure
 */
 #define isoburn_ropt_norock         1
@@ -750,6 +753,7 @@ int isoburn_ropt_destroy(struct isoburn_read_opts **o, int flag);
 #define isoburn_ropt_noacl         64
 #define isoburn_ropt_noea         128
 #define isoburn_ropt_noino        256
+#define isoburn_ropt_nomd5        512
 
 int isoburn_ropt_set_extensions(struct isoburn_read_opts *o, int ext);
 int isoburn_ropt_get_extensions(struct isoburn_read_opts *o, int *ext);
@@ -924,13 +928,21 @@ int isoburn_igopt_get_level(struct isoburn_imgen_opts *o, int *level);
            bit5= aaip
                  The libisofs specific SUSP based extension of ECMA-119 which
                  can encode ACL and XFS-style Extended Attributes.
+           bit6= session_md5
+                 @since 0.4.2
+                 Produce and write a MD5 checksum of the whole session stream.
+           bit7= file_md5
+                 @since 0.4.2
+                 Produce and write MD5 checksums for each single IsoFile.
     @return 1 success, <=0 failure
 */
-#define isoburn_igopt_rockridge 1
-#define isoburn_igopt_joliet    2
-#define isoburn_igopt_iso1999   4
-#define isoburn_igopt_hardlinks 8
-#define isoburn_igopt_aaip     32
+#define isoburn_igopt_rockridge      1
+#define isoburn_igopt_joliet         2
+#define isoburn_igopt_iso1999        4
+#define isoburn_igopt_hardlinks      8
+#define isoburn_igopt_aaip          32
+#define isoburn_igopt_session_md5   64
+#define isoburn_igopt_file_md5     128
 int isoburn_igopt_set_extensions(struct isoburn_imgen_opts *o, int ext);
 int isoburn_igopt_get_extensions(struct isoburn_imgen_opts *o, int *ext);
 
