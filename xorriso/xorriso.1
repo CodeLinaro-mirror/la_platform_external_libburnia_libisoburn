@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Aug 03, 2009"
+.TH XORRISO 1 "Aug 09, 2009"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -487,7 +487,7 @@ to make dialog more comfortable.
 .PP
 Readline is an enhancement for the input line. You may know it already from
 the bash shell. Whether it is available in xorriso depends on the availability
-package readline-dev at the time when xorriso was built from its sourcecode.
+of package readline-dev at the time when xorriso was built from its sourcecode.
 .br
 It allows to move the cursor over the text in the line by help of the
 Leftward and the Rightward arrow key.
@@ -1304,6 +1304,9 @@ Matches files which have xattr name-value pairs from user namespace.
 \fB\-has_aaip\fR :
 Matches files which have ACL or any xattr.
 .br
+\fB\-has_any_xattr\fR :
+Matches files which have any xattr other than ACL.
+.br
 \fB\-has_filter\fR :
 Matches files which are filtered by -set_filter.
 .br
@@ -1412,7 +1415,14 @@ ACL is given in text form as defined with option -setfacl.
 .br
 E.g.: -exec setfacl u:lisa:rw,u::rw,g::r,o::-,m::rw --
 .br
-\fBgetfattr\fR prints eventual xattr name-value pairs to the result channel.
+\fBgetfattr\fR prints eventual xattr name-value pairs from user namespace
+to the result channel.
+.br
+\fBget_any_xattr\fR prints eventual xattr name-value pairs from any namespace
+except ACL to the result channel. This is mostly for debugging of
+namespace "isofs".
+.br
+\fBget_md5\fR prints eventual recorded MD5 sum together with file path.
 .br
 \fBsetfattr\fR sets or deletes xattr name value pairs.
 .br
