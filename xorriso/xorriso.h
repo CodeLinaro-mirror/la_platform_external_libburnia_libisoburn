@@ -497,6 +497,15 @@ int Xorriso_option_cdx(struct XorrisO *xorriso, char *disk_path, int flag);
 */
 int Xorriso_option_charset(struct XorrisO *xorriso, char *name, int flag);
 
+/* Options -check_md5 and -check_md5_r
+   @param flag bit0= issue summary message
+               bit1= do not reset pacifier, no final pacifier message
+               bit2= do not issue pacifier messages at all
+               bit3= recursive: -check_md5_r
+*/
+int Xorriso_option_check_md5(struct XorrisO *xorriso,
+                             int argc, char **argv, int *idx, int flag);
+
 /* Option -check_media */
 int Xorriso_option_check_media(struct XorrisO *xorriso,
                                int argc, char **argv, int *idx, int flag);
