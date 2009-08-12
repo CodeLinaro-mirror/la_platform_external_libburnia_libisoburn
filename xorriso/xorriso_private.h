@@ -395,7 +395,10 @@ struct XorrisO { /* the global context of xorriso */
  void *pacifier_fifo;
 
  int find_compare_result; /* 1=everything matches , 0=mismatch , -1=error */ 
- int find_check_md5_result; /* 1=everything matches , 0=mismatch , -1=error */
+ int find_check_md5_result; /* bit0= seen mismatch
+                               bit1= seen error
+                               bit2= seen data file without MD5
+                             */
 
  /* Tree node collection and LBA sorting facility */
  int node_counter;
@@ -671,6 +674,10 @@ int Xorriso_status_result(struct XorrisO *xorriso, char *filter, FILE *fp,
 int Xorriso_compare_2_files(struct XorrisO *xorriso, char *disk_adr,
                             char *iso_adr, char *adr_common_tail,
                             int *result, int flag);
+
+int Xorriso_report_m5_outcome(struct XorrisO *xorriso, char *severity, 
+                              int flag);
+
 
 int Sfile_str(char target[SfileadrL], char *source, int flag);
 
