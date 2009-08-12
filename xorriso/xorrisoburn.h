@@ -324,6 +324,9 @@ int Xorriso_restore_node_array(struct XorrisO *xorriso, int flag);
 int Xorriso_check_md5(struct XorrisO *xorriso, void *in_node, char *path,
                       int flag);
 
+int Xorriso_check_session_md5(struct XorrisO *xorriso, char *severity,
+                              int flag);
+
 
 struct CheckmediajoB {
  int use_dev;        /* 0= use indev , 1= use outdev , 2= use sector map*/

@@ -675,8 +675,8 @@ int Xorriso_compare_2_files(struct XorrisO *xorriso, char *disk_adr,
                             char *iso_adr, char *adr_common_tail,
                             int *result, int flag);
 
-int Xorriso_report_m5_outcome(struct XorrisO *xorriso, char *severity, 
-                              int flag);
+int Xorriso_report_md5_outcome(struct XorrisO *xorriso, char *severity, 
+                               int flag);
 
 
 int Sfile_str(char target[SfileadrL], char *source, int flag);
