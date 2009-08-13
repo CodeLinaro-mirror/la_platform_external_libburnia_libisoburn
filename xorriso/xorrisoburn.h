@@ -218,6 +218,7 @@ int Xorriso_get_profile(struct XorrisO *xorriso, int *profile_number,
                         char profile_name[80], int flag);
 
 /* @param flag bit0= node_pt is a valid ISO object handle, ignore pathname
+               bit1= dig out the most original stream for reading
 */
 int Xorriso_iso_file_open(struct XorrisO *xorriso, char *pathname,
                           void *node_pt, void **stream, int flag);
@@ -326,6 +327,8 @@ int Xorriso_check_md5(struct XorrisO *xorriso, void *in_node, char *path,
 
 int Xorriso_check_session_md5(struct XorrisO *xorriso, char *severity,
                               int flag);
+
+int Xorriso_image_has_md5(struct XorrisO *xorriso, int flag);
 
 
 struct CheckmediajoB {
