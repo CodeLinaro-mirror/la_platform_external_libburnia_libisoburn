@@ -4199,9 +4199,9 @@ int Spotlist_get_item(struct SpotlisT *o, int idx,
  
  if(idx < 0 || idx > o->list_count)
    return(0);
- if(idx == o->current_idx)
+ if(idx == o->current_idx && o->current_item != NULL)
    li= o->current_item;
- else if(idx == o->current_idx) {
+ else if(idx == o->current_idx + 1 && o->current_item != NULL) {
    li= o->current_item->next;
  } else {
    li= o->list_start;
@@ -4221,6 +4221,8 @@ char *Spotlist__quality_name(int quality, char name[80], int flag)
 {
  if(quality == Xorriso_read_quality_gooD)
    strcpy(name, "+ good");
+ else if(quality == Xorriso_read_quality_md5_matcH)
+   strcpy(name, "+ md5_match");
  else if(quality == Xorriso_read_quality_sloW)
    strcpy(name, "+ slow");
  else if(quality == Xorriso_read_quality_partiaL)
@@ -4232,9 +4234,11 @@ char *Spotlist__quality_name(int quality, char name[80], int flag)
  else if(quality == Xorriso_read_quality_invaliD)
    strcpy(name, "- invalid");
  else if(quality == Xorriso_read_quality_tao_enD)
-   strcpy(name, "- tao end");
+   strcpy(name, "0 tao end");
  else if(quality == Xorriso_read_quality_off_tracK)
-   strcpy(name, "- off track");
+   strcpy(name, "0 off track");
+ else if(quality == Xorriso_read_quality_md5_mismatcH)
+   strcpy(name, "- md5_mismatch");
  else if(quality == Xorriso_read_quality_unreadablE)
    strcpy(name, "- unreadable");
  else
@@ -11589,7 +11593,7 @@ int Xorriso_spotlist_to_sectormap(struct XorrisO *xorriso,
  struct SectorbitmaP *m;
  int map_sectors= -1, map_sector_size= -1;
  int list_sectors, list_blocks, sector_size, sector_blocks;
- int replace_map= 0, count, i, lba, blocks, quality, ret;
+ int replace_map= 0, count, i, lba, blocks, quality, ret, pass;
 
  sector_size= Spotlist_sector_size(spotlist, read_chunk, 0);
  sector_blocks= sector_size / 2048;
@@ -11629,14 +11633,21 @@ int Xorriso_spotlist_to_sectormap(struct XorrisO *xorriso,
  }
 
  count= Spotlist_count(spotlist, 0);
- for(i= 0; i < count; i++) {
-   ret= Spotlist_get_item(spotlist, i, &lba, &blocks, &quality, 0);
-   if(ret <= 0)
- continue;
-   if(quality == Xorriso_read_quality_untesteD && !(flag & 1))
- continue;
-   Sectorbitmap_set_range(m, lba / sector_blocks, blocks / sector_blocks,
-                          quality >= Xorriso_read_quality_untesteD);
+ /* first set good bits, then eventueally override by bad bits */
+ for(pass= 0; pass < 2; pass++) {
+   for(i= 0; i < count; i++) {
+     ret= Spotlist_get_item(spotlist, i, &lba, &blocks, &quality, 0);
+     if(ret <= 0)
+   continue;
+     if(quality == Xorriso_read_quality_untesteD && !(flag & 1))
+   continue;
+     if(pass == 0 && quality < Xorriso_read_quality_untesteD)
+   continue;
+     else if(pass == 1 && quality >= Xorriso_read_quality_untesteD)
+   continue;
+     Sectorbitmap_set_range(m, lba / sector_blocks, blocks / sector_blocks,
+                            quality >= Xorriso_read_quality_untesteD);
+   }
  }
  if(replace_map) {
    Sectorbitmap_destroy(map, 0);
@@ -13346,13 +13357,13 @@ int Xorriso_option_charset(struct XorrisO *xorriso, char *name, int flag)
 /* Options -check_md5 and -check_md5_r
    @param flag bit0= issue summary message
                bit1= do not reset pacifier, no final pacifier message
-               bit2= do not issue pacifier messages at all
+         >>>   bit2= do not issue pacifier messages at all
                bit3= recursive: -check_md5_r
 */
 int Xorriso_option_check_md5(struct XorrisO *xorriso,
                              int argc, char **argv, int *idx, int flag)
 {
- int ret, i, mem_pci, end_idx, fret, sev;
+ int ret, i, mem_pci, end_idx, fret, sev, do_report= 0;
  int optc= 0;
  char **optv= NULL, *cpt, *severity;
  struct FindjoB *job= NULL;
@@ -13388,7 +13399,7 @@ int Xorriso_option_check_md5(struct XorrisO *xorriso,
    ret= -1; goto ex;
  }
 
- if(!(flag&2)) {
+ if(!(flag & (2 | 4))) {
    Xorriso_pacifier_reset(xorriso, 0);
    mem_lut= xorriso->last_update_time;
  }
@@ -13399,6 +13410,7 @@ int Xorriso_option_check_md5(struct XorrisO *xorriso,
 
  if(optc == 0) {
    ret= Xorriso_check_session_md5(xorriso, severity, 0);
+   do_report= 1;
    goto ex;
  } 
 
@@ -13439,14 +13451,35 @@ int Xorriso_option_check_md5(struct XorrisO *xorriso,
  }
  ret= 1;
 
- xorriso->pacifier_interval= mem_pci;
- if(mem_lut!=xorriso->last_update_time && !(flag&2))
-   Xorriso_pacifier_callback(xorriso, "content bytes read",
-                             xorriso->pacifier_count, 0, "", 1);
 report_outcome:;
- Xorriso_report_md5_outcome(xorriso, severity, 0);
+ do_report= 1;
 
 ex:;
+ if(!(flag & (2 | 4))) {
+   xorriso->pacifier_interval= mem_pci;
+   if(mem_lut!=xorriso->last_update_time && !(flag&2))
+     Xorriso_pacifier_callback(xorriso, "content bytes read",
+                               xorriso->pacifier_count, 0, "", 1);
+ }
+ if(do_report) {
+   if(optc == 0) {
+     if(ret <= 0) {
+       sprintf(xorriso->result_line,
+               "MD5 MISMATCH WITH DATA OF LOADED SESSION !\n");
+       Xorriso_result(xorriso,0);
+       if(strcmp(severity, "ALL") != 0) {
+         sprintf(xorriso->info_text,
+                 "Event triggered by MD5 comparison mismatch");
+         Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, severity, 0);
+       }
+     } else {
+       sprintf(xorriso->result_line, "Ok, session data match recorded md5.\n");
+       Xorriso_result(xorriso,0);
+     }
+   } else {
+     Xorriso_report_md5_outcome(xorriso, severity, 0);
+   }
+ }
  (*idx)= end_idx;
  Xorriso_opt_args(xorriso, "-getfacl", argc, argv, *idx, &end_idx,
                   &optc, &optv, 256); 
@@ -13461,7 +13494,7 @@ ex:;
 int Xorriso_option_check_media(struct XorrisO *xorriso,
                                int argc, char **argv, int *idx, int flag)
 {
- int ret, i, count, lba, blocks, quality;
+ int ret, i, count, lba, blocks, quality, pass, was_md5= 0;
  int end_idx, old_idx, os_errno;
  char quality_name[80], head_buffer[64*1024];
  struct SpotlisT *spotlist= NULL;
@@ -13536,17 +13569,35 @@ int Xorriso_option_check_media(struct XorrisO *xorriso,
  }
 
  if(job->report_mode == 0 || job->report_mode == 2) { /* report blocks */
-   sprintf(xorriso->result_line,
-           "MCL layout   :        lba ,       size , quality\n");
-   Xorriso_result(xorriso,0);
-   count= Spotlist_count(spotlist, 0);
-   for(i= 0; i < count; i++) {
-     ret= Spotlist_get_item(spotlist, i, &lba, &blocks, &quality, 0);
-     if(ret <= 0)
-   continue;
-     sprintf(xorriso->result_line, "MCL item     : %10d , %10d , %s\n",
-             lba, blocks, Spotlist__quality_name(quality, quality_name, 0));
+   for(pass= 0; pass < 2; pass++) {
+     if(pass == 0) {
+       sprintf(xorriso->result_line,
+               "Media checks :        lba ,       size , quality\n");
+     } else {
+       if(!was_md5)
+   break;
+       sprintf(xorriso->result_line,
+               "MD5 checks   :        lba ,       size , result\n");
+     }
      Xorriso_result(xorriso,0);
+     count= Spotlist_count(spotlist, 0);
+     for(i= 0; i < count; i++) {
+       ret= Spotlist_get_item(spotlist, i, &lba, &blocks, &quality, 0);
+       if(ret <= 0)
+     continue;
+       if(pass == 0 && (quality == Xorriso_read_quality_md5_matcH ||
+                        quality == Xorriso_read_quality_md5_mismatcH)) {
+         was_md5= 1;
+     continue;
+       }
+       else if(pass == 1 && !(quality == Xorriso_read_quality_md5_matcH ||
+                              quality == Xorriso_read_quality_md5_mismatcH))
+     continue;
+       sprintf(xorriso->result_line, "%s: %10d , %10d , %s\n",
+               pass == 0 ? "Media region " : "MD5 tag range",
+               lba, blocks, Spotlist__quality_name(quality, quality_name, 0));
+       Xorriso_result(xorriso,0);
+     }
    }
  }
  if(job->report_mode == 1 || job->report_mode == 2) { /* report files */
