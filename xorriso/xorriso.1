@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Aug 14, 2009"
+.TH XORRISO 1 "Aug 15, 2009"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -2550,7 +2550,7 @@ The result list tells intervals of 2 KiB blocks with start address, number
 of blocks and quality. Qualities which begin with "+" are
 supposed to be valid readable data. Qualities with "-" are unreadable or
 corrupted data.
-"0" indicates qualities which are covered by the check run or are regularly
+"0" indicates qualities which are not covered by the check run or are regularly
 allowed to to be unreadable (e.g. gaps between tracks).
 .br
 Alternatively it is possible to report damaged files rather than blocks.
@@ -2570,11 +2570,12 @@ may override each other. So their sequence matters.
 The default setting at program start is:
 .br
 use=indev what=tracks min_lba=-1 max_lba=-1 retry=default
-time_limit=28800 item_limit=100000
+.br
+time_limit=28800 item_limit=100000 data_to='' event=ALL
 .br
 abort_file=/var/opt/xorriso/do_abort_check_media
 .br
-data_to='' sector_map='' map_with_volid=off patch_lba0=off report=blocks
+sector_map='' map_with_volid=off patch_lba0=off report=blocks
 .br
 Option "reset=now" restores these startup defaults.
 .br
@@ -2614,6 +2615,10 @@ Value -1 means unlimited time.
 Value -1 means unlimited item number.
 .br
 "data_to=" copies the valid blocks to the file which is given as option value.
+.br
+"event=" sets the given severity for a problem event which shall be issued at
+the end of a check run if data blocks were unreadable or failed to match
+recorded MD5 checksums. Severity "ALL" disables this event.
 .br
 "sector_map=" tries to read the file given by option value as
 sector bitmap and to store such a map file after the scan run.

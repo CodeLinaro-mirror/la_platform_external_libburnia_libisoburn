@@ -21,6 +21,11 @@
 #define xorriso_libisoburn_req_minor  4
 #define xorriso_libisoburn_req_micro  1
 
+
+struct SpotlisT;          /* List of intervals with different read qualities */
+struct CheckmediajoB;     /* Parameters for Xorriso_check_media() */
+
+
 int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag);
 
 /* @param flag bit0= global shutdown of libraries */
@@ -330,49 +335,6 @@ int Xorriso_check_session_md5(struct XorrisO *xorriso, char *severity,
 
 int Xorriso_image_has_md5(struct XorrisO *xorriso, int flag);
 
-
-struct CheckmediajoB {
- int use_dev;        /* 0= use indev , 1= use outdev , 2= use sector map*/
-
- int min_lba;        /* if >=0 : begin checking at this address */
- int max_lba;        /* if >=0 : read up to this address, else use mode */
-
- int min_block_size; /* >>> not yet implemented:
-                            granularity desired by user
-                     */
- int mode;           /* 0= track by track
-                        1= single sweep over libisoburn media capacity
-                        >>> 2= single sweep over libburn media capacity
-                     */
- time_t start_time;
- int time_limit;     /* Number of seconds after which to abort */
-
- int item_limit;     /* Maximum number of media check list items as result */
-
- char abort_file_path[SfileadrL];
-
- char data_to_path[SfileadrL];
- int data_to_fd;
- off_t data_to_offset; /* usually 0 with image copy, negative with file copy */
- off_t data_to_limit;  /* used with file copy */
- int patch_lba0;
- int patch_lba0_msc1;
-
- char sector_map_path[SfileadrL];
- struct SectorbitmaP *sector_map;
- int map_with_volid;  /* 0=add quick toc to map file,
-                         1=read ISO heads for toc
-                      */
-
- int retry;          /* -1= only try full read_chunk, 1=retry with 2k blocks
-                         0= retry with CD, full chunk else
-                      */
-
- int report_mode;    /* 0= print MCL items
-                        1= print damaged files
-                     */
-
-};
 
 int Xorriso_check_media(struct XorrisO *xorriso, struct SpotlisT **spotlist,
                         struct CheckmediajoB *job, int flag);
