@@ -4597,7 +4597,7 @@ int Checkmediajob_new(struct CheckmediajoB **o, int flag)
  m->map_with_volid= 0;
  m->retry= 0;
  m->report_mode= 0;
- m->event_severity[0]= 0;
+ strcpy(m->event_severity, "ALL");
  return(1);
 }
 
