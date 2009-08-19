@@ -7106,8 +7106,9 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
- is_default= ((xorriso->do_md5 & (1 | 2 | 4)) == 0);
- sprintf(line,"-md5 %s\n", (xorriso->do_md5 & 1 ? "on" : "off"));
+ is_default= ((xorriso->do_md5 & (1 | 2 | 4 | 8)) == 0);
+ sprintf(line, "-md5 %s\n", (xorriso->do_md5 & 1 ?
+                           xorriso->do_md5 & 8 ? "all" : "on" : "off"));
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
@@ -15482,7 +15483,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "  -disk_dev_ino \"on\"|\"ino_only\"|\"off\"",
 "                 Enable resp. disable recording of disk file dev_t and ino_t",
 "                 and their use in file comparison.",
-"  -md5 \"on\"|\"off\"",
+"  -md5 \"on\"|\"all\"|\"off\"",
 "                 Enable resp. disable processing of MD5 checksums.",
 "  -ban_stdio_write",
 "                 Allow for writing only the usage of optical drives.",
@@ -16529,17 +16530,37 @@ int Xorriso_option_mark(struct XorrisO *xorriso, char *mark, int flag)
 }
 
 
-/* Option -md5 "on"|"off" */
+/* Option -md5 "on"|"all"|"off" */
 int Xorriso_option_md5(struct XorrisO *xorriso, char *mode, int flag)
 {
- if(strcmp(mode, "off")==0)
-   xorriso->do_md5&= ~7;
- else if(strcmp(mode, "on")==0)
-   xorriso->do_md5|= (1 | 2 | 4);
- else {
-   sprintf(xorriso->info_text, "-md5: unknown mode '%s'", mode);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
-   return(0);
+ char *npt, *cpt;
+ int l;
+
+ npt= cpt= mode;
+ for(; npt!=NULL; cpt= npt+1) {
+   npt= strchr(cpt,':');
+   if(npt==NULL)
+     l= strlen(cpt);
+   else
+     l= npt-cpt;
+   if(l == 0)
+ continue;
+   if(l == 3 && strncmp(cpt, "off", l) == 0)
+     xorriso->do_md5&= ~15;
+   else if(l == 2 && strncmp(cpt, "on", l) == 0)
+     xorriso->do_md5|= 7;
+   else if(l == 3 && strncmp(cpt, "all", l) == 0)
+     xorriso->do_md5|= 15;
+   else if(l == 18 && strncmp(cpt, "stability_check_on", l) == 0)
+     xorriso->do_md5|= 8;
+   else if(l == 19 && strncmp(cpt, "stability_check_off", l) == 0)
+     xorriso->do_md5&= ~8;
+   else {
+     sprintf(xorriso->info_text, "-md5: unknown mode ");
+     Text_shellsafe(cpt, xorriso->info_text, 1);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+     return(0);
+   }
  }
  return(1);
 }

@@ -1801,7 +1801,8 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
          (xorriso->do_md5 & (2 | 4))
        ) * isoburn_igopt_aaip) |
       ((!!(xorriso->do_md5 & 2)) * isoburn_igopt_session_md5) |
-      ((!!(xorriso->do_md5 & 4)) * isoburn_igopt_file_md5);
+      ((!!(xorriso->do_md5 & 4)) * isoburn_igopt_file_md5) |
+      ((!!(xorriso->do_md5 & 8)) * isoburn_igopt_file_stability);
  isoburn_igopt_set_extensions(sopts, ext);
  isoburn_igopt_set_relaxed(sopts, relax);
  isoburn_igopt_set_sort_files(sopts, 1);

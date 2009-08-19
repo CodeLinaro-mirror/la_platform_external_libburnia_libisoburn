@@ -127,6 +127,7 @@ struct XorrisO { /* the global context of xorriso */
  int do_md5;  /* bit0= read MD5 array
                  bit1= write session MD5
                  bit2= write MD5 for each data file
+                 bit3= make file content stability check by double reading
                */
 
  int relax_compliance;        /* opaque bitfield to be set by xorrisoburn */
