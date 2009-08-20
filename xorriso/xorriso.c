@@ -7288,10 +7288,12 @@ int Xorriso_compare_2_contents(struct XorrisO *xorriso, char *common_adr,
                                char *iso_adr, off_t iso_size,
                                int *result, int flag)
 {
- int fd1= -1, ret, r1, r2, done, wanted, i, was_error= 0;
+ int fd1= -1, ret, r1, r2, done, wanted, i, was_error= 0, use_md5= 0;
  void *stream2= NULL;
  off_t r1count= 0, r2count= 0, diffcount= 0, first_diff= -1;
  char *respt, buf1[32*1024], buf2[32*1024], offset_text[80];
+ char disk_md5[16], iso_md5[16];
+ void *ctx= NULL;
 
  respt= xorriso->result_line;
 
@@ -7303,7 +7305,7 @@ cannot_address:;
    if(!(flag&(1<<31)))
      Xorriso_result(xorriso,0);
    (*result)|= 2048;
-   return(0);
+   {ret= 0; goto ex;}
  }
  if(offset>0)
    if(lseek(fd1, offset, SEEK_SET)==-1) {
@@ -7313,14 +7315,27 @@ cannot_address:;
      goto cannot_address;
    }
 
- ret= Xorriso_iso_file_open(xorriso, iso_adr, NULL, &stream2, 0);
- if(ret<=0) {
-   sprintf(respt, "- %s  (ISO) : cannot open() file in ISO image\n", iso_adr);
-   if(!(flag&(1<<31)))
-     Xorriso_result(xorriso,0);
-   close(fd1);
-   (*result)|= 4096;
-   return(0);
+ if(xorriso->do_md5 & 16) {
+   use_md5= 1;
+   ret= Xorriso_get_md5(xorriso, NULL, iso_adr, iso_md5, 1);
+   if(ret <= 0)
+     use_md5= 0;
+   else {
+     ret= Xorriso_md5_start(xorriso, &ctx, 0);
+     if(ret <= 0)
+       use_md5= 0;
+   }
+ }
+ if (! use_md5) {
+   ret= Xorriso_iso_file_open(xorriso, iso_adr, NULL, &stream2, 0);
+   if(ret<=0) {
+     sprintf(respt, "- %s  (ISO) : cannot open() file in ISO image\n",iso_adr);
+     if(!(flag&(1<<31)))
+       Xorriso_result(xorriso,0);
+     close(fd1);
+     (*result)|= 4096;
+     {ret= 0; goto ex;}
+   }
  }
 
  done= 0;
@@ -7347,7 +7362,9 @@ cannot_address:;
    if(r2count+wanted>bytes)
      wanted= bytes-r2count;
 */
-   if(wanted>0)
+   if(use_md5)
+     r2= r1;
+   else if(wanted>0)
      r2= Xorriso_iso_file_read(xorriso, stream2, buf2, wanted, 0);
    else
      r2= 0;
@@ -7397,11 +7414,16 @@ cannot_address:;
    r2count+= r2;
    if(r1>r2)
      r1= r2;
-   for(i= 0; i<r1; i++) {
-     if(buf1[i]!=buf2[i]) {
-       if(first_diff<0)
-         first_diff= i;
-       diffcount++;
+
+   if(use_md5) {
+     Xorriso_md5_compute(xorriso, ctx, buf1, r1, 0);
+   } else {
+     for(i= 0; i<r1; i++) {
+       if(buf1[i]!=buf2[i]) {
+         if(first_diff<0)
+           first_diff= i;
+         diffcount++;
+       }
      }
    }
    if(!(flag&(1<<29))) {
@@ -7415,7 +7437,27 @@ cannot_address:;
                                  "", 1<<6);
    }
  }
- if(diffcount>0 || r1count!=r2count) {
+
+ if(use_md5) {
+   ret= Xorriso_md5_end(xorriso, &ctx, disk_md5, 0);
+   if(ret <= 0) {
+     *result |= (1 << 15);
+     ret= -1; goto ex;
+   }
+   for(i= 0; i < 16; i++)
+     if(iso_md5[i] != disk_md5[i])
+   break;
+   if(i < 16 ) {
+     offset_text[0]= 0;
+     if(offset>0)
+       sprintf(offset_text, "%.f+", (double) offset);
+     sprintf(respt, "%s %s  :  differs by MD5 sums.\n",
+             common_adr, (flag&1 ?  "CONTENT": "content"));
+     if(!(flag&(1<<31)))
+       Xorriso_result(xorriso,0);
+     (*result)|= (1<<15);
+   }
+ } else if(diffcount>0 || r1count!=r2count) {
    if(first_diff<0)
      first_diff= (r1count>r2count ? r2count : r1count);
    offset_text[0]= 0;
@@ -7431,10 +7473,15 @@ cannot_address:;
  }
  if(fd1!=-1)
    close(fd1);
- Xorriso_iso_file_close(xorriso, &stream2, 0);
+ if(! use_md5)
+   Xorriso_iso_file_close(xorriso, &stream2, 0);
  if(was_error)
-   return(-1);
- return(1);
+   {ret= -1; goto ex;}
+ ret= 1;
+ex:;
+ if(ctx != NULL)
+   Xorriso_md5_end(xorriso, &ctx, disk_md5, 0);
+ return(ret);
 }
 
 
@@ -16546,11 +16593,11 @@ int Xorriso_option_md5(struct XorrisO *xorriso, char *mode, int flag)
    if(l == 0)
  continue;
    if(l == 3 && strncmp(cpt, "off", l) == 0)
-     xorriso->do_md5&= ~15;
+     xorriso->do_md5&= ~31;
    else if(l == 2 && strncmp(cpt, "on", l) == 0)
-     xorriso->do_md5|= 7;
+     xorriso->do_md5|= 7 | 16;
    else if(l == 3 && strncmp(cpt, "all", l) == 0)
-     xorriso->do_md5|= 15;
+     xorriso->do_md5|= 31;
    else if(l == 18 && strncmp(cpt, "stability_check_on", l) == 0)
      xorriso->do_md5|= 8;
    else if(l == 19 && strncmp(cpt, "stability_check_off", l) == 0)
