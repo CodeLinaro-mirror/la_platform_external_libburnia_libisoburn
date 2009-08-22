@@ -4956,7 +4956,8 @@ int Xorriso_destroy(struct XorrisO **xorriso, int flag)
 int Xorriso_set_change_pending(struct XorrisO *xorriso, int flag)
 {
  xorriso->volset_change_pending= 1;
- xorriso->hln_change_pending= 1;
+ if(!(flag & 2))
+   xorriso->hln_change_pending= 1;
  return(1);
 }
 
@@ -7106,9 +7107,19 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
- is_default= ((xorriso->do_md5 & (1 | 2 | 4 | 8)) == 0);
- sprintf(line, "-md5 %s\n", (xorriso->do_md5 & 1 ?
-                           xorriso->do_md5 & 8 ? "all" : "on" : "off"));
+ is_default= ((xorriso->do_md5 & 31) == 0);
+ sprintf(line, "-md5 ");
+ if(xorriso->do_md5 & 1) {
+   if((xorriso->do_md5 & (8)) == (8)) {
+     strcat(line, "all\n");
+   } else {
+     strcat(line, "on");
+     if(xorriso->do_md5 & 8)
+       strcat(line, ":stability_check_on");
+     strcat(line, "\n");
+   }
+ } else
+   strcat(line, "off\n");
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
@@ -12557,10 +12568,7 @@ int Xorriso_report_md5_outcome(struct XorrisO *xorriso, char *severity,
  int has_md5;
 
  has_md5= Xorriso_image_has_md5(xorriso, 0);
- if (has_md5 <= 0) {
-   sprintf(xorriso->result_line,
-           "There is no MD5 checksum array loaded.\n");
- } else if(xorriso->find_check_md5_result & 1) {
+ if(xorriso->find_check_md5_result & 1) {
    sprintf(xorriso->result_line,
            "Mismatch detected between file contents and MD5 checksums.\n");
  } else if(xorriso->find_check_md5_result & 8) {
@@ -12568,7 +12576,12 @@ int Xorriso_report_md5_outcome(struct XorrisO *xorriso, char *severity,
            "File contents and their MD5 checksums match.\n");
  } else {
    sprintf(xorriso->result_line,
-           "Not a single file with MD5 checksum was found.\n");
+           "Not a single file with MD5 checksum was found.");
+   if(has_md5 <= 0)
+     strcat(xorriso->result_line,
+            " (There is no MD5 checksum array loaded.)\n");
+   else
+     strcat(xorriso->result_line, "\n");
  }
  Xorriso_result(xorriso,0);
  if(xorriso->find_check_md5_result & 2) {
@@ -13456,15 +13469,6 @@ int Xorriso_option_check_md5(struct XorrisO *xorriso,
    Text_shellsafe(severity, xorriso->info_text, 1);
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    goto ex;
- }
- ret= Xorriso_image_has_md5(xorriso, 0);
- if(ret <= 0) {
-   sprintf(xorriso->info_text,
-           "-check_md5: There is no MD5 checksum array loaded.");
-   if (strcmp(severity, "ALL") == 0)
-       severity= "WARNING";
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, severity, 0);
-   ret= -1; goto ex;
  }
 
  if(!(flag & (2 | 4))) {
@@ -15172,6 +15176,19 @@ not_enough_exec_arguments:;
        i+= 1;
        Findjob_set_action_target(job, 35, argv[i], 0);
        flag|= 8;
+       if(!(flag&2)) {
+         Xorriso_pacifier_reset(xorriso, 0);
+         mem_lut= xorriso->last_update_time;
+       }
+       if(!(flag & 1))
+         xorriso->find_check_md5_result= 0;
+     } else if(strcmp(cpt, "make_md5")==0) {
+       Findjob_set_action_target(job, 36, NULL, 0);
+       flag|= 8;
+       if(!(flag&2)) {
+         Xorriso_pacifier_reset(xorriso, 0);
+         mem_lut= xorriso->last_update_time;
+       }
      } else {
        sprintf(xorriso->info_text, "-find -exec: unknown action %s",
                Text_shellsafe(argv[i], sfe, 0));
@@ -15190,7 +15207,7 @@ sorry_ex:;
                       0);
  else if(flag & 8) {
    cpt= start_path;
-   ret= Xorriso_findi_sorted(xorriso, first_job, (off_t) 0, 1, &cpt, 8);
+   ret= Xorriso_findi_sorted(xorriso, first_job, (off_t) 0, 1, &cpt, 0);
  } else
    ret= Xorriso_findi(xorriso, first_job, NULL, (off_t) 0, NULL,
                       start_path, &dir_stbuf, 0, (flag&4)>>1);
@@ -15204,6 +15221,8 @@ ex:;
  else if(mem_lut!=xorriso->last_update_time && mem_lut!=0.0 && !(flag&2))
    Xorriso_pacifier_callback(xorriso, "content bytes read",
                              xorriso->pacifier_count, 0, "", 1);
+ if(first_job->action == 35 && !(flag & 1))
+   Xorriso_report_md5_outcome(xorriso, first_job->target, 0);
  if(access_acl_text != NULL)
    free(access_acl_text);
  if(default_acl_text != NULL)
@@ -16595,7 +16614,7 @@ int Xorriso_option_md5(struct XorrisO *xorriso, char *mode, int flag)
    if(l == 3 && strncmp(cpt, "off", l) == 0)
      xorriso->do_md5&= ~31;
    else if(l == 2 && strncmp(cpt, "on", l) == 0)
-     xorriso->do_md5|= 7 | 16;
+     xorriso->do_md5= (xorriso->do_md5 & ~31) | 7 | 16;
    else if(l == 3 && strncmp(cpt, "all", l) == 0)
      xorriso->do_md5|= 31;
    else if(l == 18 && strncmp(cpt, "stability_check_on", l) == 0)

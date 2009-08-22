@@ -459,6 +459,8 @@ int Xorriso_finish_hl_update(struct XorrisO *xorriso, int flag);
 int Xorriso_get_md5(struct XorrisO *xorriso, void *in_node, char *path,
                     char md5[16], int flag);
 
+int Xorriso_make_md5(struct XorrisO *xorriso, void *in_node, char *path,
+                     int flag);
 
 int Xorriso_md5_start(struct XorrisO *xorriso, void **ctx, int flag);
 
