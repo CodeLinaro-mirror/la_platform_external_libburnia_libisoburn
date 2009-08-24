@@ -4726,6 +4726,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->toc_emulation_flag= 0;
  m->image_start_mode= 0;
  m->image_start_value[0]= 0;
+ m->do_calm_drive= 1;
  m->indev[0]= 0;
  m->in_drive_handle= NULL;
  m->in_volset_handle= NULL;
@@ -7035,6 +7036,11 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
    if(!(is_default && no_defaults))
      Xorriso_status_result(xorriso,filter,fp,flag&2);
  }
+
+ is_default= (xorriso->do_calm_drive & 1);
+ sprintf(line,"-calm_drive %s\n", xorriso->do_calm_drive & 1 ? "on" : "off");
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
 
  is_default= (xorriso->grow_blindly_msc2<0);
  sprintf(sfe, "%d", xorriso->grow_blindly_msc2);
@@ -10521,7 +10527,7 @@ no_volunteer:;
    sprintf(xorriso->info_text, "xorriso: Option -waiti pausing is done.\n");
  }
  if(dev_adr[0]) {
-   hflag= 2|32;
+   hflag= 2 | 32 | 64;
    if(!do_grow)
      hflag|= 8; /* consider overwriteables as blank */
    ret= Xorriso_option_dev(xorriso, dev_adr, hflag);
@@ -13254,6 +13260,27 @@ show_status:;
 }
 
 
+/* Option -calm_drive */
+int Xorriso_option_calm_drive(struct XorrisO *xorriso, char *which, int flag)
+{
+ int gu_flag= 4, ret;
+
+ if(strncmp(which,"in",2)==0)
+   gu_flag|= 1;
+ else if(strncmp(which,"out",3)==0)
+   gu_flag|= 2;
+ else if(strncmp(which,"on",2)==0) {
+   xorriso->do_calm_drive|= 1;
+ } else if(strncmp(which,"off",3)==0) {
+   xorriso->do_calm_drive&= ~1;
+ } else if(strncmp(which,"off",3)==0) {
+ } else
+   gu_flag|= 3;
+ ret= Xorriso_drive_snooze(xorriso, gu_flag);
+ return(ret);
+}
+
+
 /* Option -cd alias -cdi */
 int Xorriso_option_cdi(struct XorrisO *xorriso, char *iso_rr_path, int flag)
 {
@@ -14320,6 +14347,7 @@ int Xorriso_option_cut_out(struct XorrisO *xorriso, char *disk_path,
                 bit4= if the drive is a regular disk file: truncate it to
                       the write start address
                 bit5= do not print toc of aquired drive
+                bit6= do not calm down drive after aquiring it
     @return <=0 error , 1 success, 2 revoked by -reassure
 */
 int Xorriso_option_dev(struct XorrisO *xorriso, char *in_adr, int flag)
@@ -14373,7 +14401,8 @@ int Xorriso_option_dev(struct XorrisO *xorriso, char *in_adr, int flag)
    }
    ret= Xorriso_give_up_drive(xorriso, (flag&3)|((flag&32)>>2));
  } else
-   ret= Xorriso_aquire_drive(xorriso, adr, (flag&(3|32))|(((flag&(8|16))>>1))); 
+   ret= Xorriso_aquire_drive(xorriso, adr,
+                          (flag & (3 | 32 | 64)) | (((flag & (8 | 16)) >> 1))); 
  if(ret<=0)
    return(ret);
  if(xorriso->in_drive_handle == NULL)
@@ -15523,6 +15552,8 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "  -rom_toc_scan \"on\"|\"off\"[:\"emul_on\"|\"emul_off\"]",
 "                 Enable scanning for ISO sessions on read-only drives/media",
 "                 resp. on overwriteable media with emulated TOC.",
+"  -calm_drive \"in\"|\"out\"|\"all\"|\"on\"|\"off\"",
+"                 Reduce drive noise until it gets actually used again.",
 "  -assert_volid pattern severity",
 "                 Accept input image only if its volume id matches pattern.",
 "  -charset name  Set the character set name to be used for file name",
@@ -18757,7 +18788,8 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
  static char arg1_commands[][40]= {
     "abort_on","acl","add_plainly","application_id","auto_charset",
     "backslash_codes","blank",
-    "cd","cdi","cdx","charset","close","commit_eject","compliance",
+    "calm_drive","cd","cdi","cdx","charset","close",
+    "commit_eject","compliance",
     "dev","dialog","disk_dev_ino","disk_pattern","dummy","eject",
     "iso_rr_pattern","follow","format","fs","gid","grow_blindly","hardlinks",
     "history","indev","in_charset","joliet","list_delimiter","local_charset",
@@ -18968,6 +19000,10 @@ next_command:;
  } else if(strcmp(cmd,"boot_image")==0) {
    (*idx)+= 2;
    ret= Xorriso_option_boot_image(xorriso, arg1, arg2, 0);
+
+ } else if(strcmp(cmd,"calm_drive")==0) {
+   (*idx)++;
+   ret= Xorriso_option_calm_drive(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"cd")==0 || strcmp(cmd,"cdi")==0) {
    (*idx)++;
