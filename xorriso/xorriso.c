@@ -15626,7 +15626,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "",
 "  -list_formats  Show media specific list of format descriptors.",
 "",
-"  -list_profiles "in"|"out"|"all",
+"  -list_profiles \"in\"|\"out\"|\"all\"",
 "                 Show list of media types supported by indev resp. outdev.",
 "  -print_size    Print the foreseeable consumption by next -commit.",
 "",
