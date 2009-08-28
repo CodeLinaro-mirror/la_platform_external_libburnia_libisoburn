@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Aug 24, 2009"
+.TH XORRISO 1 "Aug 28, 2009"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1636,6 +1636,10 @@ MMC format codes are manifold. Most important are:
 "31h" for BD-RE without reserve space, "32h" for BD-R.
 .br
 Smaller format size with DVD-RAM, BD-RE, or BD-R means more reserve space.
+.TP
+\fB\-list_profiles\fR "in"|"out"|"all"
+Put out a list of media types supported by -indev, resp. -outdev, resp. both.
+The currently recognized type is marked by text "(current)".
 .TP
 .B Settings for data insertion:
 .TP
