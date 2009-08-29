@@ -25,7 +25,7 @@
 current_dir=$(pwd)
 lone_dir="$current_dir"/"xorriso-standalone"
 
-xorriso_rev=0.4.1
+xorriso_rev=0.4.3
 # For unstable uploads:
 xorriso_pl=""
 # For stable releases:
