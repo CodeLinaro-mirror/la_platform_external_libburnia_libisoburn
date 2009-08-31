@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Aug 29, 2009"
+.TH XORRISO 1 "Aug 31, 2009"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -2945,6 +2945,14 @@ X of Y MB written (fifo nn%) [buf mmm%]
 "mkisofs" 
 .br
 nn% done, estimate finish Tue Jul 15 20:13:28 2008
+.TP
+\fB\-scdbackup_tag\fR name timestamp
+Set the parameters "name" and "timestamp" for an scdbackup checksum tag.
+It will be appended to the -md5 session tag if the image starts at LBA 0,
+which is the case if output gets written as first session onto a sequential
+media, or piped into a program, named pipe or character device. 
+.br
+Program scdbackup_verify will recognize and verify these tags.
 .TP
 .B Scripting, dialog and program control features:
 .TP
