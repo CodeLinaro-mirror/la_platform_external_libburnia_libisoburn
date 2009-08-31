@@ -19232,13 +19232,11 @@ next_command:;
    ret= Xorriso_option_follow(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"for_backup")==0) {
-   ret= Xorriso_option_hardlinks(xorriso, "on", 0);
-   if(ret > 0)
-     ret= Xorriso_option_acl(xorriso, "on", 0);
-   if(ret > 0)
-     ret= Xorriso_option_xattr(xorriso, "on", 0);
-   if(ret > 0)
-     ret= Xorriso_option_md5(xorriso, "on", 0);
+   Xorriso_option_hardlinks(xorriso, "on", 0);
+   Xorriso_option_acl(xorriso, "on", 0);
+   Xorriso_option_xattr(xorriso, "on", 0);
+   Xorriso_option_md5(xorriso, "on", 0);
+   ret= 1;
 
  } else if(strcmp(cmd,"format")==0) {
    (*idx)++;
