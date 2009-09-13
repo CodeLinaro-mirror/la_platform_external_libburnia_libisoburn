@@ -5234,7 +5234,7 @@ int Xorriso_toc(struct XorrisO *xorriso, int flag)
  struct isoburn_toc_disc *disc= NULL;
  struct isoburn_toc_session **sessions;
  struct isoburn_toc_track **tracks;
- int image_blocks;
+ int image_blocks= 0;
  char volume_id[33];
  struct burn_toc_entry next_toc_entry;
 
