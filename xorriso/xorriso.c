@@ -20077,6 +20077,7 @@ int main(int argc, char **argv)
 {
  int ret, i;
  struct XorrisO *xorriso= NULL;
+ char **orig_argv= NULL;
 
  if(strcmp(Xorriso_main_program_versioN, Xorriso_program_versioN)) {
    yell_xorriso();
@@ -20131,6 +20132,7 @@ int main(int argc, char **argv)
    exit(5);
 
  /* Interpret program arguments */
+ orig_argv= argv;
  ret= Xorriso_program_arg_bsl(xorriso, argc, &argv, 0); 
  if(ret <= 0)
    exit(5);
@@ -20154,6 +20156,12 @@ end_sucessfully:;
  ret= Xorriso_make_return_value(xorriso, 0);
  Xorriso_process_errfile(xorriso, 0, "xorriso end", 0, 1);
  Xorriso_destroy(&xorriso, 1);
+ if(orig_argv != argv && orig_argv != NULL) {
+   for(i= 0; i < argc; i++)
+     if(argv[i] != NULL)
+       free(argv[i]);
+   free(argv);
+ }
  exit(ret);
 }
 
