@@ -1830,8 +1830,10 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  isoburn_igopt_set_over_ugid(sopts, 0, 0, (uid_t) 0, (gid_t) 0);
  isoburn_igopt_set_out_charset(sopts, out_cs);
  isoburn_igopt_set_fifo_size(sopts, xorriso->fs * 2048);
+ Ftimetxt(time(NULL), xorriso->scdbackup_tag_time, 8);
  isoburn_igopt_set_scdbackup_tag(sopts, xorriso->scdbackup_tag_name,
-                                 xorriso->scdbackup_tag_time);
+                                 xorriso->scdbackup_tag_time,
+                                 xorriso->scdbackup_tag_written);
  if(image!=NULL &&
     strlen(Xorriso_program_versioN)+strlen(Xorriso_timestamP)<80) {
    sprintf(xorriso_id, "XORRISO-%s %s",
@@ -2011,6 +2013,7 @@ ex:;
    iso_image_unref(image);
  isoburn_igopt_destroy(&sopts, 0);
  Xorriso_process_msg_queues(xorriso,0);
+ Xorriso_append_scdbackup_record(xorriso, 0);
  return(ret);
 } 
 

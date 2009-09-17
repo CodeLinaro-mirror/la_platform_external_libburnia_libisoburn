@@ -1595,6 +1595,7 @@ completed:;
                        1= timestamp format YYYY.MM.DD.hhmmss
                        2= Wdy Mon Day hh:mm:ss Year
                        3= Mon Day hh:mm:ss Year
+                       4= YYMMDD.hhmmss
 */
 char *Ftimetxt(time_t t, char timetext[40], int flag)
 {
@@ -1623,7 +1624,15 @@ char *Ftimetxt(time_t t, char timetext[40], int flag)
    sprintf(rpt+strlen(rpt), "%s %2.2d %2.2d:%2.2d:%2.2d %4.4d",
            months[tms.tm_mon], tms.tm_mday,
            tms.tm_hour, tms.tm_min, tms.tm_sec, 1900+tms.tm_year);
- else if (flag&1)
+ else if (form == 4) {
+   if(tms.tm_year>99)
+     sprintf(rpt+strlen(rpt), "%c", 'A' + (tms.tm_year - 100) / 10);
+   else
+     sprintf(rpt+strlen(rpt), "%c", '0' + tms.tm_year / 10);
+   sprintf(rpt+strlen(rpt), "%1.1d%2.2d%2.2d.%2.2d%2.2d%2.2d",
+           tms.tm_year % 10, tms.tm_mon + 1, tms.tm_mday,
+           tms.tm_hour, tms.tm_min, tms.tm_sec);
+ } else if (flag&1)
    sprintf(rpt+strlen(rpt), "%2d %3s %4.4d %2.2d:%2.2d:%2.2d",
            tms.tm_mday, months[tms.tm_mon], 1900+tms.tm_year,
            tms.tm_hour, tms.tm_min, tms.tm_sec);
@@ -4692,6 +4701,8 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->do_md5= 0;
  m->scdbackup_tag_name[0]= 0;
  m->scdbackup_tag_time[0]= 0;
+ m->scdbackup_tag_written[0]= 0;
+ m->scdbackup_tag_listname[0]= 0;
  m->relax_compliance= 0;
  m->do_follow_pattern= 1;
  m->do_follow_param= 0;
@@ -7132,11 +7143,11 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
  is_default= (xorriso->scdbackup_tag_name[0] == 0 &&
-              xorriso->scdbackup_tag_time[0] == 0);
+              xorriso->scdbackup_tag_listname[0] == 0);
  sprintf(line, "-scdbackup_tag ");
- Text_shellsafe(xorriso->scdbackup_tag_name, line, 1);
+ Text_shellsafe(xorriso->scdbackup_tag_listname, line, 1);
  strcat(line, " ");
- Text_shellsafe(xorriso->scdbackup_tag_time, line, 1);
+ Text_shellsafe(xorriso->scdbackup_tag_name, line, 1);
  strcat(line, "\n");
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
@@ -10741,7 +10752,7 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
 "  --acl                       Record eventual ACLs of files",
 "  --xattr                     Record eventual user space xattr of files",
 "  --md5                       Compute and record MD5 checksums of data files",
-"  --scdbackup_tag NAME TIME   With --md5 record a scdbackup checksum tag",
+"  --scdbackup_tag PATH NAME   With --md5 record a scdbackup checksum tag",
 "  --for_backup                Use all options which improve backup fidelity",
 "  -V ID, -volid ID            Set Volume ID",
 "  -b FILE, -eltorito-boot FILE",
@@ -12634,6 +12645,36 @@ int Xorriso_report_md5_outcome(struct XorrisO *xorriso, char *severity,
  if((xorriso->find_check_md5_result & 3) && strcmp(severity, "ALL") != 0) {
    sprintf(xorriso->info_text, "Event triggered by MD5 comparison mismatch");
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, severity, 0);
+ }
+ return(1);
+}
+
+
+int Xorriso_append_scdbackup_record(struct XorrisO *xorriso, int flag)
+{
+ FILE *fp= NULL;
+ char dummy[81], name[81], timestamp[81], size[81], md5[81];
+
+ if(xorriso->scdbackup_tag_written[0] == 0)
+   return(1);
+
+ name[0]= timestamp[0]= size[0]= md5[0]= 0;
+ sscanf(xorriso->scdbackup_tag_written, "%s %s %s %s %s %s %s",
+        dummy, dummy, dummy, name, timestamp, size, md5);
+ sprintf(xorriso->info_text, "scdbackup tag written : %s %s %s %s\n",
+         name, timestamp, size, md5);
+ Xorriso_msgs_submit(xorriso, 0,  xorriso->info_text, 0, "NOTE", 0);
+
+ if(xorriso->scdbackup_tag_listname[0]) {
+   fp= fopen(xorriso->scdbackup_tag_listname, "a");
+   if(fp==0) {
+     strcpy(xorriso->info_text, "-scdbackup_tag: Cannot open file ");
+     Text_shellsafe(xorriso->scdbackup_tag_listname, xorriso->info_text, 1);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+     return(0);
+   }
+   fprintf(fp, "%s %s %s %s\n", name, timestamp, size, md5);
+   fclose(fp);
  }
  return(1);
 }
@@ -15613,7 +15654,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 and their use in file comparison.",
 "  -md5 \"on\"|\"all\"|\"off\"",
 "                 Enable resp. disable processing of MD5 checksums.",
-"  -scdbackup_tag name timestamp",
+"  -scdbackup_tag list_path record_name",
 "                 Enable production of scdbackup tag with -md5 on",
 "  -ban_stdio_write",
 "                 Allow for writing only the usage of optical drives.",
@@ -17750,19 +17791,20 @@ unknown_mode:;
 }
 
 
-/* Option -scdbackup_tag name timestamp */
-int Xorriso_option_scdbackup_tag(struct XorrisO *xorriso, char *name,
-                                 char *timestamp, int flag)
+/* Option -scdbackup_tag list_path record_name */
+int Xorriso_option_scdbackup_tag(struct XorrisO *xorriso, char *listname,
+                                 char *recname, int flag)
 {
- if(strlen(name) > 80 || strlen(timestamp) > 18 ||
-    name[0] == 0 || timestamp[0] == 0) {
+ if(strlen(recname) > 80) {
    sprintf(xorriso->info_text,
-           "Unsuitable name or timestamp given with -scdbackup_tag");
+           "Unsuitable record name given with -scdbackup_tag");
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    return(0);
  }
- strcpy(xorriso->scdbackup_tag_name, name);
- strcpy(xorriso->scdbackup_tag_time, timestamp);
+ strcpy(xorriso->scdbackup_tag_name, recname);
+ xorriso->scdbackup_tag_time[0]= 0;
+ if(Sfile_str(xorriso->scdbackup_tag_listname, listname, 0) <= 0)
+   return(-1);
  return(1);
 }
 
