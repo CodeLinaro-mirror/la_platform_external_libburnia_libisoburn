@@ -204,12 +204,16 @@ struct XorrisO { /* the global context of xorriso */
                         */
  char image_start_value[81]; /* value according image_start_mode */
 
+ int drives_exclusive;   /* burn_preset_device_open() param exclusive */
+
  int do_calm_drive;      /* bit0= calm down drive after aquiring it */
 
  char indev[SfileadrL];
  void *in_drive_handle;  /* interpreted only by xorrisoburn.c */
  void *in_volset_handle; /* interpreted only by xorrisoburn.c */
  char *in_charset;       /* The charset to interpret the filename bytes */
+ int indev_is_exclusive;
+
  time_t isofs_st_out;    /* A time point at least 1 second before image
                             composition began. To be stored with image as
                             xattr "isofs.st". */
@@ -229,6 +233,7 @@ struct XorrisO { /* the global context of xorriso */
  int dev_fd_1; /* The fd which substitutes for /dev/fd/1 and is
                      connected to externaly perveived stdout.
                   */
+ int outdev_is_exclusive;
 
  int grow_blindly_msc2; /* if >= 0 this causes growing from drive to drive.
                            The value is used as block address offset for
@@ -690,6 +695,8 @@ int Xorriso_report_md5_outcome(struct XorrisO *xorriso, char *severity,
                                int flag);
 
 int Xorriso_append_scdbackup_record(struct XorrisO *xorriso, int flag);
+
+int Xorriso_may_burn(struct XorrisO *xorriso, int flag);
 
 
 int Sfile_str(char target[SfileadrL], char *source, int flag);

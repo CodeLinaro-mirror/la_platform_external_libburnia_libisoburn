@@ -4739,12 +4739,14 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->toc_emulation_flag= 0;
  m->image_start_mode= 0;
  m->image_start_value[0]= 0;
+ m->drives_exclusive= 1;
  m->do_calm_drive= 1;
  m->indev[0]= 0;
  m->in_drive_handle= NULL;
  m->in_volset_handle= NULL;
  m->in_charset= NULL;
  m->isofs_st_out= time(0) - 1;
+ m->indev_is_exclusive= 1;
  m->isofs_st_in= 0;
  m->volset_change_pending= 0;
  m->no_volset_present= 0;
@@ -4754,6 +4756,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->out_drive_handle= NULL;
  m->out_charset= NULL;
  m->dev_fd_1= -1;
+ m->outdev_is_exclusive= 1;
  m->grow_blindly_msc2= -1;
  m->ban_stdio_write= 0;
  m->do_dummy= 0;
@@ -4882,9 +4885,10 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  ret= Sfile_leafname(progname, leafname, 0);
  if(ret<=0)
    goto failure;
- if(strcmp(leafname, "osirrox")==0)
+ if(strcmp(leafname, "osirrox")==0) {
    m->allow_restore= 1;
- else if(strcmp(leafname, "xorrisofs")==0 || strcmp(leafname, "genisofs")==0 ||
+   m->drives_exclusive= 0;
+ } else if(strcmp(leafname, "xorrisofs")==0 || strcmp(leafname, "genisofs")==0 ||
         strcmp(leafname, "mkisofs")==0 || strcmp(leafname, "genisoimage")==0) {
    m->argument_emulation= 1;
    m->pacifier_style= 1;
@@ -6545,8 +6549,10 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
 */
 {
  int is_default, no_defaults, i, ret, adr_mode, bin_path_in_use= 0, do_single;
+ int show_indev= 1, show_outdev= 1, show_dev= 0;
  char *line, sfe[5 * SfileadrL + 80], mode[80], *form, *treatment;
  char *in_pt, *out_pt, *nl_charset, *local_charset, *mode_pt;
+ char *dev_filter= NULL;
  static char channel_prefixes[4][4]= {".","R","I","M"};
  static char load_names[][20]= {"auto", "session", "track", "lba", "volid"};
  static int max_load_mode= 4;
@@ -6702,7 +6708,7 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  }
 
  is_default= (xorriso->allow_restore==0 && xorriso->do_concat_split==1 &&
-              xorriso->do_auto_chmod==0);
+              xorriso->do_auto_chmod==0 && xorriso->drives_exclusive == 1);
  mode_pt= "off"; 
  if(xorriso->allow_restore == -1)
    mode_pt= "banned";
@@ -6713,10 +6719,11 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(xorriso->allow_restore == -1)
    sprintf(line,"-osirrox %s\n", mode_pt);
  else
-   sprintf(line,"-osirrox %s:%s:%s:%s\n", mode_pt,
+   sprintf(line,"-osirrox %s:%s:%s:%s:%s\n", mode_pt,
          xorriso->do_concat_split ? "concat_split_on" : "concat_split_off",
          xorriso->do_auto_chmod ? "auto_chmod_on" : "auto_chmod_off",
-         xorriso->do_restore_sort_lba ? "sort_lba_on" : "sort_lba_off"
+         xorriso->do_restore_sort_lba ? "sort_lba_on" : "sort_lba_off",
+         xorriso->drives_exclusive ? "o_excl_on" : "o_excl_off"
         );
  
  if(!(is_default && no_defaults))
@@ -7196,19 +7203,57 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  }
 
  do_single= 0;
- ret= Xorriso_status_filter(xorriso, filter, "-indev", 0);
- if(ret <= 0)
-   ret= Xorriso_status_filter(xorriso, filter, "-outdev", 0);
- if(ret > 0)
+ dev_filter= filter;
+ if(dev_filter != NULL) {
+   show_dev= Xorriso_status_filter(xorriso, filter, "-dev", 0);
+   if(show_dev > 0)
+     dev_filter= NULL; 
+ }
+ if(dev_filter != NULL) {
+   show_indev= Xorriso_status_filter(xorriso, filter, "-indev", 0);
+   show_outdev= Xorriso_status_filter(xorriso, filter, "-outdev", 0);
+   if(show_outdev > 0 || show_indev > 0)
+     do_single= 1;
+ }
+ if(xorriso->drives_exclusive != xorriso->indev_is_exclusive &&
+    xorriso->indev[0]) 
+   do_single= 1;
+ else if(xorriso->drives_exclusive != xorriso->outdev_is_exclusive &&
+         xorriso->outdev[0]) 
    do_single= 1;
  if(strcmp(xorriso->indev, xorriso->outdev) == 0 && !do_single) {
    sprintf(line,"-dev %s\n", Text_shellsafe(xorriso->indev,sfe,0));
-   Xorriso_status_result(xorriso,filter,fp,flag&2);
+   Xorriso_status_result(xorriso, dev_filter, fp, flag & 2);
  } else {
+   if(xorriso->drives_exclusive != xorriso->indev_is_exclusive &&
+      xorriso->indev[0] && show_indev) {
+     sprintf(line,"-osirrox o_excl_%s\n",
+             xorriso->indev_is_exclusive ? "on" : "off");
+     Xorriso_status_result(xorriso, NULL, fp, flag & 2);
+   }
    sprintf(line,"-indev %s\n", Text_shellsafe(xorriso->indev,sfe,0));
-   Xorriso_status_result(xorriso,filter,fp,flag&2);
+   Xorriso_status_result(xorriso, dev_filter, fp, flag & 2);
+   if(xorriso->drives_exclusive != xorriso->indev_is_exclusive &&
+      xorriso->indev[0] && show_indev) {
+     sprintf(line,"-osirrox o_excl_%s\n",
+             xorriso->drives_exclusive ? "on" : "off");
+     Xorriso_status_result(xorriso, NULL, fp, flag & 2);
+   }
+
+   if(xorriso->drives_exclusive != xorriso->outdev_is_exclusive &&
+      xorriso->outdev[0] && show_outdev) {
+     sprintf(line,"-osirrox o_excl_%s\n",
+             xorriso->outdev_is_exclusive ? "on" : "off");
+     Xorriso_status_result(xorriso, NULL, fp, flag & 2);
+   }
    sprintf(line,"-outdev %s\n", Text_shellsafe(xorriso->outdev,sfe,0));
-   Xorriso_status_result(xorriso,filter,fp,flag&2);
+   Xorriso_status_result(xorriso, dev_filter, fp, flag & 2);
+   if(xorriso->drives_exclusive != xorriso->outdev_is_exclusive &&
+      xorriso->outdev[0] && show_outdev) {
+     sprintf(line,"-osirrox o_excl_%s\n",
+             xorriso->drives_exclusive ? "on" : "off");
+     Xorriso_status_result(xorriso, NULL, fp, flag & 2);
+   }
  }
 
  return(1);
@@ -12680,6 +12725,23 @@ int Xorriso_append_scdbackup_record(struct XorrisO *xorriso, int flag)
 }
 
 
+int Xorriso_may_burn(struct XorrisO *xorriso, int flag)
+{
+
+ if(xorriso->outdev_is_exclusive)
+   return(1);
+ sprintf(xorriso->info_text, "The output drive was not aquired exclusively.");
+ Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+ sprintf(xorriso->info_text, "A possible remedy is: -ossirox 'o_excl_on'");
+ if(xorriso->outdev[0]) {
+   strcat(xorriso->info_text," -outdev ");
+   Text_shellsafe(xorriso->outdev, xorriso->info_text, 1);
+ }
+ Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "HINT", 0);
+ return(0);
+}
+
+
 /* ---------------------------- Options API ------------------------ */
 
 
@@ -17230,6 +17292,10 @@ int Xorriso_option_osirrox(struct XorrisO *xorriso, char *mode, int flag)
      xorriso->do_restore_sort_lba= 1;
    else if(strncmp(cpt, "sort_lba_off", l)==0)
      xorriso->do_restore_sort_lba= 0;
+   else if(strncmp(cpt, "o_excl_off", l)==0)
+     xorriso->drives_exclusive= 0;
+   else if(strncmp(cpt, "o_excl_on", l)==0)
+     xorriso->drives_exclusive= 1;
    else {
 unknown_mode:;
      sprintf(xorriso->info_text, "-osirrox: unknown mode '%s'", cpt);
