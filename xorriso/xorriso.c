@@ -7510,7 +7510,7 @@ cannot_address:;
      for(i= 0; i<r1; i++) {
        if(buf1[i]!=buf2[i]) {
          if(first_diff<0)
-           first_diff= i;
+           first_diff= r1count - r1 + i;
          diffcount++;
        }
      }
