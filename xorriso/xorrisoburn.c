@@ -1353,7 +1353,7 @@ int Xorriso_give_up_drive(struct XorrisO *xorriso, int flag)
    do_eject= !!(flag&4);
    if((flag & 4) && !xorriso->outdev_is_exclusive) {
      sprintf(xorriso->info_text,
-             "Will not eject media in non-exclusively aquired output drive.");
+             "Will not eject media in non-exclusively aquired drive.");
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
      do_eject= 0;
    }
@@ -8862,6 +8862,7 @@ int Xorriso_update_iso_lba0(struct XorrisO *xorriso, int iso_lba, int isosize,
    @param tsize                is valid if >0
    @param flag bit0= grow_overwriteable_iso
                bit1= do_isosize
+               bit2= do_xa1 conversion
 */
 int Xorriso_burn_track(struct XorrisO *xorriso, off_t write_start_address,
                        char *track_source, off_t tsize, int flag)
@@ -8943,6 +8944,7 @@ int Xorriso_burn_track(struct XorrisO *xorriso, off_t write_start_address,
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FATAL", 0);
    ret= 0; goto ex;
  }
+ burn_track_set_cdxa_conv(track, !!(flag & 4));
  burn_session_add_track(session, track, BURN_POS_END);
  burn_source_free(data_src);
 
