@@ -3743,6 +3743,21 @@ int Splitpart__parse(char *name, int *partno, int *total_parts,
 }
 
 
+int Splitpart__is_part_path(char *path, int flag)
+{
+ int partno, total_parts, ret;
+ off_t offset, bytes, total_bytes;
+ char *name;
+
+ name= strrchr(path, '/');
+ if(name == NULL)
+   name= path;
+ ret= Splitpart__parse(name, &partno, &total_parts, &offset, &bytes,
+                       &total_bytes, 0);
+ return(ret > 0);
+}
+
+
 int Splitpart__compose(char *adr, int partno, int total_parts,
                        off_t offset, off_t bytes, off_t total_bytes, int flag)
 {
@@ -12768,7 +12783,7 @@ int Xorriso_may_burn(struct XorrisO *xorriso, int flag)
    return(1);
  sprintf(xorriso->info_text, "The output drive was not aquired exclusively.");
  Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
- sprintf(xorriso->info_text, "A possible remedy is: -ossirox 'o_excl_on'");
+ sprintf(xorriso->info_text, "A possible remedy is: -osirrox 'o_excl_on'");
  if(xorriso->outdev[0]) {
    strcat(xorriso->info_text," -outdev ");
    Text_shellsafe(xorriso->outdev, xorriso->info_text, 1);
