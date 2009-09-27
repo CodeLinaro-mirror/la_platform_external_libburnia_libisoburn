@@ -3619,6 +3619,8 @@ struct SplitparT {
  off_t total_bytes;
 };
 
+static char Splitpart_wordS[][16]= {"part_", "_of_", "_at_", "_with_", "_of_"};
+
 
 int Splitparts_new(struct SplitparT **o, int count, int flag)
 {
@@ -3691,6 +3693,7 @@ int Splitpart__read_next_num(char *base_pt, char **next_pt, off_t *num,
                              int flag)
 {
  char *cpt, *ept, scale[4];
+ double sfak;
 
  *num= 0;
  for(cpt= base_pt; *cpt!=0 && !isdigit(*cpt); cpt++);
@@ -3701,8 +3704,9 @@ int Splitpart__read_next_num(char *base_pt, char **next_pt, off_t *num,
  scale[0]= '1';
  scale[1]= *ept;
  scale[2]= 0;
- *num *= (off_t) Scanf_io_size(scale, 0);
- if(*ept!=0)
+ sfak= Scanf_io_size(scale, 0);
+ *num *= (off_t) sfak;
+ if(sfak > 1.0)
    ept++;
  *next_pt= ept;
  return(1);
@@ -3718,27 +3722,39 @@ int Splitpart__parse(char *name, int *partno, int *total_parts,
  char *cpt, *ept;
 
  cpt= name;
+ if(strncmp(cpt, Splitpart_wordS[0], strlen(Splitpart_wordS[0])) != 0)
+   return(0);
  ret= Splitpart__read_next_num(cpt, &ept, &num, 0);
  if(ret<=0)
    return(ret);
  *partno= num;
  cpt= ept;
+ if(strncmp(cpt, Splitpart_wordS[1], strlen(Splitpart_wordS[1])) != 0)
+   return(0);
  ret= Splitpart__read_next_num(cpt, &ept, &num, 0);
  if(ret<=0)
    return(ret);
  *total_parts= num;
  cpt= ept;
+ if(strncmp(cpt, Splitpart_wordS[2], strlen(Splitpart_wordS[2])) != 0)
+   return(0);
  ret= Splitpart__read_next_num(cpt, &ept, offset, 0);
  if(ret<=0)
    return(ret);
  cpt= ept;
+ if(strncmp(cpt, Splitpart_wordS[3], strlen(Splitpart_wordS[3])) != 0)
+   return(0);
  ret= Splitpart__read_next_num(cpt, &ept, bytes, 0);
  if(ret<=0)
    return(ret);
  cpt= ept;
+ if(strncmp(cpt, Splitpart_wordS[4], strlen(Splitpart_wordS[4])) != 0)
+   return(0);
  ret= Splitpart__read_next_num(cpt, &ept, total_bytes, 0);
  if(ret<=0)
    return(ret);
+ if(*ept != 0)
+   return(0);
  return(1);
 }
 
@@ -3752,28 +3768,33 @@ int Splitpart__is_part_path(char *path, int flag)
  name= strrchr(path, '/');
  if(name == NULL)
    name= path;
+ else
+   name++;
  ret= Splitpart__parse(name, &partno, &total_parts, &offset, &bytes,
                        &total_bytes, 0);
  return(ret > 0);
 }
 
 
+/* part_#_of_#_at_#_with_#_of_#
+*/
 int Splitpart__compose(char *adr, int partno, int total_parts,
                        off_t offset, off_t bytes, off_t total_bytes, int flag)
 {
- sprintf(adr, "part_%d_of_%d_at_", partno, total_parts);
+ sprintf(adr, "%s%d%s%d%s", Splitpart_wordS[0], partno, Splitpart_wordS[1],
+                            total_parts, Splitpart_wordS[2]);
  if((offset % (1024*1024))==0 && offset>0) {
    Sfile_off_t_text(adr+strlen(adr), offset / (1024*1024), 0);
    strcat(adr, "m");
  } else
    Sfile_off_t_text(adr+strlen(adr), offset, 0);
- strcat(adr, "_with_"); 
+ strcat(adr, Splitpart_wordS[3]); 
  if((bytes % (1024*1024))==0) {
    Sfile_off_t_text(adr+strlen(adr), bytes / (1024*1024), 0);
    strcat(adr, "m");
  } else
    Sfile_off_t_text(adr+strlen(adr), bytes, 0);
- strcat(adr, "_of_");
+ strcat(adr, Splitpart_wordS[4]);
  Sfile_off_t_text(adr+strlen(adr), total_bytes, 0);
  return(1);
 }
@@ -19815,6 +19836,10 @@ next_command:;
  } else if(strcmp(cmd,"test")==0) { /* This option does not exist. */
 
    /* install temporary test code here */;
+   (*idx)++;
+   fprintf(stderr, "xorriso_DEBUG:  Xorriso_is_split(%s)= %d\n",
+           arg1, Xorriso_is_split(xorriso, arg1, NULL, 2));
+
 
  } else if(strcmp(cmd,"toc")==0) {
    Xorriso_option_toc(xorriso, 0);
