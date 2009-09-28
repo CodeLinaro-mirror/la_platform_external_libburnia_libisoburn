@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Sep 25, 2009"
+.TH XORRISO 1 "Sep 27, 2009"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -152,10 +152,8 @@ not altered. Pending alteration can be revoked by command -rollback.
 Writing a session to the target is supposed to be very expensive in terms of
 time and of consumed space on appendable or write-once media. Therefore all
 intended manipulations of a particular ISO image should be done in a single
-session.
-.br
-In some special situations (e.g. in a file-to-file situation) it can be
-useful to store intermediate states and to continue with image manipulations.
+session. But in principle it is possible
+to store intermediate states and to continue with image manipulations.
 .SS
 .B Media types and states:
 There are two families of media in the MMC standard:
@@ -173,9 +171,8 @@ be emulated. Else only a single overall session will be visible.
 DVD-RW media can be formatted by -format full. 
 They can be made unformatted by -blank deformat.
 .br
-Emulated drives are handled as overwriteable media if they are random
-read-write accessible. If they are only sequentially writeable then
-they are handled as blank multi-session media.
+Regular files and block devices are handled as overwriteable media.
+Pipes and other writeable file types are handled as blank multi-session media.
 .PP
 These media can assume several states in which they offer different
 capabilities.
@@ -188,7 +185,7 @@ With used CD-RW and DVD-RW it can be achieved by action -blank "as_needed".
 Overwriteable media are considered blank if they are new or if they have
 been marked as blank by xorriso.
 Action -blank "as_needed" can be used to do this marking on overwriteable
-media, or to apply eventual mandatory formatting of new media.
+media, or to apply eventual mandatory formatting to new media.
 .br
 \fBAppendable\fR media accept further sessions. Either they are MMC
 multi-session media in appendable state, or they are overwriteable media
@@ -405,6 +402,7 @@ according to entry "group::". xorriso brings "group::" into effect before
 eventually removing the ACL from a file.
 .PP
 .B xattr
+(aka EA)
 are pairs of name and value which can be attached to file objects. AAIP is
 able to represent them and xorriso allows to record and restore pairs which
 have names out of the user namespace. I.e. those which begin with "user.",
@@ -414,7 +412,8 @@ xattr processing happens only if it is enabled by option
 .B -xattr.
 .br
 As with ACL, currently only xorriso is able to retrieve xattr from AAIP
-enhanced images and to restore them to xattr capable file systems.
+enhanced images, to restore them to xattr capable file systems, or to print
+them. 
 .SS
 .B Command processing:
 .br
@@ -994,10 +993,11 @@ E.g:
 .br
  /file/part_3_of_3_at_4094m_with_2047m_of_5753194821
 .br
-While option -split_size is set larger than 0 such file pieces will be
-recognized by their peculiar names. They get handled by options -compare* and
--update*. In overwrite situations the common parent directory will be handled
-like a regular file, if it contains exactly one complete set of file parts.
+While option -split_size is set larger than 0, and if all pieces of a file
+reside in the same ISO directory with no other files, and if the names look
+like above, then their ISO directory will be recognized and handled like a
+regular file. This affects options -compare*, -update*, and overwrite
+situations.
 See option -split_size for details.
 .TP
 \fB\-cpr\fR disk_path [***] iso_rr_path
@@ -1793,17 +1793,14 @@ FAILURE event.
 A well tested -split_size is 2047m. Sizes above -file_size_limit are not
 permissible.
 .br
-While option -split_size is set larger than 0 such file pieces will be
-recognized and handled by options -compare* and -update*. In overwrite
-situations, the common parent directory will be handled like a regular file
-if it contains only one complete set of file parts.
+While option -split_size is set larger than 0 such a directory with split
+file pieces will be recognized and handled like a regular file by options
+-compare* , -update*, and in overwrite situations. There are -ossirox
+options "concat_split_on" and "concat_split_off" which control the handling
+when files get restored to disk.
 .br
-In order to be recognizable, the names of the part files have to follow
-a convention:
-.br
-A disk file gets mapped to an ISO directory containing its split parts
-as regular files. The parts have names which describe the splitting
-by 5 numbers
+In order to be recognizable, the names of the part files have to
+describe the splitting by 5 numbers:
 .br
  part_number,total_parts,byte_offset,byte_count,disk_file_size
 .br
@@ -1816,16 +1813,9 @@ All digits are interpreted as decimal, even if leading zeros are present.
 .br
 E.g: /file/part_1_of_3_at_0_with_2047m_of_5753194821
 .br
-For -update* and -compar* not all parts have to be present on the same media.
-But those parts which are present have to sit in the same directory.
-No other files are allowed in there. Parts have to be disjoint. Their numbers
-have to be plausible. E.g. byte_count must be valid as -cut_out argument
-and it must be the same with all parts.
-.br
-If the disk file grows enough to need new parts then those get added
-to the directory if it already contains all parts of the old disk file.
-If not all parts are present, then only those present parts will
-be updated.
+No other files are allowed in the directory. All parts have to be present and
+their numbers have to be plausible. E.g. byte_count must be valid as -cut_out
+argument and their contents may not overlap.
 .TP                
 .B Settings for result writing:
 .TP
@@ -3630,7 +3620,7 @@ The default setting of -check_media abort_file= is:
 .br
 .SH SEE ALSO
 .TP
-For mounting xorriso generated ISO 9660 images
+For mounting xorriso generated ISO 9660 images (-t iso9660)
 .br
 .BR mount(8)
 .TP
