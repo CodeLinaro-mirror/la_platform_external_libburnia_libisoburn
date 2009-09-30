@@ -224,6 +224,7 @@ struct XorrisO { /* the global context of xorriso */
  int no_volset_present;     /* set to 1 on first failure */
 
  struct CheckmediajoB *check_media_default;
+ int check_media_bad_limit;      /* values defined as Xorriso_read_quality_* */
  struct SectorbitmaP *in_sector_map; /* eventual sector validity bitmap */
 
 
@@ -1202,7 +1203,8 @@ int Spotlist_sector_size(struct SpotlisT *o, int read_chunk, int flag);
 int Spotlist_get_item(struct SpotlisT *o, int idx,
                       int *start_lba, int *blocks, int *quality, int flag);
 
-char *Spotlist__quality_name(int quality, char name[80], int flag);
+char *Spotlist__quality_name(int quality, char name[80], int bad_limit,
+                             int flag);
 
 
 #define Xorriso_read_quality_gooD         0x7fffffff
@@ -1224,8 +1226,7 @@ struct CheckmediajoB {
  int min_lba;        /* if >=0 : begin checking at this address */ 
  int max_lba;        /* if >=0 : read up to this address, else use mode */
  
- int min_block_size; /* >>> not yet implemented:
-                            granularity desired by user
+ int min_block_size; /* granularity desired by user
                      */ 
  int mode;           /* 0= track by track
                         1= single sweep over libisoburn media capacity
@@ -1264,6 +1265,14 @@ struct CheckmediajoB {
                              discovered.
                            */
 
+ double slow_threshold_seq; /* Time limit in seconds for the decision whether
+                               a read operation is considered slow. This does
+                               not apply to thr first read of an interval.
+                             */
+
+ int untested_valid; /* 1= mark untested data blocks as valid when calling
+                           Xorriso_spotlist_to_sectormap()
+                      */
 };
 
 int Checkmediajob_new(struct CheckmediajoB **o, int flag);
