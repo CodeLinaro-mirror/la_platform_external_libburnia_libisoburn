@@ -307,7 +307,7 @@ int isoburn_activate_session(struct burn_drive *drive)
 */
 int isoburn_start_emulation(struct isoburn *o, int flag)
 {
- int ret, i;
+ int ret, i, capacity;
  off_t data_count;
  struct burn_drive *drive;
  struct ecma119_pri_vol_desc *pvm;
@@ -323,8 +323,13 @@ int isoburn_start_emulation(struct isoburn *o, int flag)
 
  /* we can assume 0 as start block for image */
  /* TODO what about ms? where we validate valid iso image in ms disc? */
- ret = burn_read_data(drive, (off_t) 0, (char*)o->target_iso_head, 
-                      (off_t) Libisoburn_target_head_sizE, &data_count, 2);
+ ret = burn_get_read_capacity(drive, &capacity, 0);
+ if (ret > 0 &&
+     (off_t) capacity * (off_t) 2048 >= (off_t) Libisoburn_target_head_sizE) {
+   ret = burn_read_data(drive, (off_t) 0, (char*)o->target_iso_head, 
+                        (off_t) Libisoburn_target_head_sizE, &data_count, 2);
+ } else
+   ret = 0;
 
  /* an error means an empty disc */
  if (ret <= 0) {
