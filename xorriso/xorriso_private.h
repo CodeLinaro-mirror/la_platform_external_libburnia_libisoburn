@@ -185,6 +185,8 @@ struct XorrisO { /* the global context of xorriso */
                                   scan -ROM profiles for ISO sessions
                             bit1= bit4 for isoburn_drive_aquire()
                                   do not emulate TOC on overwriteable media
+                            bit2= bit7 for isoburn_drive_aquire()
+                                  pretend any media to be -ROM
                          */
 
  int image_start_mode;  /* From what address to load the ISO image

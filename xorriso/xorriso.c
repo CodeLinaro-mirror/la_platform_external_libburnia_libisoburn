@@ -7142,7 +7142,8 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
 
  is_default= (xorriso->toc_emulation_flag == 0);
  sprintf(line,"-rom_toc_scan %s%s\n",
-         xorriso->toc_emulation_flag & 1 ? "on" : "off",
+         xorriso->toc_emulation_flag & 4 ? "force" :
+                                xorriso->toc_emulation_flag & 1 ? "on" : "off",
          xorriso->toc_emulation_flag & 2 ? ":emul_off" : "");
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso, filter, fp, flag & 2);
@@ -12233,6 +12234,8 @@ too_long:;
 }
 
 
+/* @param flag bit0= with adr_mode sbsector: adr_value is possibly 16 too high
+*/
 int Xorriso_decode_load_adr(struct XorrisO *xorriso, char *cmd,
                             char *adr_mode, char *adr_value,
                             int *entity_code, char entity_id[81],
@@ -17990,10 +17993,13 @@ int Xorriso_option_rom_toc_scan(struct XorrisO *xorriso, char *mode, int flag)
      l= npt-cpt;
    if(l==0)
      goto unknown_mode;
+   xorriso->toc_emulation_flag&= ~4;
    if(strncmp(cpt, "off", l) == 0)
      xorriso->toc_emulation_flag&= ~1;
    else if(strncmp(cpt, "on", l) == 0)
      xorriso->toc_emulation_flag|= 1;
+   else if(strncmp(cpt, "force", l) == 0)
+     xorriso->toc_emulation_flag|= 4;
    else if(strncmp(cpt, "emul_off", l) == 0)
      xorriso->toc_emulation_flag|= 2;
    else if(strncmp(cpt, "emul_on", l) == 0)
