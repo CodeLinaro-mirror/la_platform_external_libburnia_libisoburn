@@ -1485,6 +1485,16 @@ no_track:;
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
    }
  }
+ if(xorriso->alignment == 0) {
+   ret= isoburn_needs_emulation(drive);
+   if(ret > 0) {
+     /* Take care that the session is padded up to the future NWA.
+        Else with padding < 32 it could happen that PVDs from older
+        sessions survive and confuse -rom_toc_scan.
+      */
+     xorriso->alignment= 32;
+   }
+ }
  if(xorriso->alignment > 0) {
    if(img_sectors > 0) {
      ret= isoburn_disc_track_lba_nwa(drive, burn_options, 0, &lba, &nwa);
