@@ -170,6 +170,8 @@ struct XorrisO { /* the global context of xorriso */
 
  char publisher[129];
  char application_id[129];
+ char system_id[33];
+ char volset_id[129];
 
  char session_logfile[SfileadrL];
  int session_lba;

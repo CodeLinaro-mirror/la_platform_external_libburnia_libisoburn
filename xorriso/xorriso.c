@@ -4768,6 +4768,8 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->assert_volid_sev[0]= 0;
  m->publisher[0]= 0;
  m->application_id[0]= 0;
+ m->system_id[0]= 0;
+ m->volset_id[0]= 0;
  m->session_logfile[0]= 0;
  m->session_lba= -1;
  m->session_blocks= 0;
@@ -6980,6 +6982,16 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  is_default= (xorriso->application_id[0]==0);
  sprintf(line,"-application_id %s\n",
          Text_shellsafe(xorriso->application_id,sfe,0));
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
+ is_default= (xorriso->system_id[0]==0);
+ sprintf(line,"-system_id %s\n", Text_shellsafe(xorriso->system_id,sfe,0));
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
+ is_default= (xorriso->volset_id[0]==0);
+ sprintf(line,"-volset_id %s\n", Text_shellsafe(xorriso->volset_id,sfe,0));
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
@@ -10863,8 +10875,8 @@ int Xorriso_genisofs_ignore(struct XorrisO *xorriso, char *whom,
    ""
  };
  static char ignored_arg1_options[][41]= {
-   "-A", "-biblio", "-check-session", "-p", "-root",
-   "-old-root", "-sysid", "-table-name", 
+   "-biblio", "-check-session", "-p", "-root",
+   "-old-root", "-table-name", "-volset-seqno", "-volset-size",
    ""
  };
  int k, idx_offset= 0;
@@ -10923,6 +10935,10 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 "  --scdbackup_tag PATH NAME   With --md5 record a scdbackup checksum tag",
 "  --for_backup                Use all options which improve backup fidelity",
 "  -V ID, -volid ID            Set Volume ID",
+"  -volset ID                  Set Volume set ID",
+"  -publisher PUB              Set Volume publisher",
+"  -A ID, -appid ID            Set Application ID",
+"  -sysid ID                   Set System ID",
 "  -b FILE, -eltorito-boot FILE",
 "                              Set El Torito boot image name",
 "  -c FILE, -eltorito-catalog FILE",
@@ -11262,11 +11278,32 @@ not_enough_args:;
      ret= Xorriso_option_volid(xorriso, argv[i], 0);
      if(ret<=0)
        goto problem_handler_2;
+   } else if(strcmp(argv[i], "-volset")==0) {
+     if(i+1>=argc)
+       goto not_enough_args;
+     i++;
+     ret= Xorriso_option_volid(xorriso, argv[i], 0);
+     if(ret<=0)
+       goto problem_handler_2;
    } else if(strcmp(argv[i], "-P")==0 || strcmp(argv[i], "-publisher")==0) {
      if(i+1>=argc)
        goto not_enough_args;
      i++;
      ret= Xorriso_option_publisher(xorriso, argv[i], 0);
+     if(ret<=0)
+       goto problem_handler_2;
+   } else if(strcmp(argv[i], "-A")==0 || strcmp(argv[i], "-appid")==0) {
+     if(i+1>=argc)
+       goto not_enough_args;
+     i++;
+     ret= Xorriso_option_application_id(xorriso, argv[i], 0);
+     if(ret<=0)
+       goto problem_handler_2;
+   } else if(strcmp(argv[i], "-sysid")==0) {
+     if(i+1>=argc)
+       goto not_enough_args;
+     i++;
+     ret= Xorriso_option_system_id(xorriso, argv[i], 0);
      if(ret<=0)
        goto problem_handler_2;
    } else if(strcmp(argv[i], "-m")==0 || strcmp(argv[i], "-exclude")==0 ||
@@ -12887,6 +12924,20 @@ int Xorriso_may_burn(struct XorrisO *xorriso, int flag)
 }
 
 
+int Xorriso_check_name_len(struct XorrisO *xorriso, char *name, int size,
+                           char *cmd, int flag)
+{
+ if(strlen(name) >= size) {
+   sprintf(xorriso->info_text,
+           "Name too long with option %s (%d > %d)", cmd,
+           (int) strlen(name), size - 1);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   return(0);
+ }
+ return(1);
+}
+
+
 /* ---------------------------- Options API ------------------------ */
 
 
@@ -13102,15 +13153,11 @@ ex:;
 int Xorriso_option_application_id(struct XorrisO *xorriso, char *name,
                                   int flag)
 {
- if(strlen(name)>=sizeof(xorriso->application_id)) {
-   sprintf(xorriso->info_text,
-           "Name too long with option -application_id (%d > %d)",
-           (int) strlen(name), (int) sizeof(xorriso->application_id)-1);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
-   return(0);
- }
- if(Sfile_str(xorriso->application_id,name,0)<=0)
-   return(-1);
+  if(Xorriso_check_name_len(xorriso, name,
+                            (int) sizeof(xorriso->application_id),
+                            "-application_id", 0) <= 0)
+    return(0);
+ strcpy(xorriso->application_id,name);
  return(1);
 }
 
@@ -15872,10 +15919,14 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 Format BD-RE, BD-R, DVD-RAM, DVD-RW, DVD+RW.",
 "  -volid volume_id",
 "                 Specifies the volume ID text. (32 chars out of [A-Z0-9_])",
+"  -volset_id name",
+"                 Specifies the volume set id. (128 chars)",
 "  -publisher name",
 "                 Specifies the publisher name. (128 chars)",
 "  -application_id name",
 "                 Specifies the application id. (128 chars)",
+"  -system_id name",
+"                 Specifies the system id for the System Area. (32 chars)",
 "  -joliet \"on\"|\"off\"",
 "                 Generate Joliet info additional to Rock Ridge info.",
 "  -compliance rule[:rule...]",
@@ -17761,15 +17812,10 @@ int Xorriso_option_prompt(struct XorrisO *xorriso, char *text, int flag)
 /* Option -publisher */
 int Xorriso_option_publisher(struct XorrisO *xorriso, char *name, int flag)
 {
- if(strlen(name)>=sizeof(xorriso->publisher)) {
-   sprintf(xorriso->info_text,
-           "Name too long with option -publisher (%d > %d)",
-           (int) strlen(name), (int) sizeof(xorriso->publisher)-1);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
-   return(0);
- }
- if(Sfile_str(xorriso->publisher,name,0)<=0)
-   return(-1);
+  if(Xorriso_check_name_len(xorriso, name, (int) sizeof(xorriso->publisher),
+                            "-publisher", 0) <= 0)
+    return(0);
+ strcpy(xorriso->publisher,name);
  return(1);
 }
 
@@ -18644,6 +18690,17 @@ int Xorriso_option_stream_recording(struct XorrisO *xorriso, char *mode,
 }
 
 
+/* Option -system_id */
+int Xorriso_option_system_id(struct XorrisO *xorriso, char *name, int flag)
+{
+  if(Xorriso_check_name_len(xorriso, name, (int) sizeof(xorriso->system_id),
+                            "-system_id", 0) <= 0)
+    return(0);
+ strcpy(xorriso->system_id, name);
+ return(1);
+}
+
+
 /* Option -tell_media_space */
 int Xorriso_option_tell_media_space(struct XorrisO *xorriso, int flag)
 {
@@ -18981,6 +19038,17 @@ int Xorriso_option_volid(struct XorrisO *xorriso, char *volid, int flag)
 }
 
 
+/* Option -volset_id */
+int Xorriso_option_volset_id(struct XorrisO *xorriso, char *name, int flag)
+{
+  if(Xorriso_check_name_len(xorriso, name, (int) sizeof(xorriso->volset_id),
+                            "-volset_id", 0) <= 0)
+    return(0);
+ strcpy(xorriso->volset_id, name);
+ return(1);
+}
+
+
 /* Option -xattr "on"|"off" */
 int Xorriso_option_xattr(struct XorrisO *xorriso, char *mode, int flag)
 {
@@ -19147,8 +19215,9 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "prog","prog_help","publisher","quoted_not_list","quoted_path_list",
     "reassure","report_about","rom_toc_scan",
     "session_log","speed","split_size","status","status_history_max",
-    "stream_recording","temp_mem_limit",
-    "uid","unregister_filter","use_readline","volid","xattr","zisofs",
+    "stream_recording","system_id","temp_mem_limit",
+    "uid","unregister_filter","use_readline","volid","volset_id",
+    "xattr","zisofs",
     ""
  };
  static char arg2_commands[][40]= {
@@ -19915,6 +19984,10 @@ next_command:;
    (*idx)++;
    ret= Xorriso_option_stream_recording(xorriso, arg1, 0);
 
+ } else if(strcmp(cmd,"system_id")==0) {
+   (*idx)++;
+   ret= Xorriso_option_system_id(xorriso, arg1, 0);
+
  } else if(strcmp(cmd,"tell_media_space")==0) {
    Xorriso_option_tell_media_space(xorriso, 0);
 
@@ -19954,6 +20027,10 @@ next_command:;
 
  } else if(strcmp(cmd,"version")==0){
    ret= Xorriso_option_version(xorriso, 0);
+
+ } else if(strcmp(cmd,"volset_id")==0) {
+   (*idx)++;
+   ret= Xorriso_option_volset_id(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"volid")==0) {
    (*idx)++;

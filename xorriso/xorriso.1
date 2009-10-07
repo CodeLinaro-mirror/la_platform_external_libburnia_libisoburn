@@ -1902,6 +1902,11 @@ Consider this when setting -volid "ISOIMAGE" before executing -dev, -indev,
 or -rollback.
 If you insist in -volid "ISOIMAGE", set it again after those commands.
 .TP
+\fB\-volset_id\fR text
+Set the volume set id string to be written with the next -commit.
+Permissible are up to 128 characters. This setting gets overridden by
+image loading.
+.TP
 \fB\-publisher\fR text
 Set the publisher id string to be written with the next -commit. This may
 identify the person or organisation who specified what shall be recorded.
@@ -1912,6 +1917,13 @@ image loading.
 Set the application id string to be written with the next -commit. This may
 identify the specification of how the data are recorded.
 Permissible are up to 128 characters. This setting gets overridden by
+image loading.
+.TP
+\fB\-system_id\fR text
+Set the system id string to be written with the next -commit. This may
+identify the system which can recognize and act upon the content of the
+System Area in image blocks 0 to 15.
+Permissible are up to 32 characters. This setting gets overridden by
 image loading.
 .TP
 \fB\-out_charset\fR character_set_name
