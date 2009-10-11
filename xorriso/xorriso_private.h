@@ -470,9 +470,6 @@ struct XorrisO { /* the global context of xorriso */
 };
 
 
-/* @param flag bit0= do not set hln_change_pending */
-int Xorriso_set_change_pending(struct XorrisO *xorriso, int flag);
-
 int Xorriso_prepare_regex(struct XorrisO *xorriso, char *adr, int flag);
 
 int Xorriso_result(struct XorrisO *xorriso, int flag);

@@ -8543,7 +8543,7 @@ int Xorriso_set_volid(struct XorrisO *xorriso, char *volid, int flag)
    return(ret);
  iso_image_set_volume_id(volume, volid);
  if(!(flag&1))
-   Xorriso_set_change_pending(xorriso, 0);
+   Xorriso_set_change_pending(xorriso, 1);
  Xorriso_process_msg_queues(xorriso,0);
  sprintf(xorriso->info_text,"Volume ID: '%s'",iso_image_get_volume_id(volume));
  Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
@@ -12955,6 +12955,22 @@ int Xorriso_pvd_info(struct XorrisO *xorriso, int flag)
  Xorriso_result(xorriso,0);
  sprintf(msg, "Biblio Id    : %s\n", un0(iso_image_get_biblio_file_id(image)));
  Xorriso_result(xorriso,0);
+ return(1);
+}
+
+
+/* @param flag bit0= do not set hln_change_pending */
+int Xorriso_set_change_pending(struct XorrisO *xorriso, int flag)
+{
+ int ret;
+ IsoImage *image;
+
+ ret= Xorriso_get_volume(xorriso, &image, 1);
+ if(ret <= 0)
+   return ret;
+ xorriso->volset_change_pending= 1;
+ if(!(flag & 1))
+   xorriso->hln_change_pending= 1;
  return(1);
 }
 
