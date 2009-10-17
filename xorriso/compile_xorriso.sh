@@ -137,6 +137,7 @@ cc -I. -DXorriso_with_maiN $def_libreadline \
   "$burn"/toc.o \
   \
   "$burn"/crc.o \
+  "$burn"/ecma130ab.o \
   \
   "$isoburn"/isoburn.o \
   "$isoburn"/burn_wrap.o \
