@@ -12733,6 +12733,13 @@ ex:;
  Xorriso_iso_file_close(xorriso, &stream, 0);
  if(ctx != NULL)
    iso_md5_end(&ctx, data_md5);
+ if(ret < 0) {
+   sprintf(xorriso->result_line, "NOT READABLE: ");
+   Text_shellsafe(path, xorriso->result_line, 1);
+   strcat(xorriso->result_line, "\n");
+   if(!(flag & 1))
+     Xorriso_result(xorriso,0);
+ }
  return(ret);
 }
 
