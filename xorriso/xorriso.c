@@ -13592,19 +13592,20 @@ show_status:;
 /* Option -calm_drive */
 int Xorriso_option_calm_drive(struct XorrisO *xorriso, char *which, int flag)
 {
- int gu_flag= 4, ret;
+ int gu_flag= 0, ret;
 
- if(strncmp(which,"in",2)==0)
-   gu_flag|= 1;
- else if(strncmp(which,"out",3)==0)
-   gu_flag|= 2;
- else if(strncmp(which,"on",2)==0) {
+ if(strcmp(which,"in")==0)
+   gu_flag= 1;
+ else if(strcmp(which,"out")==0)
+   gu_flag= 2;
+ else if(strcmp(which,"on")==0) {
    xorriso->do_calm_drive|= 1;
- } else if(strncmp(which,"off",3)==0) {
+ } else if(strcmp(which,"off")==0) {
    xorriso->do_calm_drive&= ~1;
- } else if(strncmp(which,"off",3)==0) {
+ } else if(strcmp(which,"revoke")==0) {
+   gu_flag= 7;
  } else
-   gu_flag|= 3;
+   gu_flag= 3;
  ret= Xorriso_drive_snooze(xorriso, gu_flag);
  return(ret);
 }
