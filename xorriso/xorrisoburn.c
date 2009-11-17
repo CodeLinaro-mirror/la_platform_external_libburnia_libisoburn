@@ -1445,6 +1445,15 @@ int Xorriso_make_write_options(
  else if(xorriso->do_stream_recording >= 16)
    stream_mode= xorriso->do_stream_recording;
  burn_write_opts_set_stream_recording(*burn_options, stream_mode);
+
+#ifdef Xorriso_dvd_obs_default_64K
+ if(xorriso->dvd_obs == 0)
+   burn_write_opts_set_dvd_obs(*burn_options, 64 * 1024);
+ else  
+#endif
+   burn_write_opts_set_dvd_obs(*burn_options, xorriso->dvd_obs);
+
+ burn_write_opts_set_stdio_fsync(*burn_options, xorriso->stdio_sync);
  burn_write_opts_set_underrun_proof(*burn_options, 1);
  return(1);
 }
