@@ -8627,6 +8627,10 @@ int Xorriso_report_lib_versions(struct XorrisO *xorriso, int flag)
          isoburn_header_version_major, isoburn_header_version_minor,
          isoburn_header_version_micro);
  Xorriso_result(xorriso, 0);
+ strcpy(xorriso->result_line, "System adapter    :  ");
+ strncat(xorriso->result_line, burn_scsi_transport_id(0), 1024);
+ strcat(xorriso->result_line, "\n");
+ Xorriso_result(xorriso, 0);
  return(1);
 }
 
