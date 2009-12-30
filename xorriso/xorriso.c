@@ -12248,7 +12248,9 @@ too_long:;
                          "-mount*: Cannot determine current system type",
                          0, "FAILURE", 0);
      return(0);
-   } else if(strcmp(sysname, "FreeBSD") == 0) {
+   } else if(strcmp(sysname, "FreeBSD") == 0 ||
+             strcmp(sysname, "GNU/kFreeBSD") == 0) {
+                                         /* "GNU/kFreeBSD" = Debian kfreebsd */
      sys_code= 2;
    } else if(strcmp(sysname, "Linux") == 0) {
      sys_code= 1;
