@@ -8620,16 +8620,16 @@ int Xorriso_report_lib_versions(struct XorrisO *xorriso, int flag)
          "libburn    in use :  %d.%d.%d  (min. %d.%d.%d)\n",
          major, minor, micro, req_major, req_minor, req_micro);
  Xorriso_result(xorriso, 0);
+ strcpy(xorriso->result_line, "libburn OS adapter:  ");
+ strncat(xorriso->result_line, burn_scsi_transport_id(0), 1024);
+ strcat(xorriso->result_line, "\n");
+ Xorriso_result(xorriso, 0);
  isoburn_version(&major, &minor, &micro);
  sprintf(xorriso->result_line,
          "libisoburn in use :  %d.%d.%d  (min. %d.%d.%d)\n",
          major, minor, micro,
          isoburn_header_version_major, isoburn_header_version_minor,
          isoburn_header_version_micro);
- Xorriso_result(xorriso, 0);
- strcpy(xorriso->result_line, "System adapter    :  ");
- strncat(xorriso->result_line, burn_scsi_transport_id(0), 1024);
- strcat(xorriso->result_line, "\n");
  Xorriso_result(xorriso, 0);
  return(1);
 }
