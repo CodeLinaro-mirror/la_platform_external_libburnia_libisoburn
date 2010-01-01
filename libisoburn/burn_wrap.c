@@ -6,7 +6,7 @@
 */
 /* libburn wrappers for libisoburn 
 
-   Copyright 2007 - 2009  Thomas Schmitt, <scdbackup@gmx.net> 
+   Copyright 2007 - 2010  Thomas Schmitt, <scdbackup@gmx.net> 
 */
 
 /* <<< A70929 : hardcoded CD-RW with fabricated -msinfo 
@@ -1056,7 +1056,7 @@ int isoburn_read_iso_head(struct burn_drive *d, int lba,
                           int *image_blocks, char *info, int flag)
 {
  unsigned char buffer[64*1024];
- int ret, info_mode, capacity;
+ int ret, info_mode, capacity, role;
  off_t data_count;
 
  info_mode= flag&255;
@@ -1064,7 +1064,14 @@ int isoburn_read_iso_head(struct burn_drive *d, int lba,
  if(flag&(1<<13)) {
    memcpy(buffer, info, 64*1024);
  } else {
+   role = burn_drive_get_drive_role(d);
    ret = burn_get_read_capacity(d, &capacity, 0);
+   if (ret <= 0 && role == 2) {
+     /* Might be a block device on a system where libburn cannot determine its
+        size.  Try to read anyway. */
+     capacity = 0x7ffffff0;
+     ret = 1;
+   }
    if(ret > 0 && (off_t) capacity * (off_t) 2048 >= (off_t) (64 * 1024)) {
      ret = burn_read_data(d, ((off_t) lba) * (off_t) 2048, (char *) buffer,
                       (off_t) 64*1024, &data_count, 2); /* no error messages */
@@ -1130,7 +1137,7 @@ no_memory:;
 int isoburn_emulate_toc(struct burn_drive *d, int flag)
 {
  int ret, image_size= 0, lba, track_blocks, session_count= 0, read_flag= 0;
- int scan_start= 0, scan_count= 0, probe_minus_16= 0, growisofs_nwa;
+ int scan_start= 0, scan_count= 0, probe_minus_16= 0, growisofs_nwa, role;
  int with_enclosure= 0, readable_blocks= -1;
  struct isoburn *o;
  char msg[160], size_text[80], *sev, volid[33], *volid_pt= NULL;
@@ -1146,8 +1153,16 @@ int isoburn_emulate_toc(struct burn_drive *d, int flag)
    return(0);
 
  ret= burn_get_read_capacity(d, &readable_blocks, 0);
- if(ret <= 0)
-   readable_blocks= -1;
+ if(ret <= 0) {
+
+   role = burn_drive_get_drive_role(d);
+   if (role == 2)
+     /* Might be a block device on a system where libburn cannot determine its
+        size.  Try to read anyway. */
+     readable_blocks= 0x7ffffff0; /* try to read anyway */
+   else
+     readable_blocks= -1;
+ }
 
  start_time= last_pacifier= time(NULL);
  lba= 0;
