@@ -4,7 +4,7 @@
    a command line oriented batch and dialog tool which creates, loads,
    manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2009 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2010 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2.
 */
@@ -7960,13 +7960,13 @@ return:
      value= 1;
 
  break; case 4: /* -lba_range *arg1 *arg2 */
+   value= 1;
+   start_lba= *((int *) ftest->arg1);
+   end_lba= *((int *) ftest->arg2);
    if(node == NULL) {
      value= !(start_lba >= 0);
      goto ex;
    }
-   value= 1;
-   start_lba= *((int *) ftest->arg1);
-   end_lba= *((int *) ftest->arg2);
    ret= Xorriso__start_end_lbas(node, &lba_count,
                                 &file_start_lbas, &file_end_lbas, &size, 0);
    if(ret <= 0) {
