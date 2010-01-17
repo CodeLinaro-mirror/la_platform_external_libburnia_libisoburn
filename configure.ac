@@ -245,7 +245,6 @@ then
     then
       echo "WARNING: could not enable use of libcdio as system adapter"
     fi
-fi
 else
     echo "enabled  EXPERIMENTAL use of libcdio as system adapter"
 
