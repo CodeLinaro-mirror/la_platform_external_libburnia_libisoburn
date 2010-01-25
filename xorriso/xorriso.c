@@ -30,9 +30,9 @@ or
    Initial code of this program was derived from program src/askme.c out
    of scdbackup-0.8.8, Copyright 2007 Thomas Schmitt, BSD-License.
 
-   Provided under GPL version 2, with the announcement that this might
-   get changed in future. I would prefer BSD or a modified LGPL with no
-   option to choose any kind of future GPL version.
+   Provided under GPL version 2 or later, with the announcement that this
+   might get changed in future. I would prefer BSD or LGPL as soon as the
+   license situation of the library code allows that.
    (This announcement affects only future releases of xorriso.
     If you obtain a copy licensed as "GPL version 2" then this license is
     not revocable for that particular copy, of course.)
@@ -20560,7 +20560,7 @@ char *Xorriso__get_version_text(int flag)
 /* xorriso consists only of a main() stub which has an own version to match
    the version of libxorriso header and runtime code.
 */
-#define Xorriso_main_program_versioN "0.4.7"
+#define Xorriso_main_program_versioN "0.4.9"
 
 #else /* Xorriso_without_subS */
 
