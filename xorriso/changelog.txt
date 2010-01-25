@@ -6839,7 +6839,11 @@ xorriso/xorriso_private.h
 test/compare_file.c
 Lifted ban to derive GPLv3, extended copyright range to 2010
 
-  []
+25 Jan 2010  [3045]
+configure.ac
+Corrected wrong micro version number
+
+25 Jan 2010  [3048]
 xorriso/changelog.txt
 Documented changes and release timestamp
 
@@ -6848,7 +6852,7 @@ Documented changes and release timestamp
 * New configure option --enable-libcdio for system adapter to libcdio-0.83git
 
 
-  []
+2010.01.25.142705  [3046]
 configure.ac
 README
 libisoburn/libisoburn.h
@@ -6860,19 +6864,19 @@ xorriso/xorriso_eng.html
 xorriso/make_xorriso_standalone.sh
 xorriso/configure_ac.txt
 xorriso/xorriso_timestamp.h
-Version leap to libisoburn-0.4.8
+Version leap to libisoburn-0.4.9
 
-25 Jan 2010  []
+25 Jan 2010  [3047]
 xorriso/xorriso_private.h
 test/compare_file.c
 Lifted ban to derive GPLv3, extended copyright range to 2010
 
-  []
+25 Jan 2010  [] ([3044])
 xorriso/changelog.txt
 Documented changes and release timestamp
 
+------------------------------------ cycle  - xorriso-0.4.9 - 2010.01.25.142705
 
------------------------------------- cycle  - xorriso-0.4.9 - 
 ------------------------------------ cycle  - xorriso-0.4.9 - 
 ------------------------------------ cycle  - xorriso-0.4.9 - 
 
