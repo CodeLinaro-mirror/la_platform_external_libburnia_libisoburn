@@ -178,15 +178,10 @@ By Mario Danic           <mario.danic@gmail.com>,
    Thomas Schmitt        <scdbackup@gmx.net>
 Copyright (C) 2006-2010 Mario Danic, Vreixo Formoso, Thomas Schmitt.
 
-We, the copyright holders, agree on the interpretation that dynamical linking
-of our libraries constitutes "use of" and not "derivation from" our work in
-the sense of GPL, provided those libraries are compiled from our unaltered
-code or from altered code published under GPL.
-
-So we will not raise any legal protest to dynamic linking of our
-libraries with applications not under GPL, as long as they fulfill
+We will not raise any legal protest to dynamic linking of our libraries
+with applications that are not under GPL, as long as they fulfill
 the condition of offering the library source code used, whether
-altered or unaltered, under the GPL, along with the application.
+altered or unaltered, under the GPLv2+, along with the application.
 Nevertheless, the safest legal position is not to link libburn with
 non-GPL compatible programs.
 
