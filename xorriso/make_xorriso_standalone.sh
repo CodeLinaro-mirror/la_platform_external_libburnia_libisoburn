@@ -105,7 +105,8 @@ copy_files xorriso/xorriso_makefile_am.txt  "$lone_dir"/Makefile.am
 
 # copy_files xorriso/xorriso_pc_in.txt        "$lone_dir"/xorriso.pc.in
 
-copy_files xorriso/README                   "$lone_dir"/README
+copy_files xorriso/README_gnu_xorriso       "$lone_dir"/README
+copy_files xorriso/COPYING_gnu_xorriso      "$lone_dir"/COPYING
 
 # echo "See end of xorriso/changelog.txt" >"$lone_dir"/TODO
 

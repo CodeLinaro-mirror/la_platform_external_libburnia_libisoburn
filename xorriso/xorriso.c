@@ -34,8 +34,11 @@ or
    might get changed in future. I would prefer BSD or LGPL as soon as the
    license situation of the library code allows that.
    (This announcement affects only future releases of xorriso.
-    If you obtain a copy licensed as "GPL version 2" then this license is
+    If you obtain a copy licensed as "GPL version X" then this license is
     not revocable for that particular copy, of course.)
+
+   There is a derived package "GNU xorriso" under GPLv3+ which combines the
+   libburnia libraries and program xorriso to a statically linked binary.
 
 
    Overview of xorriso architecture:
@@ -19116,11 +19119,16 @@ int Xorriso_option_use_readline(struct XorrisO *xorriso, char *mode, int flag)
 /* Option -version */
 int Xorriso_option_version(struct XorrisO *xorriso, int flag)
 {
+#ifdef Xorriso_standalonE
+ sprintf(xorriso->result_line, "GNU xorriso %s\n", Xorriso_program_versioN);
+#else
+ sprintf(xorriso->result_line, "xorriso %s\n", Xorriso_program_versioN);
+#endif /* ! Xorriso_standalonE */
+ Xorriso_result(xorriso, 0);
  sprintf(xorriso->result_line,
-         "xorriso %s : RockRidge filesystem manipulator and burn program\n",
-         Xorriso_program_versioN);
+"ISO 9660 Rock Ridge filesystem manipulator and CD/DVD/BD burn program\n");
  sprintf(xorriso->result_line+strlen(xorriso->result_line),
-"Copyright (C) 2010, Thomas Schmitt <scdbackup@gmx.net>, libburnia project\n");
+"Copyright (C) 2010, Thomas Schmitt <scdbackup@gmx.net>, libburnia project.\n");
  Xorriso_result(xorriso, 0);
  sprintf(xorriso->result_line,
          "xorriso version   :  %s\n", Xorriso_program_versioN);
@@ -19130,6 +19138,22 @@ int Xorriso_option_version(struct XorrisO *xorriso, int flag)
          "Build timestamp   :  %s\n",Xorriso_build_timestamP);
  Xorriso_result(xorriso, 0);
  Xorriso_report_lib_versions(xorriso, 0);
+
+#ifdef Xorriso_standalonE
+ sprintf(xorriso->result_line,
+"License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>.\n");
+ Xorriso_result(xorriso, 0);
+ sprintf(xorriso->result_line,
+"This is free software: you are free to change and redistribute it.\n");
+ Xorriso_result(xorriso, 0);
+#else
+ sprintf(xorriso->result_line, "Provided under GNU GPL version 2 or later.\n");
+ Xorriso_result(xorriso, 0);
+#endif /* ! Xorriso_standalonE */
+
+ sprintf(xorriso->result_line,
+"There is NO WARRANTY, to the extent permitted by law.\n");
+ Xorriso_result(xorriso, 0);
  return(1);
 }
 

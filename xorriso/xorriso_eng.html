@@ -1,10 +1,10 @@
 <HTML>
 
 <HEAD>
-<META NAME="description" CONTENT="xorriso, creates, loads, manipulates and writes ISO 9660 filesystem images with Rock Ridge extensions">
-<META NAME="keywords" CONTENT="xorriso, libburn, libburnia, burn, CD, DVD, ISO, ISO 9660, RockRidge, Rock Ridge, Linux, FreeBSD, recording, burning, CD-R, CD-RW, DVD-R, DVD-RW, DVD+RW, DVD+R, DVD+R DL, BD-RE, BD-R, scdbackup">
+<META NAME="description" CONTENT="GNU xorriso, creates, loads, manipulates and writes ISO 9660 filesystem images with Rock Ridge extensions">
+<META NAME="keywords" CONTENT="xorriso, libburn, libburnia, burn, CD, DVD, ISO, ISO 9660, RockRidge, Rock Ridge, GNU/Linux, Linux, FreeBSD, recording, burning, CD-R, CD-RW, DVD-R, DVD-RW, DVD+RW, DVD+R, DVD+R DL, BD-RE, BD-R, scdbackup">
 <META NAME="robots" CONTENT="follow">
-<TITLE>xorriso homepage english</TITLE>
+<TITLE>GNU xorriso homepage english</TITLE>
 </HEAD>
 
 <BODY BGCOLOR="#F5DEB3" TEXT=#000000 LINK=#0000A0 VLINK=#800000>
@@ -12,9 +12,9 @@
 
 <CENTER>
 <P><H2> Homepage of </H2>
-<H1> xorriso </H1>
+<H1> GNU xorriso </H1>
 
-<H2>ISO 9660 Rock Ridge Filesystem Manipulator for Linux and FreeBSD</H2>
+<H2>ISO 9660 Rock Ridge Filesystem Manipulator for GNU/Linux and FreeBSD</H2>
 </CENTER>
 
 <P>
@@ -39,7 +39,7 @@ About any CD, DVD, or BD recorder produced in the recent ten years.
 <BR>
 <A HREF="http://libburnia-project.org">libburn</A>
 supports recorders which are compliant to standards MMC-1 for CD and
-MMC-5 for DVD or BD. Linux and FreeBSD allow to access drives connected
+MMC-5 for DVD or BD. GNU/Linux and FreeBSD allow to access drives connected
 via SCSI, PATA (aka IDE, ATA), USB, or SATA.
 <BR>
 </P>
@@ -47,7 +47,7 @@ via SCSI, PATA (aka IDE, ATA), USB, or SATA.
 <P>
 <H2>Software requirements :</H2>
 <DL>
-<DT>Linux with kernel 2.4 or higher, libc, libpthread :</DT>
+<DT>GNU/Linux with kernel 2.4 or higher, libc, libpthread :</DT>
 <DD>With kernel 2.4 an ATA drive has to be under ide-scsi emulation.</DD>
 <DD>With kernel 2.6 ide-scsi is not needed.</DD>
 <DT>or FreeBSD, libc, libpthread :</DT>
@@ -70,14 +70,14 @@ but rather not with CD, DVD-R, DVD+R, BD-R.
 <DT>libreadline and libreadline-dev</DT>
 <DD>eventually make dialog more convenient.</DD>
 <DT>libacl and libacl-devel</DT>
-<DD>eventually allow on Linux to get and set ACLs.</DD>
+<DD>eventually allow on GNU/Linux to get and set ACLs.</DD>
 <DT>zlib and zlib-devel</DT>
 <DD>eventually allow zisofs and gzip compression.</DD>
 </DL>
 </P>
 
 <P>
-This program has been tested on Linux, FreeBSD, and Solaris systems.<BR>
+This program has been tested on GNU/Linux, FreeBSD, and Solaris systems.<BR>
 For ports to other usable systems <A HREF="#contact">contact us</A>.
 </P>
 
@@ -122,7 +122,7 @@ Can activate ISOLINUX boot images by El Torito boot record.
 Can perform multi-session tasks as emulation of mkisofs and cdrecord.
 </LI>
 <LI>
-Can issue commands to mount older sessions on Linux or FreeBSD.
+Can issue commands to mount older sessions on GNU/Linux or FreeBSD.
 </LI>
 <LI>
 Can check media for damages and copy readable blocks to disk.
@@ -429,10 +429,10 @@ files or trees to disk:
 <P>
 <DL>
 <DT><H3>Download as source code (see README):</H3></DT>
-<DD><A HREF="xorriso-0.4.8.pl00.tar.gz">xorriso-0.4.8.pl00.tar.gz</A>
+<DD><A HREF="xorriso-0.4.8.pl01.tar.gz">xorriso-0.4.8.pl01.tar.gz</A>
 (1360 KB).
 </DD>
-<DD>(Released 25 Jan 2010)</DD>
+<DD>(Released 10 Feb 2010)</DD>
 </DL>
 </DD>
 </DL>
@@ -444,12 +444,12 @@ files or trees to disk:
 <A NAME="contact"></A>
 <DL><DT>Contact:</DT>
 <DD>Thomas Schmitt, <A HREF="mailto:scdbackup@gmx.net">scdbackup@gmx.net</A></DD>
-<DD>libburn development mailing list,
+<DD>libburnia development mailing list,
 <A HREF="mailto:libburn-hackers@pykix.org">libburn-hackers@pykix.org</A></DD>
 </DL>
 <DL><DT>License:</DT>
-<DD><A HREF="COPYING_xorriso">GPL version 2 or later</A>,
-an <A HREF="http://www.opensource.org/">Open Source</A> approved license</DD>
+<DD><A HREF="COPYING_xorriso">GPL version 3 or later.</A></DD>
+<DD>(Derived from libburnia's GPL version 2 or later.)</DD>
 <DD>&nbsp;</DD>
 </DL>
 </P>
@@ -476,12 +476,16 @@ Invalid checksum tags were preserved if the new session produced no checksums
 </P>
 
 <!--
+-->
 <P>
-Bug fixes towards xorriso-0.4.4.pl00:
+Bug fixes towards xorriso-0.4.8.pl00:
 <UL>
+<LI>
+Regression in libisofs introduced with xorriso-0.4.2:
+-boot_image isolinux patch could lead to SIGSEGV
+</LI>
 </UL>
 </P>
--->
 
 <P>
 Enhancements towards previous stable version xorriso-0.4.6.pl00:
@@ -510,9 +514,17 @@ Made FreeBSD system adapter safe from mutal burn spoiling and drive deadlock.
 
 <P>
 <H3>
-Library copies included in xorriso tarballs:
+Libburnia software copies included in GNU xorriso:
 </H3>
 <DL>
+<DT>
+GNU xorriso is feature-wise equivalent to the dynamic compilation of
+libburnia libraries and libburnia program xorriso.
+It restricts itself to a technical form where the legal commitments of the
+libburnia project and the legal intentions of
+<A HREF="http://www.fsf.org/"> FSF </A> match completely.
+</DT>
+<DD>&nbsp;</DD>
 <DT>libburn-0.7.7</DT>
 <DD>reads and writes data from and to CD, DVD, BD.</DD>
 <DD>(founded by Derek Foreman and Ben Jansens,
@@ -522,8 +534,9 @@ Thomas Schmitt from team of libburnia-project.org)</DD>
 <DD>operates on ISO 9660 filesystem images.</DD>
 <DD>(By Vreixo Formoso, Mario Danic and Thomas Schmitt
 from team of libburnia-project.org)</DD>
-<DT>libisoburn-0.4.6</DT>
-<DD>coordinates libburn and libisofs, emulates multi-session where needed.</DD>
+<DT>libisoburn-0.4.8</DT>
+<DD>coordinates libburn and libisofs, emulates multi-session where needed,
+and hosts the original source code of program xorriso.</DD>
 <DD>(By Vreixo Formoso and Thomas Schmitt
 from team of libburnia-project.org)</DD>
 <DD>&nbsp;</DD>
@@ -541,7 +554,7 @@ cdrecord and mkisofs.</DT>
 <UL>
 <LI>
 Regression in libisofs introduced with xorriso-0.4.2:
--boot_image isolinux patch  could lead to SIGSEGV
+-boot_image isolinux patch could lead to SIGSEGV
 </LI>
 <!-- 
 <LI>- none yet -</LI>
@@ -551,8 +564,10 @@ Regression in libisofs introduced with xorriso-0.4.2:
 <DD>Enhancements towards stable version 0.4.8.pl00:
 <UL>
 
-<LI>- none yet -</LI>
+<LI>Transition of documentation and program messages towards GNU xorriso</LI>
+
 <!-- 
+<LI>- none yet -</LI>
  -->
 </UL>
 </DD>
@@ -645,7 +660,7 @@ scdbackup, multi volume CD backup</A></DD>
 (a second source of above)</A></DD></DL>
 <DD><A HREF=http://stic.sourceforge.net>Some Tools for Image Collectors</A></DD>
 <DD><A HREF=http://scdbackup.webframe.org/pppoem>
-pppoem, a DSL throughput monitor (mainly for Linux kernel 2.4)</A></DD>
+pppoem, a DSL throughput monitor (for GNU/Linux kernel 2.4 and 2.6)</A></DD>
 </DL>
 <BR><BR>
 Legal statement: This website does not serve any commercial purpose.<BR>
