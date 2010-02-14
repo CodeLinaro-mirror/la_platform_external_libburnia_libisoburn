@@ -1,15 +1,18 @@
 #!/bin/sh
 
 # make_xorriso_standalone.sh
-# Copyright 2008 - 2010 Thomas Schmitt, scdbackup@gmx.net, GPL
+# Copyright 2008 - 2010 Thomas Schmitt, scdbackup@gmx.net, GPLv2+
 #
 # Not intended for general use in production installations !
 # 
 # This is a development tool which expects a special setup of directories.
 # It is to be executed in a common parent of the directories 
 #   nglibisofs-develop libburn-develop libisoburn-develop
+# where tarballs or repository copies have been installed of
+#   libisofs           libburn         libisoburn
+# obtained by following instructions on http://libburnia-project.org.
 #
-# Creates a standalone tree for building xorriso
+# It creates a standalone tree for building GNU xorriso
 # from the contents of a unified libburnia development tree.
 #
 # The ./bootstrap script gets applied and a source tarball
@@ -21,6 +24,18 @@
 #
 #   ./configure && make
 #
+
+# By the following variable setting
+#   create_gnu_xorriso="yes"
+# the result will become a GNU xorriso tarball under GPLv3+.
+# Without this setting, the result is technically equivalent but
+# stays under GPLv2+. In that case the files xorriso/*_gnu_xorriso
+# are merely informative.
+# Note that it is not permissible to revert the transition from
+# GPLv2+ to GPLv3+. (Rather derive a new GPLv2+ from libburnia.)
+
+create_gnu_xorriso="yes"
+
 
 current_dir=$(pwd)
 lone_dir="$current_dir"/"xorriso-standalone"
@@ -105,9 +120,6 @@ copy_files xorriso/xorriso_makefile_am.txt  "$lone_dir"/Makefile.am
 
 # copy_files xorriso/xorriso_pc_in.txt        "$lone_dir"/xorriso.pc.in
 
-copy_files xorriso/README_gnu_xorriso       "$lone_dir"/README
-copy_files xorriso/COPYING_gnu_xorriso      "$lone_dir"/COPYING
-
 # echo "See end of xorriso/changelog.txt" >"$lone_dir"/TODO
 
 
@@ -156,6 +168,7 @@ copy_files doc/susp_aaip*.txt "$lone_dir"/doc
 copy_files doc/zisofs_format.txt "$lone_dir"/doc
 copy_files doc/checksums.txt "$lone_dir"/doc
 copy_files COPYRIGHT "$lone_dir"/libisofs
+test -e CONTRIBUTORS && cat CONTRIBUTORS >>"$lone_dir"/CONTRIBUTORS
 
 # To get a common version.h 
 cat version.h.in >> "$lone_dir"/version.h.in
@@ -198,10 +211,31 @@ create_dir "$lone_dir"/libburn
 goto_dir   "$current_dir"/libburn-develop
 copy_files libburn/*.[ch] "$lone_dir"/libburn
 copy_files COPYRIGHT "$lone_dir"/libburn
+cat CONTRIBUTORS >>"$lone_dir"/CONTRIBUTORS
 
 
 # To get a common version.h 
 cat version.h.in >> "$lone_dir"/version.h.in
+
+# Decision about legal situation
+goto_dir "$current_dir"/libisoburn-develop
+if test "$create_gnu_xorriso" = "yes"
+then
+  copy_files xorriso/README_gnu_xorriso       "$lone_dir"/README
+  copy_files xorriso/COPYRIGHT_gnu_xorriso    "$lone_dir"/COPYRIGHT
+  copy_files xorriso/COPYING_gnu_xorriso      "$lone_dir"/COPYING
+  copy_files xorriso/AUTHORS_gnu_xorriso      "$lone_dir"/AUTHORS
+
+  # patch xorriso/xorriso.c to be GNU xorriso
+  sed -e's/define Xorriso_libburnia_xorrisO/define Xorriso_GNU_xorrisO/' \
+      -e's/This may be changed to Xorriso_GNU_xorrisO in order to c/C/' \
+      <xorriso/xorriso.c  >"$lone_dir"/xorriso/xorriso.c
+
+else
+
+  copy_files README       "$lone_dir"/README
+
+fi
 
 
 # tarball

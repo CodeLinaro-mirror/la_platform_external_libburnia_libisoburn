@@ -33,9 +33,8 @@ or
    Provided under GPL version 2 or later, with the announcement that this
    might get changed in future. I would prefer BSD or LGPL as soon as the
    license situation of the library code allows that.
-   (This announcement affects only future releases of xorriso.
-    If you obtain a copy licensed as "GPL version X" then this license is
-    not revocable for that particular copy, of course.)
+   (This announcement affects only future releases of xorriso and it will
+    always be possible to derive a GPLv2+ from the future license.)
 
    There is a derived package "GNU xorriso" under GPLv3+ which combines the
    libburnia libraries and program xorriso to a statically linked binary.
@@ -73,6 +72,10 @@ or
    - The main() function, if enabled by #define Xorriso_with_maiN.
 
 */
+
+/* This may be changed to Xorriso_GNU_xorrisO in order to create GNU xorriso */
+#define Xorriso_libburnia_xorrisO yes
+
 
 #ifdef Xorriso_without_subS
 
@@ -12266,7 +12269,7 @@ too_long:;
    }
  }
 
- if(sys_code == 1) { /* Linux */
+ if(sys_code == 1) { /* GNU/Linux */
    sprintf(form,
            "%smount -t iso9660 -o %snodev,noexec,nosuid,ro,sbsector=%%sbsector%% %%device%% %s",
            (flag & 1 ? "/bin/" : ""),
@@ -19119,11 +19122,11 @@ int Xorriso_option_use_readline(struct XorrisO *xorriso, char *mode, int flag)
 /* Option -version */
 int Xorriso_option_version(struct XorrisO *xorriso, int flag)
 {
-#ifdef Xorriso_standalonE
+#ifdef Xorriso_GNU_xorrisO
  sprintf(xorriso->result_line, "GNU xorriso %s\n", Xorriso_program_versioN);
 #else
  sprintf(xorriso->result_line, "xorriso %s\n", Xorriso_program_versioN);
-#endif /* ! Xorriso_standalonE */
+#endif /* ! Xorriso_GNU_xorrisO */
  Xorriso_result(xorriso, 0);
  sprintf(xorriso->result_line,
 "ISO 9660 Rock Ridge filesystem manipulator and CD/DVD/BD burn program\n");
@@ -19139,7 +19142,7 @@ int Xorriso_option_version(struct XorrisO *xorriso, int flag)
  Xorriso_result(xorriso, 0);
  Xorriso_report_lib_versions(xorriso, 0);
 
-#ifdef Xorriso_standalonE
+#ifdef Xorriso_GNU_xorrisO
  sprintf(xorriso->result_line,
 "License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>.\n");
  Xorriso_result(xorriso, 0);
@@ -19149,7 +19152,7 @@ int Xorriso_option_version(struct XorrisO *xorriso, int flag)
 #else
  sprintf(xorriso->result_line, "Provided under GNU GPL version 2 or later.\n");
  Xorriso_result(xorriso, 0);
-#endif /* ! Xorriso_standalonE */
+#endif /* ! Xorriso_GNU_xorrisO */
 
  sprintf(xorriso->result_line,
 "There is NO WARRANTY, to the extent permitted by law.\n");
@@ -20597,8 +20600,13 @@ char *Xorriso__get_version_text(int flag)
 static void yell_xorriso()
 {
  fprintf(stderr,
-       "xorriso %s : RockRidge filesystem manipulator, libburnia project.\n\n",
-       Xorriso_main_program_versioN);
+     "%sxorriso %s : RockRidge filesystem manipulator, libburnia project.\n\n",
+#ifdef Xorriso_GNU_xorrisO
+     "GNU ",
+#else
+     "",
+#endif
+     Xorriso_main_program_versioN);
 }
 
 
