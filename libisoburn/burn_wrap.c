@@ -7,6 +7,7 @@
 /* libburn wrappers for libisoburn 
 
    Copyright 2007 - 2010  Thomas Schmitt, <scdbackup@gmx.net> 
+   Provided under GPL version 2 or later.
 */
 
 /* <<< A70929 : hardcoded CD-RW with fabricated -msinfo 
