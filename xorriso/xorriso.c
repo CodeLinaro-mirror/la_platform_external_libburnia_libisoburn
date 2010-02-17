@@ -20658,7 +20658,7 @@ int main(int argc, char **argv)
  /* The following functions are allowed only after this initialization */
  ret= Xorriso_startup_libraries(xorriso, 0);
  if(ret <= 0)
-   exit(4);
+   {ret= 4; goto emergency_exit;}
  Xorriso_process_msg_queues(xorriso, 0);
 
  /* Interpret startup files */
@@ -20666,26 +20666,26 @@ int main(int argc, char **argv)
  if(ret == 3)
    goto end_sucessfully;
  if(ret <= 0)
-   exit(5);
+   {ret= 5; goto emergency_exit;}
 
  /* Interpret program arguments */
  orig_argv= argv;
  ret= Xorriso_program_arg_bsl(xorriso, argc, &argv, 0); 
  if(ret <= 0)
-   exit(5);
+   {ret= 5; goto emergency_exit;}
  i= 1;
  ret= Xorriso_interpreter(xorriso, argc, argv, &i, 2);
  if(ret == 3)
    goto end_sucessfully;
  if(ret <= 0)
-   exit(5);
+   {ret= 5; goto emergency_exit;}
 
  /* Enter dialog mode if it has been activated meanwhile */
  ret= Xorriso_dialog(xorriso, 0);
  if(ret <= 0)
-   exit(6);
+   {ret= 6; goto emergency_exit;}
 
-end_sucessfully:;
+end_sucessfully:; /* normal shutdown, including eventual -commit */
  Xorriso_process_msg_queues(xorriso, 0);
  if(Xorriso_change_is_pending(xorriso, 0))
    Xorriso_option_end(xorriso, 2);
@@ -20698,6 +20698,13 @@ end_sucessfully:;
      if(argv[i] != NULL)
        free(argv[i]);
    free(argv);
+ }
+ exit(ret);
+
+emergency_exit:;
+ if(xorriso != NULL) { /* minimal shutdown */
+   Xorriso_process_msg_queues(xorriso, 0);
+   Xorriso_destroy(&xorriso, 1);
  }
  exit(ret);
 }
