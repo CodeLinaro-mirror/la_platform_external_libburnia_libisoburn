@@ -4868,6 +4868,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  }
  m->msglist_stackfill= 0;
  m->status_history_max= Xorriso_status_history_maX;
+ m->scsi_log= 0;
  strcpy(m->report_about_text, "UPDATE");
  Xorriso__text_to_sev(m->report_about_text, &m->report_about_severity, 0);
  m->library_msg_direct_print= 0;
@@ -7123,6 +7124,11 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
 
  is_default= (strcmp(xorriso->report_about_text,"UPDATE")==0);
  sprintf(line,"-report_about %s\n",xorriso->report_about_text);
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
+ is_default= (xorriso->scsi_log == 0);
+ sprintf(line,"-scsi_log %s\n", xorriso->scsi_log ? "on" : "off");
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
@@ -16448,6 +16454,8 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "  -session_log path",
 "              Set path of a file where a log record gets appended after",
 "              each session. Form: timestamp start_lba size volume-id", 
+"  -scsi_log \"on\"|\"off\"",
+"              Enable or disable logging of SCSI commands to stderr.",
 "  # any text  Is ignored. In dialog mode the input line will be stored in",
 "              the eventual readline history, nevertheless.", 
 "  -version    Tell program and version number",
@@ -18200,6 +18208,23 @@ int Xorriso_option_scdbackup_tag(struct XorrisO *xorriso, char *listname,
 }
 
 
+/* Option -scsi_log */
+int Xorriso_option_scsi_log(struct XorrisO *xorriso, char *mode, int flag)
+{
+ if(strcmp(mode, "on") == 0)
+   xorriso->scsi_log= 1;
+ else if(strcmp(mode, "off") == 0)
+   xorriso->scsi_log= 0;
+ else {
+   sprintf(xorriso->info_text, "-scsi_log: unknown mode '%s'", mode);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+   return(0);
+ }
+ Xorriso_scsi_log(xorriso, !!xorriso->scsi_log);
+ return(1);
+}
+
+
 /* Option -session_log */
 int Xorriso_option_session_log(struct XorrisO *xorriso, char *path, int flag)
 {
@@ -19381,7 +19406,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "options_from_file","osirrox","outdev","out_charset","overwrite",
     "pacifier","padding","path_list","pathspecs","pkt_output","print","prompt",
     "prog","prog_help","publisher","quoted_not_list","quoted_path_list",
-    "reassure","report_about","rom_toc_scan",
+    "reassure","report_about","rom_toc_scan","scsi_log",
     "session_log","speed","split_size","status","status_history_max",
     "stdio_sync","stream_recording","system_id","temp_mem_limit",
     "uid","unregister_filter","use_readline","volid","volset_id",
@@ -20090,6 +20115,10 @@ next_command:;
    (*idx)+= 2;
    ret= Xorriso_option_scdbackup_tag(xorriso, arg1, arg2, 0);
  
+ } else if(strcmp(cmd, "scsi_log") == 0) {
+   (*idx)++;
+   ret= Xorriso_option_scsi_log(xorriso, arg1, 0);
+
  } else if(strcmp(cmd,"session_log")==0) {
    (*idx)++;
    ret= Xorriso_option_session_log(xorriso, arg1, 0);
@@ -20466,19 +20495,19 @@ protect_stdout:;
      sprintf(xorriso->info_text, "Disabling use of libreadline.");
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
 
-   } else if(strcmp(cmd,"abort_on")==0 && was_dashed) {
+   } else if(strcmp(cmd,"abort_on")==0 && was_dashed == 1) {
      i++;
      if(!was_abort_on)
        Xorriso_option_abort_on(xorriso, arg1, 0);
      was_abort_on= 1;
 
-   } else if(strcmp(cmd,"report_about")==0 && was_dashed) {
+   } else if(strcmp(cmd,"report_about")==0 && was_dashed == 1) {
      i++;
      if(!was_report_about)
        Xorriso_option_report_about(xorriso, arg1, 0);
      was_report_about= 1;
 
-   } else if(strcmp(cmd,"return_with")==0 && was_dashed) {
+   } else if(strcmp(cmd,"return_with")==0 && was_dashed == 1) {
      i+= 2;
      num2= 0;
      sscanf(arg2,"%d",&num2);
@@ -20486,7 +20515,7 @@ protect_stdout:;
        Xorriso_option_return_with(xorriso, arg1, num2, 0);
      was_return_with= 1;
 
-   } else if(strcmp(cmd,"as")==0 && was_dashed) {
+   } else if(strcmp(cmd,"as")==0 && was_dashed == 1) {
      if(strcmp(arg1, "mkisofs")==0 || strcmp(arg1, "genisoimage")==0 ||
         strcmp(arg1, "genisofs")==0 || strcmp(arg1, "xorrisofs")==0)
        goto protect_stdout;
@@ -20497,6 +20526,10 @@ protect_stdout:;
      ret= Xorriso_option_list_delimiter(xorriso, arg1, 0);
      if(ret <= 0)
        goto ex;
+
+   } else if(strcmp(cmd, "scsi_log") == 0 && was_dashed == 1) {
+     i++;
+     Xorriso_option_scsi_log(xorriso, arg1, 0);
 
    } else {
      ret= Xorriso_count_args(xorriso, argc-i, argv+i, &arg_count, 1);

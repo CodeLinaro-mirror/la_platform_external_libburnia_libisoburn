@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Feb 14, 2010"
+.TH XORRISO 1 "Feb 17, 2010"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -3157,6 +3157,15 @@ resp. -s from date or volume id.
 Record format is: timestamp start_lba size volume-id
 .br
 The first three items are single words, the rest of the line is the volume id.
+.TP
+\fB\-scsi_log\fR "on"|"off"
+Mode "on" enables very verbous logging of SCSI commands and drive replies.
+Logging messages get printed to stderr, not to any of the xorriso output
+channels.
+.br
+A special property of this option is that the first -scsi_log setting
+among the start arguments is in effect already when the first operations
+of xorriso begin. Only "-scsi_log" with dash "-" is recognized that way.
 .TP
 \fB\-end\fR
 .br

@@ -13014,3 +13014,13 @@ int Xorriso_set_change_pending(struct XorrisO *xorriso, int flag)
  return(1);
 }
 
+
+/* @param flag bit0= enable SCSI command logging to stderr */
+int Xorriso_scsi_log(struct XorrisO *xorriso, int flag)
+{
+ if(flag == 0)
+   burn_set_scsi_logging(0);
+ else
+   burn_set_scsi_logging(2|4);
+ return(1);
+}
