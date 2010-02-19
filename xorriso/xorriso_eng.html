@@ -41,16 +41,20 @@ About any CD, DVD, or BD recorder produced in the recent ten years.
 <BR>
 <A HREF="http://libburnia-project.org">libburn</A>
 supports recorders which are compliant to standards MMC-1 for CD and
-MMC-5 for DVD or BD. GNU/Linux and FreeBSD allow to access drives connected
+MMC-5 for DVD or BD.
+<BR>
+GNU/Linux and FreeBSD allow to access drives connected
 via SCSI, PATA (aka IDE, ATA), USB, or SATA.
 <BR>
+xorriso also operates on ISO images in data files or block devices.
+Images or add-on sessions may be written to about any kind of file object.
 </P>
 
 <P>
 <H2>Software requirements :</H2>
 <DL>
 <DT>GNU/Linux with kernel 2.4 or higher, libc, libpthread :</DT>
-<DD>With kernel 2.4 an ATA drive has to be under ide-scsi emulation.</DD>
+<DD>With kernel 2.4 a PATA/IDE drive has to be under ide-scsi emulation.</DD>
 <DD>With kernel 2.6 ide-scsi is not needed.</DD>
 <DT>or FreeBSD, libc, libpthread :</DT>
 <DD>PATA/IDE and SATA drives need atapicam running.</DD>
@@ -560,6 +564,12 @@ cdrecord and mkisofs.</DT>
 Regression in libisofs introduced with xorriso-0.4.2:
 -boot_image isolinux patch could lead to SIGSEGV
 </LI>
+<LI>
+On FreeBSD: xorriso could leave the drive tray locked.
+</LI>
+<LI>
+On FreeBSD: Piped input was falsely attributed a small fixed size.
+</LI>
 <!-- 
 <LI>- none yet -</LI>
  -->
@@ -569,6 +579,9 @@ Regression in libisofs introduced with xorriso-0.4.2:
 <UL>
 
 <LI>Transition of documentation and program messages towards GNU xorriso</LI>
+<LI>
+New option -scsi_log
+</LI>
 
 <!-- 
 <LI>- none yet -</LI>
@@ -634,30 +647,19 @@ with DVD media and how to emulate multi-session on overwriteable media.
 </P>
 <HR>
 
-
-<CENTER><FONT SIZE=+0>
-<!-- <A NAME="bottom" HREF="main_ger.html#bottom">deutsch (german)</A>
-<BR><BR>
- -->
-<BR><BR>
-<FONT SIZE=+0>Enjoying free hosting by <A HREF="http://www.webframe.org">www.webframe.org</A><BR>
-<A HREF="http://www.webframe.org">
-<IMG SRC="msfree.gif" ALT="100 % Microsoft free" BORDER=0></A><BR>
-and by <A HREF="http://sourceforge.net">sourceforge.net</A><BR>
-<A href="http://sourceforge.net">
-<IMG src="sflogo-88-1.png" BORDER="0" ALT="SourceForge Logo"></A>
-<!-- On Firefox the GNU urge to have WIDTH and HEIGHT collides with the wish
-     to have readable non-graphical alternative texts 
-     msfree.gif WIDTH="100" HEIGHT="31"
-     sflogo-88-1.png WIDTH="88" HEIGHT="31" 
--->
-<!-- on sourceforge use : <IMG src="http://sourceforge.net/sflogo.php?group_id=16010" width="88" height="31" border="0" alt="SourceForge Logo"></A> -->
 <P>
+<CENTER><FONT SIZE=+0>
+<FONT SIZE=+0>Enjoying free hosting by<BR>
+<A HREF="http://www.gnu.org">www.gnu.org</A><BR>
+<A HREF="http://www.webframe.org">www.webframe.org</A><BR>
+<A HREF="http://sourceforge.net">sourceforge.net</A><BR>
+
 Enjoying a FreeBSD shell account with the opportunity to
 build, install and test xorriso at<BR>
 <A HREF="http://www.en.free-shells.com.ar">free-shells.com.ar</A>
-</P>
 </FONT></CENTER>
+</P>
+
 <HR>
 <DL>
 <DT>Links to related free software projects of Thomas Schmitt:</DT>
