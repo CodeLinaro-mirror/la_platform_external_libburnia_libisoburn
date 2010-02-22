@@ -19148,9 +19148,11 @@ int Xorriso_option_use_readline(struct XorrisO *xorriso, char *mode, int flag)
 int Xorriso_option_version(struct XorrisO *xorriso, int flag)
 {
 #ifdef Xorriso_GNU_xorrisO
- sprintf(xorriso->result_line, "GNU xorriso %s\n", Xorriso_program_versioN);
+ sprintf(xorriso->result_line, "GNU xorriso %s%s\n",
+         Xorriso_program_versioN, Xorriso_program_patch_leveL);
 #else
- sprintf(xorriso->result_line, "xorriso %s\n", Xorriso_program_versioN);
+ sprintf(xorriso->result_line, "xorriso %s%s\n",
+         Xorriso_program_versioN, Xorriso_program_patch_leveL);
 #endif /* ! Xorriso_GNU_xorrisO */
  Xorriso_result(xorriso, 0);
  sprintf(xorriso->result_line,
@@ -19159,7 +19161,8 @@ int Xorriso_option_version(struct XorrisO *xorriso, int flag)
 "Copyright (C) 2010, Thomas Schmitt <scdbackup@gmx.net>, libburnia project.\n");
  Xorriso_result(xorriso, 0);
  sprintf(xorriso->result_line,
-         "xorriso version   :  %s\n", Xorriso_program_versioN);
+         "xorriso version   :  %s%s\n",
+         Xorriso_program_versioN, Xorriso_program_patch_leveL);
  sprintf(xorriso->result_line+strlen(xorriso->result_line),
          "Version timestamp :  %s\n",Xorriso_timestamP);
  sprintf(xorriso->result_line+strlen(xorriso->result_line),
@@ -20607,6 +20610,12 @@ char *Xorriso__get_version_text(int flag)
 }
 
 
+char *Xorriso__get_patch_level_text(int flag)
+{
+ return(Xorriso_program_patch_leveL);
+}
+
+
 
 #endif /* ! Xorriso_without_subS */
 
@@ -20633,13 +20642,13 @@ char *Xorriso__get_version_text(int flag)
 static void yell_xorriso()
 {
  fprintf(stderr,
-     "%sxorriso %s : RockRidge filesystem manipulator, libburnia project.\n\n",
+   "%sxorriso %s%s : RockRidge filesystem manipulator, libburnia project.\n\n",
 #ifdef Xorriso_GNU_xorrisO
-     "GNU ",
+        "GNU ",
 #else
-     "",
+        "",
 #endif
-     Xorriso_main_program_versioN);
+        Xorriso_main_program_versioN, Xorriso_program_patch_leveL);
 }
 
 

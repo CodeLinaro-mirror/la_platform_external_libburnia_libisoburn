@@ -17,16 +17,26 @@ struct XorrisO;
 
 
 #define Xorriso_program_versioN "0.4.9"
+#define Xorriso_program_patch_leveL ""
 
 
 /* --------------------- Fundamental Management ------------------- */
 
 
 /* Get the version text (e.g. "0.4.2") of the program code.
+   This may differ from Xorriso_program_versioN if xorriso is dynamically
+   linked to an application.
    @param flag     unused yet, submit 0
    @return         readonly character string
 */
 char *Xorriso__get_version_text(int flag);
+
+
+/* Get the patch level text (e.g. "" or ".pl01") of the program code.
+   @param flag     unused yet, submit 0
+   @return         readonly character string
+*/
+char *Xorriso__get_patch_level_text(int flag);
 
 
 /* Mandatory call:
