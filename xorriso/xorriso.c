@@ -166,6 +166,10 @@ or
 #include "xorrisoburn.h"
 
 
+/* See Xorriso__preset_signal_behavior() */
+static int Xorriso_signal_behavioR= 1;
+
+
 /* ------------------------------------------------------------------------ */
 
 
@@ -5030,6 +5034,21 @@ int Xorriso_destroy(struct XorrisO **xorriso, int flag)
  free((char *) m);
  *xorriso= NULL;
  return(1);
+}
+
+
+int Xorriso__preset_signal_behavior(int behavior, int flag)
+{
+ if(behavior < 0 || behavior > 1)
+   return(0);
+ Xorriso_signal_behavioR= behavior;
+ return(1);
+}
+
+
+int Xorriso__get_signal_behavior(int flag)
+{
+ return(Xorriso_signal_behavioR);
 }
 
 
