@@ -52,8 +52,8 @@ filesystems.
 ISO 9660 formatter program nor an external burn program for CD, DVD or
 BD but rather incorporates the libraries of libburnia-project.org .
 
-Overview of features
-====================
+1.1 Features
+============
 
 Operates on an existing ISO image or creates a new one.
 Copies files from disk filesystem into the ISO image.
@@ -158,6 +158,7 @@ media.
 
    These media can assume several states in which they offer different
 capabilities.
+
 *Blank* media can be written from scratch. They contain no ISO image
 suitable for xorriso.
 Blank is the state of newly purchased optical media.  With used CD-RW
@@ -166,10 +167,12 @@ Overwriteable media are considered blank if they are new or if they have
 been marked as blank by xorriso.  Action -blank "as_needed" can be used
 to do this marking on overwriteable media, or to apply eventual
 mandatory formatting to new media.
+
 *Appendable* media accept further sessions. Either they are MMC
 multi-session media in appendable state, or they are overwriteable media
 which contain an ISO image suitable for xorriso.
 Appendable is the state after writing a session with option -close off.
+
 *Closed* media cannot be written. They may contain an ISO image suitable
 for xorriso.
 Closed is the state of DVD-ROM media and of multi-session media which
@@ -384,11 +387,17 @@ The list delimiter is silently tolerated if it appears after the
 parameters of a command with a fixed list length. It is handled as
 normal text if it appears among the arguments of such a command.
 
-   *Pattern expansion* is a property of some particular commands and
-not a general feature. It gets controlled by commands -iso_rr_pattern
-and -disk_pattern.  Commands which eventually use pattern expansion all
-have variable argument lists which are marked in this man page by
-"[***]" rather than "[...]".
+   *Pattern expansion* converts a list of pattern words into a list of
+existing file addresses.  Eventual unmatched pattern words appear
+themselves in that result list, though.
+Pattern matching supports the usual shell parser wildcards '*' '?'
+'[xyz]' and respects '/' as separator which may only be matched
+literally.
+It is a property of some particular commands and not a general feature.
+It gets controlled by commands -iso_rr_pattern and -disk_pattern.
+Commands which eventually use pattern expansion all have variable
+argument lists which are marked in this man page by "[***]" rather than
+"[...]".
 Some other commands perform pattern matching unconditionally.
 
    Command and parameter words are either read from program arguments,
@@ -473,9 +482,12 @@ inner dashes are interpreted as underscores.
 
 * AqDrive::             Aquiring source and target drive
 * Loading::             Influencing the behavior of image loading
-* Manipulation::        File manipulations
-* Writing::             Writing the result, drive control
+* Insert::              Inserting files into ISO image
 * SetInsert::           Settings for file insertion
+* Manip::               File manipulations
+* CmdFind::             Tree traversal command -find
+* Filter::              Filters for data file content
+* Writing::             Writing the result, drive control
 * SetWrite::            Settings for result writing
 * Bootable::            El Torito bootable ISO images
 * Charset::             Character sets
@@ -548,7 +560,7 @@ influence the behavior of image loading. See next option group.
      output begins. The output drive is given up when writing is done.
 
 
-File: xorriso.info,  Node: Loading,  Next: Manipulation,  Prev: AqDrive,  Up: Options
+File: xorriso.info,  Node: Loading,  Next: Insert,  Prev: AqDrive,  Up: Options
 
 9.2 Influencing the behavior of image loading
 =============================================
@@ -777,10 +789,10 @@ activate them only after image loading.
      set, this command cannot be revoked.
 
 
-File: xorriso.info,  Node: Manipulation,  Next: Writing,  Prev: Loading,  Up: Options
+File: xorriso.info,  Node: Insert,  Next: SetInsert,  Prev: Loading,  Up: Options
 
-9.3 File manipulations
-======================
+9.3 Inserting files into ISO image
+==================================
 
 The following commands expect file addresses of two kinds: *disk_path*
 is a path to an object in the local filesystem tree.  *iso_rr_path* is
@@ -805,23 +817,6 @@ replace it.
 
    The commands in this section alter the ISO image and not the local
 filesystem.
-
--iso_rr_pattern "on"|"ls"|"off"
-     Set the pattern expansion mode for the iso_rr_path arguments of
-     several commands which support this feature.
-     *Pattern expansion* converts a list of pattern words into a list
-     of existing file addresses.  Eventual unmatched pattern words
-     appear themselves in that result list, though.
-     Pattern matching supports the usual shell parser wildcards '*' '?'
-     '[xyz]' and respects '/' as separator which may only be matched
-     literally.
-     Setting "off" disables this feature for all commands which are
-     marked in this man page by "iso_rr_path [***]" or "iso_rr_pattern
-     [***]".
-     Setting "on" enables it for all those commands.
-     Setting "ls" enables it only for those which are marked by
-     "iso_rr_pattern [***]".
-     Default is "on".
 
 -disk_pattern "on"|"ls"|"off"
      Set the pattern expansion mode for the disk_path arguments of
@@ -958,6 +953,200 @@ filesystem.
      If a disk_path does not begin with '/' then -cdx is prepended.  If
      the iso_rr_path does not begin with '/' then -cd is prepended.
 
+-mkdir iso_rr_path [...]
+     Create empty directories if they do not exist yet.  Existence as
+     directory generates a WARNING event, existence as other file
+     causes a FAILURE event.
+
+
+File: xorriso.info,  Node: SetInsert,  Next: Manip,  Prev: Insert,  Up: Options
+
+9.4 Settings for file insertion
+===============================
+
+-file_size_limit value [value [...]] --
+     Set the maximum permissible size for a single data file. The
+     values get summed up for the actual limit. If the only value is
+     "off" then the file size is not limited by xorriso. Default is a
+     limit of 100 extents, 4g -2k each:
+     -file_size_limit 400g -200k --
+     When mounting ISO 9660 filesystems, old operating systems can
+     handle only files up to 2g -1 --. Newer ones are good up to 4g -1
+     --.  You need quite a new Linux kernel to read correctly the final
+     bytes of a file >= 4g if its size is not aligned to 2048 byte
+     blocks.
+     xorriso's own data read capabilities are not affected by eventual
+     operating system size limits. They apply to mounting only.
+     Nevertheless, the target filesystem of an -extract must be able to
+     take the file size.
+
+-not_mgt code[:code[...]]
+     Control the behavior of the exclusion lists.
+     Exclusion processing happens before disk_paths get mapped to the
+     ISO image and before disk files get compared with image files.
+     The absolute disk path of the source is matched against the
+     -not_paths list.  The leafname of the disk path is matched against
+     the patterns in the -not_leaf list. If a match is detected then
+     the disk path will not be regarded as an existing file and not be
+     added to the ISO image.
+     Several codes are defined.  The _on/_off settings persist until
+     they are revoked by their_off/_on counterparts.
+     "erase" empties the lists which were accumulated by -not_paths and
+     -not_leaf.
+     "reset" is like "erase" but also re-installs default behavior.
+     "off" disables exclusion processing temporarily without
+     invalidating the lists and settings.
+     "on" re-enables exclusion processing.
+     "param_off" applies exclusion processing only to paths below
+     disk_path parameter of commands. I.e. explicitly given disk_paths
+     are exempted from exclusion processing.
+     "param_on" applies exclusion processing to command parameters as
+     well as to files below such parameters.
+     "subtree_off" with "param_on" excludes parameter paths only if they
+     match a -not_paths item exactly.
+     "subtree_on" additionally excludes parameter paths which lead to a
+     file address below any -not_paths item.
+     "ignore_off" treats excluded disk files as if they were missing.
+     I.e. they get reported with -compare and deleted from the image
+     with -update.
+     "ignore_on" keeps excluded files out of -compare or -update
+     activities.
+
+-not_paths disk_path [***]
+     Add the given paths to the list of excluded absolute disk paths.
+     If a given path is relative, then the current -cdx is prepended to
+     form an absolute path.  Eventual pattern matching happens at
+     definition time and not when exclusion checks are made.
+     (Do not forget to end the list of disk_paths by "--")
+
+-not_leaf pattern
+     Add a single shell parser style pattern to the list of exclusions
+     for disk leafnames. These patterns are evaluated when the
+     exclusion checks are made.
+
+-not_list disk_path
+     Read lines from disk_path and use each of them either as
+     -not_paths argument, if they contain a / character, or as
+     -not_leaf pattern.
+
+-quoted_not_list disk_path
+     Like -not_list but with quoted input reading rules. Each word is
+     handled as one argument for -not_paths resp. -not_leaf.
+
+-follow occasion[:occasion[...]]
+     Enable or disable resolution of symbolic links and mountpoints
+     under disk_paths. This applies to actions -add, -du*x, -ls*x,
+     -findx, and to -disk_pattern expansion.
+     There are two kinds of follow decisison to be made:
+     "link" is the hop from a symbolic link to its target file object.
+     If enabled then symbolic links are handled as their target file
+     objects, else symbolic links are handled as themselves.
+     "mount" is the hop from one filesystem to another subordinate
+     filesystem.  If enabled then mountpoint directories are handled as
+     any other directory, else mountpoints are handled as empty
+     directories if they are encountered in directory tree traversals.
+     Less general than above occasions:
+     "pattern" is mount and link hopping, but only during -disk_pattern
+     expansion.
+     "param" is link hopping for parameter words (after eventual
+     pattern expansion).  If enabled then -ls*x will show the link
+     targets rather than the links themselves. -du*x, -findx, and -add
+     will process the link targets but not follow links in an eventual
+     directory tree below the targets (unless "link" is enabled).
+     Occasions can be combined in a colon separated list. All occasions
+     mentioned in the list will then lead to a positive follow decision.
+     "off" prevents any positive follow decision. Use it if no other
+     occasion applies.
+     Shortcuts:
+     "default" is equivalent to "pattern:mount:limit=100".
+     "on" always decides positive. Equivalent to "link:mount".
+
+     Not an occasion but an optional setting is:
+     "limit="<number> which sets the maximum number of link hops.  A
+     link hop consists of a sequence of symbolic links and a final
+     target of different type. Nevertheless those hops can loop.
+     Example:
+     $ ln -s .. uploop
+     Link hopping has a built-in loop detection which stops hopping at
+     the first repetition of a link target. Then the repeated link is
+     handled as itself and not as its target.  Regrettably one can
+     construct link networks which cause exponential workload before
+     their loops get detected.  The number given with "limit=" can curb
+     this workload at the risk of truncating an intentional sequence of
+     link hops.
+
+-pathspecs "on"|"off"
+     Control parameter interpretation with xorriso actions -add and
+     -path_list.
+     "on" enables pathspecs of the form *target=source* like with
+     program mkisofs -graft-points.  It also disables -disk_pattern
+     expansion for command -add.
+     "off" disables pathspecs of the form target=source and eventually
+     enables -disk_pattern expansion.
+
+-overwrite "on"|"nondir"|"off"
+     Allow or disallow to overwrite existing files in the ISO image by
+     files with the same name.
+     With setting "off", name collisions cause FAILURE events.  With
+     setting "nondir", only directories are protected by such events,
+     other existing file types get treated with -rm before the new file
+     gets added.  Setting "on" allows automatic -rm_r. I.e. a
+     non-directory can replace an existing directory and all its
+     subordinates.
+     If restoring of files is enabled, then the overwrite rule applies
+     to the target file objects on disk as well, but "on" is downgraded
+     to "nondir".
+
+-split_size number["k"|"m"]
+     Set the threshold for automatic splitting of regular files. Such
+     splitting maps a large disk file onto a ISO directory with several
+     part files in it.  This is necessary if the size of the disk file
+     exceeds -file_size_limit.  Older operating systems can handle
+     files in mounted ISO 9660 filesystems only if they are smaller
+     than 2 GiB resp. 4 GiB.
+     Default is 0 which will exclude files larger than -file_size_limit
+     by a FAILURE event.  A well tested -split_size is 2047m. Sizes
+     above -file_size_limit are not permissible.
+     While option -split_size is set larger than 0 such a directory
+     with split file pieces will be recognized and handled like a
+     regular file by options -compare* , -update*, and in overwrite
+     situations. There are -ossirox options "concat_split_on" and
+     "concat_split_off" which control the handling when files get
+     restored to disk.
+     In order to be recognizable, the names of the part files have to
+     describe the splitting by 5 numbers:
+     part_number,total_parts,byte_offset,byte_count,disk_file_size
+     which are embedded in the following text form:
+     part_#_of_#_at_#_with_#_of_#
+     Scaling characters like "m" or "k" are taken into respect.  All
+     digits are interpreted as decimal, even if leading zeros are
+     present.
+     E.g: /file/part_1_of_3_at_0_with_2047m_of_5753194821
+     No other files are allowed in the directory. All parts have to be
+     present and their numbers have to be plausible. E.g. byte_count
+     must be valid as -cut_out argument and their contents may not
+     overlap.
+
+
+File: xorriso.info,  Node: Manip,  Next: CmdFind,  Prev: SetInsert,  Up: Options
+
+9.5 File manipulations
+======================
+
+The following commands manipulate files in the ISO image, regardless
+whether they stem from the loaded image or were newly inserted.
+
+-iso_rr_pattern "on"|"ls"|"off"
+     Set the pattern expansion mode for the iso_rr_path arguments of
+     several commands which support this feature.
+     Setting "off" disables pattern expansion for all commands which
+     are marked in this man page by "iso_rr_path [***]" or
+     "iso_rr_pattern [***]".
+     Setting "on" enables it for all those commands.
+     Setting "ls" enables it only for those which are marked by
+     "iso_rr_pattern [***]".
+     Default is "on".
+
 -rm iso_rr_path [***]
      Delete the given files from the ISO image.
      Note: This does not free any space on the -indev media, even if
@@ -968,6 +1157,9 @@ filesystem.
 -rm_r iso_rr_path [***]
      Delete the given files or directory trees from the ISO image.  See
      also the note with option -rm.
+
+-rmdir iso_rr_path [***]
+     Delete empty directories.
 
 -mv iso_rr_path [***] iso_rr_path
      Rename the given file objects in the ISO tree to the last argument
@@ -1080,82 +1272,6 @@ filesystem.
      ignored. Non-printables bytes and quotes must be represented as
      \XYZ by their octal ASCII code XYZ.  Use code \000 for 0-bytes.
 
--external_filter name option[:option] program_path [arguments] --
-     Register a content filter by associating a name with a program
-     path, program arguments, and some behavioral options. Once
-     registered it can be applied to multiple data files in the ISO
-     image, regardless whether their content resides in the loaded ISO
-     image or in the local filesystem.  External filter processes may
-     produce synthetic file content by reading the original content
-     from stdin and writing to stdout whatever they want.  They must
-     deliver the same output on the same input in repeated runs.
-     Options are:
-     "default" means that no other option is intended.
-     "suffix=..." sets a file name suffix. If it is not empty then it
-     will be appended to the file name or removed from it.
-     "remove_suffix" will remove an eventual file name suffix rather
-     than appending it.
-     "if_nonempty" will leave 0-sized files unfiltered.
-     "if_reduction" will try filtering and revoke it if the content
-     size does not shrink.
-     "if_block_reduction" will revoke if the number of 2 kB blocks does
-     not shrink.
-     "used=..." is ignored. Command -status shows it with the number of
-     files which currently have the filter applied.
-     Examples:
-     -external_filter bzip2 suffix=.bz2:if_block_reduction \
-     /usr/bin/bzip2 --
-     -external_filter bunzip2 suffix=.bz2:remove_suffix \
-     /usr/bin/bunzip2 --
-
--unregister_filter name
-     Remove an -external_filter registration. This is only possible if
-     the filter is not applied to any file in the ISO image.
-
--close_filter_list
-     Irrevocably ban commands -external_filter and -unregister_filter,
-     but not -set_filter. Use this to prevent external filtering in
-     general or when all intended filters are registered.  External
-     filters may also be banned totally at compile time of xorriso.  By
-     default they are banned if xorriso runs under setuid permission.
-
--set_filter name iso_rr_path [***]
-     Apply an -external_filter or a built-in filter to the given data
-     files in the ISO image.  If the filter suffix is not empty , then
-     it will be applied to the file name.  Renaming only happens if the
-     filter really gets attached and is not revoked by its options.  By
-     default files which already bear the suffix will not get filtered.
-     The others will get the suffix appended to their names.  If the
-     filter has option "remove_suffix", then the filter will only be
-     applied if the suffix is present and can be removed.  Name
-     oversize or collision caused by suffix change will prevent
-     filtering.
-     With most filter types this command will immediately run the
-     filter once for each file in order to determine the output size.
-     Content reading operations like -extract , -compare and image
-     generation will perform further filter runs and deliver filtered
-     content.
-     At image generation time the filter output must still be the same
-     as the output from the first run. Filtering for image generation
-     does not happen with files from the loaded ISO image if the write
-     method of growing is in effect (i.e -indev and -outdev are
-     identical).
-     The reserved filter name "--remove-all-filters" revokes filtering.
-     This will revoke eventual suffix renamings as well.  Use
-     "--remove-all-filters+" to prevent any suffix renaming.
-     Built-in filters are "--zisofs" and "--zisofs-decode". The former
-     is to be applied via -set_filter, the latter is automatically
-     applied if zisofs compressed content is detected with a file when
-     loading the ISO image.
-     Another built-in filter pair is "--gzip" and "--gunzip" with
-     suffix ".gz".  They behave about like external gzip and gunzip but
-     avoid forking a process for each single file. So they are much
-     faster if there are many small files.
-
--set_filter_r name iso_rr_path [***]
-     Like -set_filter but affecting all data files below eventual
-     directories.
-
 -alter_date type timestring iso_rr_path [***]
      Alter the date entries of a file in the ISO image. type is one of
      "a", "m", "b" for access time, modification time, both times.
@@ -1179,6 +1295,13 @@ filesystem.
 -alter_date_r type timestring iso_rr_path [***]
      Like -alter_date but affecting all files below eventual
      directories.
+
+
+File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Options
+
+9.6 Tree traversal command -find
+================================
+
 
 -find iso_rr_path [test [op] [test ...]] [-exec action [params]] --
      A restricted substitute for shell command find in the ISO image.
@@ -1358,28 +1481,104 @@ filesystem.
           -find / -name '???' -type d -exec find -name '[abc]*' -exec
           chmod a-w,a+r --
 
--mkdir iso_rr_path [...]
-     Create empty directories if they do not exist yet.  Existence as
-     directory generates a WARNING event, existence as other file
-     causes a FAILURE event.
+
+File: xorriso.info,  Node: Filter,  Next: Writing,  Prev: CmdFind,  Up: Options
 
--rmdir iso_rr_path [***]
-     Delete empty directories.
+9.7 Filters for data file content
+=================================
 
--rollback
-     Discard the manipulated ISO image and reload it from -indev.
+*Filters* may be installed between data files in the ISO image and their
+content source outside the image. They may also be used vice versa
+between data content in the image and target files on disk.
 
--rollback_end
-     Discard the manipulated ISO image. End program without loading a
-     new image.
+Built-in filters are "--zisofs" and "--zisofs-decode". The former is to
+be applied via -set_filter, the latter is automatically applied if
+zisofs compressed content is detected with a file when loading the ISO
+image.
+Another built-in filter pair is "--gzip" and "--gunzip" with suffix
+".gz".  They behave about like external gzip and gunzip but avoid
+forking a process for each single file. So they are much faster if
+there are many small files.
+
+-external_filter name option[:option] program_path [arguments] --
+     Register a content filter by associating a name with a program
+     path, program arguments, and some behavioral options. Once
+     registered it can be applied to multiple data files in the ISO
+     image, regardless whether their content resides in the loaded ISO
+     image or in the local filesystem.  External filter processes may
+     produce synthetic file content by reading the original content
+     from stdin and writing to stdout whatever they want.  They must
+     deliver the same output on the same input in repeated runs.
+     Options are:
+     "default" means that no other option is intended.
+     "suffix=..." sets a file name suffix. If it is not empty then it
+     will be appended to the file name or removed from it.
+     "remove_suffix" will remove an eventual file name suffix rather
+     than appending it.
+     "if_nonempty" will leave 0-sized files unfiltered.
+     "if_reduction" will try filtering and revoke it if the content
+     size does not shrink.
+     "if_block_reduction" will revoke if the number of 2 kB blocks does
+     not shrink.
+     "used=..." is ignored. Command -status shows it with the number of
+     files which currently have the filter applied.
+     Examples:
+     -external_filter bzip2 suffix=.bz2:if_block_reduction \
+     /usr/bin/bzip2 --
+     -external_filter bunzip2 suffix=.bz2:remove_suffix \
+     /usr/bin/bunzip2 --
+
+-unregister_filter name
+     Remove an -external_filter registration. This is only possible if
+     the filter is not applied to any file in the ISO image.
+
+-close_filter_list
+     Irrevocably ban commands -external_filter and -unregister_filter,
+     but not -set_filter. Use this to prevent external filtering in
+     general or when all intended filters are registered.  External
+     filters may also be banned totally at compile time of xorriso.  By
+     default they are banned if xorriso runs under setuid permission.
+
+-set_filter name iso_rr_path [***]
+     Apply an -external_filter or a built-in filter to the given data
+     files in the ISO image.  If the filter suffix is not empty , then
+     it will be applied to the file name.  Renaming only happens if the
+     filter really gets attached and is not revoked by its options.  By
+     default files which already bear the suffix will not get filtered.
+     The others will get the suffix appended to their names.  If the
+     filter has option "remove_suffix", then the filter will only be
+     applied if the suffix is present and can be removed.  Name
+     oversize or collision caused by suffix change will prevent
+     filtering.
+     With most filter types this command will immediately run the
+     filter once for each file in order to determine the output size.
+     Content reading operations like -extract , -compare and image
+     generation will perform further filter runs and deliver filtered
+     content.
+     At image generation time the filter output must still be the same
+     as the output from the first run. Filtering for image generation
+     does not happen with files from the loaded ISO image if the write
+     method of growing is in effect (i.e -indev and -outdev are
+     identical).
+     The reserved filter name "--remove-all-filters" revokes filtering.
+     This will revoke eventual suffix renamings as well.  Use
+     "--remove-all-filters+" to prevent any suffix renaming.
+
+-set_filter_r name iso_rr_path [***]
+     Like -set_filter but affecting all data files below eventual
+     directories.
 
 
-File: xorriso.info,  Node: Writing,  Next: SetInsert,  Prev: Manipulation,  Up: Options
+File: xorriso.info,  Node: Writing,  Next: SetWrite,  Prev: Filter,  Up: Options
 
-9.4 Writing the result, drive control
+9.8 Writing the result, drive control
 =====================================
 
 (see also paragraph about settings below)
+
+-rollback
+     Discard the manipulated ISO image and reload it from -indev.  (Use
+     -rollback_end if immediate program end is desired.)
 
 -commit
      Perform the write operation. Afterwards eventually make the
@@ -1493,186 +1692,17 @@ File: xorriso.info,  Node: Writing,  Next: SetInsert,  Prev: Manipulation,  Up: 
      "(current)".
 
 
-File: xorriso.info,  Node: SetInsert,  Next: SetWrite,  Prev: Writing,  Up: Options
+File: xorriso.info,  Node: SetWrite,  Next: Bootable,  Prev: Writing,  Up: Options
 
-9.5 Settings for file insertion
-===============================
-
--file_size_limit value [value [...]] --
-     Set the maximum permissible size for a single data file. The
-     values get summed up for the actual limit. If the only value is
-     "off" then the file size is not limited by xorriso. Default is a
-     limit of 100 extents, 4g -2k each:
-     -file_size_limit 400g -200k --
-     When mounting ISO 9660 filesystems, old operating systems can
-     handle only files up to 2g -1 --. Newer ones are good up to 4g -1
-     --.  You need quite a new Linux kernel to read correctly the final
-     bytes of a file >= 4g if its size is not aligned to 2048 byte
-     blocks.
-     xorriso's own data read capabilities are not affected by eventual
-     operating system size limits. They apply to mounting only.
-     Nevertheless, the target filesystem of an -extract must be able to
-     take the file size.
-
--not_mgt code[:code[...]]
-     Control the behavior of the exclusion lists.
-     Exclusion processing happens before disk_paths get mapped to the
-     ISO image and before disk files get compared with image files.
-     The absolute disk path of the source is matched against the
-     -not_paths list.  The leafname of the disk path is matched against
-     the patterns in the -not_leaf list. If a match is detected then
-     the disk path will not be regarded as an existing file and not be
-     added to the ISO image.
-     Several codes are defined.  The _on/_off settings persist until
-     they are revoked by their_off/_on counterparts.
-     "erase" empties the lists which were accumulated by -not_paths and
-     -not_leaf.
-     "reset" is like "erase" but also re-installs default behavior.
-     "off" disables exclusion processing temporarily without
-     invalidating the lists and settings.
-     "on" re-enables exclusion processing.
-     "param_off" applies exclusion processing only to paths below
-     disk_path parameter of commands. I.e. explicitly given disk_paths
-     are exempted from exclusion processing.
-     "param_on" applies exclusion processing to command parameters as
-     well as to files below such parameters.
-     "subtree_off" with "param_on" excludes parameter paths only if they
-     match a -not_paths item exactly.
-     "subtree_on" additionally excludes parameter paths which lead to a
-     file address below any -not_paths item.
-     "ignore_off" treats excluded disk files as if they were missing.
-     I.e. they get reported with -compare and deleted from the image
-     with -update.
-     "ignore_on" keeps excluded files out of -compare or -update
-     activities.
-
--not_paths disk_path [***]
-     Add the given paths to the list of excluded absolute disk paths.
-     If a given path is relative, then the current -cdx is prepended to
-     form an absolute path.  Eventual pattern matching happens at
-     definition time and not when exclusion checks are made.
-     (Do not forget to end the list of disk_paths by "--")
-
--not_leaf pattern
-     Add a single shell parser style pattern to the list of exclusions
-     for disk leafnames. These patterns are evaluated when the
-     exclusion checks are made.
-
--not_list disk_path
-     Read lines from disk_path and use each of them either as
-     -not_paths argument, if they contain a / character, or as
-     -not_leaf pattern.
-
--quoted_not_list disk_path
-     Like -not_list but with quoted input reading rules. Each word is
-     handled as one argument for -not_paths resp. -not_leaf.
-
--follow occasion[:occasion[...]]
-     Enable or disable resolution of symbolic links and mountpoints
-     under disk_paths. This applies to actions -add, -du*x, -ls*x,
-     -findx, and to -disk_pattern expansion.
-     There are two kinds of follow decisison to be made:
-     "link" is the hop from a symbolic link to its target file object.
-     If enabled then symbolic links are handled as their target file
-     objects, else symbolic links are handled as themselves.
-     "mount" is the hop from one filesystem to another subordinate
-     filesystem.  If enabled then mountpoint directories are handled as
-     any other directory, else mountpoints are handled as empty
-     directories if they are encountered in directory tree traversals.
-     Less general than above occasions:
-     "pattern" is mount and link hopping, but only during -disk_pattern
-     expansion.
-     "param" is link hopping for parameter words (after eventual
-     pattern expansion).  If enabled then -ls*x will show the link
-     targets rather than the links themselves. -du*x, -findx, and -add
-     will process the link targets but not follow links in an eventual
-     directory tree below the targets (unless "link" is enabled).
-     Occasions can be combined in a colon separated list. All occasions
-     mentioned in the list will then lead to a positive follow decision.
-     "off" prevents any positive follow decision. Use it if no other
-     occasion applies.
-     Shortcuts:
-     "default" is equivalent to "pattern:mount:limit=100".
-     "on" always decides positive. Equivalent to "link:mount".
-
-     Not an occasion but an optional setting is:
-     "limit="<number> which sets the maximum number of link hops.  A
-     link hop consists of a sequence of symbolic links and a final
-     target of different type. Nevertheless those hops can loop.
-     Example:
-     $ ln -s .. uploop
-     Link hopping has a built-in loop detection which stops hopping at
-     the first repetition of a link target. Then the repeated link is
-     handled as itself and not as its target.  Regrettably one can
-     construct link networks which cause exponential workload before
-     their loops get detected.  The number given with "limit=" can curb
-     this workload at the risk of truncating an intentional sequence of
-     link hops.
-
--pathspecs "on"|"off"
-     Control parameter interpretation with xorriso actions -add and
-     -path_list.
-     "on" enables pathspecs of the form *target=source* like with
-     program mkisofs -graft-points.  It also disables -disk_pattern
-     expansion for command -add.
-     "off" disables pathspecs of the form target=source and eventually
-     enables -disk_pattern expansion.
-
--overwrite "on"|"nondir"|"off"
-     Allow or disallow to overwrite existing files in the ISO image by
-     files with the same name.
-     With setting "off", name collisions cause FAILURE events.  With
-     setting "nondir", only directories are protected by such events,
-     other existing file types get treated with -rm before the new file
-     gets added.  Setting "on" allows automatic -rm_r. I.e. a
-     non-directory can replace an existing directory and all its
-     subordinates.
-     If restoring of files is enabled, then the overwrite rule applies
-     to the target file objects on disk as well, but "on" is downgraded
-     to "nondir".
-
--split_size number["k"|"m"]
-     Set the threshold for automatic splitting of regular files. Such
-     splitting maps a large disk file onto a ISO directory with several
-     part files in it.  This is necessary if the size of the disk file
-     exceeds -file_size_limit.  Older operating systems can handle
-     files in mounted ISO 9660 filesystems only if they are smaller
-     than 2 GiB resp. 4 GiB.
-     Default is 0 which will exclude files larger than -file_size_limit
-     by a FAILURE event.  A well tested -split_size is 2047m. Sizes
-     above -file_size_limit are not permissible.
-     While option -split_size is set larger than 0 such a directory
-     with split file pieces will be recognized and handled like a
-     regular file by options -compare* , -update*, and in overwrite
-     situations. There are -ossirox options "concat_split_on" and
-     "concat_split_off" which control the handling when files get
-     restored to disk.
-     In order to be recognizable, the names of the part files have to
-     describe the splitting by 5 numbers:
-     part_number,total_parts,byte_offset,byte_count,disk_file_size
-     which are embedded in the following text form:
-     part_#_of_#_at_#_with_#_of_#
-     Scaling characters like "m" or "k" are taken into respect.  All
-     digits are interpreted as decimal, even if leading zeros are
-     present.
-     E.g: /file/part_1_of_3_at_0_with_2047m_of_5753194821
-     No other files are allowed in the directory. All parts have to be
-     present and their numbers have to be plausible. E.g. byte_count
-     must be valid as -cut_out argument and their contents may not
-     overlap.
-
-
-File: xorriso.info,  Node: SetWrite,  Next: Bootable,  Prev: SetInsert,  Up: Options
-
-9.6 Settings for result writing
+9.9 Settings for result writing
 ===============================
 
 Rock Ridge info will be generated by the program unconditionally.  ACLs
 will be written according to the setting of option -acl.
 
 -joliet "on"|"off"
-     If enabled by "on", generate Joliet info additional to Rock Ridge
-     info.
+     If enabled by "on", generate Joliet tree additional to ISO 9660 +
+     Rock Ridge tree.
 
 -compliance rule[:rule...]
      Adjust the compliance to specifications of ISO 9660 and its
@@ -1850,8 +1880,8 @@ will be written according to the setting of option -acl.
 
 File: xorriso.info,  Node: Bootable,  Next: Charset,  Prev: SetWrite,  Up: Options
 
-9.7 El Torito bootable ISO images
-=================================
+9.10 El Torito bootable ISO images
+==================================
 
 Contrary to published specifications many BIOSes will load an El Torito
 object from the first session on media and not from the last one, which
@@ -1919,8 +1949,8 @@ unless one can assume overwriteable media.
 
 File: xorriso.info,  Node: Charset,  Next: Exception,  Prev: Bootable,  Up: Options
 
-9.8 Character sets
-==================
+9.11 Character sets
+===================
 
 File names are strings of non-zero bytes with 8 bit each. Unfortunately
 the same byte string may appear as different peculiar national
@@ -1971,8 +2001,8 @@ display on your terminal.
 
 File: xorriso.info,  Node: Exception,  Next: DialogCtl,  Prev: Charset,  Up: Options
 
-9.9 Exception processing
-========================
+9.12 Exception processing
+=========================
 
 Since the tasks of xorriso are manifold and prone to external
 influence, there may arise the need for xorriso to report and handle
@@ -2060,7 +2090,7 @@ failed unexpectedly.
 
 File: xorriso.info,  Node: DialogCtl,  Next: Inquiry,  Prev: Exception,  Up: Options
 
-9.10 Dialog mode control
+9.13 Dialog mode control
 ========================
 
 -dialog "on"|"off"|"single_line"
@@ -2111,7 +2141,7 @@ File: xorriso.info,  Node: DialogCtl,  Next: Inquiry,  Prev: Exception,  Up: Opt
 
 File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Options
 
-9.11 Drive and media related inquiry actions
+9.14 Drive and media related inquiry actions
 ============================================
 
 -devices
@@ -2194,7 +2224,7 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Opti
 
 File: xorriso.info,  Node: Navigate,  Next: Verify,  Prev: Inquiry,  Up: Options
 
-9.12 Navigation in ISO image and disk filesystem
+9.15 Navigation in ISO image and disk filesystem
 ================================================
 
 -cd iso_rr_path
@@ -2364,7 +2394,7 @@ File: xorriso.info,  Node: Navigate,  Next: Verify,  Prev: Inquiry,  Up: Options
 
 File: xorriso.info,  Node: Verify,  Next: Restore,  Prev: Navigate,  Up: Options
 
-9.13 Evaluation of readability and recovery
+9.16 Evaluation of readability and recovery
 ===========================================
 
 It is not uncommon that optical media produce read errors. The reasons
@@ -2505,7 +2535,7 @@ transmission errors.
           sets the number of bytes to be read in one read operation.
           This gets rounded down to full blocks of 2048 bytes. 0 means
           automatic size.
-
+     
 -check_md5 severity iso_rr_path [***]
      Compare the data content of the given files in the loaded image
      with their recorded MD5 checksums, if there are any. In case of
@@ -2527,7 +2557,7 @@ transmission errors.
 
 File: xorriso.info,  Node: Restore,  Next: Emulation,  Prev: Verify,  Up: Options
 
-9.14 osirrox ISO-to-disk restore options
+9.17 osirrox ISO-to-disk restore options
 ========================================
 
 Normally xorriso only writes to disk files which were given as stdio:
@@ -2656,7 +2686,7 @@ The directory permissions on disk have to allow rwx.
 
 File: xorriso.info,  Node: Emulation,  Next: Scripting,  Prev: Restore,  Up: Options
 
-9.15 Command compatibility emulations (cdrtools)
+9.18 Command compatibility emulations (cdrtools)
 ================================================
 
 Writing of ISO 9660 on CD is traditionally done by program mkisofs as
@@ -2770,7 +2800,7 @@ programs trigger comparable actions.
 
 File: xorriso.info,  Node: Scripting,  Next: Frontend,  Prev: Emulation,  Up: Options
 
-9.16 Scripting, dialog and program control features
+9.19 Scripting, dialog and program control features
 ===================================================
 
 -no_rc
@@ -2889,7 +2919,10 @@ File: xorriso.info,  Node: Scripting,  Next: Frontend,  Prev: Emulation,  Up: Op
      is recognized that way.
 
 -end
-     End program immediately
+     End program after writing eventually pending changes.
+
+-rollback_end
+     Discard pending changes. End program immediately.
 
 # any text
      Only in dialog or file execution mode, and only as first
@@ -2897,9 +2930,9 @@ File: xorriso.info,  Node: Scripting,  Next: Frontend,  Prev: Emulation,  Up: Op
      store it in history.
 
 
-File: xorriso.info,  Node: Frontend,  Prev: Scripting,  Up: Options
+File: xorriso.info,  Node: Frontend,  Next: ExDevices,  Prev: Scripting,  Up: Options
 
-9.17 Support for frontend programs via stdin and stdout
+9.20 Support for frontend programs via stdin and stdout
 =======================================================
 
 -pkt_output "on"|"off"
@@ -2956,7 +2989,7 @@ File: xorriso.info,  Node: Examples,  Next: Files,  Prev: Options,  Up: Top
 * ExRecovery::   Try to retrieve blocks from a damaged media
 
 
-File: xorriso.info,  Node: ExDevices,  Next: ExCreate,  Prev: Examples,  Up: Examples
+File: xorriso.info,  Node: ExDevices,  Next: ExCreate,  Prev: Frontend,  Up: Examples
 
 10.1 As superuser learn about available drives
 ==============================================
@@ -3466,58 +3499,481 @@ File: xorriso.info,  Node: Index,  Prev: Legal,  Up: Top
 14 Index
 ********
 
+* Menu:
+
+* CommandIdx::          Alphabetic Command List
+* ConceptIdx::          Alphabetic List of Concepts and Objects
+
+
+File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Index,  Up: Index
+
+14.1 Alphabetic Command List
+============================
+
  [index ]
 * Menu:
+
+* #   starts a comment line:             Scripting.           (line 128)
+* -abort_on   controls abort on error:   Exception.           (line  27)
+* -acl   controls handling of ACLs:      Loading.             (line 128)
+* -add   inserts one or more paths:      Insert.              (line  42)
+* -add_plainly   inserts one or more paths: Insert.           (line  61)
+* -alter_date   sets timestamps in ISO image: Manip.          (line 146)
+* -alter_date_r   sets timestamps in ISO image: Manip.        (line 166)
+* -application_id   sets application id: SetWrite.            (line  82)
+* -as   emulates mkisofs or cdrecord:    Emulation.           (line  13)
+* -assert_volid   rejects undesired images: Loading.          (line  65)
+* -auto_charset   learns character set from image: Loading.   (line  80)
+* -backslash_codes   enables backslash conversion: Scripting. (line  45)
+* -ban_stdio_write   demands real drive: Loading.             (line 225)
+* -blank   erases media:                 Writing.             (line  45)
+* -boot_image   controls bootability:    Bootable.            (line  20)
+* -calm_drive   reduces drive activity:  Loading.             (line 214)
+* -cd   sets working directory in ISO:   Navigate.            (line   7)
+* -cdx   sets working directory on disk: Navigate.            (line  16)
+* -charset   sets input/output character set: Charset.        (line  43)
+* -check_md5   verifies file checksum:   Verify.              (line 144)
+* -check_md5_r   verifies file tree checksums: Verify.        (line 160)
+* -check_media   reads media block by block: Verify.          (line  21)
+* -check_media_defaults   sets -check_media options: Verify.  (line  40)
+* -chgrp   sets group in ISO image:      Manip.               (line  50)
+* -chgrp_r   sets group in ISO image:    Manip.               (line  55)
+* -chmod   sets permissions in ISO image: Manip.              (line  58)
+* -chmod_r   sets permissions in ISO image: Manip.            (line  70)
+* -chown   sets ownership in ISO image:  Manip.               (line  42)
+* -chown_r   sets ownership in ISO image: Manip.              (line  47)
+* -close   controls media closing:       SetWrite.            (line 172)
+* -close_filter_list   bans filter registration: Filter.      (line  52)
+* -commit   writes pending ISO image:    Writing.             (line  13)
+* -commit_eject    writes and ejects:    Writing.             (line  40)
+* -compare   reports ISO/disk differences: Navigate.          (line 130)
+* -compare_l   reports ISO/disk differences: Navigate.        (line 148)
+* -compare_r   reports ISO/disk differences: Navigate.        (line 143)
+* -compliance   controls standard compliance: SetWrite.       (line  14)
+* -cp_rx   copies file trees to disk:    Restore.             (line 104)
+* -cpax   copies files to disk:          Restore.             (line 100)
+* -cpr   inserts like with cp -r:        Insert.              (line 152)
+* -cpx   copies files to disk:           Restore.             (line  88)
+* -cut_out   inserts piece of data file: Insert.              (line 126)
+* -dev   aquires one drive for input and output: AqDrive.     (line  10)
+* -devices   gets list of drives:        Inquiry.             (line   7)
+* -dialog   enables dialog mode:         DialogCtl.           (line   7)
+* -disk_dev_ino   fast incremental backup: Loading.           (line 168)
+* -disk_pattern   controls pattern expansion: Insert.         (line  31)
+* -drive_class   controls drive accessability: Loading.       (line  35)
+* -du   show directory size in ISO image: Navigate.           (line  84)
+* -dummy   controls write simulation:    SetWrite.            (line 161)
+* -dus   show directory size in ISO image: Navigate.          (line  88)
+* -dusx   show directory size on disk:   Navigate.            (line  97)
+* -dux   show directory size on disk:    Navigate.            (line  92)
+* -dvd_obs   set write block size:       SetWrite.            (line 148)
+* -eject    ejects drive tray:           Writing.             (line  36)
+* -end   writes pending session and ends program: Scripting.  (line 122)
+* -errfile_log   logs problematic disk files: Scripting.      (line  84)
+* -error_behavior   controls error workarounds: Exception.    (line  69)
+* -external_filter   registers data filter: Filter.           (line  20)
+* -external_filter   unregisters data filter: Filter.         (line  48)
+* -extract   copies file tree to disk:   Restore.             (line  56)
+* -extract_cut   copies file piece to disk: Restore.          (line  77)
+* -extract_l   copies files to disk:     Restore.             (line  72)
+* -extract_single   copies file to disk: Restore.             (line  68)
+* -file_size_limit   limits data file size: SetInsert.        (line   7)
+* -find   traverses and alters ISO tree: CmdFind.             (line   8)
+* -findx   traverses disk tree:          Navigate.            (line 101)
+* -follow   softlinks and mount points:  SetInsert.           (line  76)
+* -for_backup    -acl,-xattr,-hardlinks,-md5: Loading.        (line 163)
+* -format   formats media:               Writing.             (line  69)
+* -fs   sets size of fifo:               SetWrite.            (line 165)
+* -getfacl   shows ACL in ISO image:     Navigate.            (line  65)
+* -getfacl_r   shows ACL in ISO image:   Navigate.            (line  72)
+* -getfattr   shows xattr in ISO image:  Navigate.            (line  76)
+* -getfattr_r   shows xattr in ISO image: Navigate.           (line  80)
+* -gid   sets global ownership:          SetWrite.            (line 105)
+* -grow_blindly   overides next writeable address: AqDrive.   (line  44)
+* -hardlinks   controls handling of hard links: Loading.      (line  91)
+* -help   prints help text:              Scripting.           (line  16)
+* -history   brings text into readline history: Scripting.    (line  22)
+* -in_charset   sets input character set: Loading.            (line  73)
+* -indev   aquires a drive for input:    AqDrive.             (line  22)
+* -iso_rr_pattern   controls pattern expansion: Manip.        (line  10)
+* -joliet   enables production of Joliet tree: SetWrite.      (line  10)
+* -list_delimiter   replaces '--':       Scripting.           (line  38)
+* -list_formats   lists available formats: Writing.           (line 107)
+* -list_profiles   lists supported media: Writing.            (line 119)
+* -load   addresses a particular session as input: Loading.   (line  11)
+* -local_charset   sets terminal character set: Charset.      (line  47)
+* -logfile   logs output channels to file: Frontend.          (line  20)
+* -ls   lists files in ISO image:        Navigate.            (line  26)
+* -lsd   lists files in ISO image:       Navigate.            (line  34)
+* -lsdl   lists files in ISO image:      Navigate.            (line  42)
+* -lsdlx   lists files on disk:          Navigate.            (line  61)
+* -lsdx   lists files on disk:           Navigate.            (line  53)
+* -lsl   lists files in ISO image:       Navigate.            (line  38)
+* -lslx   lists files on disk:           Navigate.            (line  57)
+* -lsx   lists files on disk:            Navigate.            (line  46)
+* -map   inserts path:                   Insert.              (line  85)
+* -map_l   inserts paths from disk file: Insert.              (line  94)
+* -map_single   inserts path:            Insert.              (line  90)
+* -mark   sets synchronizing message:    Frontend.            (line  25)
+* -md5   controls handling of MD5 sums:  Loading.             (line 141)
+* -mkdir   creates ISO directory:        Insert.              (line 166)
+* -mount   issues mount command for ISO session: Restore.     (line 122)
+* -mount_cmd   composes mount command line: Inquiry.          (line  31)
+* -mount_cmd   controls mount command:   Inquiry.             (line  47)
+* -mv   renames file in ISO image:       Manip.               (line  35)
+* -no_rc   disables startup files:       Scripting.           (line   7)
+* -not_leaf   sets exclusion pattern:    SetInsert.           (line  62)
+* -not_list   sets exclusions from disk file: SetInsert.      (line  67)
+* -not_mgt   controls file exclusion:    SetInsert.           (line  23)
+* -not_paths   sets absolute exclusion paths: SetInsert.      (line  55)
+* -options_from_file   reads commands from file: Scripting.   (line  12)
+* -osirrox   enables ISO-to-disk copying: Restore.            (line  18)
+* -out_charset   sets output character set: SetWrite.         (line  95)
+* -outdev   aquires a drive for output:  AqDrive.             (line  29)
+* -overwrite   enables overwriting in ISO: SetInsert.         (line 127)
+* -pacifier   controls pacifier text form: Emulation.         (line  94)
+* -padding   sets amount of image padding: SetWrite.          (line 178)
+* -page   set terminal geometry:         DialogCtl.           (line  15)
+* -paste_in   copies file into disk file: Restore.            (line 117)
+* -path_list   inserts paths from disk file: Insert.          (line  75)
+* -pathspecs   sets meaning of = with -add: SetInsert.        (line 118)
+* -pkt_output   consolidates text output: Frontend.           (line   7)
+* -print   prints text line:             Scripting.           (line  77)
+* -print_size   predicts image size:     Inquiry.             (line  69)
+* -prog   sets program name:             Frontend.            (line  29)
+* -prog_help   prints help text:         Frontend.            (line  32)
+* -prompt   prompts for enter key:       Scripting.           (line  80)
+* -publisher   sets publisher id:        SetWrite.            (line  76)
+* -pvd_info   shows image id strings:    Inquiry.             (line  78)
+* -pwd   tells working directory in ISO: Navigate.            (line  20)
+* -pwdx   tells working directory on disk: Navigate.          (line  23)
+* -quoted_not_list   sets exclusions:    SetInsert.           (line  72)
+* -quoted_path_list   inserts paths from disk file: Insert.   (line  80)
+* -reassure   enables confirmation question: DialogCtl.       (line  28)
+* -report_about   controls verbosity:    Exception.           (line  55)
+* -return_with   controls exit value:    Exception.           (line  39)
+* -rm   deletes files from ISO image:    Manip.               (line  21)
+* -rm_r   deletes trees from ISO image:  Manip.               (line  28)
+* -rmdir   deletes ISO directory:        Manip.               (line  32)
+* -rollback   discards pending changes:  Writing.             (line   9)
+* -rollback_end   ends program without writing: Scripting.    (line 125)
+* -rom_toc_scan   searches for sessions: Loading.             (line 189)
+* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 104)
+* -scsi_log   reports SCSI commands:     Scripting.           (line 113)
+* -session_log   logs written sessions:  Scripting.           (line 104)
+* -session_string   composes session info line: Inquiry.      (line  56)
+* -set_filter   applies filter to file:  Filter.              (line  59)
+* -set_filter_r   applies filter to file tree: Filter.        (line  84)
+* -setfacl   sets ACL in ISO image:      Manip.               (line  73)
+* -setfacl_list   sets ACL in ISO image: Manip.               (line 100)
+* -setfacl_r   sets ACL in ISO image:    Manip.               (line  97)
+* -setfattr   sets xattr in ISO image:   Manip.               (line 110)
+* -setfattr_list   sets xattr in ISO image: Manip.            (line 126)
+* -setfattr_r   sets xattr in ISO image: Manip.               (line 123)
+* -show_stream   shows data source and filters: Navigate.     (line 153)
+* -show_stream_r   shows data source and filters: Navigate.   (line 168)
+* -speed   set write speed:              SetWrite.            (line 121)
+* -split_size   enables large file splitting: SetInsert.      (line 140)
+* -status   shows current settings:      Scripting.           (line  25)
+* -status_history_max   curbs -status history: Scripting.     (line  34)
+* -stdio_sync   controls stdio buffer:   SetWrite.            (line 155)
+* -stream_recording   controls defect management: SetWrite.   (line 136)
+* -system_id   sets system id:           SetWrite.            (line  88)
+* -tell_media_space   reports free space: Inquiry.            (line  74)
+* -temp_mem_limit   curbs memory consumption: Scripting.      (line  70)
+* -toc   shows list of sessions:         Inquiry.             (line  18)
+* -uid   sets global ownership:          SetWrite.            (line 101)
+* -update   inserts path if different:   Insert.              (line  99)
+* -update_l   inserts paths if different: Insert.             (line 121)
+* -update_r   inserts paths if different: Insert.             (line 110)
+* -use_readline   enables readline for dialog: DialogCtl.     (line  24)
+* -version   prints help text:           Scripting.           (line  19)
+* -volid   sets volume id:               SetWrite.            (line  52)
+* -volset_id   sets volume set id:       SetWrite.            (line  71)
+* -xattr   controls handling of xattr (EA): Loading.          (line 136)
+* -zisofs   controls zisofs production:  SetWrite.            (line 109)
+
+
+File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Index
+
+14.2 Alphabetic List of Concepts and Objects
+============================================
+
+ [index ]
+* Menu:
+
+* ACL, _definiton:                       Extras.              (line  35)
+* ACL, control handling, -acl:           Loading.             (line 128)
+* ACL, set in ISO image, -setfacl:       Manip.               (line  73)
+* ACL, set in ISO image, -setfacl_list:  Manip.               (line 100)
+* ACL, set in ISO image, -setfacl_r:     Manip.               (line  97)
+* ACL, show in ISO image, -getfacl:      Navigate.            (line  65)
+* ACL, show in ISO image, -getfacl_r:    Navigate.            (line  72)
+* Appendable media, _definition:         Media.               (line  34)
+* Backslash Interpretation, _definition: Processing.          (line  49)
+* Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 168)
+* Backup, enable features, -for_backup:  Loading.             (line 163)
+* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 104)
+* Blank media, _definition:              Media.               (line  25)
+* Blind growing, _definition:            Methods.             (line  40)
+* Bootability, control, -boot_image:     Bootable.            (line  20)
+* cdrecord, Emulation:                   Emulation.           (line  61)
+* Character Set, _definition:            Charset.             (line   6)
+* Character Set, for input, -in_charset: Loading.             (line  73)
+* Character Set, for input/output, -charset: Charset.         (line  43)
+* Character Set, for output, -out_charset: SetWrite.          (line  95)
+* Character set, learn from image, -auto_charset: Loading.    (line  80)
+* Character Set, of terminal, -local_charset: Charset.        (line  47)
+* Closed media, _definition:             Media.               (line  39)
+* Comment, #:                            Scripting.           (line 128)
+* Create, new ISO image, _definiton:     Methods.             (line   6)
+* Delete, from ISO image, -rm:           Manip.               (line  21)
+* Delete, from ISO image, -rm_r:         Manip.               (line  28)
+* Delete, ISO directory, -rmdir:         Manip.               (line  32)
+* Dialog, bring text into history, -history: Scripting.       (line  22)
+* Dialog, confirmation question, -reassure: DialogCtl.        (line  28)
+* Dialog, enable dialog mode, -dialog:   DialogCtl.           (line   7)
+* Dialog, line editing, -use_readline:   DialogCtl.           (line  24)
+* Dialog, terminal geometry, -page:      DialogCtl.           (line  15)
+* Directory, create, -mkdir:             Insert.              (line 166)
+* Directory, delete, -rmdir:             Manip.               (line  32)
+* disk_path, _definition:                Insert.              (line   6)
+* Drive, _definiton:                     Drives.              (line   6)
+* Drive, accessability, -drive_class:    Loading.             (line  35)
+* Drive, demand real MMC, -ban_stdio_write: Loading.          (line 225)
+* Drive, eject tray, -eject:             Writing.             (line  36)
+* Drive, for input and output, -dev:     AqDrive.             (line  10)
+* Drive, for input, -indev:              AqDrive.             (line  22)
+* Drive, for output, -outdev:            AqDrive.             (line  29)
+* Drive, get drive list, -devices:       Inquiry.             (line   7)
+* Drive, list supported media, -list_profiles: Writing.       (line 119)
+* Drive, reduce activity, -calm_drive:   Loading.             (line 214)
+* Drive, report SCSI commands, -scsi_log: Scripting.          (line 113)
+* Drive, write and eject, -commit_eject: Writing.             (line  40)
+* El Torito, _definiton:                 Extras.              (line  19)
+* Emulation, -as:                        Emulation.           (line  13)
+* Emulation, cdrecord, -as:              Emulation.           (line  61)
+* Emulation, mkisofs, -as:               Emulation.           (line  16)
+* Emulation, pacifier form, -pacifier:   Emulation.           (line  94)
+* Examples:                              Examples.            (line   6)
+* Filter, _definition:                   Filter.              (line   6)
+* Filter, apply to file tree, -set_filter_r: Filter.          (line  84)
+* Filter, apply to file, -set_filter:    Filter.              (line  59)
+* Filter, ban registration, -close_filter_list: Filter.       (line  52)
+* Filter, register, -external_filter:    Filter.              (line  20)
+* Filter, show chain, -show_stream:      Navigate.            (line 153)
+* Filter, show chains of tree, -show_stream_r: Navigate.      (line 168)
+* Filter, unregister, -unregister_filter: Filter.             (line  48)
+* Filter, zisofs parameters, -zisofs:    SetWrite.            (line 109)
+* Group, global in ISO image, -gid:      SetWrite.            (line 105)
+* Group, in ISO image, -chgrp:           Manip.               (line  50)
+* Group, in ISO image, -chgrp_r:         Manip.               (line  55)
+* Growing, _definition:                  Methods.             (line  19)
+* Hard links, control handling, -hardlinks: Loading.          (line  91)
+* Image, _definition:                    Model.               (line   9)
+* Image, demand volume id, -assert_volid: Loading.            (line  65)
+* Image, discard pending changes, -rollback: Writing.         (line   9)
+* Image, set application id, -application_id: SetWrite.       (line  82)
+* Image, set publisher id, -publisher:   SetWrite.            (line  76)
+* Image, set system id, -system_id:      SetWrite.            (line  88)
+* Image, set volume id, -volid:          SetWrite.            (line  52)
+* Image, set volume set id, -volset_id:  SetWrite.            (line  71)
+* Image, show id strings, -pvd_info:     Inquiry.             (line  78)
+* Insert, enable overwriting, -overwrite: SetInsert.          (line 127)
+* Insert, file exclusion absolute, -not_paths: SetInsert.     (line  55)
+* Insert, file exclusion from file, -not_list: SetInsert.     (line  67)
+* Insert, file exclusion pattern, -not_leaf: SetInsert.       (line  62)
+* Insert, file exclusion, -not_mgt:      SetInsert.           (line  23)
+* Insert, file exclusion, -quoted_not_list: SetInsert.        (line  72)
+* Insert, if different, -update:         Insert.              (line  99)
+* Insert, if different, -update_l:       Insert.              (line 121)
+* Insert, if different, -update_r:       Insert.              (line 110)
+* Insert, large file splitting, -split_size: SetInsert.       (line 140)
+* Insert, limit data file size, -file_size_limit: SetInsert.  (line   7)
+* Insert, links or mount points, -follow: SetInsert.          (line  76)
+* Insert, meaning of = with -add, -pathspecs: SetInsert.      (line 118)
+* Insert, non-dashed arguments, -add_plainly: Insert.         (line  61)
+* Insert, path, -map:                    Insert.              (line  85)
+* Insert, path, -map_single:             Insert.              (line  90)
+* Insert, paths from disk file, -map_l:  Insert.              (line  94)
+* Insert, paths from disk file, -path_list: Insert.           (line  75)
+* Insert, paths from disk file, -quoted_path_list: Insert.    (line  80)
+* Insert, paths, -cpr:                   Insert.              (line 152)
+* Insert, pathspecs, -add:               Insert.              (line  42)
+* Insert, piece of data file, -cut_out:  Insert.              (line 126)
+* iso_rr_path, _definition:              Insert.              (line   7)
+* List delimiter, _definiton:            Processing.          (line   8)
+* MD5, control handling, -md5:           Loading.             (line 141)
+* Media, erase, -blank:                  Writing.             (line  45)
+* Media, format, -format:                Writing.             (line  69)
+* Media, list formats, -list_formats:    Writing.             (line 107)
+* mkisofs, Emulation:                    Emulation.           (line  16)
+* Modifying, _definition:                Methods.             (line  27)
+* Multi-session media, _definition:      Media.               (line   7)
+* Multi-session, _definition:            Model.               (line  18)
+* Navigate, directory size in ISO image, -du: Navigate.       (line  84)
+* Navigate, directory size in ISO image, -dus: Navigate.      (line  88)
+* Navigate, directory size in on disk, -dusx: Navigate.       (line  97)
+* Navigate, directory size in on disk, -dux: Navigate.        (line  92)
+* Navigate, list disk files, -lsdlx:     Navigate.            (line  61)
+* Navigate, list disk files, -lsdx:      Navigate.            (line  53)
+* Navigate, list disk files, -lslx:      Navigate.            (line  57)
+* Navigate, list disk files, -lsx:       Navigate.            (line  46)
+* Navigate, list ISO files, -ls:         Navigate.            (line  26)
+* Navigate, list ISO files, -lsd:        Navigate.            (line  34)
+* Navigate, list ISO files, -lsdl:       Navigate.            (line  42)
+* Navigate, list ISO files, -lsl:        Navigate.            (line  38)
+* Navigate, set disk working directory, -cdx: Navigate.       (line  16)
+* Navigate, set ISO working directory, -cd: Navigate.         (line   7)
+* Navigate, tell disk working directory, -pwdx: Navigate.     (line  23)
+* Navigate, tell ISO working directory, -pwd: Navigate.       (line  20)
+* Next writeable address, -grow_blindly: AqDrive.             (line  44)
+* Overwriteable media, _definition:      Media.               (line  10)
+* Ownership, global in ISO image, -uid:  SetWrite.            (line 101)
+* Ownership, in ISO image, -chown:       Manip.               (line  42)
+* Ownership, in ISO image, -chown_r:     Manip.               (line  47)
+* Pathspec, _definition:                 SetInsert.           (line 120)
+* Pattern expansion, _definition:        Processing.          (line  22)
+* Pattern expansion, for disk paths, -disk_pattern: Insert.   (line  31)
+* Pattern expansion, for ISO paths, -iso_rr_pattern: Manip.   (line  10)
+* Permissions, in ISO image, -chmod:     Manip.               (line  58)
+* Permissions, in ISO image, -chmod_r:   Manip.               (line  70)
+* Process, consolidate text output, -pkt_output: Frontend.    (line   7)
+* Process, control abort on error, -abort_on: Exception.      (line  27)
+* Process, control exit value, -return_with: Exception.       (line  39)
+* Process, control verbosity, -report_about: Exception.       (line  55)
+* Process, disable startup files, -no_rc: Scripting.          (line   7)
+* Process, end program and write, -end:  Scripting.           (line 122)
+* Process, end program, no writing, -rollback_end: Scripting. (line 125)
+* Process, error workarounds, -error_behavior: Exception.     (line  69)
+* Process, log output channels to file, -logfile: Frontend.   (line  20)
+* Process, read command file, -options_from_file: Scripting.  (line  12)
+* Process, set synchronizing message, -mark: Frontend.        (line  25)
+* Program, backslash conversion, -backslash_codes: Scripting. (line  45)
+* Program, curb memory, -temp_mem_limit: Scripting.           (line  70)
+* Program, end and write, -end:          Scripting.           (line 122)
+* Program, end without writing, -rollback_end: Scripting.     (line 125)
+* Program, print help text, -help:       Scripting.           (line  16)
+* Program, print help text, -prog_help:  Frontend.            (line  32)
+* Program, print text line, -print:      Scripting.           (line  77)
+* Program, print version, -version:      Scripting.           (line  19)
+* Program, prompt for enter key, -prompt: Scripting.          (line  80)
+* Program, replace --, -list_delimiter:  Scripting.           (line  38)
+* Program, set name, -prog:              Frontend.            (line  29)
+* Program, show current settings, -status: Scripting.         (line  25)
+* Program, status history, -status_history_max: Scripting.    (line  34)
+* Quoted input, _definiton:              Processing.          (line  43)
+* Recovery, retrieve blocks, -check_media: Verify.            (line  21)
+* Rename, in ISO image, -mv:             Manip.               (line  35)
+* Restore, copy file into disk file, -paste_in: Restore.      (line 117)
+* Restore, copy file piece to disk, -extract_cut: Restore.    (line  77)
+* Restore, copy file to disk, -extract_single: Restore.       (line  68)
+* Restore, copy file tree to disk, -extract: Restore.         (line  56)
+* Restore, copy file trees to disk, -cp_rx: Restore.          (line 104)
+* Restore, copy files to disk, -cpax:    Restore.             (line 100)
+* Restore, copy files to disk, -cpx:     Restore.             (line  88)
+* Restore, copy files to disk, -extract_l: Restore.           (line  72)
+* Restore, enable ISO-to-disk, -osirrox: Restore.             (line  18)
+* Rock Ridge, _definiton:                Extras.              (line   6)
+* Session, _definition:                  Model.               (line   6)
+* Session, info string, -session_string: Inquiry.             (line  56)
+* Session, issue mount command, -mount:  Restore.             (line 122)
+* Session, log when written, -session_log: Scripting.         (line 104)
+* Session, mount command line, -mount_cmd: Inquiry.           (line  31)
+* Session, mount parameters, -mount_opts: Inquiry.            (line  47)
+* Session, select as input, -load:       Loading.             (line  11)
+* Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 189)
+* Table-of-content, show, -toc:          Inquiry.             (line  18)
+* Timestamps, set in ISO image, -alter_date: Manip.           (line 146)
+* Timestamps, set in ISO image, -alter_date_r: Manip.         (line 166)
+* Tree, disk, traverse, -findx:          Navigate.            (line 101)
+* Tree, ISO, traverse and alter, -find:  CmdFind.             (line   8)
+* Verify, check blocks, -check_media:    Verify.              (line  21)
+* Verify, compare ISO and disk file, -compare: Navigate.      (line 130)
+* Verify, compare ISO and disk tree, -compare_r: Navigate.    (line 143)
+* Verify, compare ISO and disk, -compare_l: Navigate.         (line 148)
+* Verify, file checksum, -check_md5:     Verify.              (line 144)
+* Verify, file tree checksums, -check_md5_r: Verify.          (line 160)
+* Verify, preset -check_media, -check_media_defaults: Verify. (line  40)
+* Write, block size, -dvd_obs:           SetWrite.            (line 148)
+* Write, bootability, -boot_image:       Bootable.            (line  20)
+* Write, buffer syncing, -stdio_sync:    SetWrite.            (line 155)
+* Write, close media, -close:            SetWrite.            (line 172)
+* Write, compliance to specs, -compliance: SetWrite.          (line  14)
+* Write, defect management, -stream_recording: SetWrite.      (line 136)
+* Write, enable Joliet, -joliet:         SetWrite.            (line  10)
+* Write, fifo size, -fs:                 SetWrite.            (line 165)
+* Write, free space, -tell_media_space:  Inquiry.             (line  74)
+* Write, log problematic disk files, -errfile_log: Scripting. (line  84)
+* Write, log written sessions, -session_log: Scripting.       (line 104)
+* Write, padding image, -padding:        SetWrite.            (line 178)
+* Write, pending ISO image, -commit:     Writing.             (line  13)
+* Write, predict image size, -print_size: Inquiry.            (line  69)
+* Write, set speed, -speed:              SetWrite.            (line 121)
+* Write, simulation, -dummy:             SetWrite.            (line 161)
+* xattr, _definiton:                     Extras.              (line  49)
+* xattr, control handling, -xattr:       Loading.             (line 136)
+* xattr, set in ISO image, -setfattr:    Manip.               (line 110)
+* xattr, set in ISO image, -setfattr_list: Manip.             (line 126)
+* xattr, set in ISO image, -setfattr_r:  Manip.               (line 123)
+* xattr, show in ISO image, -getfattr:   Navigate.            (line  76)
+* xattr, show in ISO image, -getfattr_r: Navigate.            (line  80)
+
 
 
 Tag Table:
 Node: Top290
 Node: Overview1112
-Node: Model2996
-Node: Media5876
-Node: Methods8303
-Node: Drives10850
-Node: Extras14116
-Node: Processing17441
-Node: Dialog20639
-Node: Options22296
-Node: AqDrive23702
-Node: Loading26608
-Node: Manipulation39047
-Node: Writing67959
-Node: SetInsert74115
-Node: SetWrite82686
-Node: Bootable91554
-Node: Charset95269
-Node: Exception98021
-Node: DialogCtl102534
-Node: Inquiry104879
-Node: Navigate109019
-Node: Verify116373
-Node: Restore124788
-Node: Emulation131444
-Node: Scripting137550
-Node: Frontend143012
-Node: Examples144195
-Node: ExDevices145364
-Node: ExCreate145846
-Node: ExDialog147120
-Node: ExGrowing148382
-Node: ExModifying149184
-Node: ExBootable149685
-Node: ExCharset150232
-Node: ExPseudo151060
-Node: ExCdrecord151954
-Node: ExMkisofs152269
-Node: ExGrowisofs153272
-Node: ExException154396
-Node: ExTime154850
-Node: ExIncBackup155309
-Node: ExRestore158781
-Node: ExRecovery159750
-Node: Files160315
-Node: Seealso160902
-Node: Legal161426
-Node: Index162343
+Node: Model2980
+Node: Media5860
+Node: Methods8290
+Node: Drives10837
+Node: Extras14103
+Node: Processing17428
+Node: Dialog20924
+Node: Options22581
+Node: AqDrive24149
+Node: Loading27055
+Node: Insert39488
+Node: SetInsert47845
+Node: Manip56412
+Node: CmdFind64288
+Node: Filter72847
+Node: Writing77196
+Node: SetWrite83485
+Node: Bootable92362
+Node: Charset96079
+Node: Exception98833
+Node: DialogCtl103348
+Node: Inquiry105693
+Node: Navigate109833
+Node: Verify117187
+Node: Restore125607
+Node: Emulation132263
+Node: Scripting138369
+Node: Frontend143931
+Node: Examples145132
+Node: ExDevices146301
+Node: ExCreate146783
+Node: ExDialog148057
+Node: ExGrowing149319
+Node: ExModifying150121
+Node: ExBootable150622
+Node: ExCharset151169
+Node: ExPseudo151997
+Node: ExCdrecord152891
+Node: ExMkisofs153206
+Node: ExGrowisofs154209
+Node: ExException155333
+Node: ExTime155787
+Node: ExIncBackup156246
+Node: ExRestore159718
+Node: ExRecovery160687
+Node: Files161252
+Node: Seealso161839
+Node: Legal162363
+Node: Index163280
+Node: CommandIdx163481
+Node: ConceptIdx176715
 
 End Tag Table
