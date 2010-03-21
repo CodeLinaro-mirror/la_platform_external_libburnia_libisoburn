@@ -4,6 +4,12 @@
 @settitle GNU xorriso
 @c %**end of header
 @c
+@c man-ignore-lines begin
+@dircategory Archiving
+@direntry
+* xorriso: (xorriso).           burns ISO 9660 on CD, DVD, BD
+@end direntry
+@c man-ignore-lines end
 @c
 @c Notes about embedded man page:
 @c This texinfo code contains the necessary info to produce a man page
@@ -95,7 +101,8 @@ with Rock Ridge extensions.
 * Files::               Files
 * Seealso::             See also
 * Legal::               Author, Copyright, Credits
-* Index::               Index
+* CommandIdx::          Alphabetic Command List
+* ConceptIdx::          Alphabetic List of Concepts and Objects
 @end menu
 @node Overview, Model, Top, Top
 @chapter Overview
@@ -1744,7 +1751,6 @@ Like -alter_date but affecting all files below eventual directories.
 @section Tree traversal command -find
 @c man .PP
 @table @asis
-@sp 1
 @c man .TP
 @item -find iso_rr_path [test [op] [test ...]] [-exec action [params]] @minus{}@minus{}
 @kindex -find   traverses and alters ISO tree
@@ -4691,7 +4697,7 @@ md5sum(1)
 @end table
 @c man-ignore-lines end
 @c man .SH AUTHOR
-@node Legal, Index, Seealso, Top
+@node Legal, CommandIdx, Seealso, Top
 @chapter Author, Copyright, Credits
 @section Author
 Thomas Schmitt <scdbackup@@gmx.net>
@@ -4713,21 +4719,14 @@ Thanks to Andy Polyakov who invented emulated growing,
 to Derek Foreman and Ben Jansens who once founded libburn.
 @*
 Compliments towards Joerg Schilling whose cdrtools served me for ten years.
-
 @c man-ignore-lines begin
-@node Index,, Legal, top
-@chapter Index
-@menu
-* CommandIdx::          Alphabetic Command List
-* ConceptIdx::          Alphabetic List of Concepts and Objects
-@end menu
 
-@node CommandIdx, ConceptIdx, Index, Index
-@section Alphabetic Command List
+@node CommandIdx, ConceptIdx, Legal, Top
+@chapter Alphabetic Command List
 @printindex ky
 
-@node ConceptIdx,, CommandIdx, Index
-@section Alphabetic List of Concepts and Objects
+@node ConceptIdx,, CommandIdx, top
+@chapter Alphabetic List of Concepts and Objects
 @printindex cp
 
 @c man-ignore-lines end

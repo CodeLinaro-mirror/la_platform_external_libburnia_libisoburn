@@ -166,6 +166,8 @@ nodist_pkgconfig_DATA = \
 
 man_MANS = xorriso/xorriso.1
 
+info_TEXINFOS = xorriso/xorriso.texi
+
 EXTRA_DIST = \
 	libisoburn-1.pc.in \
 	version.h.in \
@@ -180,8 +182,7 @@ EXTRA_DIST = \
 	xorriso/changelog.txt \
 	xorriso/xorriso_buildstamp_none.h \
 	xorriso/README_gnu_xorriso \
-	xorriso/xorriso.texi \
 	xorriso/make_docs.sh \
-	xorriso/xorriso.info \
 	$(man_MANS)
+
 

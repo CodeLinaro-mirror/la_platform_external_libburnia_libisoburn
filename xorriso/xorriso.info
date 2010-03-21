@@ -1,6 +1,10 @@
 This is xorriso.info, produced by makeinfo version 4.8 from
 ./xorriso.texi.
 
+INFO-DIR-SECTION Archiving
+START-INFO-DIR-ENTRY
+* xorriso: (xorriso).           burns ISO 9660 on CD, DVD, BD
+END-INFO-DIR-ENTRY
    xorriso - creates, loads, manipulates and writes ISO 9660 filesystem
 images with Rock Ridge extensions.
 
@@ -32,7 +36,8 @@ images with Rock Ridge extensions.
 * Files::               Files
 * Seealso::             See also
 * Legal::               Author, Copyright, Credits
-* Index::               Index
+* CommandIdx::          Alphabetic Command List
+* ConceptIdx::          Alphabetic List of Concepts and Objects
 
 
 File: xorriso.info,  Node: Overview,  Next: Model,  Prev: Top,  Up: Top
@@ -1301,7 +1306,6 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Options
 
 9.6 Tree traversal command -find
 ================================
-
 
 -find iso_rr_path [test [op] [test ...]] [-exec action [params]] --
      A restricted substitute for shell command find in the ISO image.
@@ -3463,7 +3467,7 @@ MD5 checksums
      md5sum(1)
 
 
-File: xorriso.info,  Node: Legal,  Next: Index,  Prev: Seealso,  Up: Top
+File: xorriso.info,  Node: Legal,  Next: CommandIdx,  Prev: Seealso,  Up: Top
 
 13 Author, Copyright, Credits
 *****************************
@@ -3494,21 +3498,10 @@ Compliments towards Joerg Schilling whose cdrtools served me for ten
 years.
 
 
-File: xorriso.info,  Node: Index,  Prev: Legal,  Up: Top
+File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 
-14 Index
-********
-
-* Menu:
-
-* CommandIdx::          Alphabetic Command List
-* ConceptIdx::          Alphabetic List of Concepts and Objects
-
-
-File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Index,  Up: Index
-
-14.1 Alphabetic Command List
-============================
+14 Alphabetic Command List
+**************************
 
  [index ]
 * Menu:
@@ -3578,7 +3571,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Index,  Up: Ind
 * -extract_l   copies files to disk:     Restore.             (line  72)
 * -extract_single   copies file to disk: Restore.             (line  68)
 * -file_size_limit   limits data file size: SetInsert.        (line   7)
-* -find   traverses and alters ISO tree: CmdFind.             (line   8)
+* -find   traverses and alters ISO tree: CmdFind.             (line   7)
 * -findx   traverses disk tree:          Navigate.            (line 101)
 * -follow   softlinks and mount points:  SetInsert.           (line  76)
 * -for_backup    -acl,-xattr,-hardlinks,-md5: Loading.        (line 163)
@@ -3694,10 +3687,10 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Index,  Up: Ind
 * -zisofs   controls zisofs production:  SetWrite.            (line 109)
 
 
-File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Index
+File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 
-14.2 Alphabetic List of Concepts and Objects
-============================================
+15 Alphabetic List of Concepts and Objects
+******************************************
 
  [index ]
 * Menu:
@@ -3887,7 +3880,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Index
 * Timestamps, set in ISO image, -alter_date: Manip.           (line 146)
 * Timestamps, set in ISO image, -alter_date_r: Manip.         (line 166)
 * Tree, disk, traverse, -findx:          Navigate.            (line 101)
-* Tree, ISO, traverse and alter, -find:  CmdFind.             (line   8)
+* Tree, ISO, traverse and alter, -find:  CmdFind.             (line   7)
 * Verify, check blocks, -check_media:    Verify.              (line  21)
 * Verify, compare ISO and disk file, -compare: Navigate.      (line 130)
 * Verify, compare ISO and disk tree, -compare_r: Navigate.    (line 143)
@@ -3922,58 +3915,57 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Index
 
 
 Tag Table:
-Node: Top290
-Node: Overview1112
-Node: Model2980
-Node: Media5860
-Node: Methods8290
-Node: Drives10837
-Node: Extras14103
-Node: Processing17428
-Node: Dialog20924
-Node: Options22581
-Node: AqDrive24149
-Node: Loading27055
-Node: Insert39488
-Node: SetInsert47845
-Node: Manip56412
-Node: CmdFind64288
-Node: Filter72847
-Node: Writing77196
-Node: SetWrite83485
-Node: Bootable92362
-Node: Charset96079
-Node: Exception98833
-Node: DialogCtl103348
-Node: Inquiry105693
-Node: Navigate109833
-Node: Verify117187
-Node: Restore125607
-Node: Emulation132263
-Node: Scripting138369
-Node: Frontend143931
-Node: Examples145132
-Node: ExDevices146301
-Node: ExCreate146783
-Node: ExDialog148057
-Node: ExGrowing149319
-Node: ExModifying150121
-Node: ExBootable150622
-Node: ExCharset151169
-Node: ExPseudo151997
-Node: ExCdrecord152891
-Node: ExMkisofs153206
-Node: ExGrowisofs154209
-Node: ExException155333
-Node: ExTime155787
-Node: ExIncBackup156246
-Node: ExRestore159718
-Node: ExRecovery160687
-Node: Files161252
-Node: Seealso161839
-Node: Legal162363
-Node: Index163280
-Node: CommandIdx163481
-Node: ConceptIdx176715
+Node: Top419
+Node: Overview1323
+Node: Model3191
+Node: Media6071
+Node: Methods8501
+Node: Drives11048
+Node: Extras14314
+Node: Processing17639
+Node: Dialog21135
+Node: Options22792
+Node: AqDrive24360
+Node: Loading27266
+Node: Insert39699
+Node: SetInsert48056
+Node: Manip56623
+Node: CmdFind64499
+Node: Filter73057
+Node: Writing77406
+Node: SetWrite83695
+Node: Bootable92572
+Node: Charset96289
+Node: Exception99043
+Node: DialogCtl103558
+Node: Inquiry105903
+Node: Navigate110043
+Node: Verify117397
+Node: Restore125817
+Node: Emulation132473
+Node: Scripting138579
+Node: Frontend144141
+Node: Examples145342
+Node: ExDevices146511
+Node: ExCreate146993
+Node: ExDialog148267
+Node: ExGrowing149529
+Node: ExModifying150331
+Node: ExBootable150832
+Node: ExCharset151379
+Node: ExPseudo152207
+Node: ExCdrecord153101
+Node: ExMkisofs153416
+Node: ExGrowisofs154419
+Node: ExException155543
+Node: ExTime155997
+Node: ExIncBackup156456
+Node: ExRestore159928
+Node: ExRecovery160897
+Node: Files161462
+Node: Seealso162049
+Node: Legal162573
+Node: CommandIdx163495
+Node: ConceptIdx176723
 
 End Tag Table
