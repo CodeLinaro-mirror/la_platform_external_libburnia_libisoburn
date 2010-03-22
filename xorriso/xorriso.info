@@ -3,7 +3,7 @@ This is xorriso.info, produced by makeinfo version 4.8 from
 
 INFO-DIR-SECTION Archiving
 START-INFO-DIR-ENTRY
-* xorriso: (xorriso).           burns ISO 9660 on CD, DVD, BD
+* Xorriso: (xorriso).           Burns ISO 9660 on CD, DVD, BD.
 END-INFO-DIR-ENTRY
    xorriso - creates, loads, manipulates and writes ISO 9660 filesystem
 images with Rock Ridge extensions.
@@ -3915,57 +3915,57 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 
 
 Tag Table:
-Node: Top419
-Node: Overview1323
-Node: Model3191
-Node: Media6071
-Node: Methods8501
-Node: Drives11048
-Node: Extras14314
-Node: Processing17639
-Node: Dialog21135
-Node: Options22792
-Node: AqDrive24360
-Node: Loading27266
-Node: Insert39699
-Node: SetInsert48056
-Node: Manip56623
-Node: CmdFind64499
-Node: Filter73057
-Node: Writing77406
-Node: SetWrite83695
-Node: Bootable92572
-Node: Charset96289
-Node: Exception99043
-Node: DialogCtl103558
-Node: Inquiry105903
-Node: Navigate110043
-Node: Verify117397
-Node: Restore125817
-Node: Emulation132473
-Node: Scripting138579
-Node: Frontend144141
-Node: Examples145342
-Node: ExDevices146511
-Node: ExCreate146993
-Node: ExDialog148267
-Node: ExGrowing149529
-Node: ExModifying150331
-Node: ExBootable150832
-Node: ExCharset151379
-Node: ExPseudo152207
-Node: ExCdrecord153101
-Node: ExMkisofs153416
-Node: ExGrowisofs154419
-Node: ExException155543
-Node: ExTime155997
-Node: ExIncBackup156456
-Node: ExRestore159928
-Node: ExRecovery160897
-Node: Files161462
-Node: Seealso162049
-Node: Legal162573
-Node: CommandIdx163495
-Node: ConceptIdx176723
+Node: Top420
+Node: Overview1324
+Node: Model3192
+Node: Media6072
+Node: Methods8502
+Node: Drives11049
+Node: Extras14315
+Node: Processing17640
+Node: Dialog21136
+Node: Options22793
+Node: AqDrive24361
+Node: Loading27267
+Node: Insert39700
+Node: SetInsert48057
+Node: Manip56624
+Node: CmdFind64500
+Node: Filter73058
+Node: Writing77407
+Node: SetWrite83696
+Node: Bootable92573
+Node: Charset96290
+Node: Exception99044
+Node: DialogCtl103559
+Node: Inquiry105904
+Node: Navigate110044
+Node: Verify117398
+Node: Restore125818
+Node: Emulation132474
+Node: Scripting138580
+Node: Frontend144142
+Node: Examples145343
+Node: ExDevices146512
+Node: ExCreate146994
+Node: ExDialog148268
+Node: ExGrowing149530
+Node: ExModifying150332
+Node: ExBootable150833
+Node: ExCharset151380
+Node: ExPseudo152208
+Node: ExCdrecord153102
+Node: ExMkisofs153417
+Node: ExGrowisofs154420
+Node: ExException155544
+Node: ExTime155998
+Node: ExIncBackup156457
+Node: ExRestore159929
+Node: ExRecovery160898
+Node: Files161463
+Node: Seealso162050
+Node: Legal162574
+Node: CommandIdx163496
+Node: ConceptIdx176724
 
 End Tag Table
