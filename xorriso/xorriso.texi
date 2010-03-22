@@ -7,7 +7,7 @@
 @c man-ignore-lines begin
 @dircategory Archiving
 @direntry
-* xorriso: (xorriso).           burns ISO 9660 on CD, DVD, BD
+* Xorriso: (xorriso).           Burns ISO 9660 on CD, DVD, BD.
 @end direntry
 @c man-ignore-lines end
 @c
