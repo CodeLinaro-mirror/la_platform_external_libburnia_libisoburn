@@ -4837,7 +4837,13 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->boot_image_emul= 0;
  m->boot_image_cat_path[0]= 0;
  m->boot_image_load_size= 4 * 512;     /* hearsay out of libisofs/demo/iso.c */
+
+#ifdef Xorriso_with_isohybriD
  m->boot_image_isohybrid= 1;
+#else
+ m->boot_image_isohybrid= 0;
+#endif
+
  m->loaded_boot_bin_lba= 0;
  m->loaded_boot_cat_path[0]= 0;
  m->allow_graft_points= 0;
@@ -6905,6 +6911,8 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
    if(!(is_default && no_defaults))
      Xorriso_status_result(xorriso,filter,fp,flag&2);
  }
+
+#ifdef Xorriso_with_isohybriD
  if(strcmp(form, "isolinux") == 0) {
    static char modes[4][6]= {"off", "auto", "on", "force"};
    is_default= (xorriso->boot_image_isohybrid == 1);
@@ -6913,6 +6921,7 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
    if(!(is_default && no_defaults))
      Xorriso_status_result(xorriso,filter,fp,flag&2);
  }
+#endif /* Xorriso_with_isohybriD */
 
  sprintf(line,"-cd %s\n",
          (xorriso->wdi[0] ? Text_shellsafe(xorriso->wdi,sfe,0) : "'/'"));
@@ -11012,7 +11021,9 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 "  -boot-load-size #           Set numbers of load sectors",
 "  -no-emul-boot               Boot image is 'no emulation' image",
 "  -boot-info-table            Patch boot image with info table",
+#ifdef Xorriso_with_isohybriD
 "  isolinux_mbr=on|auto|off    Control eventual isohybrid MBR generation",
+#endif
 "  --stdio_sync on|off|number  Control forced output to disk files",
 "  -z, -transparent-compression",
 "                              Enable transparent compression of files",
@@ -13629,6 +13640,9 @@ show_status:;
      }
      xorriso->boot_image_load_size= num;
    } else if(strncmp(treatpt, "isohybrid=", 10) == 0) {
+
+#ifdef Xorriso_with_isohybriD
+
      if(strcmp(treatpt + 10, "off") == 0)
        xorriso->boot_image_isohybrid= 0;
      else if(strcmp(treatpt + 10, "auto") == 0)
@@ -13648,6 +13662,19 @@ show_status:;
        return(0);
 
      }
+
+#else
+
+     if(strcmp(treatpt + 10, "off") == 0) {
+       xorriso->boot_image_isohybrid= 0;
+     } else {
+       sprintf(xorriso->info_text,
+             "isohybrid MBR generation has been disabled on request of its inventor H. Peter Anvin on 31 Mar 2010");
+       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+     }
+
+#endif /* ! Xorriso_with_isohybriD */
+
    } else
      was_ok= 0;
  } else

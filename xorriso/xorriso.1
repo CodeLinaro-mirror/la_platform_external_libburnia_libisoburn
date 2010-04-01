@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Mar 17, 2010"
+.TH XORRISO 1 "Mar 18, 2010"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -380,11 +380,6 @@ Emulation -as mkisofs supports the example options out of the ISOLINUX wiki.
 .br
 The support for other boot image types is sparse.
 .br
-An MBR is generated together with the El Torito boot record if the boot image
-bears the isohybrid signature of ISOLINUX 3.72 or later. It will occupy the
-first 512 bytes of the emerging ISO image and enable booting from media which
-appear as hard disk rather than as CDROM. An MBR does not hamper CDROM booting.
-The MBR of a follow-up session can get in effect only on overwriteable media.
 .PP
 \fBACL\fR
 are an advanced way of controlling access permissions to file objects. Neither
@@ -2134,8 +2129,8 @@ Most safe is the default: -boot_image "any" "discard".
 .br
 
 A bootspec is a word of the form name=value and is used to describe the
-activation of a ISOLINUX boot image by an El Torito record and eventually
-a MBR. The names "dir" and "bin_path" lead to boot image activation.
+activation of a ISOLINUX boot image by an El Torito record.
+The names "dir" and "bin_path" lead to boot image activation.
 .br
 On all media types this is possible within the first session. In further
 sessions an existing boot image can get replaced by a new one, but depending
@@ -2165,10 +2160,6 @@ cat_path at -commit time.
 It is subject to normal -overwrite and -reassure processing if there is already
 a file with the same name.
 .br
-Bootspec "isohybrid=off" disables MBR generation, "isohybrid=on" prevents the
-write session if not the isohybrid signature is found in the bin_path file.
-Default is "isohybrid=auto" which silently omits the MBR if the signature is
-missing. 
 .TP
 .B Character sets:
 .PP
@@ -3036,8 +3027,6 @@ same name and hardcoded argument "on", e.g. -acl "on".
 Explicit arguments are expected by --stdio_sync
 and --scdbackup_tag.
 .br
-Quite special is isolinux_mbr= (see -boot_image isolinux isohybrid=).
-.br
 Personalites "\fBxorrisofs\fR", "\fBgenisoimage\fR",
 and "\fBgenisofs\fR" are aliases for "mkisofs".
 .br
@@ -3854,4 +3843,3 @@ Thanks to Andy Polyakov who invented emulated growing,
 to Derek Foreman and Ben Jansens who once founded libburn.
 .br
 Compliments towards Joerg Schilling whose cdrtools served me for ten years.
-

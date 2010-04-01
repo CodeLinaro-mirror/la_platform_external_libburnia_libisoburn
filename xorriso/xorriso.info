@@ -338,14 +338,8 @@ xorriso is able to create or maintain an El Torito object which makes
 such an image bootable. For details see option -boot_image.  Emulation
 -as mkisofs supports the example options out of the ISOLINUX wiki.
 The support for other boot image types is sparse.
-An MBR is generated together with the El Torito boot record if the boot
-image bears the isohybrid signature of ISOLINUX 3.72 or later. It will
-occupy the first 512 bytes of the emerging ISO image and enable booting
-from media which appear as hard disk rather than as CDROM. An MBR does
-not hamper CDROM booting.  The MBR of a follow-up session can get in
-effect only on overwriteable media.
 
-   *ACL* are an advanced way of controlling access permissions to file
+*ACL* are an advanced way of controlling access permissions to file
 objects. Neither ISO 9660 nor Rock Ridge specify a way to record ACLs.
 So libisofs has introduced a standard conformant extension named AAIP
 for that purpose.  It uses this extension if enabled by option *-acl*.
@@ -1923,8 +1917,8 @@ unless one can assume overwriteable media.
 
      A bootspec is a word of the form name=value and is used to
      describe the activation of a ISOLINUX boot image by an El Torito
-     record and eventually a MBR. The names "dir" and "bin_path" lead
-     to boot image activation.
+     record.  The names "dir" and "bin_path" lead to boot image
+     activation.
      On all media types this is possible within the first session. In
      further sessions an existing boot image can get replaced by a new
      one, but depending on the media type this may have few effect at
@@ -1945,10 +1939,6 @@ unless one can assume overwriteable media.
      with address cat_path at -commit time.  It is subject to normal
      -overwrite and -reassure processing if there is already a file
      with the same name.
-     Bootspec "isohybrid=off" disables MBR generation, "isohybrid=on"
-     prevents the write session if not the isohybrid signature is found
-     in the bin_path file.  Default is "isohybrid=auto" which silently
-     omits the MBR if the signature is missing.
 
 
 File: xorriso.info,  Node: Charset,  Next: Exception,  Prev: Bootable,  Up: Options
@@ -2737,8 +2727,6 @@ programs trigger comparable actions.
      xorriso options with the same name and hardcoded argument "on",
      e.g. -acl "on".  Explicit arguments are expected by --stdio_sync
      and --scdbackup_tag.
-     Quite special is isolinux_mbr= (see -boot_image isolinux
-     isohybrid=).
      Personalites "*xorrisofs*", "*genisoimage*", and "*genisofs*" are
      aliases for "mkisofs".
      If xorriso is started with one of the leafnames "xorrisofs",
@@ -3624,7 +3612,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -out_charset   sets output character set: SetWrite.         (line  95)
 * -outdev   aquires a drive for output:  AqDrive.             (line  29)
 * -overwrite   enables overwriting in ISO: SetInsert.         (line 127)
-* -pacifier   controls pacifier text form: Emulation.         (line  94)
+* -pacifier   controls pacifier text form: Emulation.         (line  92)
 * -padding   sets amount of image padding: SetWrite.          (line 178)
 * -page   set terminal geometry:         DialogCtl.           (line  15)
 * -paste_in   copies file into disk file: Restore.            (line 117)
@@ -3651,7 +3639,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -rollback   discards pending changes:  Writing.             (line   9)
 * -rollback_end   ends program without writing: Scripting.    (line 125)
 * -rom_toc_scan   searches for sessions: Loading.             (line 189)
-* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 104)
+* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 102)
 * -scsi_log   reports SCSI commands:     Scripting.           (line 113)
 * -session_log   logs written sessions:  Scripting.           (line 104)
 * -session_string   composes session info line: Inquiry.      (line  56)
@@ -3695,7 +3683,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
  [index ]
 * Menu:
 
-* ACL, _definiton:                       Extras.              (line  35)
+* ACL, _definiton:                       Extras.              (line  29)
 * ACL, control handling, -acl:           Loading.             (line 128)
 * ACL, set in ISO image, -setfacl:       Manip.               (line  73)
 * ACL, set in ISO image, -setfacl_list:  Manip.               (line 100)
@@ -3706,11 +3694,11 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Backslash Interpretation, _definition: Processing.          (line  49)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 168)
 * Backup, enable features, -for_backup:  Loading.             (line 163)
-* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 104)
+* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 102)
 * Blank media, _definition:              Media.               (line  25)
 * Blind growing, _definition:            Methods.             (line  40)
 * Bootability, control, -boot_image:     Bootable.            (line  20)
-* cdrecord, Emulation:                   Emulation.           (line  61)
+* cdrecord, Emulation:                   Emulation.           (line  59)
 * Character Set, _definition:            Charset.             (line   6)
 * Character Set, for input, -in_charset: Loading.             (line  73)
 * Character Set, for input/output, -charset: Charset.         (line  43)
@@ -3745,9 +3733,9 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, write and eject, -commit_eject: Writing.             (line  40)
 * El Torito, _definiton:                 Extras.              (line  19)
 * Emulation, -as:                        Emulation.           (line  13)
-* Emulation, cdrecord, -as:              Emulation.           (line  61)
+* Emulation, cdrecord, -as:              Emulation.           (line  59)
 * Emulation, mkisofs, -as:               Emulation.           (line  16)
-* Emulation, pacifier form, -pacifier:   Emulation.           (line  94)
+* Emulation, pacifier form, -pacifier:   Emulation.           (line  92)
 * Examples:                              Examples.            (line   6)
 * Filter, _definition:                   Filter.              (line   6)
 * Filter, apply to file tree, -set_filter_r: Filter.          (line  84)
@@ -3904,7 +3892,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Write, predict image size, -print_size: Inquiry.            (line  69)
 * Write, set speed, -speed:              SetWrite.            (line 121)
 * Write, simulation, -dummy:             SetWrite.            (line 161)
-* xattr, _definiton:                     Extras.              (line  49)
+* xattr, _definiton:                     Extras.              (line  43)
 * xattr, control handling, -xattr:       Loading.             (line 136)
 * xattr, set in ISO image, -setfattr:    Manip.               (line 110)
 * xattr, set in ISO image, -setfattr_list: Manip.             (line 126)
@@ -3922,50 +3910,50 @@ Node: Media6072
 Node: Methods8502
 Node: Drives11049
 Node: Extras14315
-Node: Processing17640
-Node: Dialog21136
-Node: Options22793
-Node: AqDrive24361
-Node: Loading27267
-Node: Insert39700
-Node: SetInsert48057
-Node: Manip56624
-Node: CmdFind64500
-Node: Filter73058
-Node: Writing77407
-Node: SetWrite83696
-Node: Bootable92573
-Node: Charset96290
-Node: Exception99044
-Node: DialogCtl103559
-Node: Inquiry105904
-Node: Navigate110044
-Node: Verify117398
-Node: Restore125818
-Node: Emulation132474
-Node: Scripting138580
-Node: Frontend144142
-Node: Examples145343
-Node: ExDevices146512
-Node: ExCreate146994
-Node: ExDialog148268
-Node: ExGrowing149530
-Node: ExModifying150332
-Node: ExBootable150833
-Node: ExCharset151380
-Node: ExPseudo152208
-Node: ExCdrecord153102
-Node: ExMkisofs153417
-Node: ExGrowisofs154420
-Node: ExException155544
-Node: ExTime155998
-Node: ExIncBackup156457
-Node: ExRestore159929
-Node: ExRecovery160898
-Node: Files161463
-Node: Seealso162050
-Node: Legal162574
-Node: CommandIdx163496
-Node: ConceptIdx176724
+Node: Processing17246
+Node: Dialog20742
+Node: Options22399
+Node: AqDrive23967
+Node: Loading26873
+Node: Insert39306
+Node: SetInsert47663
+Node: Manip56230
+Node: CmdFind64106
+Node: Filter72664
+Node: Writing77013
+Node: SetWrite83302
+Node: Bootable92179
+Node: Charset95615
+Node: Exception98369
+Node: DialogCtl102884
+Node: Inquiry105229
+Node: Navigate109369
+Node: Verify116723
+Node: Restore125143
+Node: Emulation131799
+Node: Scripting137825
+Node: Frontend143387
+Node: Examples144588
+Node: ExDevices145757
+Node: ExCreate146239
+Node: ExDialog147513
+Node: ExGrowing148775
+Node: ExModifying149577
+Node: ExBootable150078
+Node: ExCharset150625
+Node: ExPseudo151453
+Node: ExCdrecord152347
+Node: ExMkisofs152662
+Node: ExGrowisofs153665
+Node: ExException154789
+Node: ExTime155243
+Node: ExIncBackup155702
+Node: ExRestore159174
+Node: ExRecovery160143
+Node: Files160708
+Node: Seealso161295
+Node: Legal161819
+Node: CommandIdx162741
+Node: ConceptIdx175969
 
 End Tag Table
