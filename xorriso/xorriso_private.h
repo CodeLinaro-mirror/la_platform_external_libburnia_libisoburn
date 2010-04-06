@@ -261,6 +261,7 @@ struct XorrisO { /* the global context of xorriso */
  int keep_boot_image;
  int patch_isolinux_image;
  char boot_image_bin_path[SfileadrL];
+ char boot_image_bin_form[16];
  int boot_image_emul; /* 0=no emulation
                         (1=emulation as hard disk)
                         (2=emulation as floppy)
@@ -268,6 +269,10 @@ struct XorrisO { /* the global context of xorriso */
  char boot_image_cat_path[SfileadrL];
  off_t boot_image_load_size;
  int boot_image_isohybrid; /* 0=off , 1=auto , 2=on , 3=force */
+ char system_area_disk_path[SfileadrL];
+ int system_area_options;             /* bit0= "GRUB protective msdos label"
+                                               (a simple partition table)
+                                       */
 
  /* LBA of boot image after image loading */
  int loaded_boot_bin_lba;
@@ -710,6 +715,9 @@ int Xorriso_report_md5_outcome(struct XorrisO *xorriso, char *severity,
 int Xorriso_append_scdbackup_record(struct XorrisO *xorriso, int flag);
 
 int Xorriso_may_burn(struct XorrisO *xorriso, int flag);
+
+int Xorriso_afile_fopen(struct XorrisO *xorriso,
+                        char *filename, char *mode, FILE **ret_fp, int flag);
 
 
 int Sfile_str(char target[SfileadrL], char *source, int flag);

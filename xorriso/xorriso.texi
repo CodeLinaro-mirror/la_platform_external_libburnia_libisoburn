@@ -26,7 +26,7 @@
 @c   "@item -word words" becomes "\fB\-word\fR words".
 @c   "@item word words" becomes "\fBword\fR words".
 @c   @strong{-...} gets mapped to \fB\-...\fR .
-@c   @strong{... } gets mapped to \fB...\fR .
+@c   @strong{...} gets mapped to \fB...\fR .
 @c   @minus{} will become "-".
 @c   @@ , @{, @} will get stripped of their first @.
 @c   Other lines which begin by "@" will be discarded.
@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Mar 18, 2010"
+@c man .TH XORRISO 1 "Apr 06, 2010"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -144,7 +144,7 @@ Updates ISO subtrees incrementally to match given disk subtrees.
 Writes result either as completely new image or as add-on session
 to optical media or filesystem objects.
 @*
-Can activate ISOLINUX boot images via El Torito.
+Can activate ISOLINUX and GRUB boot images via El Torito.
 @*
 Can perform multi-session tasks as emulation of mkisofs and cdrecord.
 @*
@@ -501,10 +501,15 @@ other files stored in the ISO image, with the bootstrapping facility of
 contemporary computers.
 The content of the boot image files is not in the scope of El Torito.
 @*
-Most bootable GNU/Linux CDs are equipped with ISOLINUX boot images. xorriso is
-able to create or maintain an El Torito object which makes such an image
-bootable. For details see option -boot_image.
+Most bootable GNU/Linux CDs are equipped with ISOLINUX or GRUB boot images.
+xorriso is able to create or maintain an El Torito object which makes such
+an image bootable. For details see option -boot_image.
+@*
+It is possible to make ISO images bootable from USB stick or other
+hard-disk-like media by -boot_image argument system_area= .
+@*
 Emulation -as mkisofs supports the example options out of the ISOLINUX wiki.
+It also supports the options used in GRUB script grub-mkrescue.
 @*
 The support for other boot image types is sparse.
 @*
@@ -801,7 +806,7 @@ them only after image loading.
 @item -load entity id
 @kindex -load   addresses a particular session as input
 @cindex Session, select as input, -load
-Load a particular (possibly outdated) ISO image from -dev or -indev.
+Load a particular (possibly outdated) ISO session from -dev or -indev.
 Usually all available sessions are shown with option -toc.
 @*
 entity depicts the kind of addressing. id depicts the particular
@@ -2544,36 +2549,46 @@ whole bootable system has to reside already in the first session and that
 the last session still has to bear all files which the booted system expects
 after eventually mounting the ISO image.
 @*
-If ISOLINUX is known to be present on media then it is advised to patch it
+If a boot image from ISOLINUX or GRUB is known to be present on media then
+it is advised to patch it
 when a follow-up session gets written. But one should not rely on the
 capability to influence the bootability of the existing sessions, unless one
 can assume overwriteable media.
 @table @asis
 @sp 1
 @c man .TP
-@item -boot_image "any"|"isolinux"
+@item -boot_image "any"|"isolinux"|"grub"
 @kindex -boot_image   controls bootability
 @cindex Write, bootability, -boot_image
 @cindex Bootability, control, -boot_image
 @*
      "discard"|"keep"|"patch"|"show_status"|bootspec
 @*
-Define the handling of an eventual El Torito object which has
+@sp 1
+Define the handling of an eventual El Torito boot image object which has
 been read from an existing ISO image or define how to make a prepared
-ISOLINUX file set bootable.
+boot image file set bootable. Such file sets get produced by ISOLINUX or GRUB.
+@*
+Each -boot_image command has two arguments: type and setting. More than one
+-boot_image command may be used to define the handling. Sequence matters.
+@*
+Types "isolinux" and "grub" care for known peculiarities. Type "any" makes
+no assumptions about the origin of the boot image.
 @*
 @sp 1
 
-All types ("any") of El Torito boot images can be discarded or kept unaltered.
-The latter makes only sense if the format of the boot image is
+El Torito boot images of any type can be newly inserted, or discarded,
+or patched, or kept unaltered.
+The latter is only safe if the format of the boot image is
 relocatable without content changes.
 @*
-With any type, "show_status" will print what is known about the loaded image
-and its designated fate.
+Some boot images contain a boot info table, which needs to be patched when
+the boot image gets newly introduced into the ISO image or if an existing
+image gets relocated. This is automatically done if type "isolinux" or "grub"
+is given, but not with "any".
 @*
-An existing boot image of type "isolinux" can be discarded or it can be
-patched to match its relocation. In the latter case the resulting ISO image
-stays bootable if the boot image was really produced by ISOLINUX.
+"show_status" will print what is known about the loaded image
+and its designated fate.
 @*
 CAUTION:
 This is an expert option. 
@@ -2586,17 +2601,17 @@ Most safe is the default: -boot_image "any" "discard".
 @sp 1
 
 A bootspec is a word of the form name=value and is used to describe the
-activation of a ISOLINUX boot image by an El Torito record.
-@c and eventually a MBR.
-The names "dir" and "bin_path" lead to boot image activation.
+activation of a boot image by an El Torito record and eventually a MBR.
+The names "dir" and "bin_path" lead to El Torito boot image activation.
+Name "system_area" activates the given file as MBR.
 @*
 On all media types this is possible within the first session. In further
 sessions an existing boot image can get replaced by a new one, but depending
 on the media type this may have few effect at boot time. See above.
 @*
-The ISOLINUX files have to be added to the ISO image by normal means
-(image loading, -map, -add, ...) and should reside either in ISO image
-directory /isolinux or in /boot/isolinux .
+The boot image and its supporting files have to be added to the ISO image by
+normal means (image loading, -map, -add, ...). In case of ISOLINUX the files
+should reside either in ISO image directory /isolinux or in /boot/isolinux .
 In that case it suffices to use as bootspec the text "dir=/isolinux" or
 "dir=/boot/isolinux". E.g.:
 @*
@@ -2610,13 +2625,40 @@ which bundles these individual settings:
 @*
  -boot_image isolinux load_size=2048
 @*
-bin_path depicts the binary program which is to be started by the BIOS at
-boot time. It is among the files produced by ISOLINUX.
+ -boot_image any boot_info_table=on
+@*
+"bin_path=" depicts the binary program which is to be started by the BIOS at
+boot time.
 @*
 An El Torito boot catalog file gets inserted into the ISO image with address
-cat_path at -commit time.
+"cat_path=" at -commit time.
 It is subject to normal -overwrite and -reassure processing if there is already
 a file with the same name.
+@*
+"load_size=" is a value which depends on the boot image. Default 2048 should
+be overridden only if a better value is known.
+@*
+"boot_info_table=on" may be used to apply patching to a boot image which
+is given by "any" "bin_path=". "boot_info_table=off" disables patching.
+@*
+"discard" gives up an existing boot image.
+@*
+"keep" keeps or copies an existing boot image unaltered.
+@*
+"patch" applies boot info table patching if an existing boot image gets copied
+to a new location.
+@*
+"system_area="disk_path copies at most 32768 bytes from the given disk file to
+the very start of the ISO image.
+This System Area is reserved for system dependent boot software, e.g. an MBR
+which can be used to boot from USB stick or hard disk.
+@*
+Other than a El Torito boot image, the file disk_path needs not to be added
+to the ISO image.
+@*
+"partition_table=on" causes a simple partition table to be written into bytes
+446 to 511 of the System Area. It shows a single partiton which starts at
+byte 512 and ends where the ISO image ends.
 @*
 @c
 @c Bootspec "isohybrid=off" disables MBR generation, "isohybrid=on"

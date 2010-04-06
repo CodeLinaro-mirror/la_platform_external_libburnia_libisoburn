@@ -1307,9 +1307,9 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, int flag)
  isoburn_ropt_get_size_what(ropts, &size, &has_what);
  if(has_what & isoburn_ropt_has_el_torito) {
    if(xorriso->boot_image_bin_path[0])
-     boot_fate= "replaced by an isolinux image";
+     boot_fate= "replaced by new boot image";
    else if(xorriso->patch_isolinux_image)
-     boot_fate= "patched as isolinux image";
+     boot_fate= "patched at boot info table";
    else if(xorriso->keep_boot_image)
      boot_fate= "kept unchanged";
    else
@@ -1609,7 +1609,7 @@ int Xorriso_is_isohybrid(struct XorrisO *xorriso, IsoFile *bootimg_node,
 int Xorriso_set_isolinux_options(struct XorrisO *xorriso,
                                  IsoImage *image, int flag)
 {
- int make_isohybrid_mbr= 0, ret;
+ int make_isohybrid_mbr= 0, ret, patch_table= 0;
  ElToritoBootImage *bootimg;
  IsoFile *bootimg_node;
 
@@ -1619,9 +1619,9 @@ int Xorriso_set_isolinux_options(struct XorrisO *xorriso,
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FATAL", 0);
    return(-1);
  }
-
+ patch_table = (xorriso->patch_isolinux_image == 1);
  if(xorriso->boot_image_isohybrid == 0) {
-   ret= el_torito_set_isolinux_options(bootimg, 1, 0);
+   ret= el_torito_set_isolinux_options(bootimg, patch_table, 0);
    return(ret == 1);
  }
  if(xorriso->boot_image_isohybrid == 3) {
@@ -1646,7 +1646,8 @@ int Xorriso_set_isolinux_options(struct XorrisO *xorriso,
    xorriso->alignment= 512;
  }
 
- ret= el_torito_set_isolinux_options(bootimg, 1 | (make_isohybrid_mbr << 1),0);
+ ret= el_torito_set_isolinux_options(bootimg,
+                                    patch_table | (make_isohybrid_mbr << 1),0);
  return(ret == 1);
 }
 
@@ -1689,7 +1690,46 @@ int Xorriso_auto_format(struct XorrisO *xorriso, int flag)
 }
 
 
-#define Xorriso_with_make_isohybrid_mbR 1
+int Xorriso_set_system_area(struct XorrisO *xorriso,
+                            struct isoburn_imgen_opts *sopts, int flag)
+{
+ int ret;
+ FILE *fp= NULL;
+ char buf[32768];
+
+ if(xorriso->system_area_disk_path[0] == 0)
+   return(1);
+
+ ret= Xorriso_afile_fopen(xorriso, xorriso->system_area_disk_path,
+                          "rb", &fp, 0);
+ if(ret <= 0)
+   {ret= 0; goto ex;}
+ memset(buf, 0, 32768);
+ ret= fread(buf, 1, 32768, fp);
+ if(ret < 32768) {
+   if(ferror(fp)) {
+     sprintf(xorriso->info_text,
+             "Error when reading -boot_image system_area=");
+     Text_shellsafe(xorriso->system_area_disk_path, xorriso->info_text, 1);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, errno, "FAILURE", 0);
+     {ret= 0; goto ex;}
+   }
+ }
+ ret= isoburn_igopt_set_system_area(sopts, buf, xorriso->system_area_options);
+ if(ret != ISO_SUCCESS) {
+   Xorriso_process_msg_queues(xorriso,0);
+   Xorriso_report_iso_error(xorriso, "", ret,
+                     "Error when attaching System Area data to ISO 9660 image",
+                      0, "FAILURE", 1);
+   {ret= 0; goto ex;}
+ }
+ ret= 1;
+ex:;
+  if(fp != NULL && fp != stdin)
+   fclose(fp);
+ return(ret);
+} 
+
 
 
 /* @param flag bit0= do not write but only prepare and return size in sectors
@@ -1794,7 +1834,8 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  /* >>> ??? move down to libisoburn ? */
  if(image!=NULL && !(flag&1)) {
    ret= iso_image_get_boot_image(image, &bootimg, NULL, NULL);
-   
+ 
+                                /* >>> || xorriso->system_area_disk_path[0] */
    if(xorriso->boot_image_bin_path[0]) {
      /*  discard old boot image, set new one */
      if(ret == 1)
@@ -1812,7 +1853,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
          cpt++;
        strcpy(cpt, "boot.cat");
      }
-     sprintf(xorriso->info_text, "Activating alleged isolinux boot image %s",
+     sprintf(xorriso->info_text, "Activating boot image %s",
              Text_shellsafe(xorriso->boot_image_bin_path, sfe, 0));
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
      sprintf(xorriso->info_text, "Creating El Torito boot catalog file %s",
@@ -1863,21 +1904,13 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
        {ret= 0; goto ex;}
      }
      el_torito_set_load_size(bootimg, xorriso->boot_image_load_size / 512); 
-
-#ifdef Xorriso_with_make_isohybrid_mbR
-
      ret= Xorriso_set_isolinux_options(xorriso, image, 0);
      if(ret <= 0)
        goto ex;
-    
-#else
-     el_torito_patch_isolinux_image(bootimg);
-#endif
-
    } else if(xorriso->patch_isolinux_image) {
      if(ret==1) {
        relax|= isoburn_igopt_allow_full_ascii;
-       sprintf(xorriso->info_text, "Patching alleged isolinux boot image");
+       sprintf(xorriso->info_text, "Patching boot info table");
        Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
 
        ret= Xorriso_path_from_lba(xorriso, NULL, xorriso->loaded_boot_bin_lba,
@@ -1896,20 +1929,12 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
          Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "HINT", 0);
          goto ex;
        }
-    
-#ifdef Xorriso_with_make_isohybrid_mbR
-
        ret= Xorriso_set_isolinux_options(xorriso, image, 0);
        if(ret <= 0)
          goto ex;
-
-#else
-       el_torito_patch_isolinux_image(bootimg);
-#endif
-
      } else {
        sprintf(xorriso->info_text,
-               "Could not find any boot image for -boot_image isolinux patch");
+               "Could not find any boot image for -boot_image patching");
        Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
      }
    } else if(xorriso->keep_boot_image && ret==1) {
@@ -1922,7 +1947,10 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
    }
  }
-
+ ret= Xorriso_set_system_area(xorriso, sopts, 0);
+ if(ret <= 0)
+   goto ex;
+ 
  if((xorriso->do_aaip & 16) || !(xorriso->ino_behavior & 2)) {
    /* Overwrite isofs.st of root node by xorriso->isofs_st_out */
    char *name= "isofs.st";
@@ -5212,11 +5240,11 @@ int Xorriso_show_boot_info(struct XorrisO *xorriso, int flag)
  IsoFile *bootimg_node;
  IsoBoot *bootcat_node;
 
- ret= Xorriso_get_drive_handles(xorriso, &dinfo, &drive,
-                                "on attempt to print boot info", 0);
- if(ret<=0)
-   return(0);
  respt= xorriso->result_line;
+ ret= Xorriso_get_drive_handles(xorriso, &dinfo, &drive,
+                                "on attempt to print boot info", 16);
+ if(ret<=0)
+   goto no_boot;
  image= isoburn_get_attached_image(drive);
  if(image == NULL) {
    ret= 0;
