@@ -2013,6 +2013,10 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
    }
    iso_image_set_data_preparer_id(image, xorriso_id);
  }
+ isoburn_igopt_set_pvd_times(sopts,
+                    xorriso->vol_creation_time, xorriso->vol_modification_time,
+                    xorriso->vol_expiration_time, xorriso->vol_effective_time,
+                    xorriso->vol_uuid);
 
  /* Make final abort check before starting expensive activities */
  ret= Xorriso_eval_problem_status(xorriso, 1, 0);
