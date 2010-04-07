@@ -1086,7 +1086,7 @@ int isoburn_read_iso_head(struct burn_drive *d, int lba,
      ret = 1;
    }
    memset(buffer, 0, 64 * 1024);
-   to_read= capacity * 2048;
+   to_read= (off_t) capacity * ((off_t) 2048);
    if(ret > 0 && to_read >= (off_t) (36 * 1024)) {
      if(to_read >= (off_t) (64 * 1024))
        to_read= 64 * 1024;
