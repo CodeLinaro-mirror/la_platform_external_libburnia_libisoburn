@@ -1695,10 +1695,10 @@ int Xorriso_set_system_area(struct XorrisO *xorriso,
 {
  int ret;
  FILE *fp= NULL;
- char buf[32768];
+ char buf[32768], *bufpt= NULL;
 
  if(xorriso->system_area_disk_path[0] == 0)
-   return(1);
+   goto do_set;
 
  ret= Xorriso_afile_fopen(xorriso, xorriso->system_area_disk_path,
                           "rb", &fp, 0);
@@ -1715,7 +1715,11 @@ int Xorriso_set_system_area(struct XorrisO *xorriso,
      {ret= 0; goto ex;}
    }
  }
- ret= isoburn_igopt_set_system_area(sopts, buf, xorriso->system_area_options);
+ bufpt= buf;
+
+do_set:;
+ ret= isoburn_igopt_set_system_area(sopts, bufpt,
+                                    xorriso->system_area_options);
  if(ret != ISO_SUCCESS) {
    Xorriso_process_msg_queues(xorriso,0);
    Xorriso_report_iso_error(xorriso, "", ret,
@@ -7828,6 +7832,26 @@ int Xorriso_widen_hardlink(struct XorrisO *xorriso, void * boss_iter,
 }
 
 
+/*
+  Apply the effect of mkisofs -r to a single node
+*/
+int Xorriso_mkisofs_lower_r(struct XorrisO *xorriso, IsoNode *node, int flag)
+{
+ mode_t perms;
+
+ perms= iso_node_get_permissions(node);
+ iso_node_set_uid(node, (uid_t) 0);
+ iso_node_set_gid(node, (gid_t) 0);
+ perms|= S_IRUSR | S_IRGRP | S_IROTH;
+ perms&= ~(S_IWUSR | S_IWGRP | S_IWOTH);
+ if(perms & (S_IXUSR | S_IXGRP | S_IXOTH))
+   perms|= (S_IXUSR | S_IXGRP | S_IXOTH);
+ perms&= ~(S_ISUID | S_ISGID | S_ISVTX);
+ iso_node_set_permissions(node, perms);
+ return(1);
+}
+
+
 /* @param flag bit0= not a command parameter (directory iteration or recursion)
                bit1= do not count deleted files with rm and rm_r
    @return <=0 error,
@@ -7950,9 +7974,11 @@ int Xorriso_findi_action(struct XorrisO *xorriso, struct FindjoB *job,
    if(ret >= 0)
      ret= 1;
  } else if(action == 36) { /* make_md5 */
-   ret = Xorriso_make_md5(xorriso, (void *) node, show_path, 0);
+   ret= Xorriso_make_md5(xorriso, (void *) node, show_path, 0);
    if(ret >= 0)
      ret= 1;
+ } else if(action == 37) { /* mkisofs_r */
+   ret= Xorriso_mkisofs_lower_r(xorriso, node, 0);
  } else { /* includes : 15 in_iso */
    sprintf(xorriso->result_line, "%s\n", Text_shellsafe(show_path, sfe, 0));
    Xorriso_result(xorriso, 0);

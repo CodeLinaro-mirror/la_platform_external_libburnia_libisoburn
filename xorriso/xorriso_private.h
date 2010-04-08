@@ -1005,6 +1005,7 @@ struct FindjoB {
    34= get_md5
    35= check_md5
    36= make_md5
+   37= mkisofs_r
  */
  int action;
  int prune;
