@@ -1718,6 +1718,10 @@ int Xorriso_set_system_area(struct XorrisO *xorriso,
  bufpt= buf;
 
 do_set:;
+ sprintf(xorriso->info_text, "Copying to System Area: %d bytes from file ",
+         ret);
+ Text_shellsafe(xorriso->system_area_disk_path, xorriso->info_text, 1);
+ Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
  ret= isoburn_igopt_set_system_area(sopts, bufpt,
                                     xorriso->system_area_options);
  if(ret != ISO_SUCCESS) {
