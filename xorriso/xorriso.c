@@ -11188,6 +11188,7 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 "  --protective-msdos-label    Patch System Area by partition table",
 "  --modification-date=YYYYMMDDhhmmsscc",
 "                              Override modification date",
+"  -isohybrid-mbr FILE         Set SYSLINUX mbr/isohdp[fp]x*.bin for isohybrid",
 #ifdef Xorriso_with_isohybriD
 "  isolinux_mbr=on|auto|off    Control eventual isohybrid MBR generation",
 #endif

@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Apr 08, 2010"
+@c man .TH XORRISO 1 "Apr 10, 2010"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2693,9 +2693,18 @@ which can be used to boot from USB stick or hard disk.
 Other than a El Torito boot image, the file disk_path needs not to be added
 to the ISO image.
 @*
+-boot_image isolinux system_area= implies "partition_table=on".
+@*
 "partition_table=on" causes a simple partition table to be written into bytes
-446 to 511 of the System Area. It shows a single partiton which starts at
-byte 512 and ends where the ISO image ends.
+446 to 511 of the System Area.
+@*
+With type "isolinux" it shows a partition that begins at byte 0 and it causes
+the boot image LBA to be written into the MBR. This works only if also
+"system_area=" and "bin_path=" or "dir=" is given.
+@*
+With types "any" and "grub" it shows a single
+partiton which starts at byte 512 and ends where the ISO image ends.
+This works with or without system_area= or boot image.
 @*
 @c
 @c Bootspec "isohybrid=off" disables MBR generation, "isohybrid=on"
@@ -3742,6 +3751,10 @@ Adopted from grub-mkisofs are @minus{}@minus{}protective-msdos-label
 (see -boot_image grub partition_table=on) and 
 @minus{}@minus{}modification-date=YYYYMMDDhhmmsscc
 (see -volume_date uuid). 
+@*
+For MBR bootable ISOLINUX images there is -isohybrid-mbr FILE, where
+FILE is one of the Syslinux files mbr/isohdp[fp]x*.bin . Use this
+instead of -G to apply the effect of -boot_image isolinux partition_table=on.
 @*
 @c Quite special is isolinux_mbr= (see -boot_image isolinux isohybrid=).
 @c @*
