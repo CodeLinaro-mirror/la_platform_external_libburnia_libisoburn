@@ -55,6 +55,8 @@ then
 
 dnl ts B00410 : To detect the need for -liconv and const argument of iconv()
 LIBBURNIA_CHECK_ICONV
+dnl ts B00411 : To abort configuration if iconv() still cannot be compiled
+LIBBURNIA_ASSERT_ICONV
 
 else
 
