@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Apr 10, 2010"
+@c man .TH XORRISO 1 "Apr 12, 2010"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -4721,12 +4721,27 @@ This can be repeated several times, eventually with -eject or with other
 addresses which can be used on "$HOME"/dvd_copy with mount option -o sbsector=
 resp. -s.
 @c man .SH FILES
-@c man .SS 
-@c man .B Startup files:
-@*
 @node Files, Seealso, Examples, Top 
 @chapter Files
+@c man .SS 
+@c man .B Program alias names:
+@*
+@section Program Alias Names
+Normal installation of xorriso creates three links or copies which by their
+program name pre-select certain settings:
+@*
+@sp 1
+@strong{xorrisofs} starts xorriso with -as mkisofs emulation.
+@*
+@strong{xorrecord} starts xorriso with -as cdrecord emulation.
+@*
+@strong{osirrox} starts with -osirrox "on:o_excl_off" which allows
+to copy files from ISO image to disk and to apply option -mount to
+one or more of the existing ISO sessions.
+@c man .SS 
+@c man .B Startup files:
 @section Startup Files
+@*
 If not -no_rc is given as the first argument then xorriso attempts on startup
 to read and execute lines from the following files:
 @*
