@@ -125,7 +125,8 @@ int Xorriso_search_hardlinks(struct XorrisO *xorriso, IsoNode *node,
 #define Xorriso_relax_compliance_defaulT \
         (isoburn_igopt_allow_deep_paths | isoburn_igopt_allow_longer_paths | \
          isoburn_igopt_always_gmt | \
-         isoburn_igopt_rrip_version_1_10 | isoburn_igopt_aaip_susp_1_10 )
+         isoburn_igopt_rrip_version_1_10 | isoburn_igopt_aaip_susp_1_10 | \
+         isoburn_igopt_only_iso_versions | isoburn_igopt_no_j_force_dots)
 
 #ifdef NIX
 /* <<< */
@@ -10529,6 +10530,12 @@ int Xorriso_relax_compliance(struct XorrisO *xorriso, char *mode,
    } else if((l == 16 && strncmp(cpt, "omit_version_off", l) == 0)) {
      xorriso->relax_compliance&= ~isoburn_igopt_omit_version_numbers;
 
+   } else if((l == 16 && strncmp(cpt, "only_iso_version", l) == 0) ||
+             (l == 19 && strncmp(cpt, "only_iso_version_on", l) == 0) ) {
+     xorriso->relax_compliance|= isoburn_igopt_only_iso_versions;
+   } else if((l == 20 && strncmp(cpt, "only_iso_version_off", l) == 0)) {
+     xorriso->relax_compliance&= ~isoburn_igopt_only_iso_versions;
+
    } else if((l == 10 && strncmp(cpt, "deep_paths", l) == 0) ||
              (l == 13 && strncmp(cpt, "deep_paths_on", l) == 0)) {
      xorriso->relax_compliance|= isoburn_igopt_allow_deep_paths;
@@ -10552,6 +10559,12 @@ int Xorriso_relax_compliance(struct XorrisO *xorriso, char *mode,
      xorriso->relax_compliance|= isoburn_igopt_no_force_dots;
    } else if(l == 17 && strncmp(cpt, "no_force_dots_off", l) == 0) {
      xorriso->relax_compliance&= ~isoburn_igopt_no_force_dots;
+
+   } else if((l == 15 && strncmp(cpt, "no_j_force_dots", l) == 0) ||
+             (l == 18 && strncmp(cpt, "no_j_force_dots_on", l) == 0)) {
+     xorriso->relax_compliance|= isoburn_igopt_no_j_force_dots;
+   } else if(l == 19 && strncmp(cpt, "no_j_force_dots_off", l) == 0) {
+     xorriso->relax_compliance&= ~isoburn_igopt_no_j_force_dots;
 
    } else if((l ==  9 && strncmp(cpt, "lowercase", l) == 0) ||
              (l == 12 && strncmp(cpt, "lowercase_on", l) == 0)) {
@@ -10642,6 +10655,8 @@ int Xorriso_get_relax_text(struct XorrisO *xorriso, char mode[1024],
  strcpy(mode, "clear");
  if(r & isoburn_igopt_omit_version_numbers)
    strcat(mode, ":omit_version");
+ if(r & isoburn_igopt_only_iso_versions)
+   strcat(mode, ":only_iso_version");
  if(r & isoburn_igopt_allow_deep_paths)
    strcat(mode, ":deep_paths");
  if(r & isoburn_igopt_allow_longer_paths)
@@ -10650,6 +10665,8 @@ int Xorriso_get_relax_text(struct XorrisO *xorriso, char mode[1024],
    strcat(mode, ":long_names");
  if(r & isoburn_igopt_no_force_dots)
    strcat(mode, ":no_force_dots");
+ if(r & isoburn_igopt_no_j_force_dots)
+   strcat(mode, ":no_j_force_dots");
  if(r & isoburn_igopt_allow_lowercase)
    strcat(mode, ":lowercase");
  if(r & isoburn_igopt_allow_full_ascii)

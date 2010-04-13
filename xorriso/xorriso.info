@@ -1722,11 +1722,15 @@ will be written according to the setting of option -acl.
      the following relaxation rules can be revoked individually by
      appending "_off". Like "deep_paths_off".
      Rule keywords are:
-     "omit_version" do not add versions (";1") to ISO file names.
+     "omit_version" do not add versions (";1") to ISO and Joliet file
+     names.
+     "only_iso_version" do not add versions (";1") to Joliet file names.
      "deep_paths" allow ISO file paths deeper than 8 levels.
      "long_paths" allow ISO file paths longer than 255 characters.
      "long_names" allow up to 37 characters with ISO file names.
      "no_force_dots" do not add a dot to ISO file names which have none.
+     "no_j_force_dots" do not add a dot to Joliet file names which have
+     none.
      "lowercase" allow lowercase characters in ISO file names.
      "full_ascii" allow all ASCII characters in ISO file names.
      "joliet_long_paths" allow Joliet paths longer than 240 characters.
@@ -1744,7 +1748,8 @@ will be written according to the setting of option -acl.
      "aaip_susp_1_10" allows AAIP to be written as unofficial extension
      of RRIP rather than as official extension under SUSP-1.12.
      Default setting is
-     "clear:deep_paths:long_paths:always_gmt:old_rr".
+     "clear:only_iso_version:deep_paths:long_paths:no_j_force_dots:
+     always_gmt:old_rr".
      Note: The term "ISO file" means the plain ISO 9660 names and
      attributes which get visible if the reader ignores Rock Ridge.
 
@@ -3585,7 +3590,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -add_plainly   inserts one or more paths: Insert.           (line  61)
 * -alter_date   sets timestamps in ISO image: Manip.          (line 146)
 * -alter_date_r   sets timestamps in ISO image: Manip.        (line 166)
-* -application_id   sets application id: SetWrite.            (line  82)
+* -application_id   sets application id: SetWrite.            (line  87)
 * -as   emulates mkisofs or cdrecord:    Emulation.           (line  13)
 * -assert_volid   rejects undesired images: Loading.          (line  65)
 * -auto_charset   learns character set from image: Loading.   (line  80)
@@ -3607,7 +3612,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -chmod_r   sets permissions in ISO image: Manip.            (line  70)
 * -chown   sets ownership in ISO image:  Manip.               (line  42)
 * -chown_r   sets ownership in ISO image: Manip.              (line  47)
-* -close   controls media closing:       SetWrite.            (line 191)
+* -close   controls media closing:       SetWrite.            (line 196)
 * -close_filter_list   bans filter registration: Filter.      (line  52)
 * -commit   writes pending ISO image:    Writing.             (line  13)
 * -commit_eject    writes and ejects:    Writing.             (line  40)
@@ -3627,11 +3632,11 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -disk_pattern   controls pattern expansion: Insert.         (line  31)
 * -drive_class   controls drive accessability: Loading.       (line  35)
 * -du   show directory size in ISO image: Navigate.           (line  84)
-* -dummy   controls write simulation:    SetWrite.            (line 180)
+* -dummy   controls write simulation:    SetWrite.            (line 185)
 * -dus   show directory size in ISO image: Navigate.          (line  88)
 * -dusx   show directory size on disk:   Navigate.            (line  97)
 * -dux   show directory size on disk:    Navigate.            (line  92)
-* -dvd_obs   set write block size:       SetWrite.            (line 167)
+* -dvd_obs   set write block size:       SetWrite.            (line 172)
 * -eject    ejects drive tray:           Writing.             (line  36)
 * -end   writes pending session and ends program: Scripting.  (line 122)
 * -errfile_log   logs problematic disk files: Scripting.      (line  84)
@@ -3648,12 +3653,12 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -follow   softlinks and mount points:  SetInsert.           (line  76)
 * -for_backup    -acl,-xattr,-hardlinks,-md5: Loading.        (line 163)
 * -format   formats media:               Writing.             (line  69)
-* -fs   sets size of fifo:               SetWrite.            (line 184)
+* -fs   sets size of fifo:               SetWrite.            (line 189)
 * -getfacl   shows ACL in ISO image:     Navigate.            (line  65)
 * -getfacl_r   shows ACL in ISO image:   Navigate.            (line  72)
 * -getfattr   shows xattr in ISO image:  Navigate.            (line  76)
 * -getfattr_r   shows xattr in ISO image: Navigate.           (line  80)
-* -gid   sets global ownership:          SetWrite.            (line 124)
+* -gid   sets global ownership:          SetWrite.            (line 129)
 * -grow_blindly   overides next writeable address: AqDrive.   (line  44)
 * -hardlinks   controls handling of hard links: Loading.      (line  91)
 * -help   prints help text:              Scripting.           (line  16)
@@ -3693,11 +3698,11 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -not_paths   sets absolute exclusion paths: SetInsert.      (line  55)
 * -options_from_file   reads commands from file: Scripting.   (line  12)
 * -osirrox   enables ISO-to-disk copying: Restore.            (line  18)
-* -out_charset   sets output character set: SetWrite.         (line 114)
+* -out_charset   sets output character set: SetWrite.         (line 119)
 * -outdev   aquires a drive for output:  AqDrive.             (line  29)
 * -overwrite   enables overwriting in ISO: SetInsert.         (line 127)
 * -pacifier   controls pacifier text form: Emulation.         (line  99)
-* -padding   sets amount of image padding: SetWrite.          (line 197)
+* -padding   sets amount of image padding: SetWrite.          (line 202)
 * -page   set terminal geometry:         DialogCtl.           (line  15)
 * -paste_in   copies file into disk file: Restore.            (line 117)
 * -path_list   inserts paths from disk file: Insert.          (line  75)
@@ -3708,7 +3713,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -prog   sets program name:             Frontend.            (line  29)
 * -prog_help   prints help text:         Frontend.            (line  32)
 * -prompt   prompts for enter key:       Scripting.           (line  80)
-* -publisher   sets publisher id:        SetWrite.            (line  76)
+* -publisher   sets publisher id:        SetWrite.            (line  81)
 * -pvd_info   shows image id strings:    Inquiry.             (line  78)
 * -pwd   tells working directory in ISO: Navigate.            (line  20)
 * -pwdx   tells working directory on disk: Navigate.          (line  23)
@@ -3737,27 +3742,27 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -setfattr_r   sets xattr in ISO image: Manip.               (line 123)
 * -show_stream   shows data source and filters: Navigate.     (line 153)
 * -show_stream_r   shows data source and filters: Navigate.   (line 168)
-* -speed   set write speed:              SetWrite.            (line 140)
+* -speed   set write speed:              SetWrite.            (line 145)
 * -split_size   enables large file splitting: SetInsert.      (line 140)
 * -status   shows current settings:      Scripting.           (line  25)
 * -status_history_max   curbs -status history: Scripting.     (line  34)
-* -stdio_sync   controls stdio buffer:   SetWrite.            (line 174)
-* -stream_recording   controls defect management: SetWrite.   (line 155)
-* -system_id   sets system id:           SetWrite.            (line  88)
+* -stdio_sync   controls stdio buffer:   SetWrite.            (line 179)
+* -stream_recording   controls defect management: SetWrite.   (line 160)
+* -system_id   sets system id:           SetWrite.            (line  93)
 * -tell_media_space   reports free space: Inquiry.            (line  74)
 * -temp_mem_limit   curbs memory consumption: Scripting.      (line  70)
 * -toc   shows list of sessions:         Inquiry.             (line  18)
-* -uid   sets global ownership:          SetWrite.            (line 120)
+* -uid   sets global ownership:          SetWrite.            (line 125)
 * -update   inserts path if different:   Insert.              (line  99)
 * -update_l   inserts paths if different: Insert.             (line 121)
 * -update_r   inserts paths if different: Insert.             (line 110)
 * -use_readline   enables readline for dialog: DialogCtl.     (line  24)
 * -version   prints help text:           Scripting.           (line  19)
-* -volid   sets volume id:               SetWrite.            (line  52)
-* -volset_id   sets volume set id:       SetWrite.            (line  71)
-* -volume_date   sets volume timestamp:  SetWrite.            (line  95)
+* -volid   sets volume id:               SetWrite.            (line  57)
+* -volset_id   sets volume set id:       SetWrite.            (line  76)
+* -volume_date   sets volume timestamp:  SetWrite.            (line 100)
 * -xattr   controls handling of xattr (EA): Loading.          (line 136)
-* -zisofs   controls zisofs production:  SetWrite.            (line 128)
+* -zisofs   controls zisofs production:  SetWrite.            (line 133)
 
 
 File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
@@ -3787,7 +3792,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Character Set, _definition:            Charset.             (line   6)
 * Character Set, for input, -in_charset: Loading.             (line  73)
 * Character Set, for input/output, -charset: Charset.         (line  43)
-* Character Set, for output, -out_charset: SetWrite.          (line 114)
+* Character Set, for output, -out_charset: SetWrite.          (line 119)
 * Character set, learn from image, -auto_charset: Loading.    (line  80)
 * Character Set, of terminal, -local_charset: Charset.        (line  47)
 * Closed media, _definition:             Media.               (line  39)
@@ -3830,8 +3835,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Filter, show chain, -show_stream:      Navigate.            (line 153)
 * Filter, show chains of tree, -show_stream_r: Navigate.      (line 168)
 * Filter, unregister, -unregister_filter: Filter.             (line  48)
-* Filter, zisofs parameters, -zisofs:    SetWrite.            (line 128)
-* Group, global in ISO image, -gid:      SetWrite.            (line 124)
+* Filter, zisofs parameters, -zisofs:    SetWrite.            (line 133)
+* Group, global in ISO image, -gid:      SetWrite.            (line 129)
 * Group, in ISO image, -chgrp:           Manip.               (line  50)
 * Group, in ISO image, -chgrp_r:         Manip.               (line  55)
 * Growing, _definition:                  Methods.             (line  19)
@@ -3839,12 +3844,12 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Image, _definition:                    Model.               (line   9)
 * Image, demand volume id, -assert_volid: Loading.            (line  65)
 * Image, discard pending changes, -rollback: Writing.         (line   9)
-* Image, set application id, -application_id: SetWrite.       (line  82)
-* Image, set publisher id, -publisher:   SetWrite.            (line  76)
-* Image, set system id, -system_id:      SetWrite.            (line  88)
-* Image, set volume id, -volid:          SetWrite.            (line  52)
-* Image, set volume set id, -volset_id:  SetWrite.            (line  71)
-* Image, set volume timestamp, -volume_date: SetWrite.        (line  95)
+* Image, set application id, -application_id: SetWrite.       (line  87)
+* Image, set publisher id, -publisher:   SetWrite.            (line  81)
+* Image, set system id, -system_id:      SetWrite.            (line  93)
+* Image, set volume id, -volid:          SetWrite.            (line  57)
+* Image, set volume set id, -volset_id:  SetWrite.            (line  76)
+* Image, set volume timestamp, -volume_date: SetWrite.        (line 100)
 * Image, show id strings, -pvd_info:     Inquiry.             (line  78)
 * Insert, enable overwriting, -overwrite: SetInsert.          (line 127)
 * Insert, file exclusion absolute, -not_paths: SetInsert.     (line  55)
@@ -3896,7 +3901,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Navigate, tell ISO working directory, -pwd: Navigate.       (line  20)
 * Next writeable address, -grow_blindly: AqDrive.             (line  44)
 * Overwriteable media, _definition:      Media.               (line  10)
-* Ownership, global in ISO image, -uid:  SetWrite.            (line 120)
+* Ownership, global in ISO image, -uid:  SetWrite.            (line 125)
 * Ownership, in ISO image, -chown:       Manip.               (line  42)
 * Ownership, in ISO image, -chown_r:     Manip.               (line  47)
 * Pathspec, _definition:                 SetInsert.           (line 120)
@@ -3962,22 +3967,22 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Verify, file checksum, -check_md5:     Verify.              (line 144)
 * Verify, file tree checksums, -check_md5_r: Verify.          (line 160)
 * Verify, preset -check_media, -check_media_defaults: Verify. (line  40)
-* Write, block size, -dvd_obs:           SetWrite.            (line 167)
+* Write, block size, -dvd_obs:           SetWrite.            (line 172)
 * Write, bootability, -boot_image:       Bootable.            (line  20)
-* Write, buffer syncing, -stdio_sync:    SetWrite.            (line 174)
-* Write, close media, -close:            SetWrite.            (line 191)
+* Write, buffer syncing, -stdio_sync:    SetWrite.            (line 179)
+* Write, close media, -close:            SetWrite.            (line 196)
 * Write, compliance to specs, -compliance: SetWrite.          (line  14)
-* Write, defect management, -stream_recording: SetWrite.      (line 155)
+* Write, defect management, -stream_recording: SetWrite.      (line 160)
 * Write, enable Joliet, -joliet:         SetWrite.            (line  10)
-* Write, fifo size, -fs:                 SetWrite.            (line 184)
+* Write, fifo size, -fs:                 SetWrite.            (line 189)
 * Write, free space, -tell_media_space:  Inquiry.             (line  74)
 * Write, log problematic disk files, -errfile_log: Scripting. (line  84)
 * Write, log written sessions, -session_log: Scripting.       (line 104)
-* Write, padding image, -padding:        SetWrite.            (line 197)
+* Write, padding image, -padding:        SetWrite.            (line 202)
 * Write, pending ISO image, -commit:     Writing.             (line  13)
 * Write, predict image size, -print_size: Inquiry.            (line  69)
-* Write, set speed, -speed:              SetWrite.            (line 140)
-* Write, simulation, -dummy:             SetWrite.            (line 180)
+* Write, set speed, -speed:              SetWrite.            (line 145)
+* Write, simulation, -dummy:             SetWrite.            (line 185)
 * xattr, _definiton:                     Extras.              (line  46)
 * xattr, control handling, -xattr:       Loading.             (line 136)
 * xattr, set in ISO image, -setfattr:    Manip.               (line 110)
@@ -4008,38 +4013,38 @@ Node: CmdFind64317
 Node: Filter73146
 Node: Writing77495
 Node: SetWrite83784
-Node: Bootable93695
-Node: Charset99200
-Node: Exception101954
-Node: DialogCtl106469
-Node: Inquiry108814
-Node: Navigate112954
-Node: Verify120308
-Node: Restore128728
-Node: Emulation135384
-Node: Scripting141829
-Node: Frontend147391
-Node: Examples148592
-Node: ExDevices149761
-Node: ExCreate150243
-Node: ExDialog151517
-Node: ExGrowing152779
-Node: ExModifying153581
-Node: ExBootable154082
-Node: ExCharset154629
-Node: ExPseudo155457
-Node: ExCdrecord156351
-Node: ExMkisofs156666
-Node: ExGrowisofs157669
-Node: ExException158793
-Node: ExTime159247
-Node: ExIncBackup159706
-Node: ExRestore163178
-Node: ExRecovery164147
-Node: Files164713
-Node: Seealso165751
-Node: Legal166275
-Node: CommandIdx167197
-Node: ConceptIdx180498
+Node: Bootable93906
+Node: Charset99411
+Node: Exception102165
+Node: DialogCtl106680
+Node: Inquiry109025
+Node: Navigate113165
+Node: Verify120519
+Node: Restore128939
+Node: Emulation135595
+Node: Scripting142040
+Node: Frontend147602
+Node: Examples148803
+Node: ExDevices149972
+Node: ExCreate150454
+Node: ExDialog151728
+Node: ExGrowing152990
+Node: ExModifying153792
+Node: ExBootable154293
+Node: ExCharset154840
+Node: ExPseudo155668
+Node: ExCdrecord156562
+Node: ExMkisofs156877
+Node: ExGrowisofs157880
+Node: ExException159004
+Node: ExTime159458
+Node: ExIncBackup159917
+Node: ExRestore163389
+Node: ExRecovery164358
+Node: Files164924
+Node: Seealso165962
+Node: Legal166486
+Node: CommandIdx167408
+Node: ConceptIdx180709
 
 End Tag Table
