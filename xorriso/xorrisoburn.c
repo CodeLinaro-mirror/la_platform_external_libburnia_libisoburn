@@ -1620,7 +1620,7 @@ int Xorriso_set_isolinux_options(struct XorrisO *xorriso,
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FATAL", 0);
    return(-1);
  }
- patch_table = (xorriso->patch_isolinux_image == 1);
+ patch_table = !!xorriso->patch_isolinux_image;
  if(xorriso->boot_image_isohybrid == 0) {
    ret= el_torito_set_isolinux_options(bootimg, patch_table, 0);
    return(ret == 1);
@@ -1691,21 +1691,87 @@ int Xorriso_auto_format(struct XorrisO *xorriso, int flag)
 }
 
 
-int Xorriso_set_system_area(struct XorrisO *xorriso,
-                            struct isoburn_imgen_opts *sopts, int flag)
+int Xorriso_set_system_area(struct XorrisO *xorriso, struct burn_drive *drive,
+                            IsoImage *img, struct isoburn_imgen_opts *sopts,
+                            int flag)
 {
- int ret;
+ int ret, options, system_area_options, iso_lba= 0;
  FILE *fp= NULL;
  char buf[32768], *bufpt= NULL;
+ off_t hd_lba;
+ unsigned char *ub;
+ ElToritoBootImage *bootimg;
+ IsoFile *bootimg_node;
+ struct isoburn_toc_disc *isoburn_disc= NULL;
 
- if(xorriso->system_area_disk_path[0] == 0)
-   {ret= 0; goto do_set;}
+ system_area_options= xorriso->system_area_options;
+ memset(buf, 0, 32768);
+ if(xorriso->system_area_disk_path[0] == 0) {
+   if(xorriso->patch_system_area) {
+     ret= iso_image_get_system_area(img, buf, &options, 0);
+     if(ret == 0) 
+       goto do_set;
+     else if(ret < 0) {
+       Xorriso_process_msg_queues(xorriso,0);
+       Xorriso_report_iso_error(xorriso, "", ret,
+                     "Error when inquiring System Area data of ISO 9660 image",
+                     0, "FAILURE", 1);
+       {ret= 0; goto ex;}
+     } else {
+       system_area_options= xorriso->patch_system_area;
+       /* Check whether partition 1 ends at image end */;
+       ub= (unsigned char *) buf;
+       hd_lba= (ub[454] | (ub[455] << 8) | (ub[456] << 16) | (ub[457] << 24)) +
+               (ub[458] | (ub[459] << 8) | (ub[460] << 16) | (ub[461] << 24));
+       isoburn_disc= isoburn_toc_drive_get_disc(drive);
+       if(isoburn_disc == NULL)
+         iso_lba= -1;
+       else {
+
+         /* >>> wrong: with CD-R this is the track end, not the ISO size */
+         iso_lba= isoburn_toc_disc_get_sectors(isoburn_disc);
+
+       }
+
+       if(((off_t) iso_lba) * (off_t) 4 > hd_lba) {
+          system_area_options= 0;
+       } else if((xorriso->patch_system_area & 1) &&
+                 ((off_t) iso_lba) * (off_t) 4 != hd_lba) {
+          system_area_options= 0;
+       } else if((xorriso->patch_system_area & 2) &&
+                 ((off_t) iso_lba) * (off_t) 4 + (off_t) (63 * 256) < hd_lba) {
+          system_area_options= 0;
+       } else if(xorriso->patch_system_area & 2) { /* isohybrid patching */
+         /* Check whether bytes 432-345 point to ElTorito LBA */
+         hd_lba= ub[432] | (ub[433] << 8) | (ub[434] << 16) | (ub[435] << 24);
+         ret= iso_image_get_boot_image(img, &bootimg, &bootimg_node, NULL);
+         if(ret != 1)
+           system_area_options= 0;
+         else if(bootimg_node != NULL) {
+           Xorriso__file_start_lba((IsoNode *) bootimg_node, &(iso_lba), 0);
+           if(((off_t) iso_lba) * (off_t) 4 != hd_lba)
+             system_area_options= 0;
+         }
+       }
+       if(system_area_options == 0) {
+         Xorriso_msgs_submit(xorriso, 0,
+                  "Loaded System Area data are not suitable for MBR patching.",
+                  0, "DEBUG", 0);
+       }
+     }
+     bufpt= buf;
+     ret= 1;
+   } else
+     ret= 0;
+   goto do_set;
+ }
+ if(strcmp(xorriso->system_area_disk_path, "/dev/zero") == 0)
+   {ret= 1; goto do_set;}
 
  ret= Xorriso_afile_fopen(xorriso, xorriso->system_area_disk_path,
-                          "rb", &fp, 0);
+                          "rb", &fp, 2);
  if(ret <= 0)
    {ret= 0; goto ex;}
- memset(buf, 0, 32768);
  ret= fread(buf, 1, 32768, fp);
  if(ret < 32768) {
    if(ferror(fp)) {
@@ -1719,14 +1785,13 @@ int Xorriso_set_system_area(struct XorrisO *xorriso,
  bufpt= buf;
 
 do_set:;
- if(ret > 0) {
+ if(ret > 0 && xorriso->system_area_disk_path[0]) {
    sprintf(xorriso->info_text, "Copying to System Area: %d bytes from file ",
            ret);
    Text_shellsafe(xorriso->system_area_disk_path, xorriso->info_text, 1);
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
  }
- ret= isoburn_igopt_set_system_area(sopts, bufpt,
-                                    xorriso->system_area_options);
+ ret= isoburn_igopt_set_system_area(sopts, bufpt, system_area_options);
  if(ret != ISO_SUCCESS) {
    Xorriso_process_msg_queues(xorriso,0);
    Xorriso_report_iso_error(xorriso, "", ret,
@@ -1736,8 +1801,10 @@ do_set:;
  }
  ret= 1;
 ex:;
-  if(fp != NULL && fp != stdin)
+ if(fp != NULL && fp != stdin)
    fclose(fp);
+ if(isoburn_disc != NULL)
+   isoburn_toc_disc_free(isoburn_disc);
  return(ret);
 } 
 
@@ -1841,6 +1908,10 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
      goto ex;
  }
  
+ ret= Xorriso_set_system_area(xorriso, source_drive, image, sopts, 0);
+ if(ret <= 0)
+   goto ex;
+
  /* Activate, adjust or discard boot image */
  /* >>> ??? move down to libisoburn ? */
  if(image!=NULL && !(flag&1)) {
@@ -1958,9 +2029,6 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
    }
  }
- ret= Xorriso_set_system_area(xorriso, sopts, 0);
- if(ret <= 0)
-   goto ex;
  
  if((xorriso->do_aaip & 16) || !(xorriso->ino_behavior & 2)) {
    /* Overwrite isofs.st of root node by xorriso->isofs_st_out */
