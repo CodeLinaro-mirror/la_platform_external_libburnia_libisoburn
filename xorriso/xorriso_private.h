@@ -1012,6 +1012,7 @@ struct FindjoB {
    35= check_md5
    36= make_md5
    37= mkisofs_r
+   38= sort_weight number
  */
  int action;
  int prune;
@@ -1022,7 +1023,7 @@ struct FindjoB {
  uid_t user;
  gid_t group;
  mode_t mode_and, mode_or;
- int type; /* see Xorriso_set_time flag */
+ int type; /* see Xorriso_set_time flag, also used as weight */
  time_t date;
  char *found_path;
  struct FindjoB *subjob;

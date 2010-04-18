@@ -68,7 +68,7 @@ Changes file properties in the ISO image.
 Updates ISO subtrees incrementally to match given disk subtrees.
 Writes result either as completely new image or as add-on session to
 optical media or filesystem objects.
-Can activate ISOLINUX and GRUB boot images via El Torito.
+Can activate ISOLINUX and GRUB boot images via El Torito and MBR.
 Can perform multi-session tasks as emulation of mkisofs and cdrecord.
 Can record and restore hard links and ACL.
 Content may get zisofs compressed or filtered by external processes.
@@ -1478,6 +1478,14 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Options
           user id and group id become 0, all r-permissions get granted,
           all w denied.  If there is any x-permission, then all three x
           get granted.  s- and t-bits get removed.
+    sort_weight
+          attributes a LBA weight number to regular files.
+          The number may range from -2147483648 to 2147483647. The
+          higher it is, the lower will be the block address of the file
+          data in the emerging ISO image.  (Currently the boot catalog
+          has a hardcoded weight of 1000. Better keep own weights lower
+          than that.)
+          E.g.: -exec sort_weight 3 --
     show_stream
           shows the content stream chain of a data file.
     find
@@ -1803,10 +1811,10 @@ will be written according to the setting of option -acl.
      "m"  time when volume was last modified.
      "x"  time when the information in the volume expires.
      "f"  time since when the volume is effectively valid.
-     "uuid"  sets a timestring that overrides "m" time literally.
-     It must consist of 16 decimal digits which form YYYYMMDDhhmmsscc,
-     with YYYY between 1970 and 2999. Time zone is GMT.  It is supposed
-     to match this GRUB line:
+     "uuid"  sets a timestring that overrides "c" and "m" times
+     literally.  It must consist of 16 decimal digits which form
+     YYYYMMDDhhmmsscc, with YYYY between 1970 and 2999. Time zone is
+     GMT.  It is supposed to match this GRUB line:
      search -fs-uuid -set YYYY-MM-DD-hh-mm-ss-cc
      E.g. 2010040711405800 is 7 Apr 2010 11:40:58 (+0 centiseconds).
      Timestrings for the other types may be given as with option
@@ -1996,6 +2004,8 @@ of the existing sessions, unless one can assume overwriteable media.
      disk file to the very start of the ISO image.  This System Area is
      reserved for system dependent boot software, e.g. an MBR which can
      be used to boot from USB stick or hard disk.
+     Special disk_path "/dev/zero" causes 32k of NUL-bytes.  Use this
+     to discard an MBR which eventually was loaded with the ISO image.
      Other than a El Torito boot image, the file disk_path needs not to
      be added to the ISO image.
      -boot_image isolinux system_area= implies "partition_table=on".
@@ -2796,6 +2806,10 @@ programs trigger comparable actions.
      xorriso options with the same name and hardcoded argument "on",
      e.g. -acl "on".  Explicit arguments are expected by --stdio_sync
      and --scdbackup_tag.
+     --sort-weight gets as argument a number and an iso_rr_path.  The
+     number becomes the LBA sorting weight of regular file iso_rr_path
+     or of all regular files underneath directory iso_rr_path.  (See
+     -find -exec sort_weight).
      Adopted from grub-mkisofs are --protective-msdos-label (see
      -boot_image grub partition_table=on) and
      --modification-date=YYYYMMDDhhmmsscc (see -volume_date uuid).
@@ -3701,7 +3715,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -out_charset   sets output character set: SetWrite.         (line 119)
 * -outdev   aquires a drive for output:  AqDrive.             (line  29)
 * -overwrite   enables overwriting in ISO: SetInsert.         (line 127)
-* -pacifier   controls pacifier text form: Emulation.         (line  99)
+* -pacifier   controls pacifier text form: Emulation.         (line 103)
 * -padding   sets amount of image padding: SetWrite.          (line 202)
 * -page   set terminal geometry:         DialogCtl.           (line  15)
 * -paste_in   copies file into disk file: Restore.            (line 117)
@@ -3728,7 +3742,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -rollback   discards pending changes:  Writing.             (line   9)
 * -rollback_end   ends program without writing: Scripting.    (line 125)
 * -rom_toc_scan   searches for sessions: Loading.             (line 189)
-* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 109)
+* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 113)
 * -scsi_log   reports SCSI commands:     Scripting.           (line 113)
 * -session_log   logs written sessions:  Scripting.           (line 104)
 * -session_string   composes session info line: Inquiry.      (line  56)
@@ -3784,11 +3798,11 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Backslash Interpretation, _definition: Processing.          (line  49)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 168)
 * Backup, enable features, -for_backup:  Loading.             (line 163)
-* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 109)
+* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 113)
 * Blank media, _definition:              Media.               (line  25)
 * Blind growing, _definition:            Methods.             (line  40)
 * Bootability, control, -boot_image:     Bootable.            (line  20)
-* cdrecord, Emulation:                   Emulation.           (line  66)
+* cdrecord, Emulation:                   Emulation.           (line  70)
 * Character Set, _definition:            Charset.             (line   6)
 * Character Set, for input, -in_charset: Loading.             (line  73)
 * Character Set, for input/output, -charset: Charset.         (line  43)
@@ -3823,9 +3837,9 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, write and eject, -commit_eject: Writing.             (line  40)
 * El Torito, _definiton:                 Extras.              (line  19)
 * Emulation, -as:                        Emulation.           (line  13)
-* Emulation, cdrecord, -as:              Emulation.           (line  66)
+* Emulation, cdrecord, -as:              Emulation.           (line  70)
 * Emulation, mkisofs, -as:               Emulation.           (line  16)
-* Emulation, pacifier form, -pacifier:   Emulation.           (line  99)
+* Emulation, pacifier form, -pacifier:   Emulation.           (line 103)
 * Examples:                              Examples.            (line   6)
 * Filter, _definition:                   Filter.              (line   6)
 * Filter, apply to file tree, -set_filter_r: Filter.          (line  84)
@@ -3996,55 +4010,55 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 Tag Table:
 Node: Top420
 Node: Overview1324
-Node: Model3201
-Node: Media6081
-Node: Methods8511
-Node: Drives11058
-Node: Extras14324
-Node: Processing17455
-Node: Dialog20951
-Node: Options22608
-Node: AqDrive24176
-Node: Loading27082
-Node: Insert39517
-Node: SetInsert47874
-Node: Manip56441
-Node: CmdFind64317
-Node: Filter73146
-Node: Writing77495
-Node: SetWrite83784
-Node: Bootable93906
-Node: Charset99411
-Node: Exception102165
-Node: DialogCtl106680
-Node: Inquiry109025
-Node: Navigate113165
-Node: Verify120519
-Node: Restore128939
-Node: Emulation135595
-Node: Scripting142040
-Node: Frontend147602
-Node: Examples148803
-Node: ExDevices149972
-Node: ExCreate150454
-Node: ExDialog151728
-Node: ExGrowing152990
-Node: ExModifying153792
-Node: ExBootable154293
-Node: ExCharset154840
-Node: ExPseudo155668
-Node: ExCdrecord156562
-Node: ExMkisofs156877
-Node: ExGrowisofs157880
-Node: ExException159004
-Node: ExTime159458
-Node: ExIncBackup159917
-Node: ExRestore163389
-Node: ExRecovery164358
-Node: Files164924
-Node: Seealso165962
-Node: Legal166486
-Node: CommandIdx167408
-Node: ConceptIdx180709
+Node: Model3209
+Node: Media6089
+Node: Methods8519
+Node: Drives11066
+Node: Extras14332
+Node: Processing17463
+Node: Dialog20959
+Node: Options22616
+Node: AqDrive24184
+Node: Loading27090
+Node: Insert39525
+Node: SetInsert47882
+Node: Manip56449
+Node: CmdFind64325
+Node: Filter73572
+Node: Writing77921
+Node: SetWrite84210
+Node: Bootable94342
+Node: Charset99988
+Node: Exception102742
+Node: DialogCtl107257
+Node: Inquiry109602
+Node: Navigate113742
+Node: Verify121096
+Node: Restore129516
+Node: Emulation136172
+Node: Scripting142858
+Node: Frontend148420
+Node: Examples149621
+Node: ExDevices150790
+Node: ExCreate151272
+Node: ExDialog152546
+Node: ExGrowing153808
+Node: ExModifying154610
+Node: ExBootable155111
+Node: ExCharset155658
+Node: ExPseudo156486
+Node: ExCdrecord157380
+Node: ExMkisofs157695
+Node: ExGrowisofs158698
+Node: ExException159822
+Node: ExTime160276
+Node: ExIncBackup160735
+Node: ExRestore164207
+Node: ExRecovery165176
+Node: Files165742
+Node: Seealso166780
+Node: Legal167304
+Node: CommandIdx168226
+Node: ConceptIdx181527
 
 End Tag Table

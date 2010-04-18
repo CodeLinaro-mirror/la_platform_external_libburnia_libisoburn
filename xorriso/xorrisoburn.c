@@ -1696,22 +1696,27 @@ int Xorriso_set_system_area(struct XorrisO *xorriso, struct burn_drive *drive,
                             int flag)
 {
  int ret, options, system_area_options, iso_lba= 0;
+ int num_sessions= 0, num_tracks= 0, start_lba, end_lba, image_blocks;
+ char volid[33];
  FILE *fp= NULL;
  char buf[32768], *bufpt= NULL;
  off_t hd_lba;
  unsigned char *ub;
  ElToritoBootImage *bootimg;
  IsoFile *bootimg_node;
- struct isoburn_toc_disc *isoburn_disc= NULL;
+ struct isoburn_toc_disc *disc= NULL;
+ struct isoburn_toc_session **sessions;
+ struct isoburn_toc_track **tracks;
+ struct burn_toc_entry toc_entry;
 
  system_area_options= xorriso->system_area_options;
  memset(buf, 0, 32768);
  if(xorriso->system_area_disk_path[0] == 0) {
    if(xorriso->patch_system_area) {
      ret= iso_image_get_system_area(img, buf, &options, 0);
-     if(ret == 0) 
+     if(ret == 0) {
        goto do_set;
-     else if(ret < 0) {
+     } else if(ret < 0) {
        Xorriso_process_msg_queues(xorriso,0);
        Xorriso_report_iso_error(xorriso, "", ret,
                      "Error when inquiring System Area data of ISO 9660 image",
@@ -1723,14 +1728,40 @@ int Xorriso_set_system_area(struct XorrisO *xorriso, struct burn_drive *drive,
        ub= (unsigned char *) buf;
        hd_lba= (ub[454] | (ub[455] << 8) | (ub[456] << 16) | (ub[457] << 24)) +
                (ub[458] | (ub[459] << 8) | (ub[460] << 16) | (ub[461] << 24));
-       isoburn_disc= isoburn_toc_drive_get_disc(drive);
-       if(isoburn_disc == NULL)
+       disc= isoburn_toc_drive_get_disc(drive);
+       if(disc == NULL)
          iso_lba= -1;
        else {
+         /* With sequential media this is the track end, not the ISO size */
+         end_lba= isoburn_toc_disc_get_sectors(disc);
 
-         /* >>> wrong: with CD-R this is the track end, not the ISO size */
-         iso_lba= isoburn_toc_disc_get_sectors(isoburn_disc);
+         /* So inquire start and ISO size of the last track */
+         iso_lba= -1;
+         sessions= isoburn_toc_disc_get_sessions(disc, &num_sessions);
+         if(num_sessions > 0)
+           tracks= isoburn_toc_session_get_tracks(sessions[num_sessions - 1],
+                                                  &num_tracks);
+         if(tracks != NULL && num_tracks > 0)
+           isoburn_toc_track_get_entry(tracks[num_tracks - 1], &toc_entry);
+         if (toc_entry.extensions_valid & 1) {
+           ret= isoburn_toc_track_get_emul(tracks[num_tracks - 1], &start_lba,
+                                           &image_blocks, volid, 0);
+           if(ret > 0) {
+             iso_lba= start_lba + image_blocks;
+           } else {
+             start_lba= toc_entry.start_lba;
+             ret= isoburn_read_iso_head(drive, start_lba, &image_blocks,
+                                        volid, 1);
+             if(ret > 0)
+               iso_lba= start_lba + image_blocks;
+           }
+         }
 
+/* <<< provisorily revoke the new size */
+iso_lba = end_lba;
+
+         if(iso_lba > end_lba)
+           iso_lba= -1;
        }
 
        if(((off_t) iso_lba) * (off_t) 4 > hd_lba) {
@@ -1803,8 +1834,8 @@ do_set:;
 ex:;
  if(fp != NULL && fp != stdin)
    fclose(fp);
- if(isoburn_disc != NULL)
-   isoburn_toc_disc_free(isoburn_disc);
+ if(disc != NULL)
+   isoburn_toc_disc_free(disc);
  return(ret);
 } 
 
@@ -8054,6 +8085,8 @@ int Xorriso_findi_action(struct XorrisO *xorriso, struct FindjoB *job,
      ret= 1;
  } else if(action == 37) { /* mkisofs_r */
    ret= Xorriso_mkisofs_lower_r(xorriso, node, 0);
+ } else if(action == 38) { /* sort_weight */
+   iso_node_set_sort_weight(node, type);
  } else { /* includes : 15 in_iso */
    sprintf(xorriso->result_line, "%s\n", Text_shellsafe(show_path, sfe, 0));
    Xorriso_result(xorriso, 0);
@@ -8290,6 +8323,26 @@ int Xorriso_findi_test(struct XorrisO *xorriso, struct FindjoB *job,
 }
 
 
+int Xorriso_findi_headline(struct XorrisO *xorriso, struct FindjoB *job,
+                           int flag)
+{
+ int action;
+
+ action= Findjob_get_action(job, 0);
+ if(action == 21) {                                         /* report_damage */
+   sprintf(xorriso->result_line, "Report layout: %8s , %8s , %8s , %s\n",
+           "at byte", "Range", "Filesize", "ISO image path");
+   Xorriso_result(xorriso, 0);
+ } else if(action == 22) {                                     /* report_lba */
+   sprintf(xorriso->result_line,
+           "Report layout: %2s , %8s , %8s , %8s , %s\n",
+           "xt", "Startlba", "Blocks", "Filesize", "ISO image path");
+   Xorriso_result(xorriso, 0);
+ }
+ return(1);
+}
+
+
 /* @param flag bit0= recursion
                bit1= do not count deleted files with rm and rm_r
                bit2= do not dive into split file directories
@@ -8326,18 +8379,8 @@ int Xorriso_findi(struct XorrisO *xorriso, struct FindjoB *job,
  action= Findjob_get_action(job, 0);
  if(action<0)
    action= 0;
- if(!(flag & 1)) {
-   if(action == 21) {
-     sprintf(xorriso->result_line, "Report layout: %8s , %8s , %8s , %s\n",
-             "at byte", "Range", "Filesize", "ISO image path");
-     Xorriso_result(xorriso, 0);
-   } else if(action == 22) {
-     sprintf(xorriso->result_line,
-             "Report layout: %2s , %8s , %8s , %8s , %s\n",
-             "xt", "Startlba", "Blocks", "Filesize", "ISO image path");
-     Xorriso_result(xorriso, 0);
-   }
- }
+ if(!(flag & 1))
+   Xorriso_findi_headline(xorriso, job, 0);
 
  dir_node= (IsoDir *) dir_node_generic;
  if(dir_node==NULL) {
@@ -8721,6 +8764,10 @@ int Xorriso_findi_sorted(struct XorrisO *xorriso, struct FindjoB *job,
    {ret= 1; goto ex;}
 
  /* Perform job->action on xorriso->node_array */
+
+ /* Headlines of actions report_damage , report_lba */;
+ Xorriso_findi_headline(xorriso, job, 0);
+
  for(i= 0; i < xorriso->node_counter; i++) {
    node= xorriso->node_array[i];
    ret= Xorriso_path_from_node(xorriso, node, abs_path, 0);

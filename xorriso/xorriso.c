@@ -3543,6 +3543,15 @@ int Findjob_set_action_target(struct FindjoB *o, int action, char *target,
 }
 
 
+int Findjob_set_action_type(struct FindjoB *o, int action, int type,
+                              int flag)
+{
+ o->action= action;
+ o->type= type;
+ return(1);
+}
+
+
 int Findjob_set_action_text_2(struct FindjoB *o, int action, char *target,
                               char* text_2, int flag)
 {
@@ -11226,14 +11235,22 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
                      int argc, char **argv, int flag)
 {
- int ret, i, was_path= 0, was_other_option= 0, mem_graft_points, mem;
+ int ret, i, j, was_path= 0, was_other_option= 0, mem_graft_points, mem;
  int do_print_size= 0, fd, idx, iso_level= 0, no_emul_boot= 0;
  int option_b= 0, was_failure= 0, fret, lower_r= 0, zero= 0;
+ int *weight_list= NULL, weight_count= 0;
  char sfe[5*SfileadrL], adr[SfileadrL+8], ra_text[80], pathspec[2*SfileadrL];
  char *ept, *add_pt, eff_path[SfileadrL], indev[SfileadrL+8], msc[80], *cpt;
- static char *lower_r_args[3] = {"/", "-exec", "mkisofs_r"};
+ static char *lower_r_args[3]= {"/", "-exec", "mkisofs_r"};
+ static char *sort_weight_args[4]= {"", "-exec", "sort_weight", ""};
 
  strcpy(ra_text, xorriso->report_about_text);
+
+ weight_list= TSOB_FELD(int, (argc / 3) + 1);
+ if(weight_list == NULL) {
+   Xorriso_no_malloc_memory(xorriso, NULL, 0);
+   return(-1);
+ }
 
  adr[0]= indev[0]= msc[0]= 0;
  for(i= 0; i<argc; i++) {
@@ -11436,7 +11453,7 @@ problem_handler_1:;
  if(was_other_option && xorriso->out_drive_handle==NULL) {
    ret= Xorriso_option_dev(xorriso, "-", 2|4); /* set outdev to stdout */
    if(ret<=0)
-     return(ret);
+     goto ex;
  }
 
  if(msc[0]) {
@@ -11456,17 +11473,17 @@ illegal_c:;
      /* give up indev before setting the load address */
      ret= Xorriso_option_dev(xorriso, "", 1);
      if(ret<=0)
-       return(ret);
+       goto ex;
    }
    /* growisofs submits msc1+16 to avoid a theoretical bug in mkisofs.
       Therefore this bug has to be emulated here. Sigh.
    */
    ret= Xorriso_option_load(xorriso, "sbsector", sfe, 1);
    if(ret<=0)
-     return(ret);
+     goto ex;
    ret= Xorriso_option_grow_blindly(xorriso, cpt+1, 0);
    if(ret<=0)
-     return(ret);
+     goto ex;
  }
  if(indev[0]) {
    ret= Xorriso_option_dev(xorriso, indev, 1);
@@ -11648,6 +11665,12 @@ not_enough_args:;
    } else if(strcmp(argv[i], "--scdbackup_tag")==0) {
      /* was already handled in first argument scan */;
      i+= 2;
+   } else if(strcmp(argv[i], "--sort-weight")==0) {
+     if(i + 2 >= argc)
+       goto not_enough_args;
+     i+= 2;
+     /* memorize for find runs after pathspecs have been added */
+     weight_list[weight_count++]= i - 2;
    } else if(strcmp(argv[i], "-z")==0 ||
              strcmp(argv[i], "-transparent-compression")==0) {
      /* was already handled in first argument scan */;
@@ -11705,7 +11728,19 @@ problem_handler_2:;
      goto ex;
  }
  if(lower_r) {
+   zero= 0;
    ret= Xorriso_option_find(xorriso, 3, lower_r_args, &zero, 2);
+   if(ret<=0)
+     goto ex;
+ }
+
+ for(j= 0; j < weight_count; j++) {
+   i= weight_list[j];
+   /* find argv[i+2] -exec sort_weight argv[i+1] */
+   zero= 0;
+   sort_weight_args[0]= argv[i + 2];
+   sort_weight_args[3]= argv[i + 1];
+   ret= Xorriso_option_find(xorriso, 4, sort_weight_args, &zero, 2);
    if(ret<=0)
      goto ex;
  }
@@ -11717,6 +11752,8 @@ ex:;
                              xorriso->pacifier_total, "", 1);
  if(do_print_size && xorriso->volset_change_pending)
    Xorriso_option_rollback(xorriso, 0);
+ if(weight_list != NULL)
+   free(weight_list);
  return(ret);
 }
 
@@ -16108,6 +16145,12 @@ not_enough_exec_arguments:;
        }
      } else if(strcmp(cpt, "mkisofs_r")==0) {
        Findjob_set_action_target(job, 37, NULL, 0);
+     } else if(strcmp(cpt, "sort_weight")==0) {
+       if(i + 1 >= end_idx)
+         goto not_enough_exec_arguments;
+       i+= 1;
+       sscanf(argv[i], "%d", &type);
+       Findjob_set_action_type(job, 38, type, 0);
      } else {
        sprintf(xorriso->info_text, "-find -exec: unknown action %s",
                Text_shellsafe(argv[i], sfe, 0));
