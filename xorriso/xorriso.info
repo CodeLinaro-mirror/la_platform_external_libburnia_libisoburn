@@ -337,7 +337,11 @@ Most bootable GNU/Linux CDs are equipped with ISOLINUX or GRUB boot
 images.  xorriso is able to create or maintain an El Torito object
 which makes such an image bootable. For details see option -boot_image.
 It is possible to make ISO images bootable from USB stick or other
-hard-disk-like media by -boot_image argument system_area= .
+hard-disk-like media by -boot_image argument system_area= . This
+installs a Master Boot Record which may get adjusted according to the
+needs of GRUB resp. ISOLINUX.  An *MBR* contains boot code and a
+partition table. It does not hamper CDROM booting. The new MBR of a
+follow-up session can get in effect only on overwriteable media.
 Emulation -as mkisofs supports the example options out of the ISOLINUX
 wiki.  It also supports the options used in GRUB script grub-mkrescue.
 The support for other boot image types is sparse.
@@ -2004,20 +2008,27 @@ of the existing sessions, unless one can assume overwriteable media.
      disk file to the very start of the ISO image.  This System Area is
      reserved for system dependent boot software, e.g. an MBR which can
      be used to boot from USB stick or hard disk.
-     Special disk_path "/dev/zero" causes 32k of NUL-bytes.  Use this
-     to discard an MBR which eventually was loaded with the ISO image.
      Other than a El Torito boot image, the file disk_path needs not to
      be added to the ISO image.
      -boot_image isolinux system_area= implies "partition_table=on".
      "partition_table=on" causes a simple partition table to be written
      into bytes 446 to 511 of the System Area.
      With type "isolinux" it shows a partition that begins at byte 0
-     and it causes the boot image LBA to be written into the MBR. This
-     works only if also "system_area=" and "bin_path=" or "dir=" is
-     given.
+     and it causes the boot image LBA to be written into the MBR. For
+     the first session this works only if also "system_area=" and
+     "bin_path=" or "dir=" is given.
      With types "any" and "grub" it shows a single partiton which
      starts at byte 512 and ends where the ISO image ends.  This works
      with or without system_area= or boot image.
+     In follow-up sessions the existing System Area is preserved by
+     default.  If types "isolinux" or "grub" are set to "patch", then
+     "partition_table=on" is activated without new boot image.  In this
+     case the existing System Area gets checked whether it bears
+     addresses and sizes as if it had been processed by
+     "partition_table=on". If so, then those parameters get updated
+     when the new System Area is written.
+     Special "system_area=/dev/zero" causes 32k of NUL-bytes.  Use this
+     to discard an MBR which eventually was loaded with the ISO image.
 
 
 File: xorriso.info,  Node: Charset,  Next: Exception,  Prev: Bootable,  Up: Options
@@ -2806,7 +2817,7 @@ programs trigger comparable actions.
      xorriso options with the same name and hardcoded argument "on",
      e.g. -acl "on".  Explicit arguments are expected by --stdio_sync
      and --scdbackup_tag.
-     --sort-weight gets as argument a number and an iso_rr_path.  The
+     --sort-weight gets as arguments a number and an iso_rr_path.  The
      number becomes the LBA sorting weight of regular file iso_rr_path
      or of all regular files underneath directory iso_rr_path.  (See
      -find -exec sort_weight).
@@ -3787,7 +3798,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
  [index ]
 * Menu:
 
-* ACL, _definiton:                       Extras.              (line  32)
+* ACL, _definiton:                       Extras.              (line  36)
 * ACL, control handling, -acl:           Loading.             (line 128)
 * ACL, set in ISO image, -setfacl:       Manip.               (line  73)
 * ACL, set in ISO image, -setfacl_list:  Manip.               (line 100)
@@ -3889,6 +3900,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Insert, piece of data file, -cut_out:  Insert.              (line 126)
 * iso_rr_path, _definition:              Insert.              (line   7)
 * List delimiter, _definiton:            Processing.          (line   8)
+* MBR, _definiton:                       Extras.              (line  26)
+* MBR, set, -boot_image system_area=:    Bootable.            (line  85)
 * MD5, control handling, -md5:           Loading.             (line 141)
 * Media, erase, -blank:                  Writing.             (line  45)
 * Media, format, -format:                Writing.             (line  69)
@@ -3918,6 +3931,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Ownership, global in ISO image, -uid:  SetWrite.            (line 125)
 * Ownership, in ISO image, -chown:       Manip.               (line  42)
 * Ownership, in ISO image, -chown_r:     Manip.               (line  47)
+* Partition table, _definiton:           Bootable.            (line  92)
 * Pathspec, _definition:                 SetInsert.           (line 120)
 * Pattern expansion, _definition:        Processing.          (line  22)
 * Pattern expansion, for disk paths, -disk_pattern: Insert.   (line  31)
@@ -3968,6 +3982,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Session, mount command line, -mount_cmd: Inquiry.           (line  31)
 * Session, mount parameters, -mount_opts: Inquiry.            (line  47)
 * Session, select as input, -load:       Loading.             (line  11)
+* System area, _definiton:               Bootable.            (line  85)
 * Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 189)
 * Table-of-content, show, -toc:          Inquiry.             (line  18)
 * Timestamps, set in ISO image, -alter_date: Manip.           (line 146)
@@ -3997,7 +4012,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Write, predict image size, -print_size: Inquiry.            (line  69)
 * Write, set speed, -speed:              SetWrite.            (line 145)
 * Write, simulation, -dummy:             SetWrite.            (line 185)
-* xattr, _definiton:                     Extras.              (line  46)
+* xattr, _definiton:                     Extras.              (line  50)
 * xattr, control handling, -xattr:       Loading.             (line 136)
 * xattr, set in ISO image, -setfattr:    Manip.               (line 110)
 * xattr, set in ISO image, -setfattr_list: Manip.             (line 126)
@@ -4015,50 +4030,50 @@ Node: Media6089
 Node: Methods8519
 Node: Drives11066
 Node: Extras14332
-Node: Processing17463
-Node: Dialog20959
-Node: Options22616
-Node: AqDrive24184
-Node: Loading27090
-Node: Insert39525
-Node: SetInsert47882
-Node: Manip56449
-Node: CmdFind64325
-Node: Filter73572
-Node: Writing77921
-Node: SetWrite84210
-Node: Bootable94342
-Node: Charset99988
-Node: Exception102742
-Node: DialogCtl107257
-Node: Inquiry109602
-Node: Navigate113742
-Node: Verify121096
-Node: Restore129516
-Node: Emulation136172
-Node: Scripting142858
-Node: Frontend148420
-Node: Examples149621
-Node: ExDevices150790
-Node: ExCreate151272
-Node: ExDialog152546
-Node: ExGrowing153808
-Node: ExModifying154610
-Node: ExBootable155111
-Node: ExCharset155658
-Node: ExPseudo156486
-Node: ExCdrecord157380
-Node: ExMkisofs157695
-Node: ExGrowisofs158698
-Node: ExException159822
-Node: ExTime160276
-Node: ExIncBackup160735
-Node: ExRestore164207
-Node: ExRecovery165176
-Node: Files165742
-Node: Seealso166780
-Node: Legal167304
-Node: CommandIdx168226
-Node: ConceptIdx181527
+Node: Processing17736
+Node: Dialog21232
+Node: Options22889
+Node: AqDrive24457
+Node: Loading27363
+Node: Insert39798
+Node: SetInsert48155
+Node: Manip56722
+Node: CmdFind64598
+Node: Filter73845
+Node: Writing78194
+Node: SetWrite84483
+Node: Bootable94615
+Node: Charset100726
+Node: Exception103480
+Node: DialogCtl107995
+Node: Inquiry110340
+Node: Navigate114480
+Node: Verify121834
+Node: Restore130254
+Node: Emulation136910
+Node: Scripting143597
+Node: Frontend149159
+Node: Examples150360
+Node: ExDevices151529
+Node: ExCreate152011
+Node: ExDialog153285
+Node: ExGrowing154547
+Node: ExModifying155349
+Node: ExBootable155850
+Node: ExCharset156397
+Node: ExPseudo157225
+Node: ExCdrecord158119
+Node: ExMkisofs158434
+Node: ExGrowisofs159437
+Node: ExException160561
+Node: ExTime161015
+Node: ExIncBackup161474
+Node: ExRestore164946
+Node: ExRecovery165915
+Node: Files166481
+Node: Seealso167519
+Node: Legal168043
+Node: CommandIdx168965
+Node: ConceptIdx182266
 
 End Tag Table
