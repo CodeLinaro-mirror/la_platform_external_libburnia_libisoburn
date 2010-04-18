@@ -11209,6 +11209,7 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 #ifdef Xorriso_with_isohybriD
 "  isolinux_mbr=on|auto|off    Control eventual isohybrid MBR generation",
 #endif
+"  --sort-weight NUMBER FILE   Set LBA weight number to file or file tree",
 "  --stdio_sync on|off|number  Control forced output to disk files",
 "  -z, -transparent-compression",
 "                              Enable transparent compression of files",
