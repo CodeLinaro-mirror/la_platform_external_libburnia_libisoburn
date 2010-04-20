@@ -258,6 +258,7 @@ struct XorrisO { /* the global context of xorriso */
  int dvd_obs;                 /* DVD write chunk size: 0, 32k or 64k */
  int stdio_sync;              /* stdio fsync interval: -1, 0, >=32 */
 
+ int boot_platform_id; 
  int keep_boot_image;
  int patch_isolinux_image;
  char boot_image_bin_path[SfileadrL];
