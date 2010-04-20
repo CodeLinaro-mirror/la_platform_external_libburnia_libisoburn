@@ -1984,6 +1984,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
      }
      iso_image_set_boot_platform_id(image,
                                     (uint8_t) xorriso->boot_platform_id);
+     iso_image_set_boot_catalog_weight(image, 1000000000);
      el_torito_set_load_size(bootimg, xorriso->boot_image_load_size / 512); 
      ret= Xorriso_set_isolinux_options(xorriso, image, 0);
      if(ret <= 0)

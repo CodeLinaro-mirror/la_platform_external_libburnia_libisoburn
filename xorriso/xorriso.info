@@ -1486,9 +1486,10 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Options
           attributes a LBA weight number to regular files.
           The number may range from -2147483648 to 2147483647. The
           higher it is, the lower will be the block address of the file
-          data in the emerging ISO image.  (Currently the boot catalog
-          has a hardcoded weight of 1000. Better keep own weights lower
-          than that.)
+          data in the emerging ISO image.  Currently the boot catalog
+          has a hardcoded weight of 1 billion.  Normally it should
+          occupy the block with the lowest possible address.  Data
+          files get added or loaded with initial weight 0.
           E.g.: -exec sort_weight 3 --
     show_stream
           shows the content stream chain of a data file.
@@ -4039,41 +4040,41 @@ Node: Insert39798
 Node: SetInsert48155
 Node: Manip56722
 Node: CmdFind64598
-Node: Filter73845
-Node: Writing78194
-Node: SetWrite84483
-Node: Bootable94615
-Node: Charset100726
-Node: Exception103480
-Node: DialogCtl107995
-Node: Inquiry110340
-Node: Navigate114480
-Node: Verify121834
-Node: Restore130254
-Node: Emulation136910
-Node: Scripting143597
-Node: Frontend149159
-Node: Examples150360
-Node: ExDevices151529
-Node: ExCreate152011
-Node: ExDialog153285
-Node: ExGrowing154547
-Node: ExModifying155349
-Node: ExBootable155850
-Node: ExCharset156397
-Node: ExPseudo157225
-Node: ExCdrecord158119
-Node: ExMkisofs158434
-Node: ExGrowisofs159437
-Node: ExException160561
-Node: ExTime161015
-Node: ExIncBackup161474
-Node: ExRestore164946
-Node: ExRecovery165915
-Node: Files166481
-Node: Seealso167519
-Node: Legal168043
-Node: CommandIdx168965
-Node: ConceptIdx182266
+Node: Filter73943
+Node: Writing78292
+Node: SetWrite84581
+Node: Bootable94713
+Node: Charset100824
+Node: Exception103578
+Node: DialogCtl108093
+Node: Inquiry110438
+Node: Navigate114578
+Node: Verify121932
+Node: Restore130352
+Node: Emulation137008
+Node: Scripting143695
+Node: Frontend149257
+Node: Examples150458
+Node: ExDevices151627
+Node: ExCreate152109
+Node: ExDialog153383
+Node: ExGrowing154645
+Node: ExModifying155447
+Node: ExBootable155948
+Node: ExCharset156495
+Node: ExPseudo157323
+Node: ExCdrecord158217
+Node: ExMkisofs158532
+Node: ExGrowisofs159535
+Node: ExException160659
+Node: ExTime161113
+Node: ExIncBackup161572
+Node: ExRestore165044
+Node: ExRecovery166013
+Node: Files166579
+Node: Seealso167617
+Node: Legal168141
+Node: CommandIdx169063
+Node: ConceptIdx182364
 
 End Tag Table
