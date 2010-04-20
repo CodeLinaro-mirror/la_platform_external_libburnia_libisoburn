@@ -1982,7 +1982,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
        Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
        {ret= 0; goto ex;}
      }
-     iso_image_set_boot_platform_id(image,
+     el_torito_set_boot_platform_id(bootimg,
                                     (uint8_t) xorriso->boot_platform_id);
      iso_image_set_boot_catalog_weight(image, 1000000000);
      el_torito_set_load_size(bootimg, xorriso->boot_image_load_size / 512); 
