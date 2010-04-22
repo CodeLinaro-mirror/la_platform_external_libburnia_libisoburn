@@ -6747,7 +6747,7 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
 {
  int is_default, no_defaults, i, ret, adr_mode, bin_path_in_use= 0, do_single;
  int show_indev= 1, show_outdev= 1, show_dev= 0, patch_is_implicit= 0;
- int part_table_implicit= 0;
+ int part_table_implicit= 0, efi_path_in_use= 0;
  char *line, sfe[5 * SfileadrL + 80], mode[80], *form, *treatment, *bin_form;
  char *in_pt, *out_pt, *nl_charset, *local_charset, *mode_pt;
  char *dev_filter= NULL;
@@ -6970,6 +6970,12 @@ bin_path:;
      treatment= sfe;
      bin_path_in_use= 1;
    }
+ } else if(xorriso->boot_image_efi_path[0]) {
+   form= "grub";
+   strcpy(sfe, "efi_path=");
+   Text_shellsafe(xorriso->boot_image_efi_path, sfe + strlen(sfe), 0);
+   treatment= sfe;
+   efi_path_in_use= 1;
  } else if(xorriso->patch_isolinux_image) {
    treatment= "patch";
    if(xorriso->patch_system_area & 1)
@@ -6990,17 +6996,31 @@ bin_path:;
    if(!(is_default && no_defaults))
      Xorriso_status_result(xorriso,filter,fp,flag&2);
  }
- if(xorriso->boot_image_cat_path[0] && bin_path_in_use) {
-   is_default= 0;
-   sprintf(line,"-boot_image %s cat_path=%s\n",
-           bin_form, Text_shellsafe(xorriso->boot_image_cat_path, sfe, 0));
-   if(!(is_default && no_defaults))
-     Xorriso_status_result(xorriso,filter,fp,flag&2);
- }
  if(bin_path_in_use) {
    is_default= xorriso->boot_image_load_size == 4 * 512;
    sprintf(line,"-boot_image %s load_size=%.f\n",
            bin_form, (double) xorriso->boot_image_load_size);
+   if(!(is_default && no_defaults))
+     Xorriso_status_result(xorriso,filter,fp,flag&2);
+ }
+ if(bin_path_in_use) {
+   is_default= (xorriso->boot_platform_id == 0x00);
+   sprintf(line,"-boot_image any platform_id=0x%-2.2x\n",
+           (unsigned int) xorriso->boot_platform_id);
+   if(!(is_default && no_defaults))
+     Xorriso_status_result(xorriso,filter,fp,flag&2);
+ }
+ if(xorriso->boot_image_efi_path[0] && xorriso->boot_image_bin_path[0]) {
+   strcpy(line,"-boot_image grub efi_path=");
+   Text_shellsafe(xorriso->boot_image_efi_path, line + strlen(line), 0);
+   strcat(line, "\n");
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+   efi_path_in_use= 1;
+ }
+ if(xorriso->boot_image_cat_path[0] && (bin_path_in_use || efi_path_in_use)) {
+   is_default= 0;
+   sprintf(line,"-boot_image %s cat_path=%s\n",
+           bin_form, Text_shellsafe(xorriso->boot_image_cat_path, sfe, 0));
    if(!(is_default && no_defaults))
      Xorriso_status_result(xorriso,filter,fp,flag&2);
  }
@@ -7019,11 +7039,6 @@ bin_path:;
    if(!(is_default && no_defaults))
      Xorriso_status_result(xorriso,filter,fp,flag&2);
  }
- is_default= (xorriso->boot_platform_id == 0x00);
- sprintf(line,"-boot_image any platform_id=0x%-2.2x\n",
-         (unsigned int) xorriso->boot_platform_id);
- if(!(is_default && no_defaults))
-   Xorriso_status_result(xorriso,filter,fp,flag&2);
 
 #ifdef Xorriso_with_isohybriD
  if(strcmp(form, "isolinux") == 0) {

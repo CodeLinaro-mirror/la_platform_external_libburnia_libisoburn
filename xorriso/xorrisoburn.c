@@ -1925,11 +1925,11 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
    if(xorriso->boot_image_bin_path[0] == 0) {
      /* Let EFI boot image be the default image */
      boot_image_bin_path= xorriso->boot_image_efi_path;
-     boot_image_emul= ELTORITO_NO_EMUL;
+     boot_image_emul= 0;
      boot_platform_id= 0xef;
      ret= Xorriso_iso_lstat(xorriso, xorriso->boot_image_efi_path, 
                             &stbuf, 2 | 4);
-     if(ret <= 0)
+     if(ret != 0)
        goto ex;
      boot_image_load_size= ((stbuf.st_size / (off_t) 512) +
                           !!(stbuf.st_size % (off_t) 512)) * 512;
@@ -5356,10 +5356,10 @@ int Xorriso_toc_line(struct XorrisO *xorriso, int flag)
 */
 int Xorriso_show_boot_info(struct XorrisO *xorriso, int flag)
 {
- int ret, bin_path_valid= 0,has_isolinux_mbr= 0, i, num_boots;
+ int ret, bin_path_valid= 0,has_isolinux_mbr= 0, i, num_boots, bin_is_efi= 0;
  unsigned int mbr_lba= 0;
  off_t lb0_count;
- char *respt, sfe[5*SfileadrL], path[SfileadrL];
+ char *respt, sfe[5*SfileadrL], path[SfileadrL], *path_cmd= "bin_path";
  unsigned char lb0[2048];
  struct burn_drive_info *dinfo;
  struct burn_drive *drive;
@@ -5388,6 +5388,7 @@ no_boot:;
  ret= iso_image_get_boot_image(image, &bootimg, &bootimg_node, &bootcat_node);
  if(ret != 1)
    goto no_boot;
+ bin_is_efi= (el_torito_get_boot_platform_id(bootimg) == 0xef);
  ret= Xorriso_path_from_lba(xorriso, NULL, xorriso->loaded_boot_bin_lba,
                              path, 1);
  if(ret > 0)
@@ -5431,12 +5432,14 @@ no_boot:;
  Xorriso_toc_line(xorriso, flag & 8);
  if(flag & 2)
    {ret= 1; goto ex;}
+ if(bin_is_efi)
+   path_cmd= "efi_path";
  if(bin_path_valid)
-   sprintf(respt, "Boot bin_path: %s\n", Text_shellsafe(path, sfe, 0));
+   sprintf(respt, "Boot %s: %s\n", path_cmd, Text_shellsafe(path, sfe, 0));
  else if(xorriso->loaded_boot_bin_lba <= 0)
-   sprintf(respt, "Boot bin_path: -not-found-at-load-time-\n");
+   sprintf(respt, "Boot %s: -not-found-at-load-time-\n", path_cmd);
  else
-   sprintf(respt, "Boot bin_path: -not-found-any-more-by-lba=%d\n",
+   sprintf(respt, "Boot %s: -not-found-any-more-by-lba=%d\n", path_cmd,
            xorriso->loaded_boot_bin_lba);
  Xorriso_toc_line(xorriso, flag & 8);
 
