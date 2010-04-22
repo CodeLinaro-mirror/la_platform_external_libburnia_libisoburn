@@ -4900,6 +4900,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->boot_image_isohybrid= 0;
 #endif
 
+ m->boot_image_efi_path[0]= 0;
  m->system_area_disk_path[0]= 0;
  m->system_area_options= 0;
  m->patch_system_area= 0;
@@ -11248,7 +11249,7 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
  int *weight_list= NULL, weight_count= 0;
  char sfe[5*SfileadrL], adr[SfileadrL+8], ra_text[80], pathspec[2*SfileadrL];
  char *ept, *add_pt, eff_path[SfileadrL], indev[SfileadrL+8], msc[80], *cpt;
- struct stat stbuf;
+ char *boot_path;
  static char *lower_r_args[3]= {"/", "-exec", "mkisofs_r"};
  static char *sort_weight_args[4]= {"", "-exec", "sort_weight", ""};
 
@@ -11338,33 +11339,26 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
      if(i+1>=argc)
        goto not_enough_args;
      i++;
-     xorriso->boot_image_bin_path[0]= 0;
-     if(argv[i][0] != '/')
-       strcat(xorriso->boot_image_bin_path, "/");
-     ret= Sfile_str(xorriso->boot_image_bin_path
-                    + strlen(xorriso->boot_image_bin_path), argv[i], 0);
-     if(ret <= 0)
-       goto ex;
-     option_b= 1;
-     xorriso->keep_boot_image= 0;
-
-     /* >>> provisory: ts B00419
-            Only one boot image with parameters determined now.
+     /* >>> provisory: ts B00421
+            Only one BIOS boot image and one EFI boot image are possible.
        Later:
        Several boot images shall be kept in a list. One is the Default.
-       They can have type BIOS or EFI. If an EFI boot image is present,
-       then platform ID shall be 0xef.
-       The following parameters shall be set later according to the type
-       of the particular boot image list items.
+       They can have type BIOS or EFI. 
      */
-     if(strcmp(argv[i - 1], "--efi-boot") == 0) {
-       xorriso->boot_platform_id= 0xef;
-       no_emul_boot= 1;
-       xorriso->patch_isolinux_image= 0;
-       /* -load-size is done in pass 2 */
-       was_other_option= 1;
-     } else
+     if(strcmp(argv[i - 1], "--efi-boot") == 0)
+       boot_path= xorriso->boot_image_efi_path;
+     else {
+       boot_path= xorriso->boot_image_bin_path;
        xorriso->boot_platform_id= 0x00;
+       option_b= 1;
+     }
+     boot_path[0]= 0;
+     if(argv[i][0] != '/')
+       strcat(boot_path, "/");
+     ret= Sfile_str(boot_path + strlen(boot_path), argv[i], 0);
+     if(ret <= 0)
+       goto ex;
+     xorriso->keep_boot_image= 0;
 
    } else if(strcmp(argv[i], "-c") == 0 ||
              strcmp(argv[i], "-eltorito-catalog") == 0) {
@@ -11750,21 +11744,6 @@ problem_handler_2:;
  continue;
    goto ex;
  }
- if(xorriso->boot_image_bin_path[0] && xorriso->boot_platform_id == 0xef) {
-   /* >>> provisory: ts B00419
-          get size of xorriso->boot_image_bin_path, round up to 512
-   */;
-   ret= Xorriso_normalize_img_path(xorriso, xorriso->wdi,
-                                 xorriso->boot_image_bin_path, sfe, 2 | 8);
-   if(ret<=0)
-     goto problem_handler_2;
-   ret= Xorriso_iso_lstat(xorriso, sfe, &stbuf, 2 | 4);
-   if(ret < 0)
-     goto problem_handler_2;
-   xorriso->boot_image_load_size= ((stbuf.st_size / (off_t) 512) +
-                                   !!(stbuf.st_size % (off_t) 512)) * 512;
- }
-
  if(do_print_size) {
    ret= Xorriso_option_print_size(xorriso, 1);
    if(ret<=0)
@@ -13920,6 +13899,8 @@ int Xorriso_option_boot_image(struct XorrisO *xorriso, char *form,
    } else
      was_ok= 0;
 
+ } else if(strcmp(treatpt, "bin_path=") == 0) {
+   xorriso->boot_image_bin_path[0] = 0;
  } else if(strncmp(treatpt, "bin_path=", 9) == 0) {
    ret= Xorriso_normalize_img_path(xorriso, xorriso->wdi, treatpt + 9,
                                    xorriso->boot_image_bin_path, 2);
@@ -13934,6 +13915,15 @@ int Xorriso_option_boot_image(struct XorrisO *xorriso, char *form,
    } else
      strcpy(xorriso->boot_image_bin_form, "any");
 
+ } else if(strcmp(treatpt, "efi_path=") == 0) {
+   xorriso->boot_image_efi_path[0] = 0;
+ } else if(strncmp(treatpt, "efi_path=", 9) == 0) {
+   ret= Xorriso_normalize_img_path(xorriso, xorriso->wdi, treatpt + 9,
+                                   xorriso->boot_image_efi_path, 2);
+   if(ret <= 0)
+     return(ret);
+   xorriso->keep_boot_image= 0;
+
  } else if(strncmp(treatpt, "boot_info_table=", 16)==0) {
    if(strcmp(treatpt + 16, "off") == 0)
      xorriso->patch_isolinux_image= 0;
@@ -13942,6 +13932,8 @@ int Xorriso_option_boot_image(struct XorrisO *xorriso, char *form,
    else
      was_ok= 0;
 
+ } else if(strcmp(treatpt, "cat_path=") == 0) {
+   xorriso->boot_image_cat_path[0] = 0;
  } else if(strncmp(treatpt, "cat_path=", 9) == 0) {
    ret= Xorriso_normalize_img_path(xorriso, xorriso->wdi, treatpt + 9,
                                      xorriso->boot_image_cat_path, 2);
