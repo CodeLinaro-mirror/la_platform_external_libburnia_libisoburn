@@ -11363,7 +11363,8 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
  }
  boot_opt_list= TSOB_FELD(int, argc + 1);
  if(boot_opt_list == NULL) {
-   Xorriso_no_malloc_memory(xorriso, (char **) &weight_list, 0);
+   cpt= (char *) weight_list;
+   Xorriso_no_malloc_memory(xorriso, &cpt, 0);
    return(-1);
  } 
 
