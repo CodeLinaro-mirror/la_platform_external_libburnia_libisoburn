@@ -1422,6 +1422,7 @@ int Xorriso_give_up_drive(struct XorrisO *xorriso, int flag)
    xorriso->no_volset_present= 0; 
    xorriso->loaded_boot_bin_lba= 0;
    xorriso->loaded_boot_cat_path[0]= 0;
+   xorriso->boot_count= 0;
    in_is_out_too= 0;
  }
  if((flag&2) && xorriso->out_drive_handle!=NULL) {
@@ -1610,27 +1611,35 @@ int Xorriso_is_isohybrid(struct XorrisO *xorriso, IsoFile *bootimg_node,
 int Xorriso_set_isolinux_options(struct XorrisO *xorriso,
                                  IsoImage *image, int flag)
 {
- int make_isohybrid_mbr= 0, ret, patch_table= 0;
- ElToritoBootImage *bootimg;
- IsoFile *bootimg_node;
+ int make_isohybrid_mbr= 0, ret, patch_table= 0, num_boots;
+ ElToritoBootImage *bootimg, **boots = NULL;
+ IsoFile *bootimg_node, **bootnodes = NULL;
 
  ret= iso_image_get_boot_image(image, &bootimg, &bootimg_node, NULL);
+ Xorriso_process_msg_queues(xorriso,0);
  if(ret != 1) {
    sprintf(xorriso->info_text, "Programming error: No boot image available in Xorriso_set_isolinux_options()");
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FATAL", 0);
-   return(-1);
+   ret= -1; goto ex;
+ }
+ ret= iso_image_get_all_boot_imgs(image, &num_boots, &boots, &bootnodes, 0);
+ Xorriso_process_msg_queues(xorriso,0);
+ if(ret != 1) {
+   Xorriso_report_iso_error(xorriso, "", ret, "Cannot inquire boot images", 0,
+                            "FATAL", 1);
+   ret= -1; goto ex;
  }
  patch_table = !!xorriso->patch_isolinux_image;
- if(xorriso->boot_image_isohybrid == 0) {
-   ret= el_torito_set_isolinux_options(bootimg, patch_table, 0);
-   return(ret == 1);
+ if(xorriso->boot_image_isohybrid == 0 || num_boots > 1) {
+   ret= el_torito_set_isolinux_options(boots[num_boots - 1], patch_table, 0);
+   ret= (ret == 1); goto ex;
  }
  if(xorriso->boot_image_isohybrid == 3) {
    make_isohybrid_mbr= 1;
  } else {
    ret= Xorriso_is_isohybrid(xorriso, bootimg_node, 0);
    if(ret < 0)
-     return(0);
+     {ret= 0; goto ex;}
    if(ret > 0)
      make_isohybrid_mbr= 1;
  }
@@ -1639,7 +1648,7 @@ int Xorriso_set_isolinux_options(struct XorrisO *xorriso,
    sprintf(xorriso->info_text,
           "Isohybrid signature is demanded but not found in boot image file.");
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
-   return(0);
+   {ret= 0; goto ex;}
  }
  if(make_isohybrid_mbr) {
    sprintf(xorriso->info_text, "Will write isohybrid MBR.");
@@ -1649,7 +1658,14 @@ int Xorriso_set_isolinux_options(struct XorrisO *xorriso,
 
  ret= el_torito_set_isolinux_options(bootimg,
                                     patch_table | (make_isohybrid_mbr << 1),0);
- return(ret == 1);
+ ret= (ret == 1);
+ex:
+ Xorriso_process_msg_queues(xorriso,0);
+ if(boots != NULL)
+   free(boots);
+ if(bootnodes != NULL)
+   free(bootnodes);
+ return(ret);
 }
 
 
@@ -1806,6 +1822,423 @@ ex:;
 } 
 
 
+/* 
+ bit0= do only report non-default settings
+ bit1= do only report to fp
+ bit2= is_default
+ bit3= append -boot_image any next
+ bit4= eventually concentrate boot options
+*/
+int Xorriso_boot_item_status(struct XorrisO *xorriso, char *cat_path,
+                             char *bin_path, int platform_id,
+                             int patch_isolinux, int emul, off_t load_size,
+                             unsigned char *id_string,
+                             unsigned char *selection_crit, char *form,
+                             char *filter, FILE *fp, int flag)
+{
+ int is_default, no_defaults, i, is_default_id= 0, ret;
+ char *line, bspec[SfileadrL + 80], zeros[28];
+ off_t file_size;
+ struct stat stbuf;
+
+ no_defaults= flag & 1;
+ line= xorriso->result_line;
+
+ if(flag & 16) {
+   /* >>> BOOT: allow to concentrate boot options. */
+   memset(zeros, 0, 28);
+   if(memcmp(id_string, zeros, 28) == 0 &&
+      memcmp(selection_crit, zeros, 20) == 0)
+     is_default_id= 1;
+
+   /* -boot_image isolinux dir= ... */
+   bspec[0]= 0;
+   if(strcmp(form, "isolinux") != 0 && strcmp(form, "any") != 0)
+     ;
+   else if(strcmp(bin_path, "/isolinux.bin") == 0 &&
+      strcmp(cat_path, "/boot.cat") == 0)
+     strcpy(bspec, "dir=/");
+   else if(strcmp(bin_path, "/isolinux/isolinux.bin") == 0 &&
+           strcmp(cat_path, "/isolinux/boot.cat") == 0)
+     strcpy(bspec, "dir=/isolinux");
+   else if(strcmp(xorriso->boot_image_bin_path,
+                  "/boot/isolinux/isolinux.bin") == 0
+           && strcmp(xorriso->boot_image_cat_path,
+                     "/boot/isolinux/boot.cat") == 0)
+     strcpy(bspec, "dir=/boot/isolinux");
+   memset(zeros, 0, 28);
+   if(bspec[0] && platform_id == 0 && patch_isolinux &&
+      load_size == 2048 && is_default_id) {
+     sprintf(line, "-boot_image isolinux %s\n", bspec);
+     Xorriso_status_result(xorriso,filter,fp,flag&2); 
+     return(1);
+   }
+
+   file_size= 0;
+   ret= Xorriso_iso_lstat(xorriso, bin_path, &stbuf, 2 | 4);
+   if(ret == 0)
+     file_size= ((stbuf.st_size / (off_t) 512) +
+                !!(stbuf.st_size % (off_t) 512)) * 512;
+   if(platform_id == 0xef && !patch_isolinux &&
+      load_size == file_size && is_default_id) {
+     sprintf(line, "-boot_image any efi_path=");
+     Text_shellsafe(bin_path, line, 1);
+     strcat(line, "\n");
+     Xorriso_status_result(xorriso,filter,fp,flag&2);
+     return(1);
+   }
+ }
+
+ is_default= (bin_path[0] == 0) || (flag & 4);
+ sprintf(line, "-boot_image %s bin_path=", form);
+ Text_shellsafe(bin_path, line, 1);
+ strcat(line, "\n");
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+ 
+ is_default= (platform_id == 0 || (flag & 4));
+ sprintf(line, "-boot_image %s platform_id=0x%-2.2x\n", form, platform_id);
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2); 
+
+ is_default= (patch_isolinux == 0 || bin_path[0] == 0 || (flag & 4));
+ sprintf(line, "-boot_image %s boot_info_table=%s\n",
+         form, patch_isolinux ? "on" : "off");
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2); 
+ 
+ is_default= (load_size == 2048 || (flag & 4));
+ sprintf(line, "-boot_image %s load_size=%lu\n",
+         form, (unsigned long) load_size);
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2); 
+
+ is_default= 1;
+ if(!(flag & 4))
+   for(i= 0; i < 20; i++)
+     if(selection_crit[i])
+       is_default= 0;
+ sprintf(line, "-boot_image %s sel_crit=", form);
+ for(i= 0; i < 20; i++)
+   sprintf(line + strlen(line), "%-2.2X", (unsigned int) selection_crit[i]);
+ strcat(line, "\n");
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2); 
+
+ is_default= 1;
+ if(!(flag & 4))
+   for(i= 0; i < 28; i++)
+     if(id_string[i])
+       is_default= 0;
+ sprintf(line, "-boot_image %s id_string=", form);
+ for(i= 0; i < 28; i++)
+   sprintf(line + strlen(line), "%-2.2X", (unsigned int) id_string[i]);
+ strcat(line, "\n");
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2); 
+ 
+ return(1); 
+}
+
+
+/* 
+ bit0= do only report non-default settings
+ bit1= do only report to fp
+*/
+int Xorriso_boot_image_status(struct XorrisO *xorriso, char *filter, FILE *fp,
+                              int flag)
+{
+ int ret, i, num_boots, hflag;
+ int bin_path_in_use= 0, is_default, no_defaults;
+ char sfe[5*SfileadrL], path[SfileadrL], *form= "any", *line;
+ struct burn_drive_info *dinfo;
+ struct burn_drive *drive;
+ IsoImage *image= NULL;
+ ElToritoBootImage **boots = NULL;
+ IsoFile **bootnodes = NULL;
+ int platform_id, patch, load_size;
+ enum eltorito_boot_media_type media_type;
+ unsigned char id_string[29], sel_crit[21];
+
+ line= xorriso->result_line;
+ no_defaults= flag & 1;
+
+ if(xorriso->boot_count == 0 && xorriso->boot_image_bin_path[0] == 0) {
+   if(xorriso->patch_isolinux_image) {
+     sprintf(line, "-boot_image %s patch\n", form);
+     is_default= 0;
+   } else if(xorriso->keep_boot_image) {
+     sprintf(line, "-boot_image %s keep\n", form);
+     is_default= 0;
+   } else {
+     sprintf(line, "-boot_image %s discard\n", form);
+     is_default= 1;
+   }
+   if(!(is_default && no_defaults))
+      Xorriso_status_result(xorriso,filter,fp,flag&2); 
+   ret= 1; goto ex;
+ }
+
+ ret= Xorriso_get_drive_handles(xorriso, &dinfo, &drive,
+                                "on attempt to print boot info", 16);
+ if(ret<=0)
+   {ret= 0; goto ex;}
+ image= isoburn_get_attached_image(drive);
+ Xorriso_process_msg_queues(xorriso,0);
+ if(image == NULL) 
+   {ret= 0; goto ex;}
+
+ if(xorriso->boot_image_bin_path[0] || xorriso->boot_count > 0)
+   bin_path_in_use= 1;
+ if(xorriso->boot_image_cat_path[0] && bin_path_in_use) {
+   is_default= 0;
+   sprintf(line,"-boot_image %s cat_path=%s\n",
+           form, Text_shellsafe(xorriso->boot_image_cat_path, sfe, 0));
+   if(!(is_default && no_defaults))
+     Xorriso_status_result(xorriso,filter,fp,flag&2);
+ }
+
+ if(xorriso->boot_count > 0) {
+
+   /* show attached boot image info */;
+
+   ret= iso_image_get_all_boot_imgs(image, &num_boots, &boots, &bootnodes, 0);
+   Xorriso_process_msg_queues(xorriso,0);
+   if(ret == 1 && num_boots > 0) {
+     for(i= 0; i < num_boots; i++) {
+       ret= Xorriso_path_from_node(xorriso, (IsoNode *) bootnodes[i], path, 0);
+       if(ret <= 0)
+    continue;
+       platform_id= el_torito_get_boot_platform_id(boots[i]);
+       patch= el_torito_get_isolinux_options(boots[i], 0);
+       el_torito_get_boot_media_type(boots[i], &media_type);
+       load_size= el_torito_get_load_size(boots[i]) * 512;
+       el_torito_get_id_string(boots[i], id_string);
+       el_torito_get_selection_crit(boots[i], sel_crit);
+       ret= Xorriso_boot_item_status(xorriso, xorriso->boot_image_cat_path,
+                  path, platform_id, patch & 1, media_type,
+                  load_size, id_string, sel_crit, "any",
+                  filter, fp, 16 | (flag & 3));
+       if(ret <= 0)
+     continue;
+       sprintf(line,"-boot_image %s next\n", form);
+       Xorriso_status_result(xorriso,filter,fp,flag&2);
+     }
+   }
+ } 
+
+ /* Show pending boot image info */
+ if(strcmp(xorriso->boot_image_bin_form, "isolinux") == 0 ||
+    strcmp(xorriso->boot_image_bin_form, "grub") == 0)
+   form= xorriso->boot_image_bin_form;
+
+ if(xorriso->boot_count > 0 &&
+    xorriso->boot_platform_id == 0 &&
+    xorriso->patch_isolinux_image == 0 &&
+    xorriso->boot_image_bin_path[0] == 0 &&
+    xorriso->boot_image_emul == 0 &&
+    xorriso->boot_image_load_size == 4 * 512) {
+   for(i= 0; i < 20; i++)
+     if(xorriso->boot_selection_crit[i])
+   break;
+   if(i >= 20)
+     for(i= 0; i < 28; i++)
+       if(xorriso->boot_id_string[i])
+     break;
+   if(i >= 28)
+     {ret= 1; goto ex;} /* Images registered, pending is still default */
+ }
+  
+ hflag= 16; 
+ if(xorriso->boot_platform_id == 0xef && !xorriso->boot_efi_default)
+   hflag= 0;
+ ret= Xorriso_boot_item_status(xorriso, xorriso->boot_image_cat_path,
+             xorriso->boot_image_bin_path, xorriso->boot_platform_id,
+             xorriso->patch_isolinux_image, xorriso->boot_image_emul,
+             xorriso->boot_image_load_size, xorriso->boot_id_string,
+             xorriso->boot_selection_crit, form,
+             filter, fp, hflag | (flag & 3));
+ if(ret <= 0)
+   goto ex;
+
+ ret= 1;
+ex:
+ if(boots != NULL)
+   free(boots);
+ if(bootnodes != NULL)
+   free(bootnodes);
+ return(ret);
+}
+
+
+/* @param flag bit0= do not increment boot_count
+                     and do not reset boot parameters
+           bit1= dispose attached boot images
+*/
+int Xorriso_attach_boot_image(struct XorrisO *xorriso, int flag)
+{
+ int ret;
+ char sfe[5*SfileadrL], *cpt;
+ struct burn_drive_info *source_dinfo;
+ struct burn_drive *source_drive;
+ IsoImage *image= NULL;
+ IsoNode *node;
+ ElToritoBootImage *bootimg;
+ enum eltorito_boot_media_type emul_type= ELTORITO_NO_EMUL;
+ char *bin_path;
+ int emul, platform_id;
+ off_t load_size;
+ struct stat stbuf;
+ int hflag= 0;
+
+ if(xorriso->boot_image_bin_path[0] == 0 && !(flag & 2)) {
+
+   /* >>> no boot image path given : no op */;
+
+   ret= 2; goto ex;
+ }
+
+ if(xorriso->in_drive_handle == NULL)
+   hflag= 2;
+ ret= Xorriso_get_drive_handles(xorriso, &source_dinfo, &source_drive,
+                                "on attempt to attach boot image", hflag);
+ if(ret<=0)
+   goto ex;
+ image= isoburn_get_attached_image(source_drive);
+ if(image == NULL) {
+   /* (should not happen) */
+   sprintf(xorriso->info_text,
+           "No ISO image present on attempt to attach boot image");
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+   ret= 0; goto ex;
+ }
+ if(flag & 2) {
+   iso_image_remove_boot_image(image);
+   xorriso->boot_count= 0;
+   ret= 1; goto ex;
+ }
+
+ bin_path= xorriso->boot_image_bin_path;
+ emul= xorriso->boot_image_emul;
+ platform_id= xorriso->boot_platform_id;
+ load_size= xorriso->boot_image_load_size;
+
+ if(xorriso->boot_efi_default) {
+   emul= 0;
+   platform_id= 0xef;
+   xorriso->patch_isolinux_image= 0;
+ }
+ if(platform_id == 0xef || load_size < 0) {
+   ret= Xorriso_iso_lstat(xorriso, bin_path, &stbuf, 2 | 4);
+   if(ret != 0)
+     {ret= 0; goto ex;}
+   load_size= ((stbuf.st_size / (off_t) 512) +
+              !!(stbuf.st_size % (off_t) 512)) * 512;
+ }
+ sprintf(xorriso->info_text, "Adding boot image %s",
+         Text_shellsafe(bin_path, sfe, 0));
+ Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
+
+ if(emul == 0)
+   emul_type= ELTORITO_NO_EMUL;
+ else if(emul == 1)
+   emul_type= ELTORITO_HARD_DISC_EMUL;
+ else if(emul == 2)
+   emul_type= ELTORITO_FLOPPY_EMUL;
+
+ ret= Xorriso_node_from_path(xorriso, image, bin_path, &node, 1);
+ if(ret <= 0) {
+   sprintf(xorriso->info_text,
+           "Cannot find in ISO image: -boot_image ... bin_path=%s",
+           Text_shellsafe(bin_path, sfe, 0));
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+   {ret= 0; goto ex;}
+ }
+
+ if(xorriso->boot_count == 0) {
+   if(xorriso->boot_image_cat_path[0] == 0) {
+     strcpy(xorriso->boot_image_cat_path, bin_path);
+     cpt= strrchr(xorriso->boot_image_cat_path, '/');
+     if(cpt == NULL)
+       cpt= xorriso->boot_image_cat_path;
+     else
+       cpt++;
+     strcpy(cpt, "boot.cat");
+   }
+   ret= Xorriso_node_from_path(xorriso, image, xorriso->boot_image_cat_path,
+                                &node, 1);
+   if(ret > 0) {
+     if(!xorriso->do_overwrite) {
+       sprintf(xorriso->info_text,
+               "May not overwite existing -boot_image ... cat_path=%s",
+               Text_shellsafe(xorriso->boot_image_cat_path, sfe, 0));
+       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+       {ret= 0; goto ex;}
+     }
+     ret= Xorriso_rmi(xorriso, NULL, (off_t) 0, xorriso->boot_image_cat_path,
+                      8 | (xorriso->do_overwrite == 1));
+     if(ret != 1) {
+       sprintf(xorriso->info_text,
+               "Could not remove existing -boot_image cat_path=%s",
+               Text_shellsafe(xorriso->boot_image_cat_path, sfe, 0));
+       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+       {ret= 0; goto ex;}
+     }
+   }
+
+   /* Discard old boot image, set new one */
+   ret= iso_image_get_boot_image(image, &bootimg, NULL, NULL);
+   if(ret == 1)
+     iso_image_remove_boot_image(image);
+   ret= iso_image_set_boot_image(image, bin_path, emul_type,
+                                 xorriso->boot_image_cat_path, &bootimg);
+   if(ret > 0)
+     iso_image_set_boot_catalog_weight(image, 1000000000);
+ } else {
+   ret= iso_image_add_boot_image(image, bin_path, emul_type, 0, &bootimg);
+ }
+ if(ret < 0) {
+   Xorriso_process_msg_queues(xorriso,0);
+   Xorriso_report_iso_error(xorriso, "", ret,
+                 "Error when attaching El-Torito boot image to ISO 9660 image",
+                 0, "FAILURE", 1);
+   sprintf(xorriso->info_text,
+           "Could not attach El-Torito boot image to ISO 9660 image");
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+   {ret= 0; goto ex;}
+ }
+ el_torito_set_boot_platform_id(bootimg, (uint8_t) platform_id);
+ el_torito_set_load_size(bootimg, load_size / 512); 
+ el_torito_set_id_string(bootimg, xorriso->boot_id_string);
+ el_torito_set_selection_crit(bootimg, xorriso->boot_selection_crit);
+ ret= Xorriso_set_isolinux_options(xorriso, image, 0);
+ if(!(flag & 1)) {
+   /* Register attachment and reset even in case of error return */
+   xorriso->boot_count++;
+   xorriso->boot_platform_id= 0;
+   xorriso->patch_isolinux_image&= ~1;
+   xorriso->boot_image_bin_path[0]= 0;
+   xorriso->boot_image_bin_form[0]= 0;
+   xorriso->boot_image_emul= 0;
+   xorriso->boot_image_load_size= 4 * 512;
+   memset(xorriso->boot_id_string, 0, sizeof(xorriso->boot_id_string));
+   memset(xorriso->boot_selection_crit, 0,
+          sizeof(xorriso->boot_selection_crit));
+   xorriso->boot_efi_default= 0;
+ }
+ if(ret <= 0)
+   goto ex;
+
+ ret= 1;
+ex:;
+ if(image != NULL)
+   iso_image_unref(image);
+ return(ret);
+}
+
+
+/* #define Xorriso_boot_dummY 1 */
+
 
 /* @param flag bit0= do not write but only prepare and return size in sectors
 */
@@ -1813,7 +2246,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
 {
  int ret, relax= 0, i, pacifier_speed= 0, data_lba, ext;
  int major, minor, micro;
- char xorriso_id[256], *img_id, sfe[5*SfileadrL], *cpt, *out_cs;
+ char xorriso_id[256], *img_id, sfe[5*SfileadrL], *out_cs;
  struct isoburn_imgen_opts *sopts= NULL;
  struct burn_drive_info *dinfo, *source_dinfo;
  struct burn_drive *drive, *source_drive;
@@ -1825,14 +2258,23 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  struct burn_track **tracks;
  enum burn_disc_status s;
  IsoImage *image= NULL;
- IsoNode *node, *root_node;
- ElToritoBootImage *bootimg, *efi_bootimg;
- enum eltorito_boot_media_type emul_type= ELTORITO_NO_EMUL;
+ IsoNode *root_node;
  int profile_number;
- char profile_name[80], *boot_image_bin_path;
+ char profile_name[80];
+
+#ifdef Xorriso_multi_booT
+ IsoBoot *bootcat_node;
+#else
+ char *cpt;
+ IsoNode *node;
+ ElToritoBootImage *bootimg;
+ ElToritoBootImage *efi_bootimg;
+ enum eltorito_boot_media_type emul_type= ELTORITO_NO_EMUL;
  int boot_image_emul, boot_platform_id;
  off_t boot_image_load_size;
  struct stat stbuf;
+ char *boot_image_bin_path;
+#endif /* ! Xorriso_multi_booT */
 
  ret= Xorriso_finish_hl_update(xorriso, 0);
  if(ret <= 0)
@@ -1884,7 +2326,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  ret= isoburn_igopt_new(&sopts, 0);
  if(ret<=0) {
    Xorriso_process_msg_queues(xorriso, 0);
-   return(ret);
+   goto ex;
  }
  relax= xorriso->relax_compliance;
 
@@ -1913,6 +2355,31 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
    goto ex;
 
  /* Activate, adjust or discard boot image */
+
+#ifdef Xorriso_multi_booT
+
+ if(image!=NULL && !(flag&1)) {
+   if(xorriso->boot_image_bin_path[0]) {
+     ret= Xorriso_attach_boot_image(xorriso, xorriso->boot_count == 0);
+     if(ret <= 0)
+       goto ex;
+
+     /* Eventually rename boot catalog node to changed boot_image_cat_path */
+     ret= iso_image_get_boot_image(image, NULL, NULL, &bootcat_node);
+     if(ret > 0) {
+       ret= Xorriso_path_from_node(xorriso, (IsoNode *) bootcat_node, sfe, 0);
+       if(ret > 0) {
+         if(strcmp(sfe, xorriso->boot_image_cat_path) != 0) {
+           ret= Xorriso_rename(xorriso, NULL, sfe,
+                               xorriso->boot_image_cat_path, 0);
+           if(ret <= 0)
+             goto ex;
+         }
+       }
+     }
+
+#else /* Xorriso_multi_booT */
+
  boot_image_bin_path= xorriso->boot_image_bin_path;
  boot_image_emul= xorriso->boot_image_emul;
  boot_platform_id= xorriso->boot_platform_id;
@@ -2005,6 +2472,17 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
        Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
        {ret= 0; goto ex;}
      }
+
+#ifdef Xorriso_boot_dummY
+/* <<< for testing only */
+     if(xorriso->boot_image_bin_path[0] == 0)
+       el_torito_set_id_string(bootimg,
+                             (unsigned char *) "xorriso EFI 3456789012345678");
+     else
+       el_torito_set_id_string(bootimg,
+                             (unsigned char *) "xorriso 80x86 BIOS 012345678");
+#endif /* Xorriso_boot_dummY */
+
      el_torito_set_boot_platform_id(bootimg, (uint8_t) boot_platform_id);
      iso_image_set_boot_catalog_weight(image, 1000000000);
      el_torito_set_load_size(bootimg, boot_image_load_size / 512); 
@@ -2025,6 +2503,15 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
                           "Error when adding EFI boot image", 0, "FAILURE", 1);
          goto ex;
        }
+
+#ifdef Xorriso_boot_dummY
+/* <<< for testing only */
+       el_torito_set_id_string(efi_bootimg,
+                             (unsigned char *) "xorriso EFI 3456789012345678");
+       el_torito_set_selection_crit(efi_bootimg,
+                             (unsigned char *)  "@selection criteria@");
+#endif /* Xorriso_boot_dummY */
+
        el_torito_set_boot_platform_id(efi_bootimg, (uint8_t) 0xef);
        ret= Xorriso_iso_lstat(xorriso, xorriso->boot_image_efi_path, 
                             &stbuf, 2 | 4);
@@ -2033,7 +2520,45 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
        boot_image_load_size= ((stbuf.st_size / (off_t) 512) +
                              !!(stbuf.st_size % (off_t) 512));
        el_torito_set_load_size(efi_bootimg, boot_image_load_size); 
+
+#ifdef Xorriso_boot_dummY
+/* <<< for testing only */
+       ret= iso_image_add_boot_image(image, "/xxx",
+                                      ELTORITO_NO_EMUL, 0, &efi_bootimg);
+       if(ret < 0) {
+         Xorriso_process_msg_queues(xorriso,0);
+         Xorriso_report_iso_error(xorriso, "", ret,
+                       "Error when adding EFI boot image 2", 0, "FAILURE", 1);
+         goto ex;
+       }
+       el_torito_set_id_string(efi_bootimg,
+                             (unsigned char *) "xorriso EFI 3456789012345678");
+       el_torito_set_selection_crit(efi_bootimg,
+                             (unsigned char *)  "@selection crit 2  @");
+       el_torito_set_boot_platform_id(efi_bootimg, (uint8_t) 0xef);
+       el_torito_set_load_size(efi_bootimg, boot_image_load_size); 
+
+       ret= iso_image_add_boot_image(image, "/xxxx",
+                                      ELTORITO_NO_EMUL, 0, &efi_bootimg);
+       if(ret < 0) {
+         Xorriso_process_msg_queues(xorriso,0);
+         Xorriso_report_iso_error(xorriso, "", ret,
+                       "Error when adding BIOS boot image 2", 0, "FAILURE", 1);
+         goto ex;
+       }
+       el_torito_set_id_string(efi_bootimg,
+                             (unsigned char *) "xorriso BIOS2 abcdefghijklmn");
+       el_torito_set_selection_crit(efi_bootimg,
+                             (unsigned char *)  "@selection crit 3  @");
+       el_torito_set_boot_platform_id(efi_bootimg, (uint8_t) 0);
+       el_torito_set_load_size(efi_bootimg, (uint8_t) 4); 
+
+#endif /* Xorriso_boot_dummY */
+
      }
+
+#endif /* ! Xorriso_multi_booT */
+
    } else if(xorriso->patch_isolinux_image) {
      if(ret==1) {
        relax|= isoburn_igopt_allow_full_ascii;
@@ -5356,10 +5881,10 @@ int Xorriso_toc_line(struct XorrisO *xorriso, int flag)
 */
 int Xorriso_show_boot_info(struct XorrisO *xorriso, int flag)
 {
- int ret, bin_path_valid= 0,has_isolinux_mbr= 0, i, num_boots, bin_is_efi= 0;
- unsigned int mbr_lba= 0;
+ int ret, bin_path_valid= 0,has_isolinux_mbr= 0, i, num_boots;
+ unsigned int mbr_lba= 0, platform_id;
  off_t lb0_count;
- char *respt, sfe[5*SfileadrL], path[SfileadrL], *path_cmd= "bin_path";
+ char *respt, sfe[5*SfileadrL], path[SfileadrL], path_cmd[16];
  unsigned char lb0[2048];
  struct burn_drive_info *dinfo;
  struct burn_drive *drive;
@@ -5369,6 +5894,15 @@ int Xorriso_show_boot_info(struct XorrisO *xorriso, int flag)
  IsoBoot *bootcat_node;
 
  respt= xorriso->result_line;
+
+ if(xorriso->boot_count > 0) {
+   if(!(flag & 1)) {
+     sprintf(respt, "Boot record  : overridden by -boot_image any next\n");
+     Xorriso_toc_line(xorriso, flag & 8);
+   }
+   ret= 1; goto ex;
+ }
+
  ret= Xorriso_get_drive_handles(xorriso, &dinfo, &drive,
                                 "on attempt to print boot info", 16);
  if(ret<=0)
@@ -5388,7 +5922,7 @@ no_boot:;
  ret= iso_image_get_boot_image(image, &bootimg, &bootimg_node, &bootcat_node);
  if(ret != 1)
    goto no_boot;
- bin_is_efi= (el_torito_get_boot_platform_id(bootimg) == 0xef);
+
  ret= Xorriso_path_from_lba(xorriso, NULL, xorriso->loaded_boot_bin_lba,
                              path, 1);
  if(ret > 0)
@@ -5432,8 +5966,18 @@ no_boot:;
  Xorriso_toc_line(xorriso, flag & 8);
  if(flag & 2)
    {ret= 1; goto ex;}
- if(bin_is_efi)
-   path_cmd= "efi_path";
+
+ if(xorriso->loaded_boot_cat_path[0])
+   sprintf(respt, "Boot cat_path: %s\n",
+           Text_shellsafe(xorriso->loaded_boot_cat_path, sfe, 0));
+ else
+   sprintf(respt, "Boot cat_path: -not-found-at-load-time-\n");
+ Xorriso_toc_line(xorriso, flag & 8);
+
+ platform_id= el_torito_get_boot_platform_id(bootimg); 
+ strcpy(path_cmd, "bin_path");
+ if(platform_id != 0)
+   sprintf(path_cmd, "   0x%-2.2X ", (unsigned int) platform_id);
  if(bin_path_valid)
    sprintf(respt, "Boot %s: %s\n", path_cmd, Text_shellsafe(path, sfe, 0));
  else if(xorriso->loaded_boot_bin_lba <= 0)
@@ -5447,23 +5991,16 @@ no_boot:;
  Xorriso_process_msg_queues(xorriso,0);
  if(ret == 1 && num_boots > 1) {
    for(i= 1; i < num_boots; i++) {
-     ret= el_torito_get_boot_platform_id(boots[i]);
-     if(ret == 0xef) {
-       ret= Xorriso_path_from_node(xorriso, (IsoNode *) bootnodes[i], path, 0);
-       if(ret > 0) {
-         sprintf(respt, "Boot efi_path: %s\n", Text_shellsafe(path, sfe, 0));
-         Xorriso_toc_line(xorriso, flag & 8);
-   break;
-       }
-     }
+     platform_id= el_torito_get_boot_platform_id(boots[i]); 
+     sprintf(path_cmd, "platf %-2.2X", (unsigned int) platform_id);
+     ret= Xorriso_path_from_node(xorriso, (IsoNode *) bootnodes[i], path, 0);
+     if(ret > 0)
+       sprintf(respt, "Boot %s: %s\n", path_cmd, Text_shellsafe(path, sfe, 0));
+     else
+       sprintf(respt, "Boot %s: -not-found-any-more-\n", path_cmd);
+     Xorriso_toc_line(xorriso, flag & 8);
    }
  }
- if(xorriso->loaded_boot_cat_path[0])
-   sprintf(respt, "Boot cat_path: %s\n",
-           Text_shellsafe(xorriso->loaded_boot_cat_path, sfe, 0));
- else
-   sprintf(respt, "Boot cat_path: -not-found-at-load-time-\n");
- Xorriso_toc_line(xorriso, flag & 8);
  ret= 1;
 ex:;
  if(boots != NULL)
