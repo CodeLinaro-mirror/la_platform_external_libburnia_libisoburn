@@ -11302,6 +11302,7 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 "  -sysid ID                   Set System ID",
 "  -b FILE, -eltorito-boot FILE",
 "                              Set El Torito boot image name",
+"  -eltorito-alt-boot          Start specifying alternative El Torito boot parameters",
 "  --efi-boot FILE             Set El Torito EFI boot image name and type",
 "  -c FILE, -eltorito-catalog FILE",
 "                              Set El Torito boot catalog name",

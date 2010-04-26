@@ -123,7 +123,7 @@ Writes result as completely new image or as add-on session
 to optical media or filesystem objects.
 </LI>
 <LI>
-Can activate ISOLINUX and GRUB boot images by El Torito boot record.
+Can activate ISOLINUX and GRUB boot images by El Torito boot record and MBR.
 </LI>
 <LI>
 Can perform multi-session tasks as emulation of mkisofs and cdrecord.
@@ -573,7 +573,8 @@ cdrecord and mkisofs.</DT>
 </DD>
 <DD>Enhancements towards stable version 0.5.4:
 <UL>
-<LI>- none yet -</LI>
+<LI>New -boot_image bootspecs platform_id=, sel_crit=, id_string=, next</LI>
+<LI>New -as mkisofs options --efi-boot, -eltorito-alt-boot</LI>
 <!-- 
 <LI>- none yet -</LI>
  -->
