@@ -1,5 +1,5 @@
-This is xorriso.info, produced by makeinfo version 4.8 from
-./xorriso.texi.
+This is xorriso/xorriso.info, produced by makeinfo version 4.8 from
+./xorriso/xorriso.texi.
 
 INFO-DIR-SECTION Archiving
 START-INFO-DIR-ENTRY
@@ -2843,7 +2843,9 @@ programs trigger comparable actions.
      -find -exec sort_weight).
      Adopted from grub-mkisofs are --protective-msdos-label (see
      -boot_image grub partition_table=on) and
-     --modification-date=YYYYMMDDhhmmsscc (see -volume_date uuid).
+     --modification-date=YYYYMMDDhhmmsscc (see -volume_date uuid). For
+     EFI bootable GRUB boot images use -efi-boot.  It performs
+     -boot_image grub efi_path= surrounded by two -boot_image any next.
      For MBR bootable ISOLINUX images there is -isohybrid-mbr FILE,
      where FILE is one of the Syslinux files mbr/isohdp[fp]x*.bin . Use
      this instead of -G to apply the effect of -boot_image isolinux
@@ -3746,7 +3748,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -out_charset   sets output character set: SetWrite.         (line 119)
 * -outdev   aquires a drive for output:  AqDrive.             (line  29)
 * -overwrite   enables overwriting in ISO: SetInsert.         (line 127)
-* -pacifier   controls pacifier text form: Emulation.         (line 103)
+* -pacifier   controls pacifier text form: Emulation.         (line 105)
 * -padding   sets amount of image padding: SetWrite.          (line 202)
 * -page   set terminal geometry:         DialogCtl.           (line  15)
 * -paste_in   copies file into disk file: Restore.            (line 117)
@@ -3773,7 +3775,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -rollback   discards pending changes:  Writing.             (line   9)
 * -rollback_end   ends program without writing: Scripting.    (line 125)
 * -rom_toc_scan   searches for sessions: Loading.             (line 189)
-* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 113)
+* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 115)
 * -scsi_log   reports SCSI commands:     Scripting.           (line 113)
 * -session_log   logs written sessions:  Scripting.           (line 104)
 * -session_string   composes session info line: Inquiry.      (line  56)
@@ -3829,11 +3831,11 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Backslash Interpretation, _definition: Processing.          (line  49)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 168)
 * Backup, enable features, -for_backup:  Loading.             (line 163)
-* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 113)
+* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 115)
 * Blank media, _definition:              Media.               (line  25)
 * Blind growing, _definition:            Methods.             (line  40)
 * Bootability, control, -boot_image:     Bootable.            (line  20)
-* cdrecord, Emulation:                   Emulation.           (line  70)
+* cdrecord, Emulation:                   Emulation.           (line  72)
 * Character Set, _definition:            Charset.             (line   6)
 * Character Set, for input, -in_charset: Loading.             (line  73)
 * Character Set, for input/output, -charset: Charset.         (line  43)
@@ -3868,9 +3870,9 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, write and eject, -commit_eject: Writing.             (line  40)
 * El Torito, _definiton:                 Extras.              (line  19)
 * Emulation, -as:                        Emulation.           (line  13)
-* Emulation, cdrecord, -as:              Emulation.           (line  70)
+* Emulation, cdrecord, -as:              Emulation.           (line  72)
 * Emulation, mkisofs, -as:               Emulation.           (line  16)
-* Emulation, pacifier form, -pacifier:   Emulation.           (line 103)
+* Emulation, pacifier form, -pacifier:   Emulation.           (line 105)
 * Examples:                              Examples.            (line   6)
 * Filter, _definition:                   Filter.              (line   6)
 * Filter, apply to file tree, -set_filter_r: Filter.          (line  84)
@@ -4043,57 +4045,57 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 
 
 Tag Table:
-Node: Top420
-Node: Overview1324
-Node: Model3209
-Node: Media6089
-Node: Methods8519
-Node: Drives11066
-Node: Extras14332
-Node: Processing17730
-Node: Dialog21226
-Node: Options22883
-Node: AqDrive24451
-Node: Loading27357
-Node: Insert39792
-Node: SetInsert48149
-Node: Manip56716
-Node: CmdFind64592
-Node: Filter73937
-Node: Writing78286
-Node: SetWrite84575
-Node: Bootable94707
-Node: Charset102166
-Node: Exception104920
-Node: DialogCtl109435
-Node: Inquiry111780
-Node: Navigate115920
-Node: Verify123274
-Node: Restore131694
-Node: Emulation138350
-Node: Scripting145037
-Node: Frontend150599
-Node: Examples151800
-Node: ExDevices152969
-Node: ExCreate153451
-Node: ExDialog154725
-Node: ExGrowing155987
-Node: ExModifying156789
-Node: ExBootable157290
-Node: ExCharset157837
-Node: ExPseudo158665
-Node: ExCdrecord159559
-Node: ExMkisofs159874
-Node: ExGrowisofs160877
-Node: ExException162001
-Node: ExTime162455
-Node: ExIncBackup162914
-Node: ExRestore166386
-Node: ExRecovery167355
-Node: Files167921
-Node: Seealso168959
-Node: Legal169483
-Node: CommandIdx170405
-Node: ConceptIdx183706
+Node: Top436
+Node: Overview1340
+Node: Model3225
+Node: Media6105
+Node: Methods8535
+Node: Drives11082
+Node: Extras14348
+Node: Processing17746
+Node: Dialog21242
+Node: Options22899
+Node: AqDrive24467
+Node: Loading27373
+Node: Insert39808
+Node: SetInsert48165
+Node: Manip56732
+Node: CmdFind64608
+Node: Filter73953
+Node: Writing78302
+Node: SetWrite84591
+Node: Bootable94723
+Node: Charset102182
+Node: Exception104936
+Node: DialogCtl109451
+Node: Inquiry111796
+Node: Navigate115936
+Node: Verify123290
+Node: Restore131710
+Node: Emulation138366
+Node: Scripting145192
+Node: Frontend150754
+Node: Examples151955
+Node: ExDevices153124
+Node: ExCreate153606
+Node: ExDialog154880
+Node: ExGrowing156142
+Node: ExModifying156944
+Node: ExBootable157445
+Node: ExCharset157992
+Node: ExPseudo158820
+Node: ExCdrecord159714
+Node: ExMkisofs160029
+Node: ExGrowisofs161032
+Node: ExException162156
+Node: ExTime162610
+Node: ExIncBackup163069
+Node: ExRestore166541
+Node: ExRecovery167510
+Node: Files168076
+Node: Seealso169114
+Node: Legal169638
+Node: CommandIdx170560
+Node: ConceptIdx183861
 
 End Tag Table

@@ -3798,7 +3798,8 @@ of all regular files underneath directory iso_rr_path.
 Adopted from grub-mkisofs are @minus{}@minus{}protective-msdos-label 
 (see -boot_image grub partition_table=on) and 
 @minus{}@minus{}modification-date=YYYYMMDDhhmmsscc
-(see -volume_date uuid). 
+(see -volume_date uuid). For EFI bootable GRUB boot images use --efi-boot.
+It performs -boot_image grub efi_path= surrounded by two -boot_image any next. 
 @*
 For MBR bootable ISOLINUX images there is -isohybrid-mbr FILE, where
 FILE is one of the Syslinux files mbr/isohdp[fp]x*.bin . Use this
