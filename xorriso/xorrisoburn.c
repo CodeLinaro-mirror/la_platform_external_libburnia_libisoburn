@@ -2364,7 +2364,8 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
      ret= Xorriso_attach_boot_image(xorriso, xorriso->boot_count == 0);
      if(ret <= 0)
        goto ex;
-
+   }
+   if(xorriso->boot_count > 0) {
      /* Eventually rename boot catalog node to changed boot_image_cat_path */
      if(is_bootable > 0) {
        ret= Xorriso_path_from_node(xorriso, (IsoNode *) bootcat_node, sfe, 0);
