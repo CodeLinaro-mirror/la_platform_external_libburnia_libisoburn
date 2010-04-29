@@ -7034,7 +7034,7 @@ bin_path:;
    treatment= sfe;
    efi_path_in_use= 1;
 
- } else if(xorriso->patch_isolinux_image) {
+ } else if(xorriso->patch_isolinux_image & 1) {
    treatment= "patch";
    if(xorriso->patch_system_area & 1)
      form= "grub";
@@ -7048,7 +7048,7 @@ bin_path:;
  sprintf(line,"-boot_image %s %s\n", form, treatment);
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
- if(xorriso->patch_isolinux_image && xorriso->boot_image_bin_path[0] &&
+ if((xorriso->patch_isolinux_image & 1) && xorriso->boot_image_bin_path[0] &&
     !patch_is_implicit) {
    sprintf(line,"-boot_image any boot_info_table=on\n");
    if(!(is_default && no_defaults))
@@ -14086,20 +14086,24 @@ cannot_keep_or_patch:;
        Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
       return(0);
    }
+   if(isolinux_grub)
+     goto treatment_patch;
    xorriso->keep_boot_image= 1;
-   xorriso->patch_isolinux_image= !!isolinux_grub;
+   xorriso->patch_isolinux_image= 0;
    xorriso->boot_image_bin_path[0]= 0;
    xorriso->patch_system_area= 0;
 
  } else if(strcmp(treatpt, "patch")==0) {
+treatment_patch:;
    if(xorriso->boot_count > 0)
      goto cannot_keep_or_patch;
    xorriso->keep_boot_image= 0;
    xorriso->patch_isolinux_image= 1;
    xorriso->boot_image_bin_path[0]= 0;
-   if(strcmp(formpt, "grub")==0)
+   if(strcmp(formpt, "grub") == 0) {
+     xorriso->patch_isolinux_image|= 2;
      xorriso->patch_system_area= 1;
-   else if(strcmp(formpt, "isolinux")==0)
+   } else if(strcmp(formpt, "isolinux") == 0)
      xorriso->patch_system_area= 2;
    else
      xorriso->patch_system_area= 0;
@@ -14235,7 +14239,7 @@ cannot_keep_or_patch:;
    if(strcmp(treatpt + 16, "off") == 0)
      xorriso->patch_isolinux_image= 0;
    else if(strcmp(treatpt + 16, "on") == 0)
-     xorriso->patch_isolinux_image= 1;
+     xorriso->patch_isolinux_image= 1 | (2 * (strcmp(treatpt, "grub") == 0));
    else
      was_ok= 0;
 

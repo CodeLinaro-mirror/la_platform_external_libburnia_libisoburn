@@ -1,5 +1,5 @@
-This is xorriso/xorriso.info, produced by makeinfo version 4.8 from
-./xorriso/xorriso.texi.
+This is xorriso.info, produced by makeinfo version 4.8 from
+./xorriso.texi.
 
 INFO-DIR-SECTION Archiving
 START-INFO-DIR-ENTRY
@@ -1959,16 +1959,16 @@ of the existing sessions, unless one can assume overwriteable media.
      newly introduced into the ISO image or if an existing image gets
      relocated.  This is automatically done if type "isolinux" or "grub"
      is given, but not with "any".
-     *show_status* will print what is known about the loaded image and
-     its designated fate.
-     *next* ends the definition of a boot image and starts a new one.
-     Any following -bootimage bootspecs will affect the new image.  The
-     first "next" discards eventually loaded boot images and their
-     catalog.
-     CAUTION: xorriso cannot recognize the inner form of boot images.
-     So the user has already to know about the particular needs of the
-     boot images which are present on the input media.
+     If patching is enabled, then boot images from previous sessions
+     will be checked whether they seem to bear a boot info table. If
+     not, then they stay unpatched. This check is not infallible. So if
+     you do know that the images need no patching, use "any" "keep".
+     "grub" "patch" will not patch EFI images (platform_id=0xef).
      Most safe is the default: -boot_image "any" "discard".
+     Advised for GRUB :  -boot_image "grub" "patch"
+     For ISOLINUX :  -boot_image "isolinux" "patch"
+     *show_status* will print what is known about the loaded boot images
+     and their designated fate.
 
      A *bootspec* is a word of the form name=value and is used to
      describe the parameters of a boot image by an El Torito record and
@@ -2020,10 +2020,15 @@ of the existing sessions, unless one can assume overwriteable media.
      image.  Up to 20 bytes get read from the given characters
      [0-9A-Fa-f].  They get attributed to the boot image entry in the
      catalog.
+     *next* ends the definition of a boot image and starts a new one.
+     Any following -bootimage bootspecs will affect the new image.  The
+     first "next" discards eventually loaded boot images and their
+     catalog.
      *discard* gives up an existing boot catalog and its boot images.
      *keep* keeps or copies boot images unaltered and writes a new
      catalog.
-     *patch* applies boot info table patching to existing boot images.
+     *patch* applies patching to existing boot images if they seem to
+     bear a boot info table.
      *system_area=*disk_path copies at most 32768 bytes from the given
      disk file to the very start of the ISO image.  This System Area is
      reserved for system dependent boot software, e.g. an MBR which can
@@ -3923,7 +3928,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * iso_rr_path, _definition:              Insert.              (line   7)
 * List delimiter, _definiton:            Processing.          (line   8)
 * MBR, _definiton:                       Extras.              (line  26)
-* MBR, set, -boot_image system_area=:    Bootable.            (line 104)
+* MBR, set, -boot_image system_area=:    Bootable.            (line 109)
 * MD5, control handling, -md5:           Loading.             (line 141)
 * Media, erase, -blank:                  Writing.             (line  45)
 * Media, format, -format:                Writing.             (line  69)
@@ -3953,7 +3958,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Ownership, global in ISO image, -uid:  SetWrite.            (line 125)
 * Ownership, in ISO image, -chown:       Manip.               (line  42)
 * Ownership, in ISO image, -chown_r:     Manip.               (line  47)
-* Partition table, _definiton:           Bootable.            (line 111)
+* Partition table, _definiton:           Bootable.            (line 116)
 * Pathspec, _definition:                 SetInsert.           (line 120)
 * Pattern expansion, _definition:        Processing.          (line  22)
 * Pattern expansion, for disk paths, -disk_pattern: Insert.   (line  31)
@@ -4004,7 +4009,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Session, mount command line, -mount_cmd: Inquiry.           (line  31)
 * Session, mount parameters, -mount_opts: Inquiry.            (line  47)
 * Session, select as input, -load:       Loading.             (line  11)
-* System area, _definiton:               Bootable.            (line 104)
+* System area, _definiton:               Bootable.            (line 109)
 * Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 189)
 * Table-of-content, show, -toc:          Inquiry.             (line  18)
 * Timestamps, set in ISO image, -alter_date: Manip.           (line 146)
@@ -4045,57 +4050,57 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 
 
 Tag Table:
-Node: Top436
-Node: Overview1340
-Node: Model3225
-Node: Media6105
-Node: Methods8535
-Node: Drives11082
-Node: Extras14348
-Node: Processing17746
-Node: Dialog21242
-Node: Options22899
-Node: AqDrive24467
-Node: Loading27373
-Node: Insert39808
-Node: SetInsert48165
-Node: Manip56732
-Node: CmdFind64608
-Node: Filter73953
-Node: Writing78302
-Node: SetWrite84591
-Node: Bootable94723
-Node: Charset102182
-Node: Exception104936
-Node: DialogCtl109451
-Node: Inquiry111796
-Node: Navigate115936
-Node: Verify123290
-Node: Restore131710
-Node: Emulation138366
-Node: Scripting145192
-Node: Frontend150754
-Node: Examples151955
-Node: ExDevices153124
-Node: ExCreate153606
-Node: ExDialog154880
-Node: ExGrowing156142
-Node: ExModifying156944
-Node: ExBootable157445
-Node: ExCharset157992
-Node: ExPseudo158820
-Node: ExCdrecord159714
-Node: ExMkisofs160029
-Node: ExGrowisofs161032
-Node: ExException162156
-Node: ExTime162610
-Node: ExIncBackup163069
-Node: ExRestore166541
-Node: ExRecovery167510
-Node: Files168076
-Node: Seealso169114
-Node: Legal169638
-Node: CommandIdx170560
-Node: ConceptIdx183861
+Node: Top420
+Node: Overview1324
+Node: Model3209
+Node: Media6089
+Node: Methods8519
+Node: Drives11066
+Node: Extras14332
+Node: Processing17730
+Node: Dialog21226
+Node: Options22883
+Node: AqDrive24451
+Node: Loading27357
+Node: Insert39792
+Node: SetInsert48149
+Node: Manip56716
+Node: CmdFind64592
+Node: Filter73937
+Node: Writing78286
+Node: SetWrite84575
+Node: Bootable94707
+Node: Charset102455
+Node: Exception105209
+Node: DialogCtl109724
+Node: Inquiry112069
+Node: Navigate116209
+Node: Verify123563
+Node: Restore131983
+Node: Emulation138639
+Node: Scripting145465
+Node: Frontend151027
+Node: Examples152228
+Node: ExDevices153397
+Node: ExCreate153879
+Node: ExDialog155153
+Node: ExGrowing156415
+Node: ExModifying157217
+Node: ExBootable157718
+Node: ExCharset158265
+Node: ExPseudo159093
+Node: ExCdrecord159987
+Node: ExMkisofs160302
+Node: ExGrowisofs161305
+Node: ExException162429
+Node: ExTime162883
+Node: ExIncBackup163342
+Node: ExRestore166814
+Node: ExRecovery167783
+Node: Files168349
+Node: Seealso169387
+Node: Legal169911
+Node: CommandIdx170833
+Node: ConceptIdx184134
 
 End Tag Table

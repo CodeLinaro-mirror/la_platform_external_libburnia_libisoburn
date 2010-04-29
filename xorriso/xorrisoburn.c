@@ -1309,7 +1309,7 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, int flag)
  if(has_what & isoburn_ropt_has_el_torito) {
    if(xorriso->boot_image_bin_path[0])
      boot_fate= "replaced by new boot image";
-   else if(xorriso->patch_isolinux_image)
+   else if(xorriso->patch_isolinux_image & 1)
      boot_fate= "patched at boot info table";
    else if(xorriso->keep_boot_image)
      boot_fate= "kept unchanged";
@@ -1608,10 +1608,12 @@ int Xorriso_is_isohybrid(struct XorrisO *xorriso, IsoFile *bootimg_node,
 }
 
 
+/* @param flag bit0= operating on newly attached boot image
+*/
 int Xorriso_set_isolinux_options(struct XorrisO *xorriso,
                                  IsoImage *image, int flag)
 {
- int make_isohybrid_mbr= 0, ret, patch_table= 0, num_boots;
+ int make_isohybrid_mbr= 0, ret, patch_table= 0, num_boots, i;
  ElToritoBootImage *bootimg, **boots = NULL;
  IsoFile *bootimg_node, **bootnodes = NULL;
 
@@ -1629,36 +1631,55 @@ int Xorriso_set_isolinux_options(struct XorrisO *xorriso,
                             "FATAL", 1);
    ret= -1; goto ex;
  }
- patch_table = !!xorriso->patch_isolinux_image;
- if(xorriso->boot_image_isohybrid == 0 || num_boots > 1) {
+ patch_table= xorriso->patch_isolinux_image & 1;
+ if((flag & 1) && num_boots > 1) {
    ret= el_torito_set_isolinux_options(boots[num_boots - 1], patch_table, 0);
    ret= (ret == 1); goto ex;
  }
- if(xorriso->boot_image_isohybrid == 3) {
-   make_isohybrid_mbr= 1;
- } else {
-   ret= Xorriso_is_isohybrid(xorriso, bootimg_node, 0);
-   if(ret < 0)
-     {ret= 0; goto ex;}
-   if(ret > 0)
+
+ /* Handle patching of first attached boot image or of imported boot images 
+ */
+ for(i= 0; i < num_boots; i++) {
+   patch_table = xorriso->patch_isolinux_image & 1;
+   if(patch_table && !(flag & 1)) {
+     if(!el_torito_seems_boot_info_table(boots[i], 0))
+       patch_table= 0;
+     else if((xorriso->patch_isolinux_image & 2) &&
+             el_torito_get_boot_platform_id(boots[i]) == 0xef)
+       patch_table= 0;
+   }
+   if(i > 0 || xorriso->boot_image_isohybrid == 0) {
+     ret= el_torito_set_isolinux_options(boots[i], patch_table, 0);
+     if(ret != 1)
+       {ret= 0; goto ex;}
+ continue;
+   }
+   if(xorriso->boot_image_isohybrid == 3) {
      make_isohybrid_mbr= 1;
- }
+   } else {
+     ret= Xorriso_is_isohybrid(xorriso, bootimg_node, 0);
+     if(ret < 0)
+       {ret= 0; goto ex;}
+     if(ret > 0)
+       make_isohybrid_mbr= 1;
+   }
 
- if(xorriso->boot_image_isohybrid == 2 && !make_isohybrid_mbr) {
-   sprintf(xorriso->info_text,
+   if(xorriso->boot_image_isohybrid == 2 && !make_isohybrid_mbr) {
+     sprintf(xorriso->info_text,
           "Isohybrid signature is demanded but not found in boot image file.");
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
-   {ret= 0; goto ex;}
- }
- if(make_isohybrid_mbr) {
-   sprintf(xorriso->info_text, "Will write isohybrid MBR.");
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
-   xorriso->alignment= 512;
- }
-
- ret= el_torito_set_isolinux_options(bootimg,
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+     {ret= 0; goto ex;}
+   }
+   if(make_isohybrid_mbr) {
+     sprintf(xorriso->info_text, "Will write isohybrid MBR.");
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
+     xorriso->alignment= 512;
+   }
+   ret= el_torito_set_isolinux_options(bootimg,
                                     patch_table | (make_isohybrid_mbr << 1),0);
- ret= (ret == 1);
+   if(ret != 1)
+     {ret= 0; goto ex;}
+ }
 ex:
  Xorriso_process_msg_queues(xorriso,0);
  if(boots != NULL)
@@ -1901,9 +1922,9 @@ int Xorriso_boot_item_status(struct XorrisO *xorriso, char *cat_path,
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2); 
 
- is_default= (patch_isolinux == 0 || bin_path[0] == 0 || (flag & 4));
+ is_default= ((patch_isolinux & 1) == 0 || bin_path[0] == 0 || (flag & 4));
  sprintf(line, "-boot_image %s boot_info_table=%s\n",
-         form, patch_isolinux ? "on" : "off");
+         (patch_isolinux & 2) ? "grub" : form, patch_isolinux ? "on" : "off");
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2); 
  
@@ -1964,8 +1985,9 @@ int Xorriso_boot_image_status(struct XorrisO *xorriso, char *filter, FILE *fp,
  no_defaults= flag & 1;
 
  if(xorriso->boot_count == 0 && xorriso->boot_image_bin_path[0] == 0) {
-   if(xorriso->patch_isolinux_image) {
-     sprintf(line, "-boot_image %s patch\n", form);
+   if(xorriso->patch_isolinux_image & 1) {
+     sprintf(line, "-boot_image %s patch\n",
+             xorriso->patch_isolinux_image & 2 ? "grub" : form);
      is_default= 0;
    } else if(xorriso->keep_boot_image) {
      sprintf(line, "-boot_image %s keep\n", form);
@@ -2211,12 +2233,12 @@ int Xorriso_attach_boot_image(struct XorrisO *xorriso, int flag)
  el_torito_set_load_size(bootimg, load_size / 512); 
  el_torito_set_id_string(bootimg, xorriso->boot_id_string);
  el_torito_set_selection_crit(bootimg, xorriso->boot_selection_crit);
- ret= Xorriso_set_isolinux_options(xorriso, image, 0);
+ ret= Xorriso_set_isolinux_options(xorriso, image, 1);
  if(!(flag & 1)) {
    /* Register attachment and reset even in case of error return */
    xorriso->boot_count++;
    xorriso->boot_platform_id= 0;
-   xorriso->patch_isolinux_image&= ~1;
+   xorriso->patch_isolinux_image= 0;
    xorriso->boot_image_bin_path[0]= 0;
    xorriso->boot_image_bin_form[0]= 0;
    xorriso->boot_image_emul= 0;
@@ -2560,7 +2582,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
 
 #endif /* ! Xorriso_multi_booT */
 
-   } else if(xorriso->patch_isolinux_image) {
+   } else if(xorriso->patch_isolinux_image & 1) {
      if(is_bootable == 1) {
        relax|= isoburn_igopt_allow_full_ascii;
        sprintf(xorriso->info_text, "Patching boot info table");
@@ -5876,6 +5898,21 @@ int Xorriso_toc_line(struct XorrisO *xorriso, int flag)
 }
 
 
+int Xorriso__append_boot_params(char *line, ElToritoBootImage *bootimg,
+                                int flag)
+{
+ unsigned int platform_id;
+
+ platform_id= el_torito_get_boot_platform_id(bootimg); 
+ if(platform_id != 0)
+   sprintf(line + strlen(line),
+           " , platform_id=0x%-2.2X ", (unsigned int) platform_id);
+ if(el_torito_seems_boot_info_table(bootimg, 0))
+   sprintf(line + strlen(line), " , boot_info_table=on");
+ return(1);
+}
+
+
 /* @param flag bit0= no output if no boot record was found
                bit1= short form
                bit3= report to info channel (else to result channel)
@@ -5883,9 +5920,9 @@ int Xorriso_toc_line(struct XorrisO *xorriso, int flag)
 int Xorriso_show_boot_info(struct XorrisO *xorriso, int flag)
 {
  int ret, bin_path_valid= 0,has_isolinux_mbr= 0, i, num_boots;
- unsigned int mbr_lba= 0, platform_id;
+ unsigned int mbr_lba= 0;
  off_t lb0_count;
- char *respt, sfe[5*SfileadrL], path[SfileadrL], path_cmd[16];
+ char *respt, sfe[5*SfileadrL], path[SfileadrL];
  unsigned char lb0[2048];
  struct burn_drive_info *dinfo;
  struct burn_drive *drive;
@@ -5969,36 +6006,34 @@ no_boot:;
    {ret= 1; goto ex;}
 
  if(xorriso->loaded_boot_cat_path[0])
-   sprintf(respt, "Boot cat_path: %s\n",
+   sprintf(respt, "Boot catalog : %s\n",
            Text_shellsafe(xorriso->loaded_boot_cat_path, sfe, 0));
  else
-   sprintf(respt, "Boot cat_path: -not-found-at-load-time-\n");
+   sprintf(respt, "Boot catalog : -not-found-at-load-time-\n");
  Xorriso_toc_line(xorriso, flag & 8);
 
- platform_id= el_torito_get_boot_platform_id(bootimg); 
- strcpy(path_cmd, "bin_path");
- if(platform_id != 0)
-   sprintf(path_cmd, "   0x%-2.2X ", (unsigned int) platform_id);
  if(bin_path_valid)
-   sprintf(respt, "Boot %s: %s\n", path_cmd, Text_shellsafe(path, sfe, 0));
+   sprintf(respt, "Boot image   : %s", Text_shellsafe(path, sfe, 0));
  else if(xorriso->loaded_boot_bin_lba <= 0)
-   sprintf(respt, "Boot %s: -not-found-at-load-time-\n", path_cmd);
+   sprintf(respt, "Boot image   : -not-found-at-load-time-");
  else
-   sprintf(respt, "Boot %s: -not-found-any-more-by-lba=%d\n", path_cmd,
+   sprintf(respt, "Boot image   : -not-found-any-more-by-lba=%d",
            xorriso->loaded_boot_bin_lba);
+ Xorriso__append_boot_params(respt, bootimg, 0);
+ strcat(respt, "\n");
  Xorriso_toc_line(xorriso, flag & 8);
 
  ret= iso_image_get_all_boot_imgs(image, &num_boots, &boots, &bootnodes, 0);
  Xorriso_process_msg_queues(xorriso,0);
  if(ret == 1 && num_boots > 1) {
    for(i= 1; i < num_boots; i++) {
-     platform_id= el_torito_get_boot_platform_id(boots[i]); 
-     sprintf(path_cmd, "platf %-2.2X", (unsigned int) platform_id);
      ret= Xorriso_path_from_node(xorriso, (IsoNode *) bootnodes[i], path, 0);
      if(ret > 0)
-       sprintf(respt, "Boot %s: %s\n", path_cmd, Text_shellsafe(path, sfe, 0));
+       sprintf(respt, "Boot image   : %s", Text_shellsafe(path, sfe, 0));
      else
-       sprintf(respt, "Boot %s: -not-found-any-more-\n", path_cmd);
+       sprintf(respt, "Boot image   : -not-found-any-more-");
+     Xorriso__append_boot_params(respt, boots[i], 0);
+     strcat(respt, "\n");
      Xorriso_toc_line(xorriso, flag & 8);
    }
  }

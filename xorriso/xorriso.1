@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Apr 26, 2010"
+.TH XORRISO 1 "Apr 28, 2010"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -2188,19 +2188,20 @@ introduced into the ISO image or if an existing image gets relocated.
 This is automatically done if type "isolinux" or "grub"
 is given, but not with "any".
 .br
-\fBshow_status\fR will print what is known about the loaded image
-and its designated fate.
-.br
-\fBnext\fR ends the definition of a boot image and starts a new one.
-Any following -bootimage bootspecs will affect the new image.
-The first "next" discards eventually loaded boot images and their
-catalog.
-.br
-CAUTION: xorriso cannot recognize the inner form of boot images.
-So the user has already to know about the particular needs of the
-boot images which are present on the input media.
+If patching is enabled, then boot images from previous sessions will
+be checked whether they seem to bear a boot info table. If not,
+then they stay unpatched. This check is not infallible. So if
+you do know that the images need no patching, use "any" "keep".
+"grub" "patch" will not patch EFI images (platform_id=0xef).
 .br
 Most safe is the default: -boot_image "any" "discard".
+.br
+Advised for GRUB :  -boot_image "grub" "patch"
+.br
+For ISOLINUX :  -boot_image "isolinux" "patch"
+.br
+\fBshow_status\fR will print what is known about the loaded boot images
+and their designated fate.
 .br
 
 A \fBbootspec\fR is a word of the form name=value and is used to describe
@@ -2264,11 +2265,17 @@ It is limited to 24 characters. Other id_strings become section IDs.
 Up to 20 bytes get read from the given characters [0-9A-Fa-f].
 They get attributed to the boot image entry in the catalog.
 .br
+\fBnext\fR ends the definition of a boot image and starts a new one.
+Any following -bootimage bootspecs will affect the new image.
+The first "next" discards eventually loaded boot images and their
+catalog.
+.br
 \fBdiscard\fR gives up an existing boot catalog and its boot images.
 .br
 \fBkeep\fR keeps or copies boot images unaltered and writes a new catalog.
 .br
-\fBpatch\fR applies boot info table patching to existing boot images.
+\fBpatch\fR applies patching to existing boot images
+if they seem to bear a boot info table.
 .br
 \fBsystem_area=\fRdisk_path copies at most 32768 bytes from the given
 disk file to the very start of the ISO image.
@@ -3178,7 +3185,7 @@ Adopted from grub-mkisofs are --protective-msdos-label
 (see -boot_image grub partition_table=on) and 
 --modification-date=YYYYMMDDhhmmsscc
 (see -volume_date uuid). For EFI bootable GRUB boot images use --efi-boot.
-It performs -boot_image grub efi_boot= surrounded by two -boot_image any next. 
+It performs -boot_image grub efi_path= surrounded by two -boot_image any next. 
 .br
 For MBR bootable ISOLINUX images there is -isohybrid-mbr FILE, where
 FILE is one of the Syslinux files mbr/isohdp[fp]x*.bin . Use this
