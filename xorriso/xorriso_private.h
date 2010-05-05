@@ -19,10 +19,6 @@
 #define Xorriso_private_includeD yes
 
 
-/* >>> transition to new boot image management */
-#define Xorriso_multi_booT 1
-
-
 /** The source code release timestamp */
 #include "xorriso_timestamp.h"
 #ifndef Xorriso_timestamP
@@ -283,12 +279,6 @@ struct XorrisO { /* the global context of xorriso */
 
  int boot_efi_default; /* 0= no effect ,
                           1= appy --efi-boot parameters when attaching to img */
-
-#ifndef Xorriso_multi_booT
- /* <<< BOOT replace by attaching previous boot image to IsoImage by
-        -boot_image any next */
- char boot_image_efi_path[SfileadrL];
-#endif /* ! Xorriso_multi_booT */
 
  char system_area_disk_path[SfileadrL];
  int system_area_options;             /* bit0= "GRUB protective msdos label"
