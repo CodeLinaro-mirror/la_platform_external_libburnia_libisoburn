@@ -84,11 +84,6 @@
 #include "../config.h"
 #endif
 
-/* This may be changed to Xorriso_GNU_xorrisO in order to create GNU xorriso */
-#define Xorriso_libburnia_xorrisO yes
-
-
-
 #include <ctype.h>
 #include <sys/types.h>
 #include <unistd.h>

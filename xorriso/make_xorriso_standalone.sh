@@ -285,7 +285,7 @@ then
   # patch xorriso/xorriso.c to be GNU xorriso
   sed -e's/define Xorriso_libburnia_xorrisO/define Xorriso_GNU_xorrisO/' \
       -e's/This may be changed to Xorriso_GNU_xorrisO in order to c/C/' \
-      <xorriso/xorriso_main.c  >"$lone_dir"/xorriso/xorriso_main.c
+      <xorriso/xorriso.h  >"$lone_dir"/xorriso/xorriso.h
 
 else
 

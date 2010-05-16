@@ -20,6 +20,12 @@ struct XorrisO;
 #define Xorriso_program_patch_leveL ""
 
 
+/* This may be changed to Xorriso_GNU_xorrisO in order to create GNU xorriso
+   under GPLv3+ derived from above GPLv2+.
+*/
+#define Xorriso_libburnia_xorrisO yes
+
+
 /* --------------------- Fundamental Management ------------------- */
 
 
