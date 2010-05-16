@@ -132,6 +132,12 @@ int main(int argc, char **argv)
  struct XorrisO *xorriso= NULL;
  char **orig_argv= NULL;
 
+ if(sizeof(off_t) < 8) {
+   yell_xorriso();
+   fprintf(stderr,
+    "xorriso : FATAL : Compile time misconfiguration. sizeof(off_t) too small.\n\n");
+   exit(4);
+ }
  if(strcmp(Xorriso_main_program_versioN, Xorriso_program_versioN)) {
    yell_xorriso();
    fprintf(stderr,
