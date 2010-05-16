@@ -8,6 +8,10 @@
    This file contains the miscellaneous helper functions of xorriso.
 */
 
+#ifdef HAVE_CONFIG_H
+#include "../config.h"
+#endif
+
 #include <ctype.h>
 #include <sys/types.h>
 #include <unistd.h>

@@ -8,6 +8,10 @@
    This file contains functions which manipulate the libisofs tree model.
 */
 
+#ifdef HAVE_CONFIG_H
+#include "../config.h"
+#endif
+
 #include <ctype.h>
 #include <sys/types.h>
 #include <unistd.h>
