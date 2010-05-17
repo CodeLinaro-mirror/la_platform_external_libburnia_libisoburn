@@ -21,13 +21,13 @@ bin_PROGRAMS = \
 
 xorriso_xorriso_CPPFLAGS = -I./libburn -I./libisofs -I./libisoburn -I./xorriso
 
-# No readline in the vanilla version because the necessary headers
-# are in a separate readline-development package.
-xorriso_xorriso_CFLAGS = -DXorriso_standalonE \
-                         $(READLINE_DEF) $(LIBACL_DEF) $(XATTR_DEF) \
-                         $(EXTF_DEF) $(EXTF_SUID_DEF) $(ZLIB_DEF) \
-                         $(LIBCDIO_DEF) \
-                         $(XORRISO_DVD_OBS_64K) $(LIBBURN_O_DIRECT_DEF)
+# ts B00518 : The configuration macros are now transmitted via config.h 
+# xorriso_xorriso_CFLAGS = -DXorriso_standalonE \
+#                          $(READLINE_DEF) $(LIBACL_DEF) $(XATTR_DEF) \
+#                          $(EXTF_DEF) $(EXTF_SUID_DEF) $(ZLIB_DEF) \
+#                          $(LIBCDIO_DEF) \
+#                          $(XORRISO_DVD_OBS_64K) $(LIBBURN_O_DIRECT_DEF)
+xorriso_xorriso_CFLAGS = 
 
 xorriso_xorriso_LDADD = $(THREAD_LIBS) $(LIBBURN_ARCH_LIBS)
 
