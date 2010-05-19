@@ -145,6 +145,11 @@ cc -I. -DXorriso_with_maiN $def_libreadline \
   "$xorr"/read_run.c \
   "$xorr"/filters.c \
   \
+  "$isoburn"/isoburn.c \
+  "$isoburn"/burn_wrap.c \
+  "$isoburn"/data_source.c \
+  "$isoburn"/isofs_wrap.c \
+  \
   "$burn"/async.o \
   "$burn"/debug.o \
   "$burn"/drive.o \
@@ -171,11 +176,6 @@ cc -I. -DXorriso_with_maiN $def_libreadline \
   \
   "$burn"/crc.o \
   "$burn"/ecma130ab.o \
-  \
-  "$isoburn"/isoburn.o \
-  "$isoburn"/burn_wrap.o \
-  "$isoburn"/data_source.o \
-  "$isoburn"/isofs_wrap.o \
   \
   $libisofs \
   \
