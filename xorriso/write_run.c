@@ -679,10 +679,10 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  isoburn_igopt_set_scdbackup_tag(sopts, xorriso->scdbackup_tag_name,
                                  xorriso->scdbackup_tag_time,
                                  xorriso->scdbackup_tag_written);
- if(image!=NULL &&
-    strlen(Xorriso_program_versioN)+strlen(Xorriso_timestamP)<80) {
-   sprintf(xorriso_id, "XORRISO-%s %s",
-           Xorriso_program_versioN, Xorriso_timestamP);
+ if(image!=NULL && 12+strlen(Xorriso_timestamP)<80) {
+   sprintf(xorriso_id, "XORRISO-%d.%d.%d %s",
+           Xorriso_header_version_majoR, Xorriso_header_version_minoR,
+           Xorriso_header_version_micrO, Xorriso_timestamP);
    isoburn_version(&major, &minor, &micro);
    if(strlen(xorriso_id)<80)
      sprintf(xorriso_id+strlen(xorriso_id),
