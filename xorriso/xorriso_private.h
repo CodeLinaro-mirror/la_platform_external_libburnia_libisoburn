@@ -125,6 +125,10 @@ struct XorrisO { /* the global context of xorriso */
                  bit4= use recorded MD5 as proxy of ISO file
                */
 
+ int no_emul_toc; /* bit0= On overwriteables: 
+                           write first session to LBA 0 rather than 32.
+                  */
+
  char scdbackup_tag_name[81];
  char scdbackup_tag_time[19];
  char scdbackup_tag_written[512];

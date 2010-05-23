@@ -668,6 +668,8 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
       ((!!(xorriso->do_md5 & 2)) * isoburn_igopt_session_md5) |
       ((!!(xorriso->do_md5 & 4)) * isoburn_igopt_file_md5) |
       ((!!(xorriso->do_md5 & 8)) * isoburn_igopt_file_stability);
+ if(xorriso->no_emul_toc & 1)
+   ext|= isoburn_igopt_no_emul_toc;
  isoburn_igopt_set_extensions(sopts, ext);
  isoburn_igopt_set_relaxed(sopts, relax);
  isoburn_igopt_set_sort_files(sopts, 1);
@@ -1690,6 +1692,7 @@ ex:;
  return(ret);
 }
 
+
 int Xorriso_relax_compliance(struct XorrisO *xorriso, char *mode,
                                     int flag)
 {
@@ -1804,6 +1807,13 @@ int Xorriso_relax_compliance(struct XorrisO *xorriso, char *mode,
              (l == 14 && strncmp(cpt, "aaip_susp_1_12", l) == 0)) {
      xorriso->relax_compliance&= ~isoburn_igopt_aaip_susp_1_10;
 
+   } else if((l == 11 && strncmp(cpt, "no_emul_toc", l) == 0) ||
+             (l == 14 && strncmp(cpt, "no_emul_toc_on", l) == 0)) {
+     xorriso->no_emul_toc|= 1;
+   } else if((l == 15 && strncmp(cpt, "no_emul_toc_off", l) == 0) ||
+             (l ==  8 && strncmp(cpt, "emul_toc", l) == 0)) {
+     xorriso->no_emul_toc&= ~1;
+
    } else if((l ==  8 && strncmp(cpt, "iso_9660", l) == 0) ||
              (l == 11 && strncmp(cpt, "iso_9660_on", l) == 0)) {
      /* may have a meaning in future */;
@@ -1874,8 +1884,11 @@ int Xorriso_get_relax_text(struct XorrisO *xorriso, char mode[1024],
    if(r & isoburn_igopt_aaip_susp_1_10) 
      strcat(mode, ":aaip_susp_1_10");
  }
+ if(xorriso->no_emul_toc & 1)
+   strcat(mode, ":no_emul_toc");
 
- return(1 + (r == Xorriso_relax_compliance_defaulT));
+ return(1 +
+       (r == Xorriso_relax_compliance_defaulT && !(xorriso->no_emul_toc & 1)));
 }
 
 
