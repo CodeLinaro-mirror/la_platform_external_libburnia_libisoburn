@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Apr 28, 2010"
+@c man .TH XORRISO 1 "May 22, 2010"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2364,6 +2364,9 @@ Default is "old_rr" which uses Rock Ridge version 1.10. This implies also
 "aaip_susp_1_10" allows AAIP to be written as unofficial extension of RRIP
 rather than as official extension under SUSP-1.12.
 @*
+"no_emul_toc" saves 64 kB with the first session on overwriteable media
+but makes the image incapable of displaying its session history.
+@*
 Default setting is
 @*
  "clear:only_iso_version:deep_paths:long_paths:no_j_force_dots:
@@ -3796,6 +3799,7 @@ They work like the xorriso options with the
 same name and hardcoded argument "on", e.g. -acl "on".
 Explicit arguments are expected by @minus{}@minus{}stdio_sync
 and @minus{}@minus{}scdbackup_tag.
+@minus{}@minus{}no-emul-toc is -compliance no_emul_toc.
 @*
 @minus{}@minus{}sort-weight gets as arguments a number and an iso_rr_path.
 The number becomes the LBA sorting weight of regular file iso_rr_path or
