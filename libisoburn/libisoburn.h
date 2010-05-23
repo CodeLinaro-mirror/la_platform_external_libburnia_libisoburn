@@ -945,6 +945,12 @@ int isoburn_igopt_get_level(struct isoburn_imgen_opts *o, int *level);
                  compare this with the MD5 of the actual copying. If they do
                  not match then issue MISHAP event.
                  See also libisofs.h  iso_write_opts_set_record_md5()
+           bit9= no_emul_toc
+                 @since 0.5.8
+                 On overwriteable media or random access files do not write
+                 the first session to LBA 32 and do not copy the first 64kB
+                 of the first session to LBA 0, but rather write the first
+                 session to LBA 0 directly.
     @return 1 success, <=0 failure
 */
 #define isoburn_igopt_rockridge         1
@@ -955,6 +961,7 @@ int isoburn_igopt_get_level(struct isoburn_imgen_opts *o, int *level);
 #define isoburn_igopt_session_md5      64
 #define isoburn_igopt_file_md5        128
 #define isoburn_igopt_file_stability  256
+#define isoburn_igopt_no_emul_toc     512
 int isoburn_igopt_set_extensions(struct isoburn_imgen_opts *o, int ext);
 int isoburn_igopt_get_extensions(struct isoburn_imgen_opts *o, int *ext);
 
