@@ -7,8 +7,7 @@
 
    This file contains the implementations of classes:
 
-   - FindjoB, ExprnodE, ExprtesT which perform tree searches in
-     libisofs or in POSIX filesystem
+   - SplitparT which represents byte intervals of data files.
 
    - DirseQ which crawls along a directory's content list.
 
