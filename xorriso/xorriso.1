@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "May 22, 2010"
+.TH XORRISO 1 "Jun 10, 2010"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -290,6 +290,10 @@ the path of their block device or of their generic character device. E.g.
 On FreeBSD the device files have names like
 .br
   -dev /dev/cd0
+.br
+On OpenSolaris:
+.br
+  -dev /dev/rdsk/c4t0d0s2
 .br
 Get a list of accessible drives by command
 .br
@@ -3145,7 +3149,7 @@ Personality "\fBmkisofs\fR" accepts the options listed with:
 Among them: -R (always on), -r, -J, -o, -M, -C, -path-list, -m, -exclude-list,
 -f, -print-size, -pad, -no-pad, -V, -v, -version, -graft-points, -z,
 -no-emul-boot, -b, -c, -boot-info-table, -boot-load-size, -input-charset, -G,
--output-charset, pathspecs as with xorriso -add.
+-output-charset, -U, pathspecs as with xorriso -add.
 A lot of options are not supported and lead to failure of the mkisofs
 emulation. Some are ignored, but better do not rely on this tolerance.
 .br
@@ -3497,8 +3501,10 @@ Restore directory trees from a particular ISO session to disk
 Try to retrieve blocks from a damaged media
 .SS
 .B As superuser learn about available drives
-Consider to give rw permissions to those users or groups
+On Linux or FreeBSD consider to give rw-permissions to those users or groups
 which shall be able to use the drives with xorriso.
+On Solaris use pfexec. Consider to restrict privileges of xorriso to
+"base,sys_devices" and to give r-permission to user or group.
 .br
 $ xorriso -devices
 .br
@@ -4013,7 +4019,7 @@ for libburnia-project.org
 .SH COPYRIGHT
 Copyright (c) 2007 - 2010 Thomas Schmitt
 .br
-Permission is granted to distrubute this text freely. It shall only be
+Permission is granted to distribute this text freely. It shall only be
 modified in sync with the technical properties of xorriso. If you make use
 of the license to derive modified versions of xorriso then you are entitled
 to modify this text under that same license.

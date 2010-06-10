@@ -265,6 +265,8 @@ character device. E.g.
 -dev /dev/sg2
 On FreeBSD the device files have names like
 -dev /dev/cd0
+On OpenSolaris:
+-dev /dev/rdsk/c4t0d0s2
 Get a list of accessible drives by command
 -devices
 It might be necessary to do this as *superuser* in order to see all
@@ -2816,10 +2818,10 @@ programs trigger comparable actions.
      Among them: -R (always on), -r, -J, -o, -M, -C, -path-list, -m,
      -exclude-list, -f, -print-size, -pad, -no-pad, -V, -v, -version,
      -graft-points, -z, -no-emul-boot, -b, -c, -boot-info-table,
-     -boot-load-size, -input-charset, -G, -output-charset, pathspecs as
-     with xorriso -add.  A lot of options are not supported and lead to
-     failure of the mkisofs emulation. Some are ignored, but better do
-     not rely on this tolerance.
+     -boot-load-size, -input-charset, -G, -output-charset, -U,
+     pathspecs as with xorriso -add.  A lot of options are not
+     supported and lead to failure of the mkisofs emulation. Some are
+     ignored, but better do not rely on this tolerance.
      -graft-points is equivalent to -pathspecs on. Note that pathspecs
      without "=" are interpreted differently than with xorriso option
      -add. Directories get merged with the root directory of the ISO
@@ -3117,8 +3119,10 @@ File: xorriso.info,  Node: ExDevices,  Next: ExCreate,  Prev: Frontend,  Up: Exa
 10.1 As superuser learn about available drives
 ==============================================
 
-Consider to give rw permissions to those users or groups which shall be
-able to use the drives with xorriso.
+On Linux or FreeBSD consider to give rw-permissions to those users or
+groups which shall be able to use the drives with xorriso.  On Solaris
+use pfexec. Consider to restrict privileges of xorriso to
+"base,sys_devices" and to give r-permission to user or group.
 
 $ xorriso -devices
 0  -dev '/dev/sr0' rwrw-- :  '_NEC    ' 'DVD_RW ND-4570A'
@@ -3614,7 +3618,7 @@ for libburnia-project.org
 ==============
 
 Copyright (c) 2007 - 2010 Thomas Schmitt
-Permission is granted to distrubute this text freely. It shall only be
+Permission is granted to distribute this text freely. It shall only be
 modified in sync with the technical properties of xorriso. If you make
 use of the license to derive modified versions of xorriso then you are
 entitled to modify this text under that same license.
@@ -4059,51 +4063,51 @@ Node: Model3209
 Node: Media6089
 Node: Methods8519
 Node: Drives11066
-Node: Extras14332
-Node: Processing17730
-Node: Dialog21226
-Node: Options22883
-Node: AqDrive24451
-Node: Loading27357
-Node: Insert39792
-Node: SetInsert48149
-Node: Manip56716
-Node: CmdFind64592
-Node: Filter73937
-Node: Writing78286
-Node: SetWrite84575
-Node: Bootable94859
-Node: Charset102607
-Node: Exception105361
-Node: DialogCtl109876
-Node: Inquiry112221
-Node: Navigate116361
-Node: Verify123715
-Node: Restore132135
-Node: Emulation138791
-Node: Scripting145660
-Node: Frontend151222
-Node: Examples152423
-Node: ExDevices153592
-Node: ExCreate154074
-Node: ExDialog155348
-Node: ExGrowing156610
-Node: ExModifying157412
-Node: ExBootable157913
-Node: ExCharset158460
-Node: ExPseudo159288
-Node: ExCdrecord160182
-Node: ExMkisofs160497
-Node: ExGrowisofs161500
-Node: ExException162624
-Node: ExTime163078
-Node: ExIncBackup163537
-Node: ExRestore167009
-Node: ExRecovery167978
-Node: Files168544
-Node: Seealso169582
-Node: Legal170106
-Node: CommandIdx171028
-Node: ConceptIdx184329
+Node: Extras14372
+Node: Processing17770
+Node: Dialog21266
+Node: Options22923
+Node: AqDrive24491
+Node: Loading27397
+Node: Insert39832
+Node: SetInsert48189
+Node: Manip56756
+Node: CmdFind64632
+Node: Filter73977
+Node: Writing78326
+Node: SetWrite84615
+Node: Bootable94899
+Node: Charset102647
+Node: Exception105401
+Node: DialogCtl109916
+Node: Inquiry112261
+Node: Navigate116401
+Node: Verify123755
+Node: Restore132175
+Node: Emulation138831
+Node: Scripting145704
+Node: Frontend151266
+Node: Examples152467
+Node: ExDevices153636
+Node: ExCreate154270
+Node: ExDialog155544
+Node: ExGrowing156806
+Node: ExModifying157608
+Node: ExBootable158109
+Node: ExCharset158656
+Node: ExPseudo159484
+Node: ExCdrecord160378
+Node: ExMkisofs160693
+Node: ExGrowisofs161696
+Node: ExException162820
+Node: ExTime163274
+Node: ExIncBackup163733
+Node: ExRestore167205
+Node: ExRecovery168174
+Node: Files168740
+Node: Seealso169778
+Node: Legal170302
+Node: CommandIdx171224
+Node: ConceptIdx184525
 
 End Tag Table
