@@ -227,8 +227,8 @@ void isoburn_version(int *major, int *minor, int *micro);
     @since 0.1.0
 */
 #define isoburn_libburn_req_major  0
-#define isoburn_libburn_req_minor  7
-#define isoburn_libburn_req_micro  8
+#define isoburn_libburn_req_minor  8
+#define isoburn_libburn_req_micro  2
 
 
 /** The minimum version of libisofs to be used with this version of libisoburn
