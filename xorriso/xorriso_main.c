@@ -96,7 +96,7 @@
 
 
 /* xorriso_main.c includes the internal copy of the API definition */
-/* The official xorriso options API is defined in <xorriso/xorriso.h> */
+/* The official xorriso options API is defined in <libisoburn/xorriso.h> */
 #include "xorriso.h"
 
 
