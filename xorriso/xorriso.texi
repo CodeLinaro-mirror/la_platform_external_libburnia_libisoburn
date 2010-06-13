@@ -937,10 +937,11 @@ are both in effect. This restricts hard linking to other files restored by
 the same single extract command. -hardlinks "normal_extract" re-enables
 wide and expensive hardlink accumulation.
 @*
-Hardlink processing automatically enables @strong{-compliance new_rr}.
-This may be overridden by a following -compliance old_rr . In this case
-the resulting image will violate the RRIP-1.10 specs for entry PX in
-the same way as mkisofs does.
+@c B00613 : disabled because implemented faulty from beginning:
+@c Hardlink processing automatically enables @strong{-compliance new_rr}.
+@c This may be overridden by a following -compliance old_rr . In this case
+@c the resulting image will violate the RRIP-1.10 specs for entry PX in
+@c the same way as mkisofs does.
 @c man .TP
 @item -acl "on"|"off"
 @kindex -acl   controls handling of ACLs
