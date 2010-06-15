@@ -259,7 +259,7 @@ AC_CHECK_HEADER(libisofs/libisofs.h)
 # ------- Visible mark in configure : Start of library check
 
 dnl Check for proper library versions
-LIBBURN_REQUIRED=0.8.2
+LIBBURN_REQUIRED=0.8.3
 LIBISOFS_REQUIRED=0.6.32
 PKG_CHECK_MODULES(LIBBURN, libburn-1 >= $LIBBURN_REQUIRED)
 PKG_CHECK_MODULES(LIBISOFS, libisofs-1 >= $LIBISOFS_REQUIRED)
