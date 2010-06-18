@@ -932,7 +932,7 @@ not_enough_args:;
      if(i+1>=argc)
        goto not_enough_args;
      i++;
-     ret= Xorriso_option_volid(xorriso, argv[i], 0);
+     ret= Xorriso_option_volset_id(xorriso, argv[i], 0);
      if(ret<=0)
        goto problem_handler_2;
    } else if(strcmp(argv[i], "-P")==0 || strcmp(argv[i], "-publisher")==0) {
