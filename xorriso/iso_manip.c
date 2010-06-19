@@ -1860,6 +1860,10 @@ int Xorriso_findi_action(struct XorrisO *xorriso, struct FindjoB *job,
    ret= Xorriso_mkisofs_lower_r(xorriso, node, 0);
  } else if(action == 38) { /* sort_weight */
    iso_node_set_sort_weight(node, type);
+ } else if(action == 38) { /* hide */
+
+   /* >>> iso_node_set_hidden */;
+
  } else { /* includes : 15 in_iso */
    sprintf(xorriso->result_line, "%s\n", Text_shellsafe(show_path, sfe, 0));
    Xorriso_result(xorriso, 0);
@@ -1872,6 +1876,29 @@ int Xorriso_findi_action(struct XorrisO *xorriso, struct FindjoB *job,
  if(no_dive)
    return(3);
  return(1);
+}
+
+
+int Exprtest_match_disk_name(struct XorrisO *xorriso, struct ExprtesT *ftest,
+                             IsoNode *node, int flag)
+
+{
+ int ret;
+ char disk_path[SfileadrL], *npt;
+ regmatch_t name_match;
+ void *arg2;
+
+ ret= Xorriso_retrieve_disk_path(xorriso, node, disk_path, 0);
+ if(ret <= 0)
+   return(0);
+ arg2= ftest->arg2;
+ npt= strrchr(disk_path, '/');
+ if(npt != NULL)
+   npt++;
+ else
+   npt= disk_path;
+ ret= regexec(arg2, npt, 1, &name_match, 0);
+ return !ret;
 }
 
 
@@ -2060,6 +2087,9 @@ return:
  break; case 15: /* -has_md5 */
    ret= Xorriso_get_md5(xorriso, node, path, md5, 1);
    value= (ret > 0);
+
+ break; case 16: /* -disk_name *arg1 (regex in *arg2) */
+   value= !! Exprtest_match_disk_name(xorriso, ftest, node, 0);
 
  break; default:
 

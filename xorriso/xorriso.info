@@ -1324,6 +1324,10 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Options
           Matches if pattern matches the file path as it would be
           printed by action "echo". Character '/' is not special but
           can be matched by wildcards.
+    -disk_name pattern :
+          Like -name but testing the leaf name of the file source on
+          disk.  Can be true only for data files which stem not from
+          the loaded image.
     -type type_letter :
           Matches files of the given type: "block", "char", "dir",
           "pipe", "file", "link", "socket", "eltorito", "Xotic" which
@@ -4071,41 +4075,41 @@ Node: Insert39576
 Node: SetInsert47933
 Node: Manip56500
 Node: CmdFind64376
-Node: Filter73721
-Node: Writing78070
-Node: SetWrite84359
-Node: Bootable94643
-Node: Charset102595
-Node: Exception105349
-Node: DialogCtl109864
-Node: Inquiry112209
-Node: Navigate116349
-Node: Verify123703
-Node: Restore132123
-Node: Emulation138779
-Node: Scripting145652
-Node: Frontend151214
-Node: Examples152415
-Node: ExDevices153584
-Node: ExCreate154218
-Node: ExDialog155492
-Node: ExGrowing156754
-Node: ExModifying157556
-Node: ExBootable158057
-Node: ExCharset158604
-Node: ExPseudo159432
-Node: ExCdrecord160326
-Node: ExMkisofs160641
-Node: ExGrowisofs161644
-Node: ExException162768
-Node: ExTime163222
-Node: ExIncBackup163681
-Node: ExRestore167153
-Node: ExRecovery168122
-Node: Files168688
-Node: Seealso169726
-Node: Legal170250
-Node: CommandIdx171172
-Node: ConceptIdx184473
+Node: Filter73912
+Node: Writing78261
+Node: SetWrite84550
+Node: Bootable94834
+Node: Charset102786
+Node: Exception105540
+Node: DialogCtl110055
+Node: Inquiry112400
+Node: Navigate116540
+Node: Verify123894
+Node: Restore132314
+Node: Emulation138970
+Node: Scripting145843
+Node: Frontend151405
+Node: Examples152606
+Node: ExDevices153775
+Node: ExCreate154409
+Node: ExDialog155683
+Node: ExGrowing156945
+Node: ExModifying157747
+Node: ExBootable158248
+Node: ExCharset158795
+Node: ExPseudo159623
+Node: ExCdrecord160517
+Node: ExMkisofs160832
+Node: ExGrowisofs161835
+Node: ExException162959
+Node: ExTime163413
+Node: ExIncBackup163872
+Node: ExRestore167344
+Node: ExRecovery168313
+Node: Files168879
+Node: Seealso169917
+Node: Legal170441
+Node: CommandIdx171363
+Node: ConceptIdx184664
 
 End Tag Table

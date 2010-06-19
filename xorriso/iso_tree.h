@@ -87,6 +87,8 @@ int Xorriso_report_damage(struct XorrisO *xorriso, char *show_path,
 
 int Xorriso_getfname(struct XorrisO *xorriso, char *path, int flag);
 
+int Xorriso_retrieve_disk_path(struct XorrisO *xorriso, IsoNode *node,
+                               char disk_path[SfileadrL], int flag);
 
 #endif /* ! Xorriso_pvt_iso_tree_includeD */
 

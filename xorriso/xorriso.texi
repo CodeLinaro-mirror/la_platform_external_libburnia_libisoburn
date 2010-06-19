@@ -1789,6 +1789,10 @@ Matches if pattern matches the file leaf name.
 Matches if pattern matches the file path as it would be printed by action
 "echo". Character '/' is not special but can be matched by wildcards.
 @*
+@item -disk_name pattern :
+Like -name but testing the leaf name of the file source on disk.
+Can be true only for data files which stem not from the loaded image.
+@*
 @item -type type_letter :
 Matches files of the given type:
 "block", "char", "dir", "pipe", "file", "link", "socket", "eltorito",

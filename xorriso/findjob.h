@@ -44,6 +44,7 @@ struct ExprtesT {
   13= -wholename char *arg1 (regex_t in *arg2)
   14= -has_any_xattr
   15= -has_md5
+  16= -disk_name
  */
  int test_type;
 
@@ -151,6 +152,7 @@ struct FindjoB {
    36= make_md5
    37= mkisofs_r
    38= sort_weight number
+   >>> 39= hide on|iso_rr|joliet|off
  */
  int action;
  int prune;
