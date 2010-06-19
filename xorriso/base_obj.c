@@ -181,6 +181,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->stdio_sync= 0;
  m->keep_boot_image= 0;
  m->boot_image_cat_path[0]= 0;
+ m->boot_image_cat_hidden= 0;
  m->boot_count= 0;
  m->boot_platform_id= 0x00; /* El Torito Boot Catalog Platform ID: 0 = 80x86 */
  m->patch_isolinux_image= 0;

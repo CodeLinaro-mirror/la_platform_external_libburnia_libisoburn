@@ -624,6 +624,18 @@ treatment_patch:;
    if(ret <= 0)
      return(ret);
 
+ } else if(strncmp(treatpt, "cat_hidden=", 11) == 0) {
+   if(strcmp(treatpt + 11, "on") == 0)
+     xorriso->boot_image_cat_hidden= 1 | 2;
+   else if(strcmp(treatpt + 11, "iso_rr") == 0)
+     xorriso->boot_image_cat_hidden= 1;
+   else if(strcmp(treatpt + 11, "joliet") == 0)
+     xorriso->boot_image_cat_hidden= 2;
+   else if(strcmp(treatpt + 11, "off") == 0)
+     xorriso->boot_image_cat_hidden= 0;
+   else
+     was_ok= 0;
+
  } else if(strncmp(treatpt, "dir=", 4) == 0) {
    if(strcmp(formpt, "isolinux")==0) {
      /* ISOLINUX */

@@ -262,6 +262,7 @@ struct XorrisO { /* the global context of xorriso */
 
  int keep_boot_image;
  char boot_image_cat_path[SfileadrL];
+ int boot_image_cat_hidden;   /* bit0= hidden in ISO/RR , bit1= in Joliet */
  int boot_count; /* number of already attached boot images */
 
  char boot_image_bin_path[SfileadrL];

@@ -2246,7 +2246,9 @@ An El Torito boot catalog file gets inserted into the ISO image with address
 It is subject to normal -overwrite and -reassure processing if there is already
 a file with the same name.
 The catalog lists the boot images and is read by the boot facility to choose
-one of the boot images.
+one of the boot images. But it is not necessary that it appears in the
+directory tree at all. One may hide it in all trees by \fBcat_hidden=on\fR.
+Other possible values are "iso_rr", "joliet", and the default "off".
 .br
 \fBload_size=\fR is a value which depends on the boot image.
 Default 2048 should be overridden only if a better value is known.

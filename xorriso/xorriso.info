@@ -2001,7 +2001,10 @@ of the existing sessions, unless one can assume overwriteable media.
      with address *cat_path=* at -commit time.  It is subject to normal
      -overwrite and -reassure processing if there is already a file
      with the same name.  The catalog lists the boot images and is read
-     by the boot facility to choose one of the boot images.
+     by the boot facility to choose one of the boot images. But it is
+     not necessary that it appears in the directory tree at all. One
+     may hide it in all trees by *cat_hidden=on*.  Other possible
+     values are "iso_rr", "joliet", and the default "off".
      *load_size=* is a value which depends on the boot image.  Default
      2048 should be overridden only if a better value is known.
      *boot_info_table=on* may be used to apply patching to a boot image
@@ -3930,7 +3933,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * iso_rr_path, _definition:              Insert.              (line   7)
 * List delimiter, _definiton:            Processing.          (line   8)
 * MBR, _definiton:                       Extras.              (line  26)
-* MBR, set, -boot_image system_area=:    Bootable.            (line 109)
+* MBR, set, -boot_image system_area=:    Bootable.            (line 112)
 * MD5, control handling, -md5:           Loading.             (line 136)
 * Media, erase, -blank:                  Writing.             (line  45)
 * Media, format, -format:                Writing.             (line  69)
@@ -3960,7 +3963,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Ownership, global in ISO image, -uid:  SetWrite.            (line 128)
 * Ownership, in ISO image, -chown:       Manip.               (line  42)
 * Ownership, in ISO image, -chown_r:     Manip.               (line  47)
-* Partition table, _definiton:           Bootable.            (line 116)
+* Partition table, _definiton:           Bootable.            (line 119)
 * Pathspec, _definition:                 SetInsert.           (line 120)
 * Pattern expansion, _definition:        Processing.          (line  22)
 * Pattern expansion, for disk paths, -disk_pattern: Insert.   (line  31)
@@ -4011,7 +4014,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Session, mount command line, -mount_cmd: Inquiry.           (line  31)
 * Session, mount parameters, -mount_opts: Inquiry.            (line  47)
 * Session, select as input, -load:       Loading.             (line  11)
-* System area, _definiton:               Bootable.            (line 109)
+* System area, _definiton:               Bootable.            (line 112)
 * Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 184)
 * Table-of-content, show, -toc:          Inquiry.             (line  18)
 * Timestamps, set in ISO image, -alter_date: Manip.           (line 146)
@@ -4072,37 +4075,37 @@ Node: Filter73721
 Node: Writing78070
 Node: SetWrite84359
 Node: Bootable94643
-Node: Charset102391
-Node: Exception105145
-Node: DialogCtl109660
-Node: Inquiry112005
-Node: Navigate116145
-Node: Verify123499
-Node: Restore131919
-Node: Emulation138575
-Node: Scripting145448
-Node: Frontend151010
-Node: Examples152211
-Node: ExDevices153380
-Node: ExCreate154014
-Node: ExDialog155288
-Node: ExGrowing156550
-Node: ExModifying157352
-Node: ExBootable157853
-Node: ExCharset158400
-Node: ExPseudo159228
-Node: ExCdrecord160122
-Node: ExMkisofs160437
-Node: ExGrowisofs161440
-Node: ExException162564
-Node: ExTime163018
-Node: ExIncBackup163477
-Node: ExRestore166949
-Node: ExRecovery167918
-Node: Files168484
-Node: Seealso169522
-Node: Legal170046
-Node: CommandIdx170968
-Node: ConceptIdx184269
+Node: Charset102595
+Node: Exception105349
+Node: DialogCtl109864
+Node: Inquiry112209
+Node: Navigate116349
+Node: Verify123703
+Node: Restore132123
+Node: Emulation138779
+Node: Scripting145652
+Node: Frontend151214
+Node: Examples152415
+Node: ExDevices153584
+Node: ExCreate154218
+Node: ExDialog155492
+Node: ExGrowing156754
+Node: ExModifying157556
+Node: ExBootable158057
+Node: ExCharset158604
+Node: ExPseudo159432
+Node: ExCdrecord160326
+Node: ExMkisofs160641
+Node: ExGrowisofs161644
+Node: ExException162768
+Node: ExTime163222
+Node: ExIncBackup163681
+Node: ExRestore167153
+Node: ExRecovery168122
+Node: Files168688
+Node: Seealso169726
+Node: Legal170250
+Node: CommandIdx171172
+Node: ConceptIdx184473
 
 End Tag Table

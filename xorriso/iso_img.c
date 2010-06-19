@@ -458,7 +458,7 @@ int Xorriso_boot_image_status(struct XorrisO *xorriso, char *filter, FILE *fp,
 {
  int ret, i, num_boots, hflag;
  int bin_path_in_use= 0, is_default, no_defaults;
- char sfe[5*SfileadrL], path[SfileadrL], *form= "any", *line;
+ char sfe[5*SfileadrL], path[SfileadrL], *form= "any", *line, *hpt;
  struct burn_drive_info *dinfo;
  struct burn_drive *drive;
  IsoImage *image= NULL;
@@ -503,6 +503,19 @@ int Xorriso_boot_image_status(struct XorrisO *xorriso, char *filter, FILE *fp,
    is_default= 0;
    sprintf(line,"-boot_image %s cat_path=%s\n",
            form, Text_shellsafe(xorriso->boot_image_cat_path, sfe, 0));
+   if(!(is_default && no_defaults))
+     Xorriso_status_result(xorriso,filter,fp,flag&2);
+ }
+ if(bin_path_in_use) {
+   is_default= !xorriso->boot_image_cat_hidden;
+   hpt= "on";
+   if(xorriso->boot_image_cat_hidden == 0)
+     hpt= "off";
+   else if(xorriso->boot_image_cat_hidden == 1)
+     hpt= "iso_rr";
+   else if(xorriso->boot_image_cat_hidden == 2)
+     hpt= "joliet";
+   sprintf(line, "-boot_image %s cat_hidden=%s\n", form, hpt);
    if(!(is_default && no_defaults))
      Xorriso_status_result(xorriso,filter,fp,flag&2);
  }
