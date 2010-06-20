@@ -683,7 +683,8 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
      fd= xorriso->dev_fd_1;
      if(fd<0)
        fd= 1;
-     write(fd, xorriso->result_line, strlen(xorriso->result_line));
+     ret= write(fd, xorriso->result_line, strlen(xorriso->result_line));
+     /* (result of write intentionally ignored) */
      fsync(fd);
      Xorriso_option_version(xorriso, 0);
 

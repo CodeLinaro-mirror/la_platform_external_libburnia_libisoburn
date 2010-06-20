@@ -250,7 +250,8 @@ int Xorriso_option_print_size(struct XorrisO *xorriso, int flag)
    fd= xorriso->dev_fd_1;
    if(fd<0)
      fd= 1;
-   write(fd, xorriso->result_line, strlen(xorriso->result_line));
+   ret= write(fd, xorriso->result_line, strlen(xorriso->result_line));
+   /* (result of write intentionally ignored) */
    fsync(fd);
  } else {
    sprintf(xorriso->result_line,"Image size   : %ds\n", ret);
