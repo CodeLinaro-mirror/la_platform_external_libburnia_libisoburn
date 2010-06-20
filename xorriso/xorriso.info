@@ -1299,6 +1299,19 @@ whether they stem from the loaded image or were newly inserted.
      Like -alter_date but affecting all files below eventual
      directories.
 
+-hide hide_state iso_rr_path [***]
+     Prevent the names of the given files from showing up in the
+     directory trees of ISO 9660 and/or Joliet when the image gets
+     written.  The eventual data content of such hidden files will be
+     included in the resulting image, even if they do not show up in
+     any directory.  But you will need own means to find nameless data
+     in the image.
+     Possible values of hide_state are: "iso_rr" for hiding from ISO
+     9660 tree, "joliet" for Joliet tree, "on" for both trees. "off"
+     means visibility in both directory trees.
+     This command does not apply to the boot catalog.  Rather use:
+     -boot_image "any" "cat_hidden=on"
+
 
 File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Options
 
@@ -1358,8 +1371,8 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Options
           Matches files which are filtered by -set_filter.
     -hidden hide_state :
           Matches files which are hidden in "iso_rr" tree, in "joliet"
-          tree, in both ("on"), or not hidden in any tree ("off").
-          Those who are hidden in some tree match -not -hidden "off".
+          tree, in both trees ("on"), or not hidden in any tree ("off").
+          Those which are hidden in some tree match -not -hidden "off".
     -prune :
           If this test is reached and the tested file is a directory
           then -find will not dive into that directory. This test
@@ -3732,6 +3745,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -grow_blindly   overides next writeable address: AqDrive.   (line  44)
 * -hardlinks   controls handling of hard links: Loading.      (line  91)
 * -help   prints help text:              Scripting.           (line  16)
+* -hide   excludes file names from directory trees: Manip.    (line 170)
 * -history   brings text into readline history: Scripting.    (line  22)
 * -in_charset   sets input character set: Loading.            (line  73)
 * -indev   aquires a drive for input:    AqDrive.             (line  22)
@@ -3911,6 +3925,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Group, in ISO image, -chgrp_r:         Manip.               (line  55)
 * Growing, _definition:                  Methods.             (line  19)
 * Hard links, control handling, -hardlinks: Loading.          (line  91)
+* hidden, set in ISO image, -hide:       Manip.               (line 170)
 * Image, _definition:                    Model.               (line   9)
 * Image, demand volume id, -assert_volid: Loading.            (line  65)
 * Image, discard pending changes, -rollback: Writing.         (line   9)
@@ -4083,42 +4098,42 @@ Node: Loading27397
 Node: Insert39576
 Node: SetInsert47933
 Node: Manip56500
-Node: CmdFind64376
-Node: Filter74319
-Node: Writing78668
-Node: SetWrite84957
-Node: Bootable95241
-Node: Charset103193
-Node: Exception105947
-Node: DialogCtl110462
-Node: Inquiry112807
-Node: Navigate116947
-Node: Verify124301
-Node: Restore132721
-Node: Emulation139377
-Node: Scripting146250
-Node: Frontend151812
-Node: Examples153013
-Node: ExDevices154182
-Node: ExCreate154816
-Node: ExDialog156090
-Node: ExGrowing157352
-Node: ExModifying158154
-Node: ExBootable158655
-Node: ExCharset159202
-Node: ExPseudo160030
-Node: ExCdrecord160924
-Node: ExMkisofs161239
-Node: ExGrowisofs162242
-Node: ExException163366
-Node: ExTime163820
-Node: ExIncBackup164279
-Node: ExRestore167751
-Node: ExRecovery168720
-Node: Files169286
-Node: Seealso170324
-Node: Legal170848
-Node: CommandIdx171770
-Node: ConceptIdx185071
+Node: CmdFind65064
+Node: Filter75015
+Node: Writing79364
+Node: SetWrite85653
+Node: Bootable95937
+Node: Charset103889
+Node: Exception106643
+Node: DialogCtl111158
+Node: Inquiry113503
+Node: Navigate117643
+Node: Verify124997
+Node: Restore133417
+Node: Emulation140073
+Node: Scripting146946
+Node: Frontend152508
+Node: Examples153709
+Node: ExDevices154878
+Node: ExCreate155512
+Node: ExDialog156786
+Node: ExGrowing158048
+Node: ExModifying158850
+Node: ExBootable159351
+Node: ExCharset159898
+Node: ExPseudo160726
+Node: ExCdrecord161620
+Node: ExMkisofs161935
+Node: ExGrowisofs162938
+Node: ExException164062
+Node: ExTime164516
+Node: ExIncBackup164975
+Node: ExRestore168447
+Node: ExRecovery169416
+Node: Files169982
+Node: Seealso171020
+Node: Legal171544
+Node: CommandIdx172466
+Node: ConceptIdx185840
 
 End Tag Table

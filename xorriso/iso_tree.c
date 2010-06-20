@@ -1321,7 +1321,7 @@ ex:;
 int Xorriso_ls_filev(struct XorrisO *xorriso, char *wd,
                      int filec, char **filev, off_t boss_mem, int flag)
 {
- int i, ret, was_error= 0, dfilec= 0, pass, passes;
+ int i, ret, was_error= 0, dfilec= 0, pass, passes, hidden_state= 0;
  IsoNode *node;
  IsoImage *volume;
  char sfe[5*SfileadrL], sfe2[5*SfileadrL], path[SfileadrL];
@@ -1404,8 +1404,15 @@ int Xorriso_ls_filev(struct XorrisO *xorriso, char *wd,
    link_target[0]= 0;
    if((flag&5)==1) { /* -ls_l */
      iso_node_get_acl_text(node, &a_text, &d_text, 16);
+     hidden_state= 0;
+     ret= iso_node_get_hidden(node);
+     if(ret & LIBISO_HIDE_ON_RR)
+       hidden_state|= 1;
+     if(ret & LIBISO_HIDE_ON_JOLIET)
+       hidden_state|= 2;
      ret= Xorriso_format_ls_l(xorriso, &stbuf,
-                              1 | ((a_text != NULL || d_text != NULL) << 1));
+                              1 | ((a_text != NULL || d_text != NULL) << 1) |
+                              (hidden_state << 2));
      iso_node_get_acl_text(node, &a_text, &d_text, 1 << 15);
      if(ret<=0)
  continue;

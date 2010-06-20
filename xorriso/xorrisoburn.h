@@ -531,5 +531,8 @@ int Xorriso_reaquire_outdev(struct XorrisO *xorriso, int flag);
 int Xorriso_set_system_area_path(struct XorrisO *xorriso, char *path,
                                  int flag);
 
+int Xorriso_set_hidden(struct XorrisO *xorriso, void *in_node, char *path,
+                       int hide_state, int flag);
+
 #endif /* Xorrisoburn_includeD */
 

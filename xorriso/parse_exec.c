@@ -492,7 +492,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "du","dui","dus","dusi","dux","dusx","external_filter","extract_l",
     "file_size_limit","find","findi","finds","findx",
     "getfacl","getfacli","getfacl_r","getfacl_ri",
-    "getfattr","getfattri","getfattr_r","getfattr_ri",
+    "getfattr","getfattri","getfattr_r","getfattr_ri","hide",
     "ls","lsi","lsl","lsli","lsd","lsdi","lsdl","lsdli",
     "lsx","lslx","lsdx","lsdlx","map_l","mv","mvi","mkdir","mkdiri",
     "not_paths","rm","rmi","rm_r","rm_ri","rmdir","rmdiri","update_l",
@@ -910,6 +910,10 @@ next_command:;
 
  } else if(strcmp(cmd,"help")==0) {
    Xorriso_option_help(xorriso,0);
+
+ } else if(strcmp(cmd,"hide")==0) {
+   (*idx)+= 1;
+   ret= Xorriso_option_hide(xorriso, arg1, argc, argv, idx, 1);   
 
  } else if(strcmp(cmd,"history")==0) {
    /* add to readline history */
