@@ -85,5 +85,7 @@ int Sregex_resolve_var(char *form, char *vars[][2], int num_vars,
 int Xorriso__bourne_to_reg(char bourne_expr[], char reg_expr[], int flag);
 
 
+int Xorriso__hide_mode(char *mode, int flag);
+
 #endif /* ! Xorriso_pvt_misc_includeD */
 

@@ -44,7 +44,8 @@ struct ExprtesT {
   13= -wholename char *arg1 (regex_t in *arg2)
   14= -has_any_xattr
   15= -has_md5
-  16= -disk_name
+  16= -disk_name char *arg1 (regex_t in *arg2)
+  17= -hidden int *arg1 (bit0=iso_rr, bit1=joliet)
  */
  int test_type;
 
@@ -152,7 +153,7 @@ struct FindjoB {
    36= make_md5
    37= mkisofs_r
    38= sort_weight number
-   >>> 39= hide on|iso_rr|joliet|off
+   39= hide on|iso_rr|joliet|off
  */
  int action;
  int prune;
@@ -206,6 +207,8 @@ int Findjob_set_wanted_node(struct FindjoB *o, void *wanted_node, int flag);
 /* @param value -1= only undamaged files, 1= only damaged files
 */
 int Findjob_set_damage_filter(struct FindjoB *o, int value, int flag);
+
+int Findjob_set_test_hidden(struct FindjoB *o, int mode, int flag);
 
 
 int Findjob_set_decision(struct FindjoB *o, char *decision, int flag);
