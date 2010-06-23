@@ -78,6 +78,9 @@ int Xorriso_execv(struct XorrisO *xorriso, char *cmd, char *env_path,
 
 int Xorriso_path_is_excluded(struct XorrisO *xorriso, char *path, int flag);
 
+int Xorriso_path_is_hidden(struct XorrisO *xorriso, char *path, int flag);
+
+
 /* Normalize ACL and sort apart "access" ACL from "default" ACL.
  */
 int Xorriso_normalize_acl_text(struct XorrisO *xorriso, char *in_text,
