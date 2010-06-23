@@ -87,5 +87,8 @@ int Xorriso__bourne_to_reg(char bourne_expr[], char reg_expr[], int flag);
 
 int Xorriso__hide_mode(char *mode, int flag);
 
+char *Xorriso__hide_mode_text(int hide_mode, int flag);
+
+
 #endif /* ! Xorriso_pvt_misc_includeD */
 

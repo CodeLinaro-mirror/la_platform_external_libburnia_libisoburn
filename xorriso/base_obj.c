@@ -223,6 +223,8 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->temp_mem_limit= 16*1024*1024;
  m->file_size_limit= Xorriso_default_file_size_limiT;
  m->disk_exclusions= NULL;
+ m->iso_rr_hidings= NULL;
+ m->joliet_hidings= NULL;
  m->disk_excl_mode= 1;
  m->use_stdin= 0;
  m->result_page_length= 0;
@@ -336,6 +338,12 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  ret= Exclusions_new(&(m->disk_exclusions), 0);
  if(ret<=0)
    goto failure;
+ ret= Exclusions_new(&(m->iso_rr_hidings), 0);
+ if(ret<=0)
+   goto failure;
+ ret= Exclusions_new(&(m->joliet_hidings), 0);
+ if(ret<=0)
+   goto failure;
  Xorriso_relax_compliance(m, "default", 0);
  ret= Xorriso_lst_new(&(m->drive_greylist), "/dev", m->drive_greylist, 1);
  if(ret <= 0)
@@ -390,6 +398,8 @@ int Xorriso_destroy(struct XorrisO **xorriso, int flag)
    free(m->out_charset);
  Xorriso_destroy_re(m,0);
  Exclusions_destroy(&(m->disk_exclusions), 0);
+ Exclusions_destroy(&(m->iso_rr_hidings), 0);
+ Exclusions_destroy(&(m->joliet_hidings), 0);
  Xorriso_destroy_all_extf(m, 0);
  Xorriso_lst_destroy_all(&(m->drive_blacklist), 0);
  Xorriso_lst_destroy_all(&(m->drive_greylist), 0);

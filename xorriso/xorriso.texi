@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Jun 20, 2010"
+@c man .TH XORRISO 1 "Jun 23, 2010"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1765,6 +1765,9 @@ The eventual data content of such hidden files will be included in the
 resulting image, even if they do not show up in any directory.
 But you will need own means to find nameless data in the image.
 @*
+Warning: Data which are hidden from the ISO 9660 tree will not be copied
+by the write method of modifying.
+@*
 Possible values of hide_state are: "iso_rr" for hiding from ISO 9660 tree,
 "joliet" for Joliet tree, "on" for both trees. "off" means visibility in
 both directory trees.
@@ -3236,6 +3239,10 @@ This resembles shell command ls -d.
 Like -ls but also list some of the file attributes. 
 The output format resembles shell command ls -ln.
 @*
+If the file has non-trivial ACL, then a '+' is appended to the permission info.
+If the file is hidden, then 'I' for "iso_rr", 'J' for "joliet", resp. 'H' for
+"on" gets appended. Together with ACL it is 'i', 'j', resp. 'h'.
+@*
 Particular types of regular files: "R" hidden in ISO/Rock Ridge, "J" hidden in
 Joliet, "H" hidden in both trees.
 @c man .TP
@@ -3808,7 +3815,8 @@ Personality "@strong{mkisofs}" accepts the options listed with:
 Among them: -R (always on), -r, -J, -o, -M, -C, -path-list, -m, -exclude-list,
 -f, -print-size, -pad, -no-pad, -V, -v, -version, -graft-points, -z,
 -no-emul-boot, -b, -c, -boot-info-table, -boot-load-size, -input-charset, -G,
--output-charset, -U, pathspecs as with xorriso -add.
+-output-charset, -U, -hide, -hide-joliet, -hide-list, -hide-joliet-list,
+file paths and pathspecs.
 A lot of options are not supported and lead to failure of the mkisofs
 emulation. Some are ignored, but better do not rely on this tolerance.
 @*

@@ -1193,3 +1193,19 @@ int Xorriso__hide_mode(char *mode, int flag)
  return(-1);
 }
 
+
+char *Xorriso__hide_mode_text(int hide_mode, int flag)
+{
+ switch(hide_mode & 3) {
+ case 0:
+   return "off";
+ case 1:
+   return "iso_rr";
+ case 2:
+   return "joliet";
+ case 3:
+   return "on";
+ }
+ return "invalid";
+}
+

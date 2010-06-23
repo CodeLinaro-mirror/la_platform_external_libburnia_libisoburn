@@ -1429,6 +1429,9 @@ The eventual data content of such hidden files will be included in the
 resulting image, even if they do not show up in any directory.
 But you will need own means to find nameless data in the image.
 .br
+Warning: Data which are hidden from the ISO 9660 tree will not be copied
+by the write method of modifying.
+.br
 Possible values of hide_state are: "iso_rr" for hiding from ISO 9660 tree,
 "joliet" for Joliet tree, "on" for both trees. "off" means visibility in
 both directory trees.
@@ -2702,6 +2705,13 @@ This resembles shell command ls -d.
 \fB\-lsl\fR iso_rr_pattern [***]
 Like -ls but also list some of the file attributes. 
 The output format resembles shell command ls -ln.
+.br
+If the file has non-trivial ACL, then a '+' is appended to the permission info.
+If the file is hidden, then 'I' for "iso_rr", 'J' for "joliet", resp. 'H' for
+"on" gets appended. Together with ACL it is 'i', 'j', resp. 'h'.
+.br
+Particular types of regular files: "R" hidden in ISO/Rock Ridge, "J" hidden in
+Joliet, "H" hidden in both trees.
 .TP
 \fB\-lsdl\fR iso_rr_pattern [***]
 Like -lsd but also list some of the file attributes. 
