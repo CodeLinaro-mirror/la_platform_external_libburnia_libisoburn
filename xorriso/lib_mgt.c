@@ -203,6 +203,7 @@ int Xorriso_detach_libraries(struct XorrisO *xorriso, int flag)
    Sectorbitmap_destroy(&(xorriso->in_sector_map), 0);
    Xorriso_destroy_di_array(xorriso, 0);
    Xorriso_destroy_hln_array(xorriso, 0);
+   xorriso->boot_count= 0;
  }
  if(flag&1) {
    if(xorriso->libs_are_started==0)
