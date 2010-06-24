@@ -611,6 +611,7 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 "  --efi-boot FILE             Set El Torito EFI boot image name and type",
 "  -c FILE, -eltorito-catalog FILE",
 "                              Set El Torito boot catalog name",
+"  --boot-catalog-hide         Hide boot catalog from ISO9660/RR and Joliet",
 "  -boot-load-size #           Set numbers of load sectors",
 "  -no-emul-boot               Boot image is 'no emulation' image",
 "  -boot-info-table            Patch boot image with info table",
@@ -1098,7 +1099,8 @@ not_enough_args:;
              strcmp(argv[i], "-boot-info-table")==0 ||
              strncmp(argv[i], "isolinux_mbr=", 13)==0 ||
              strcmp(argv[i], "-eltorito-alt-boot")==0 ||
-             strcmp(argv[i], "--protective-msdos-label")==0) {
+             strcmp(argv[i], "--protective-msdos-label")==0 ||
+             strcmp(argv[i], "--boot-catalog-hide")==0) {
      delay_opt_list[delay_opt_count++]= i;
    } else if(strcmp(argv[i], "-b") == 0 ||
              strcmp(argv[i], "-eltorito-boot") == 0 ||
@@ -1331,6 +1333,8 @@ problem_handler_2:;
        xorriso->system_area_options= (xorriso->system_area_options & ~3) | 2;
    } else if(strcmp(argv[i], "--protective-msdos-label")==0) {
      xorriso->system_area_options= (xorriso->system_area_options & ~3) | 1;
+   } else if(strcmp(argv[i], "--boot-catalog-hide")==0) {
+     xorriso->boot_image_cat_hidden|= 3;
    }
  continue; /* regular bottom of loop */
 problem_handler_boot:;

@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Jun 20, 2010"
+.TH XORRISO 1 "Jun 24, 2010"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -3187,7 +3187,8 @@ Personality "\fBmkisofs\fR" accepts the options listed with:
 Among them: -R (always on), -r, -J, -o, -M, -C, -path-list, -m, -exclude-list,
 -f, -print-size, -pad, -no-pad, -V, -v, -version, -graft-points, -z,
 -no-emul-boot, -b, -c, -boot-info-table, -boot-load-size, -input-charset, -G,
--output-charset, -U, pathspecs as with xorriso -add.
+-output-charset, -U, -hide, -hide-joliet, -hide-list, -hide-joliet-list,
+file paths and pathspecs.
 A lot of options are not supported and lead to failure of the mkisofs
 emulation. Some are ignored, but better do not rely on this tolerance.
 .br
@@ -3236,6 +3237,8 @@ It performs -boot_image grub efi_path= surrounded by two -boot_image any next.
 For MBR bootable ISOLINUX images there is -isohybrid-mbr FILE, where
 FILE is one of the Syslinux files mbr/isohdp[fp]x*.bin . Use this
 instead of -G to apply the effect of -boot_image isolinux partition_table=on.
+.br
+--boot-catalog-hide is -boot_image any cat_hidden=on.
 .br
 Personalites "\fBxorrisofs\fR", "\fBgenisoimage\fR",
 and "\fBgenisofs\fR" are aliases for "mkisofs".
