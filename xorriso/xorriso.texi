@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Jun 24, 2010"
+@c man .TH XORRISO 1 "Jun 25, 2010"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -518,8 +518,9 @@ An @strong{MBR} contains boot code and a partition table. It does not hamper
 CDROM booting. The new MBR of a follow-up session can get in effect
 only on overwriteable media.
 @*
-Emulation -as mkisofs supports the example options out of the ISOLINUX wiki.
-It also supports the options used in GRUB script grub-mkrescue.
+Emulation -as mkisofs supports the example options out of the ISOLINUX wiki,
+the options used in GRUB script grub-mkrescue, and the example in the
+FreeBSD AvgLiveCD wiki.
 @*
 The support for other boot image types is sparse.
 @*
@@ -3812,7 +3813,8 @@ Personality "@strong{mkisofs}" accepts the options listed with:
 @*
   -as mkisofs -help @minus{}@minus{}
 @*
-Among them: -R (always on), -r, -J, -o, -M, -C, -path-list, -m, -exclude-list,
+Among them: -R (always on), -r, -J, -o, -M, -C, -dir-mode,
+-path-list, -m, -exclude-list,
 -f, -print-size, -pad, -no-pad, -V, -v, -version, -graft-points, -z,
 -no-emul-boot, -b, -c, -boot-info-table, -boot-load-size, -input-charset, -G,
 -output-charset, -U, -hide, -hide-joliet, -hide-list, -hide-joliet-list,
