@@ -86,6 +86,7 @@ int Xorriso_path_is_hidden(struct XorrisO *xorriso, char *path, int flag);
 int Xorriso_normalize_acl_text(struct XorrisO *xorriso, char *in_text,
                     char **access_acl_text, char **default_acl_text, int flag);
 
+int Xorriso_read_mkisofsrc(struct XorrisO *xorriso, int flag);
 
 #endif /* ! Xorriso_pvt_cmd_includeD */
 

@@ -28,7 +28,7 @@
 #include "sfile.h"
 
 
-/* @param flag bit0= do not clip of carriage return at line end
+/* @param flag bit0= do not clip off carriage return at line end
 */
 char *Sfile_fgets_n(char *line, int maxl, FILE *fp, int flag)
 {

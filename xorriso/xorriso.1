@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Jun 24, 2010"
+.TH XORRISO 1 "Jun 25, 2010"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -389,8 +389,9 @@ An \fBMBR\fR contains boot code and a partition table. It does not hamper
 CDROM booting. The new MBR of a follow-up session can get in effect
 only on overwriteable media.
 .br
-Emulation -as mkisofs supports the example options out of the ISOLINUX wiki.
-It also supports the options used in GRUB script grub-mkrescue.
+Emulation -as mkisofs supports the example options out of the ISOLINUX wiki,
+the options used in GRUB script grub-mkrescue, and the example in the
+FreeBSD AvgLiveCD wiki.
 .br
 The support for other boot image types is sparse.
 .br
@@ -3184,7 +3185,8 @@ Personality "\fBmkisofs\fR" accepts the options listed with:
 .br
   -as mkisofs -help --
 .br
-Among them: -R (always on), -r, -J, -o, -M, -C, -path-list, -m, -exclude-list,
+Among them: -R (always on), -r, -J, -o, -M, -C, -dir-mode, -file-mode,
+-path-list, -m, -exclude-list,
 -f, -print-size, -pad, -no-pad, -V, -v, -version, -graft-points, -z,
 -no-emul-boot, -b, -c, -boot-info-table, -boot-load-size, -input-charset, -G,
 -output-charset, -U, -hide, -hide-joliet, -hide-list, -hide-joliet-list,
@@ -3292,6 +3294,20 @@ If xorriso is started with one of the leafnames "xorrecord", "cdrskin",
 to the command line arguments. I.e. all arguments will be interpreted cdrecord
 style until "--" is encountered and an eventual commit happens.
 From then on, options are interpreted as xorriso options.
+.TP
+\fB\-read_mkisofsrc\fR
+Try one by one to open for reading:
+ ./.mkisofsrc , $MKISOFSRC , $HOME/.mkisofsrc , $(basename $0)/.mkisofs 
+.br
+On success interpret the file content as of man mkisofs CONFIGURATION,
+and end this command. Do not try further files.
+The last address is used only if start argument 0 has a non-trivial basename.
+.br
+The reader currently interprets the following NAME=VALUE pairs:
+APPI (-application_id) , PUBL (-publisher) , SYSI (-system_id) ,
+VOLI (-volid) , VOLS (-volset_id)
+.br
+Any other lines will be silently ignored.
 .TP
 \fB\-pacifier\fR behavior_code
 Control behavior of UPDATE pacifiers during write operations.
