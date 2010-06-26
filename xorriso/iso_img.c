@@ -285,13 +285,11 @@ int Xorriso_pvd_info(struct XorrisO *xorriso, int flag)
  Xorriso_result(xorriso,0);
  sprintf(msg, "System Id    : %s\n", xorriso->system_id);
  Xorriso_result(xorriso,0);
- sprintf(msg, "Copyright Id : %s\n",
-         un0(iso_image_get_copyright_file_id(image)));
+ sprintf(msg, "CopyrightFile: %s\n", xorriso->copyright_file);
  Xorriso_result(xorriso,0);
- sprintf(msg, "Abstract Id  : %s\n",
-         un0(iso_image_get_abstract_file_id(image)));
+ sprintf(msg, "Abstract File: %s\n", xorriso->abstract_file);
  Xorriso_result(xorriso,0);
- sprintf(msg, "Biblio Id    : %s\n", un0(iso_image_get_biblio_file_id(image)));
+ sprintf(msg, "Biblio File  : %s\n", xorriso->biblio_file);
  Xorriso_result(xorriso,0);
  return(1);
 }

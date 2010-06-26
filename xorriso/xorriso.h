@@ -570,10 +570,12 @@ int Xorriso_lst_destroy_all(struct Xorriso_lsT **lstring, int flag);
 /* Option -abort_on */
 int Xorriso_option_abort_on(struct XorrisO *xorriso, char *severity, int flag);
 
+/* Option -abstract_file */
+int Xorriso_option_abstract_file(struct XorrisO *xorriso, char *name,
+                                 int flag);
 
 /* Option -acl "on"|"off" */
 int Xorriso_option_acl(struct XorrisO *xorriso, char *mode, int flag);
-
 
 /* Option -add */
 /* @param flag bit0=do not report the added item
@@ -618,6 +620,9 @@ int Xorriso_option_backslash_codes(struct XorrisO *xorriso, char *mode,
 
 /* Option -ban_stdio_write */
 int Xorriso_option_ban_stdio_write(struct XorrisO *xorriso, int flag);
+
+/* Option -biblio_file */
+int Xorriso_option_biblio_file(struct XorrisO *xorriso, char *name, int flag);
 
 /* Option -blank and -format */
 /* @param flag bit0= format rather than blank
@@ -709,6 +714,10 @@ int Xorriso_option_compare(struct XorrisO *xorriso, char *disk_path,
 
 /* Option -compliance */
 int Xorriso_option_compliance(struct XorrisO *xorriso, char *mode, int flag);
+
+/* Option -copyright_file */
+int Xorriso_option_copyright_file(struct XorrisO *xorriso, char *name,
+                                  int flag);
 
 /* Option -cpr alias -cpri */
 int Xorriso_option_cpri( struct XorrisO *xorriso, int argc, char **argv,

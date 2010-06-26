@@ -566,6 +566,9 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
    iso_image_set_publisher_id(image, xorriso->publisher);
    iso_image_set_system_id(image, xorriso->system_id);
    iso_image_set_volset_id(image, xorriso->volset_id);
+   iso_image_set_copyright_file_id(image, xorriso->copyright_file);
+   iso_image_set_biblio_file_id(image, xorriso->biblio_file);
+   iso_image_set_abstract_file_id(image, xorriso->abstract_file);
  }
 
  if((xorriso->do_aaip & 256) && out_cs != NULL) {

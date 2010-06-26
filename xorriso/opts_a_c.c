@@ -57,6 +57,18 @@ int Xorriso_option_abort_on(struct XorrisO *xorriso, char *severity, int flag)
 }
 
 
+/* Option -abstract_file */
+int Xorriso_option_abstract_file(struct XorrisO *xorriso, char *name, int flag)
+{
+ if(Xorriso_check_name_len(xorriso, name,
+                           (int) sizeof(xorriso->abstract_file),
+                           "-abstract_file", 0) <= 0)
+   return(0);
+ strcpy(xorriso->abstract_file, name);
+ Xorriso_set_change_pending(xorriso, 1);
+ return(1);
+}
+
 /* Option -acl "on"|"off" */
 int Xorriso_option_acl(struct XorrisO *xorriso, char *mode, int flag)
 {
@@ -423,6 +435,18 @@ int Xorriso_option_backslash_codes(struct XorrisO *xorriso, char *mode,
 int Xorriso_option_ban_stdio_write(struct XorrisO *xorriso, int flag)
 {
  xorriso->ban_stdio_write= 1;
+ return(1);
+}
+
+
+/* Option -biblio_file */
+int Xorriso_option_biblio_file(struct XorrisO *xorriso, char *name, int flag)
+{
+ if(Xorriso_check_name_len(xorriso, name, (int) sizeof(xorriso->biblio_file),
+                           "-biblio_file", 0) <= 0)
+   return(0);
+ strcpy(xorriso->biblio_file, name);
+ Xorriso_set_change_pending(xorriso, 1);
  return(1);
 }
 
@@ -1677,6 +1701,19 @@ int Xorriso_option_compliance(struct XorrisO *xorriso, char *mode,
                                     int flag)
 {
  return(Xorriso_relax_compliance(xorriso, mode, 0));
+}
+
+
+/* Option -copyright_file */
+int Xorriso_option_copyright_file(struct XorrisO *xorriso, char *name, int flag)
+{
+ if(Xorriso_check_name_len(xorriso, name,
+                           (int) sizeof(xorriso->copyright_file),
+                           "-copyright_file", 0) <= 0)
+   return(0);
+ strcpy(xorriso->copyright_file, name);
+ Xorriso_set_change_pending(xorriso, 1);
+ return(1);
 }
 
 
