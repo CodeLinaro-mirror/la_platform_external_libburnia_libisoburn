@@ -1918,6 +1918,8 @@ int Xorriso_pacifier_callback(struct XorrisO *xorriso, char *what_done,
    strcat(byte_text, ")");
  }
  if(count<=0.0 && !(flag&2)) {
+   if(since < 2)
+     return(2);
    sprintf(xorriso->info_text,
            "Thank you for being patient for %.f seconds", since);
  } else if(todo<=0.0) {
