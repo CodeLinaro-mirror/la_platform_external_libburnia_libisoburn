@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Jun 26, 2010"
+@c man .TH XORRISO 1 "Jun 27, 2010"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -3270,9 +3270,6 @@ The output format resembles shell command ls -ln.
 If the file has non-trivial ACL, then a '+' is appended to the permission info.
 If the file is hidden, then 'I' for "iso_rr", 'J' for "joliet", resp. 'H' for
 "on" gets appended. Together with ACL it is 'i', 'j', resp. 'h'.
-@*
-Particular types of regular files: "R" hidden in ISO/Rock Ridge, "J" hidden in
-Joliet, "H" hidden in both trees.
 @c man .TP
 @item -lsdl iso_rr_pattern [***]
 @kindex -lsdl   lists files in ISO image

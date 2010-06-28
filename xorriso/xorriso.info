@@ -2425,8 +2425,6 @@ File: xorriso.info,  Node: Navigate,  Next: Verify,  Prev: Inquiry,  Up: Options
      permission info.  If the file is hidden, then 'I' for "iso_rr",
      'J' for "joliet", resp. 'H' for "on" gets appended. Together with
      ACL it is 'i', 'j', resp. 'h'.
-     Particular types of regular files: "R" hidden in ISO/Rock Ridge,
-     "J" hidden in Joliet, "H" hidden in both trees.
 
 -lsdl iso_rr_pattern [***]
      Like -lsd but also list some of the file attributes.  The output
@@ -3746,9 +3744,9 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -close_filter_list   bans filter registration: Filter.      (line  52)
 * -commit   writes pending ISO image:    Writing.             (line  13)
 * -commit_eject    writes and ejects:    Writing.             (line  40)
-* -compare   reports ISO/disk differences: Navigate.          (line 136)
-* -compare_l   reports ISO/disk differences: Navigate.        (line 154)
-* -compare_r   reports ISO/disk differences: Navigate.        (line 149)
+* -compare   reports ISO/disk differences: Navigate.          (line 134)
+* -compare_l   reports ISO/disk differences: Navigate.        (line 152)
+* -compare_r   reports ISO/disk differences: Navigate.        (line 147)
 * -compliance   controls standard compliance: SetWrite.       (line  14)
 * -copyright_file   sets copyright file name: SetWrite.       (line 122)
 * -cp_rx   copies file trees to disk:    Restore.             (line 104)
@@ -3762,11 +3760,11 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -disk_dev_ino   fast incremental backup: Loading.           (line 163)
 * -disk_pattern   controls pattern expansion: Insert.         (line  31)
 * -drive_class   controls drive accessability: Loading.       (line  35)
-* -du   show directory size in ISO image: Navigate.           (line  90)
+* -du   show directory size in ISO image: Navigate.           (line  88)
 * -dummy   controls write simulation:    SetWrite.            (line 207)
-* -dus   show directory size in ISO image: Navigate.          (line  94)
-* -dusx   show directory size on disk:   Navigate.            (line 103)
-* -dux   show directory size on disk:    Navigate.            (line  98)
+* -dus   show directory size in ISO image: Navigate.          (line  92)
+* -dusx   show directory size on disk:   Navigate.            (line 101)
+* -dux   show directory size on disk:    Navigate.            (line  96)
 * -dvd_obs   set write block size:       SetWrite.            (line 194)
 * -eject    ejects drive tray:           Writing.             (line  36)
 * -end   writes pending session and ends program: Scripting.  (line 122)
@@ -3780,15 +3778,15 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -extract_single   copies file to disk: Restore.             (line  68)
 * -file_size_limit   limits data file size: SetInsert.        (line   7)
 * -find   traverses and alters ISO tree: CmdFind.             (line   7)
-* -findx   traverses disk tree:          Navigate.            (line 107)
+* -findx   traverses disk tree:          Navigate.            (line 105)
 * -follow   softlinks and mount points:  SetInsert.           (line  76)
 * -for_backup    -acl,-xattr,-hardlinks,-md5: Loading.        (line 158)
 * -format   formats media:               Writing.             (line  69)
 * -fs   sets size of fifo:               SetWrite.            (line 211)
-* -getfacl   shows ACL in ISO image:     Navigate.            (line  71)
-* -getfacl_r   shows ACL in ISO image:   Navigate.            (line  78)
-* -getfattr   shows xattr in ISO image:  Navigate.            (line  82)
-* -getfattr_r   shows xattr in ISO image: Navigate.           (line  86)
+* -getfacl   shows ACL in ISO image:     Navigate.            (line  69)
+* -getfacl_r   shows ACL in ISO image:   Navigate.            (line  76)
+* -getfattr   shows xattr in ISO image:  Navigate.            (line  80)
+* -getfattr_r   shows xattr in ISO image: Navigate.           (line  84)
 * -gid   sets global ownership:          SetWrite.            (line 151)
 * -grow_blindly   overides next writeable address: AqDrive.   (line  44)
 * -hardlinks   controls handling of hard links: Loading.      (line  91)
@@ -3807,12 +3805,12 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -logfile   logs output channels to file: Frontend.          (line  20)
 * -ls   lists files in ISO image:        Navigate.            (line  26)
 * -lsd   lists files in ISO image:       Navigate.            (line  34)
-* -lsdl   lists files in ISO image:      Navigate.            (line  48)
-* -lsdlx   lists files on disk:          Navigate.            (line  67)
-* -lsdx   lists files on disk:           Navigate.            (line  59)
+* -lsdl   lists files in ISO image:      Navigate.            (line  46)
+* -lsdlx   lists files on disk:          Navigate.            (line  65)
+* -lsdx   lists files on disk:           Navigate.            (line  57)
 * -lsl   lists files in ISO image:       Navigate.            (line  38)
-* -lslx   lists files on disk:           Navigate.            (line  63)
-* -lsx   lists files on disk:            Navigate.            (line  52)
+* -lslx   lists files on disk:           Navigate.            (line  61)
+* -lsx   lists files on disk:            Navigate.            (line  50)
 * -map   inserts path:                   Insert.              (line  85)
 * -map_l   inserts paths from disk file: Insert.              (line  94)
 * -map_single   inserts path:            Insert.              (line  90)
@@ -3874,8 +3872,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -setfattr   sets xattr in ISO image:   Manip.               (line 110)
 * -setfattr_list   sets xattr in ISO image: Manip.            (line 126)
 * -setfattr_r   sets xattr in ISO image: Manip.               (line 123)
-* -show_stream   shows data source and filters: Navigate.     (line 159)
-* -show_stream_r   shows data source and filters: Navigate.   (line 174)
+* -show_stream   shows data source and filters: Navigate.     (line 157)
+* -show_stream_r   shows data source and filters: Navigate.   (line 172)
 * -speed   set write speed:              SetWrite.            (line 167)
 * -split_size   enables large file splitting: SetInsert.      (line 140)
 * -status   shows current settings:      Scripting.           (line  25)
@@ -3912,8 +3910,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * ACL, set in ISO image, -setfacl:       Manip.               (line  73)
 * ACL, set in ISO image, -setfacl_list:  Manip.               (line 100)
 * ACL, set in ISO image, -setfacl_r:     Manip.               (line  97)
-* ACL, show in ISO image, -getfacl:      Navigate.            (line  71)
-* ACL, show in ISO image, -getfacl_r:    Navigate.            (line  78)
+* ACL, show in ISO image, -getfacl:      Navigate.            (line  69)
+* ACL, show in ISO image, -getfacl_r:    Navigate.            (line  76)
 * Appendable media, _definition:         Media.               (line  34)
 * Backslash Interpretation, _definition: Processing.          (line  49)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 163)
@@ -3967,8 +3965,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Filter, apply to file, -set_filter:    Filter.              (line  59)
 * Filter, ban registration, -close_filter_list: Filter.       (line  52)
 * Filter, register, -external_filter:    Filter.              (line  20)
-* Filter, show chain, -show_stream:      Navigate.            (line 159)
-* Filter, show chains of tree, -show_stream_r: Navigate.      (line 174)
+* Filter, show chain, -show_stream:      Navigate.            (line 157)
+* Filter, show chains of tree, -show_stream_r: Navigate.      (line 172)
 * Filter, unregister, -unregister_filter: Filter.             (line  48)
 * Filter, zisofs parameters, -zisofs:    SetWrite.            (line 155)
 * Group, global in ISO image, -gid:      SetWrite.            (line 151)
@@ -4024,17 +4022,17 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Modifying, _definition:                Methods.             (line  27)
 * Multi-session media, _definition:      Media.               (line   7)
 * Multi-session, _definition:            Model.               (line  18)
-* Navigate, directory size in ISO image, -du: Navigate.       (line  90)
-* Navigate, directory size in ISO image, -dus: Navigate.      (line  94)
-* Navigate, directory size in on disk, -dusx: Navigate.       (line 103)
-* Navigate, directory size in on disk, -dux: Navigate.        (line  98)
-* Navigate, list disk files, -lsdlx:     Navigate.            (line  67)
-* Navigate, list disk files, -lsdx:      Navigate.            (line  59)
-* Navigate, list disk files, -lslx:      Navigate.            (line  63)
-* Navigate, list disk files, -lsx:       Navigate.            (line  52)
+* Navigate, directory size in ISO image, -du: Navigate.       (line  88)
+* Navigate, directory size in ISO image, -dus: Navigate.      (line  92)
+* Navigate, directory size in on disk, -dusx: Navigate.       (line 101)
+* Navigate, directory size in on disk, -dux: Navigate.        (line  96)
+* Navigate, list disk files, -lsdlx:     Navigate.            (line  65)
+* Navigate, list disk files, -lsdx:      Navigate.            (line  57)
+* Navigate, list disk files, -lslx:      Navigate.            (line  61)
+* Navigate, list disk files, -lsx:       Navigate.            (line  50)
 * Navigate, list ISO files, -ls:         Navigate.            (line  26)
 * Navigate, list ISO files, -lsd:        Navigate.            (line  34)
-* Navigate, list ISO files, -lsdl:       Navigate.            (line  48)
+* Navigate, list ISO files, -lsdl:       Navigate.            (line  46)
 * Navigate, list ISO files, -lsl:        Navigate.            (line  38)
 * Navigate, set disk working directory, -cdx: Navigate.       (line  16)
 * Navigate, set ISO working directory, -cd: Navigate.         (line   7)
@@ -4101,12 +4099,12 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Table-of-content, show, -toc:          Inquiry.             (line  18)
 * Timestamps, set in ISO image, -alter_date: Manip.           (line 146)
 * Timestamps, set in ISO image, -alter_date_r: Manip.         (line 166)
-* Tree, disk, traverse, -findx:          Navigate.            (line 107)
+* Tree, disk, traverse, -findx:          Navigate.            (line 105)
 * Tree, ISO, traverse and alter, -find:  CmdFind.             (line   7)
 * Verify, check blocks, -check_media:    Verify.              (line  21)
-* Verify, compare ISO and disk file, -compare: Navigate.      (line 136)
-* Verify, compare ISO and disk tree, -compare_r: Navigate.    (line 149)
-* Verify, compare ISO and disk, -compare_l: Navigate.         (line 154)
+* Verify, compare ISO and disk file, -compare: Navigate.      (line 134)
+* Verify, compare ISO and disk tree, -compare_r: Navigate.    (line 147)
+* Verify, compare ISO and disk, -compare_l: Navigate.         (line 152)
 * Verify, file checksum, -check_md5:     Verify.              (line 144)
 * Verify, file tree checksums, -check_md5_r: Verify.          (line 160)
 * Verify, preset -check_media, -check_media_defaults: Verify. (line  40)
@@ -4131,8 +4129,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * xattr, set in ISO image, -setfattr:    Manip.               (line 110)
 * xattr, set in ISO image, -setfattr_list: Manip.             (line 126)
 * xattr, set in ISO image, -setfattr_r:  Manip.               (line 123)
-* xattr, show in ISO image, -getfattr:   Navigate.            (line  82)
-* xattr, show in ISO image, -getfattr_r: Navigate.            (line  86)
+* xattr, show in ISO image, -getfattr:   Navigate.            (line  80)
+* xattr, show in ISO image, -getfattr_r: Navigate.            (line  84)
 
 
 
@@ -4162,32 +4160,32 @@ Node: Exception107667
 Node: DialogCtl112182
 Node: Inquiry114527
 Node: Navigate118657
-Node: Verify126378
-Node: Restore134798
-Node: Emulation141454
-Node: Scripting149052
-Node: Frontend154614
-Node: Examples155815
-Node: ExDevices156984
-Node: ExCreate157618
-Node: ExDialog158892
-Node: ExGrowing160154
-Node: ExModifying160956
-Node: ExBootable161457
-Node: ExCharset162004
-Node: ExPseudo162832
-Node: ExCdrecord163726
-Node: ExMkisofs164041
-Node: ExGrowisofs165044
-Node: ExException166168
-Node: ExTime166622
-Node: ExIncBackup167081
-Node: ExRestore170553
-Node: ExRecovery171522
-Node: Files172088
-Node: Seealso173316
-Node: Legal173840
-Node: CommandIdx174762
-Node: ConceptIdx188495
+Node: Verify126255
+Node: Restore134675
+Node: Emulation141331
+Node: Scripting148929
+Node: Frontend154491
+Node: Examples155692
+Node: ExDevices156861
+Node: ExCreate157495
+Node: ExDialog158769
+Node: ExGrowing160031
+Node: ExModifying160833
+Node: ExBootable161334
+Node: ExCharset161881
+Node: ExPseudo162709
+Node: ExCdrecord163603
+Node: ExMkisofs163918
+Node: ExGrowisofs164921
+Node: ExException166045
+Node: ExTime166499
+Node: ExIncBackup166958
+Node: ExRestore170430
+Node: ExRecovery171399
+Node: Files171965
+Node: Seealso173193
+Node: Legal173717
+Node: CommandIdx174639
+Node: ConceptIdx188372
 
 End Tag Table
