@@ -5,6 +5,8 @@ freebsd*)
         LDFLAGS="$LDFLAGS -L/usr/local/lib"
         CPPFLAGS="$CPPFLAGS -I/usr/local/include"
         ;;
+solaris*)
+        LDFLAGS="$LDFLAGS -L/usr/local/lib"
 esac
 ])
 
