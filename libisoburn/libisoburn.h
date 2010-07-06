@@ -146,6 +146,10 @@ size.
 
 */
 
+/* Important: If you add a public API function then add its name to file
+                  libisoburn/libisoburn.ver
+*/
+
 
                           /* API functions */
 
