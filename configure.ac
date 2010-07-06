@@ -251,22 +251,22 @@ else
 fi
 AC_SUBST(XORRISO_DVD_OBS_64K)
 
-dnl ts B00705
 # Library versioning normally serves a complex purpose.
 # Since libisoburn obeys strict ABI backward compatibility, it needs only the
 # simple feature to declare function names "global:" or "local:". Only the
 # global ones are visible to applications at library load time.
-dnl
-dnl >>> TODO:
-dnl >>> make an actual try whether -Wl,--version-script=libburn/libburn.ver
-dnl >>> is accepted by the compiler
-dnl
 AC_ARG_ENABLE(versioned-libs,
 [  --enable-versioned-libs Enable strict symbol encapsulation , default=yes],
                , enable_versioned_libs=yes)
 if test x$enable_versioned_libs = xyes; then
-    LDFLAGS="$LDFLAGS -Wl,--version-script=libisoburn/libisoburn.ver"
-    echo "enabled  strict symbol encapsulation"
+    vers_libs_test=no
+    LIBISOBURN_ASSERT_VERS_LIBS
+    if test x$vers_libs_test = xno
+    then
+        echo "disabled strict symbol encapsulation (test failed)"
+    else
+        echo "enabled  strict symbol encapsulation"
+    fi
 else
     echo "disabled strict symbol encapsulation"
 fi
