@@ -3954,11 +3954,11 @@ From then on, options are interpreted as xorriso options.
 @kindex -read_mkisofsrc   searches and reads .mkisofsrc file
 @cindex Emulation, .mkisofsrc, -read_mkisofsrc
 Try one by one to open for reading:
- ./.mkisofsrc , $MKISOFSRC , $HOME/.mkisofsrc , $(basename $0)/.mkisofs 
+ ./.mkisofsrc , $MKISOFSRC , $HOME/.mkisofsrc , $(dirname $0)/.mkisofsrc 
 @*
 On success interpret the file content as of man mkisofs CONFIGURATION,
 and end this command. Do not try further files.
-The last address is used only if start argument 0 has a non-trivial basename.
+The last address is used only if start argument 0 has a non-trivial dirname.
 @*
 The reader currently interprets the following NAME=VALUE pairs:
 APPI (-application_id) , PUBL (-publisher) , SYSI (-system_id) ,
