@@ -534,5 +534,11 @@ int Xorriso_set_system_area_path(struct XorrisO *xorriso, char *path,
 int Xorriso_set_hidden(struct XorrisO *xorriso, void *in_node, char *path,
                        int hide_state, int flag);
 
+
+/* @param flag  bit0= avoid library calls
+ */
+int Xorriso_preparer_string(struct XorrisO *xorriso, char xorriso_id[129],
+                            int flag);
+
 #endif /* Xorrisoburn_includeD */
 

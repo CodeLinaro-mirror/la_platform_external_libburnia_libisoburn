@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Jun 27, 2010"
+@c man .TH XORRISO 1 "Jul 30, 2010"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2461,6 +2461,10 @@ Set the application id string to be written with the next -commit. This may
 identify the specification of how the data are recorded.
 Permissible are up to 128 characters. This setting gets overridden by
 image loading.
+@*
+The special text "@@xorriso@@" gets converted to the id string of xorriso
+which is normally written as -preparer_id. It is a wrong tradition to write
+the program id as -application_id.
 @c man .TP
 @item -system_id text
 @kindex -system_id   sets system id
@@ -2526,6 +2530,20 @@ be the ISO 9660 path of a file in the image which contains bibliographic
 records.
 Permissible are up to 37 characters. This setting gets overridden by
 image loading.
+@c man .TP
+@item -preparer_id
+@kindex -preparer_id   sets preparer id
+@cindex Image, set preparer id, -preparer_id
+Set the preparer id string to be written with the next -commit. This may
+identify the person or other entity which controls the preparation of the data
+which shall be recorded. Normally this should be the id of xorriso and not
+of the person or program which operates xorriso. Please avoid to change it.
+Permissible are up to 128 characters.
+@*
+The special text "@@xorriso@@" gets converted to the id string of xorriso
+which is default at program startup.
+@*
+Unlike other id strings, this setting is not influenced by image loading.
 @c man .TP
 @item -out_charset character_set_name
 @kindex -out_charset   sets output character set

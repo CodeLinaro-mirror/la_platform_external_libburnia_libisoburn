@@ -1087,7 +1087,7 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  int part_table_implicit= 0;
  char *line, sfe[5 * SfileadrL + 80], mode[80], *form, *treatment;
  char *in_pt, *out_pt, *nl_charset, *local_charset, *mode_pt;
- char *dev_filter= NULL;
+ char *dev_filter= NULL, xorriso_id[129];
  static char channel_prefixes[4][4]= {".","R","I","M"};
  static char load_names[][20]= {"auto", "session", "track", "lba", "volid"};
  static int max_load_mode= 4;
@@ -1381,6 +1381,12 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
            Text_shellsafe(xorriso->loaded_volid,sfe,0));
    Xorriso_status_result(xorriso,filter,fp,flag&2);
  }
+
+ Xorriso_preparer_string(xorriso, xorriso_id, 0);
+ is_default= (strcmp(xorriso->preparer_id, xorriso_id) == 0);
+ sprintf(line,"-preparer_id %s\n",Text_shellsafe(xorriso->preparer_id,sfe,0));
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
 
  is_default= (xorriso->publisher[0]==0);
  sprintf(line,"-publisher %s\n",Text_shellsafe(xorriso->publisher,sfe,0));

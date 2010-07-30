@@ -2043,6 +2043,10 @@ Set the application id string to be written with the next -commit. This may
 identify the specification of how the data are recorded.
 Permissible are up to 128 characters. This setting gets overridden by
 image loading.
+.br
+The special text "@xorriso@" gets converted to the id string of xorriso
+which is normally written as -preparer_id. It is a wrong tradition to write
+the program id as -application_id.
 .TP
 \fB\-system_id\fR text
 Set the system id string to be written with the next -commit. This may
@@ -2098,6 +2102,18 @@ be the ISO 9660 path of a file in the image which contains bibliographic
 records.
 Permissible are up to 37 characters. This setting gets overridden by
 image loading.
+.TP
+\fB\-preparer_id\fR
+Set the preparer id string to be written with the next -commit. This may
+identify the person or other entity which controls the preparation of the data
+which shall be recorded. Normally this should be the id of xorriso and not
+of the person or program which operates xorriso. Please avoid to change it.
+Permissible are up to 128 characters.
+.br
+The special text "@xorriso@" gets converted to the id string of xorriso
+which is default at program startup.
+.br
+Unlike other id strings, this setting is not influenced by image loading.
 .TP
 \fB\-out_charset\fR character_set_name
 Set the character set to which file names get converted when writing an

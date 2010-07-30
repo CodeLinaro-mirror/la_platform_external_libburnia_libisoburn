@@ -194,6 +194,7 @@ Xorriso_option_paste_in;
 Xorriso_option_path_list;
 Xorriso_option_pathspecs;
 Xorriso_option_pkt_output;
+Xorriso_option_preparer_id;
 Xorriso_option_print;
 Xorriso_option_print_size;
 Xorriso_option_prog;

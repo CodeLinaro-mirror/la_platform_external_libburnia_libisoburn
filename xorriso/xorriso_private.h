@@ -169,6 +169,8 @@ struct XorrisO { /* the global context of xorriso */
  char assert_volid[SfileadrL];
  char assert_volid_sev[80];
 
+ char preparer_id[129];
+
  char publisher[129];
  char application_id[129];
  char system_id[33];

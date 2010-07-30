@@ -259,11 +259,14 @@ ex:;
 int Xorriso_option_application_id(struct XorrisO *xorriso, char *name,
                                   int flag)
 {
-  if(Xorriso_check_name_len(xorriso, name,
-                            (int) sizeof(xorriso->application_id),
-                            "-application_id", 0) <= 0)
-    return(0);
- strcpy(xorriso->application_id,name);
+ if(Xorriso_check_name_len(xorriso, name,
+                           (int) sizeof(xorriso->application_id),
+                           "-application_id", 0) <= 0)
+   return(0);
+ if(strcmp(name, "@xorriso@") == 0)
+   Xorriso_preparer_string(xorriso, xorriso->application_id, 0);
+ else
+   strcpy(xorriso->application_id,name);
  Xorriso_set_change_pending(xorriso, 1);
  return(1);
 }

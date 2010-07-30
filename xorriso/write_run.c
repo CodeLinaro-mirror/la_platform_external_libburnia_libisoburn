@@ -487,7 +487,7 @@ ex:;
 int Xorriso_write_session(struct XorrisO *xorriso, int flag)
 {
  int ret, relax= 0, i, pacifier_speed= 0, data_lba, ext, is_bootable= 0;
- int major, minor, micro, freshly_bootable= 0, hide_attr;
+ int freshly_bootable= 0, hide_attr;
  char xorriso_id[256], *img_id, sfe[5*SfileadrL], *out_cs;
  struct isoburn_imgen_opts *sopts= NULL;
  struct burn_drive_info *dinfo, *source_dinfo;
@@ -692,22 +692,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
                                  xorriso->scdbackup_tag_time,
                                  xorriso->scdbackup_tag_written);
  if(image!=NULL && 12+strlen(Xorriso_timestamP)<80) {
-   sprintf(xorriso_id, "XORRISO-%d.%d.%d %s",
-           Xorriso_header_version_majoR, Xorriso_header_version_minoR,
-           Xorriso_header_version_micrO, Xorriso_timestamP);
-   isoburn_version(&major, &minor, &micro);
-   if(strlen(xorriso_id)<80)
-     sprintf(xorriso_id+strlen(xorriso_id),
-             ", LIBISOBURN-%d.%d.%d", major, minor, micro);
-   iso_lib_version(&major, &minor, &micro);
-   if(strlen(xorriso_id)<80)
-     sprintf(xorriso_id+strlen(xorriso_id),
-             ", LIBISOFS-%d.%d.%d", major, minor, micro);
-   burn_version(&major, &minor, &micro);
-   if(strlen(xorriso_id)<80)
-     sprintf(xorriso_id+strlen(xorriso_id),
-             ", LIBBURN-%d.%d.%d", major, minor, micro);
-   xorriso_id[128]= 0;
+   strcpy(xorriso_id, xorriso->preparer_id);
    img_id= (char *) iso_image_get_data_preparer_id(image);
    if(img_id!=NULL) {
      for(i= strlen(img_id)-1; i>=0 && img_id[i]==' '; i--);
