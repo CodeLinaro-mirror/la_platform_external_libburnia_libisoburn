@@ -1173,7 +1173,7 @@ int isoburn_igopt_get_data_start(struct isoburn_imgen_opts *o, int *lba);
 /** Set resp. get parameters "name" and "timestamp" for a scdbackup checksum
     tag. It will be appended to the libisofs session tag if the image starts at
     LBA 0. See isoburn_disc_track_lba_nwa. The scdbackup tag can be used
-    to verify the image by command scdbackup_verify <device> -auto_end.
+    to verify the image by command scdbackup_verify $device -auto_end.
     See scdbackup/README appendix VERIFY for its inner details.
     @since 0.4.4
     @param o          The option set to work on
@@ -1225,17 +1225,22 @@ int isoburn_igopt_get_system_area(struct isoburn_imgen_opts *o,
 /** Explicitely set the four timestamps of the emerging ISO image.
     Default with all parameters is 0.
     @since 0.5.4
-    ECMA-119 defines the timestamps in the Primary Volume Descriptor as:
+    @param opts
+           The option set to work on
     @param creation_time
+           ECMA-119 Volume Creation Date and Time
            When "the information in the volume was created."
            A value of 0 means that the timepoint of write start is to be used.
     @param modification_time
+           ECMA-119 Volume Modification Date and Time
            When "the informationin the volume was last modified."
            A value of 0 means that the timepoint of write start is to be used.
     @param expiration_time
+           ECMA-119 Volume Expiration Date and Time
            When "the information in the volume may be regarded as obsolete."
            A value of 0 means that the information never shall expire.
     @param effective_time
+           ECMA-119 Volume Effective Date and Time
            When "the information in the volume may be used."
            A value of 0 means that not such retention is intended.
     @param uuid
