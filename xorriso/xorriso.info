@@ -2054,12 +2054,6 @@ of the existing sessions, unless one can assume overwriteable media.
      -boot_image isolinux cat_path=/boot/isolinux/boot.cat
      -boot_image isolinux load_size=2048
      -boot_image any boot_info_table=on
-     *bin_path=* depicts the boot image file, a binary program which is
-     to be started by the hardware boot facility (e.g. the BIOS) at
-     boot time.
-     *efi_path=* depicts a boot image file that is ready for EFI
-     booting.  Its load_size is determined automatically, no boot info
-     table gets written, platform_id is 0xef.
      An El Torito boot catalog file gets inserted into the ISO image
      with address *cat_path=* at -commit time.  It is subject to normal
      -overwrite and -reassure processing if there is already a file
@@ -2068,6 +2062,17 @@ of the existing sessions, unless one can assume overwriteable media.
      not necessary that it appears in the directory tree at all. One
      may hide it in all trees by *cat_hidden=on*.  Other possible
      values are "iso_rr", "joliet", and the default "off".
+     *bin_path=* depicts a boot image file, a binary program which is
+     to be started by the hardware boot facility (e.g. the BIOS) at
+     boot time.
+     *efi_path=* depicts a boot image file that is ready for EFI
+     booting.  Its load_size is determined automatically, no boot info
+     table gets written, no boot media gets emulated, platform_id is
+     0xef.
+     *emul_type=* can be one of "no_emulation", "hard_disk", "diskette".
+     It controls the boot media emulation code of a boot image.  The
+     default "no_emulation" is suitable for ISOLINUX, GRUB, FreeBSD
+     cdboot.
      *load_size=* is a value which depends on the boot image.  Default
      2048 should be overridden only if a better value is known.
      *boot_info_table=on* may be used to apply patching to a boot image
@@ -4032,7 +4037,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * iso_rr_path, _definition:              Insert.              (line   7)
 * List delimiter, _definiton:            Processing.          (line   8)
 * MBR, _definiton:                       Extras.              (line  26)
-* MBR, set, -boot_image system_area=:    Bootable.            (line 112)
+* MBR, set, -boot_image system_area=:    Bootable.            (line 117)
 * MD5, control handling, -md5:           Loading.             (line 136)
 * Media, erase, -blank:                  Writing.             (line  45)
 * Media, format, -format:                Writing.             (line  69)
@@ -4062,7 +4067,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Ownership, global in ISO image, -uid:  SetWrite.            (line 162)
 * Ownership, in ISO image, -chown:       Manip.               (line  42)
 * Ownership, in ISO image, -chown_r:     Manip.               (line  47)
-* Partition table, _definiton:           Bootable.            (line 119)
+* Partition table, _definiton:           Bootable.            (line 124)
 * Pathspec, _definition:                 SetInsert.           (line 120)
 * Pattern expansion, _definition:        Processing.          (line  22)
 * Pattern expansion, for disk paths, -disk_pattern: Insert.   (line  31)
@@ -4113,7 +4118,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Session, mount command line, -mount_cmd: Inquiry.           (line  31)
 * Session, mount parameters, -mount_opts: Inquiry.            (line  47)
 * Session, select as input, -load:       Loading.             (line  11)
-* System area, _definiton:               Bootable.            (line 112)
+* System area, _definiton:               Bootable.            (line 117)
 * Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 184)
 * Table-of-content, show, -toc:          Inquiry.             (line  18)
 * Timestamps, set in ISO image, -alter_date: Manip.           (line 146)
@@ -4174,37 +4179,37 @@ Node: Filter75161
 Node: Writing79510
 Node: SetWrite85799
 Node: Bootable97748
-Node: Charset105700
-Node: Exception108454
-Node: DialogCtl112969
-Node: Inquiry115314
-Node: Navigate119444
-Node: Verify127042
-Node: Restore135462
-Node: Emulation142118
-Node: Scripting149841
-Node: Frontend155403
-Node: Examples156604
-Node: ExDevices157773
-Node: ExCreate158407
-Node: ExDialog159681
-Node: ExGrowing160943
-Node: ExModifying161745
-Node: ExBootable162246
-Node: ExCharset162793
-Node: ExPseudo163621
-Node: ExCdrecord164515
-Node: ExMkisofs164830
-Node: ExGrowisofs165833
-Node: ExException166957
-Node: ExTime167411
-Node: ExIncBackup167870
-Node: ExRestore171342
-Node: ExRecovery172311
-Node: Files172877
-Node: Seealso174105
-Node: Legal174629
-Node: CommandIdx175551
-Node: ConceptIdx189357
+Node: Charset105955
+Node: Exception108709
+Node: DialogCtl113224
+Node: Inquiry115569
+Node: Navigate119699
+Node: Verify127297
+Node: Restore135717
+Node: Emulation142373
+Node: Scripting150096
+Node: Frontend155658
+Node: Examples156859
+Node: ExDevices158028
+Node: ExCreate158662
+Node: ExDialog159936
+Node: ExGrowing161198
+Node: ExModifying162000
+Node: ExBootable162501
+Node: ExCharset163048
+Node: ExPseudo163876
+Node: ExCdrecord164770
+Node: ExMkisofs165085
+Node: ExGrowisofs166088
+Node: ExException167212
+Node: ExTime167666
+Node: ExIncBackup168125
+Node: ExRestore171597
+Node: ExRecovery172566
+Node: Files173132
+Node: Seealso174360
+Node: Legal174884
+Node: CommandIdx175806
+Node: ConceptIdx189612
 
 End Tag Table

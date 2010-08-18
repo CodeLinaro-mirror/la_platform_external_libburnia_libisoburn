@@ -2305,13 +2305,6 @@ which bundles these individual settings:
 .br
  -boot_image any boot_info_table=on
 .br
-\fBbin_path=\fR depicts the boot image file, a binary program which is to be
-started by the hardware boot facility (e.g. the BIOS) at boot time.
-.br
-\fBefi_path=\fR depicts a boot image file that is ready for EFI booting.
-Its load_size is determined automatically, no boot info table gets
-written, platform_id is 0xef.
-.br
 An El Torito boot catalog file gets inserted into the ISO image with address
 \fBcat_path=\fR at -commit time.
 It is subject to normal -overwrite and -reassure processing if there is already
@@ -2320,6 +2313,17 @@ The catalog lists the boot images and is read by the boot facility to choose
 one of the boot images. But it is not necessary that it appears in the
 directory tree at all. One may hide it in all trees by \fBcat_hidden=on\fR.
 Other possible values are "iso_rr", "joliet", and the default "off".
+.br
+\fBbin_path=\fR depicts a boot image file, a binary program which is to be
+started by the hardware boot facility (e.g. the BIOS) at boot time.
+.br
+\fBefi_path=\fR depicts a boot image file that is ready for EFI booting.
+Its load_size is determined automatically, no boot info table gets
+written, no boot media gets emulated, platform_id is 0xef.
+.br
+\fBemul_type=\fR can be one of "no_emulation", "hard_disk", "diskette".
+It controls the boot media emulation code of a boot image.
+The default "no_emulation" is suitable for ISOLINUX, GRUB, FreeBSD cdboot.
 .br
 \fBload_size=\fR is a value which depends on the boot image.
 Default 2048 should be overridden only if a better value is known.

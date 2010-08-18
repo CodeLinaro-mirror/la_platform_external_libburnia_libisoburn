@@ -2770,13 +2770,6 @@ which bundles these individual settings:
 @*
  -boot_image any boot_info_table=on
 @*
-@strong{bin_path=} depicts the boot image file, a binary program which is to be
-started by the hardware boot facility (e.g. the BIOS) at boot time.
-@*
-@strong{efi_path=} depicts a boot image file that is ready for EFI booting.
-Its load_size is determined automatically, no boot info table gets
-written, platform_id is 0xef.
-@*
 An El Torito boot catalog file gets inserted into the ISO image with address
 @strong{cat_path=} at -commit time.
 It is subject to normal -overwrite and -reassure processing if there is already
@@ -2785,6 +2778,17 @@ The catalog lists the boot images and is read by the boot facility to choose
 one of the boot images. But it is not necessary that it appears in the
 directory tree at all. One may hide it in all trees by @strong{cat_hidden=on}.
 Other possible values are "iso_rr", "joliet", and the default "off".
+@*
+@strong{bin_path=} depicts a boot image file, a binary program which is to be
+started by the hardware boot facility (e.g. the BIOS) at boot time.
+@*
+@strong{efi_path=} depicts a boot image file that is ready for EFI booting.
+Its load_size is determined automatically, no boot info table gets
+written, no boot media gets emulated, platform_id is 0xef.
+@*
+@strong{emul_type=} can be one of "no_emulation", "hard_disk", "diskette".
+It controls the boot media emulation code of a boot image.
+The default "no_emulation" is suitable for ISOLINUX, GRUB, FreeBSD cdboot.
 @*
 @strong{load_size=} is a value which depends on the boot image.
 Default 2048 should be overridden only if a better value is known.
