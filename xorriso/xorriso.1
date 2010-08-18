@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Jun 27, 2010"
+.TH XORRISO 1 "Jul 30, 2010"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -3267,8 +3267,12 @@ of all regular files underneath directory iso_rr_path.
 Adopted from grub-mkisofs are --protective-msdos-label 
 (see -boot_image grub partition_table=on) and 
 --modification-date=YYYYMMDDhhmmsscc
-(see -volume_date uuid). For EFI bootable GRUB boot images use --efi-boot.
-It performs -boot_image grub efi_path= surrounded by two -boot_image any next. 
+(see -volume_date uuid). For EFI bootable GRUB boot images use
+--efi-boot.
+It performs -boot_image grub efi_path= surrounded by two
+-boot_image "any" "next". 
+Alternative option -e from Fedora genisoimage sets bin_path and
+platform_id for EFI, but performs no "next". 
 .br
 For MBR bootable ISOLINUX images there is -isohybrid-mbr FILE, where
 FILE is one of the Syslinux files mbr/isohdp[fp]x*.bin . Use this
