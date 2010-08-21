@@ -149,6 +149,10 @@ There are two families of media in the MMC standard:
 *Multi-session media* are CD-R, CD-RW, DVD-R, DVD+R, DVD+R/DL, BD-R, and
 unformatted DVD-RW. These media provide a table of content which
 describes their existing sessions. See option *-toc*.
+Similar to multi-session media are DVD-R DL and minimally blanked
+DVD-RW.  They allow only a single session of which the size must be
+known in advance.  xorriso will write onto them only if option -close
+is set to "on".
 *Overwriteable media* are DVD-RAM, DVD+RW, BD-RE, and formatted DVD-RW.
 They allow random write access but do not provide information about
 their session history. If they contain one or more ISO 9660 sessions
@@ -221,9 +225,9 @@ Growing is achieved by option -dev.
 with no outdated files or directory trees. Modifying can write its
 images to target media which are completely unsuitable for multi-session
 operations. E.g. DVD-RW which were treated with -blank
-deformat_quickest, named pipes, character devices, sockets.  On the
-other hand modified sessions cannot be written to appendable media but
-to blank media only.
+deformat_quickest, DVD-R DL, named pipes, character devices, sockets.
+On the other hand modified sessions cannot be written to appendable
+media but to blank media only.
 So for this method one needs either two optical drives or has to work
 with filesystem objects as source and/or target media.
 Modifying takes place if input drive and output drive are not the same
@@ -3935,12 +3939,12 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * ACL, set in ISO image, -setfacl_r:     Manip.               (line  97)
 * ACL, show in ISO image, -getfacl:      Navigate.            (line  69)
 * ACL, show in ISO image, -getfacl_r:    Navigate.            (line  76)
-* Appendable media, _definition:         Media.               (line  34)
+* Appendable media, _definition:         Media.               (line  38)
 * Backslash Interpretation, _definition: Processing.          (line  49)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 163)
 * Backup, enable features, -for_backup:  Loading.             (line 158)
 * Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 131)
-* Blank media, _definition:              Media.               (line  25)
+* Blank media, _definition:              Media.               (line  29)
 * Blind growing, _definition:            Methods.             (line  40)
 * Bootability, control, -boot_image:     Bootable.            (line  20)
 * cdrecord, Emulation:                   Emulation.           (line  76)
@@ -3950,7 +3954,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Character Set, for output, -out_charset: SetWrite.          (line 156)
 * Character set, learn from image, -auto_charset: Loading.    (line  80)
 * Character Set, of terminal, -local_charset: Charset.        (line  47)
-* Closed media, _definition:             Media.               (line  39)
+* Closed media, _definition:             Media.               (line  43)
 * Comment, #:                            Scripting.           (line 128)
 * Create, new ISO image, _definiton:     Methods.             (line   6)
 * Delete, from ISO image, -rm:           Manip.               (line  21)
@@ -4063,7 +4067,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Navigate, tell disk working directory, -pwdx: Navigate.     (line  23)
 * Navigate, tell ISO working directory, -pwd: Navigate.       (line  20)
 * Next writeable address, -grow_blindly: AqDrive.             (line  44)
-* Overwriteable media, _definition:      Media.               (line  10)
+* Overwriteable media, _definition:      Media.               (line  14)
 * Ownership, global in ISO image, -uid:  SetWrite.            (line 162)
 * Ownership, in ISO image, -chown:       Manip.               (line  42)
 * Ownership, in ISO image, -chown_r:     Manip.               (line  47)
@@ -4163,53 +4167,53 @@ Node: Top420
 Node: Overview1324
 Node: Model3209
 Node: Media6089
-Node: Methods8519
-Node: Drives11066
-Node: Extras14372
-Node: Processing17799
-Node: Dialog21295
-Node: Options22952
-Node: AqDrive24520
-Node: Loading27426
-Node: Insert39605
-Node: SetInsert47962
-Node: Manip56529
-Node: CmdFind65210
-Node: Filter75161
-Node: Writing79510
-Node: SetWrite85799
-Node: Bootable97748
-Node: Charset105955
-Node: Exception108709
-Node: DialogCtl113224
-Node: Inquiry115569
-Node: Navigate119699
-Node: Verify127297
-Node: Restore135717
-Node: Emulation142373
-Node: Scripting150096
-Node: Frontend155658
-Node: Examples156859
-Node: ExDevices158028
-Node: ExCreate158662
-Node: ExDialog159936
-Node: ExGrowing161198
-Node: ExModifying162000
-Node: ExBootable162501
-Node: ExCharset163048
-Node: ExPseudo163876
-Node: ExCdrecord164770
-Node: ExMkisofs165085
-Node: ExGrowisofs166088
-Node: ExException167212
-Node: ExTime167666
-Node: ExIncBackup168125
-Node: ExRestore171597
-Node: ExRecovery172566
-Node: Files173132
-Node: Seealso174360
-Node: Legal174884
-Node: CommandIdx175806
-Node: ConceptIdx189612
+Node: Methods8739
+Node: Drives11295
+Node: Extras14601
+Node: Processing18028
+Node: Dialog21524
+Node: Options23181
+Node: AqDrive24749
+Node: Loading27655
+Node: Insert39834
+Node: SetInsert48191
+Node: Manip56758
+Node: CmdFind65439
+Node: Filter75390
+Node: Writing79739
+Node: SetWrite86028
+Node: Bootable97977
+Node: Charset106184
+Node: Exception108938
+Node: DialogCtl113453
+Node: Inquiry115798
+Node: Navigate119928
+Node: Verify127526
+Node: Restore135946
+Node: Emulation142602
+Node: Scripting150325
+Node: Frontend155887
+Node: Examples157088
+Node: ExDevices158257
+Node: ExCreate158891
+Node: ExDialog160165
+Node: ExGrowing161427
+Node: ExModifying162229
+Node: ExBootable162730
+Node: ExCharset163277
+Node: ExPseudo164105
+Node: ExCdrecord164999
+Node: ExMkisofs165314
+Node: ExGrowisofs166317
+Node: ExException167441
+Node: ExTime167895
+Node: ExIncBackup168354
+Node: ExRestore171826
+Node: ExRecovery172795
+Node: Files173361
+Node: Seealso174589
+Node: Legal175113
+Node: CommandIdx176035
+Node: ConceptIdx189841
 
 End Tag Table
