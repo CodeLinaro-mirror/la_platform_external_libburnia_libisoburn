@@ -2129,6 +2129,19 @@ of the existing sessions, unless one can assume overwriteable media.
      when the new System Area is written.
      Special "system_area=/dev/zero" causes 32k of NUL-bytes.  Use this
      to discard an MBR which eventually was loaded with the ISO image.
+     *partition_offset=*2kb_block_adr causes a partition table where the
+     first partition begins at the given block address. This is counted
+     in 2 kB blocks, not in 512 byte blocks. If the block address is
+     non-zero then it must be at least 16. A non-zero partition offset
+     causes two susperblocks to be generated and two sets of directory
+     trees. The image is then mountable from its absolute start as well
+     as from the partition start.
+     Preliminary restrictions: Non-zero offset works only with blank
+     output media and implies -compliance no_emul_toc.
+     *partition_sec_hd=*number gives the number of sectors per head for
+     partition offset. 0 chooses a default value.
+     *partition_hd_cyl=*number gives the number of heads per cylinder
+     for partition offset. 0 chooses a default value.
 
 
 File: xorriso.info,  Node: Charset,  Next: Exception,  Prev: Bootable,  Up: Options
@@ -4071,6 +4084,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Ownership, global in ISO image, -uid:  SetWrite.            (line 162)
 * Ownership, in ISO image, -chown:       Manip.               (line  42)
 * Ownership, in ISO image, -chown_r:     Manip.               (line  47)
+* Partition offset, _definiton:          Bootable.            (line 142)
 * Partition table, _definiton:           Bootable.            (line 124)
 * Pathspec, _definition:                 SetInsert.           (line 120)
 * Pattern expansion, _definition:        Processing.          (line  22)
@@ -4183,37 +4197,37 @@ Node: Filter75390
 Node: Writing79739
 Node: SetWrite86028
 Node: Bootable97977
-Node: Charset106184
-Node: Exception108938
-Node: DialogCtl113453
-Node: Inquiry115798
-Node: Navigate119928
-Node: Verify127526
-Node: Restore135946
-Node: Emulation142602
-Node: Scripting150325
-Node: Frontend155887
-Node: Examples157088
-Node: ExDevices158257
-Node: ExCreate158891
-Node: ExDialog160165
-Node: ExGrowing161427
-Node: ExModifying162229
-Node: ExBootable162730
-Node: ExCharset163277
-Node: ExPseudo164105
-Node: ExCdrecord164999
-Node: ExMkisofs165314
-Node: ExGrowisofs166317
-Node: ExException167441
-Node: ExTime167895
-Node: ExIncBackup168354
-Node: ExRestore171826
-Node: ExRecovery172795
-Node: Files173361
-Node: Seealso174589
-Node: Legal175113
-Node: CommandIdx176035
-Node: ConceptIdx189841
+Node: Charset107016
+Node: Exception109770
+Node: DialogCtl114285
+Node: Inquiry116630
+Node: Navigate120760
+Node: Verify128358
+Node: Restore136778
+Node: Emulation143434
+Node: Scripting151157
+Node: Frontend156719
+Node: Examples157920
+Node: ExDevices159089
+Node: ExCreate159723
+Node: ExDialog160997
+Node: ExGrowing162259
+Node: ExModifying163061
+Node: ExBootable163562
+Node: ExCharset164109
+Node: ExPseudo164937
+Node: ExCdrecord165831
+Node: ExMkisofs166146
+Node: ExGrowisofs167149
+Node: ExException168273
+Node: ExTime168727
+Node: ExIncBackup169186
+Node: ExRestore172658
+Node: ExRecovery173627
+Node: Files174193
+Node: Seealso175421
+Node: Legal175945
+Node: CommandIdx176867
+Node: ConceptIdx190673
 
 End Tag Table

@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Jul 30, 2010"
+.TH XORRISO 1 "Sep 04, 2010"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -2392,6 +2392,22 @@ then those parameters get updated when the new System Area is written.
 .br
 Special "system_area=/dev/zero" causes 32k of NUL-bytes.
 Use this to discard an MBR which eventually was loaded with the ISO image.
+.br
+\fBpartition_offset=\fR2kb_block_adr causes a partition table where the
+first partition begins at the given block address. This is counted in 2 kB
+blocks, not in 512 byte blocks. If the block address is non-zero then it must
+be at least 16. A non-zero partition offset causes two susperblocks to be
+generated and two sets of directory trees. The image is then mountable from its
+absolute start as well as from the partition start.
+.br
+Preliminary restrictions: Non-zero offset works only with blank output media
+and implies -compliance no_emul_toc.
+.br
+\fBpartition_sec_hd=\fRnumber gives the number of sectors per head for
+partition offset. 0 chooses a default value.
+.br
+\fBpartition_hd_cyl=\fRnumber gives the number of heads per cylinder for
+partition offset. 0 chooses a default value.
 .br
 .TP
 .B Character sets:
