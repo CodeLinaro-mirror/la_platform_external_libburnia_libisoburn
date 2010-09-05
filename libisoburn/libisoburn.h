@@ -224,7 +224,7 @@ void isoburn_version(int *major, int *minor, int *micro);
 */
 #define isoburn_libisofs_req_major  0
 #define isoburn_libisofs_req_minor  6
-#define isoburn_libisofs_req_micro 34 
+#define isoburn_libisofs_req_micro 35 
 
 /** The minimum version of libburn to be used with this version of libisoburn
     at compile time.
@@ -1222,6 +1222,44 @@ int isoburn_igopt_set_system_area(struct isoburn_imgen_opts *o,
 int isoburn_igopt_get_system_area(struct isoburn_imgen_opts *o,
                                   char data[32768], int *options);
 
+/** >>> TWINTREE : Under Construction.
+                   Do not use yet for multi-session
+
+ Control production of a second set of volume descriptors (ISO 9660 superblock)
+ and directory trees, together with a partition table entry in the MBR which
+ has non-zero start address.
+ The second volume descriptor set and trees will allow to mount the ISO image
+ at the start of the first partition, while it is still possible to mount it
+ via the normal fist volume descriptor set and tree at the start of the device.
+ This makes few sense on optical media. Nevertheless it creates a conventional
+ partition table on USB sticks which then are mountable on Linux via /dev/sdb
+ and /dev/sdb1 alike.
+
+ >>> Not combinable with multi-session yet.
+
+    @since 0.6.2
+    @param opts
+           The option set to be manipulated.
+    @param block_offset_2k
+           The offset of the partition start relative to device start.
+           This is counted in 2 kB blocks. The partition table will show the
+           according number of 512 byte sectors.
+           Default is 0 which causes no second set and trees.
+           If it is not 0 then it must not be smaller than 16.
+    @param secs_512_per_head
+           Number of 512 byte sectors per head. 1 to 63. 0=automatic.
+    @param heads_per_cyl
+           Number of heads per cylinder. 1 to 255. 0=automatic.
+    @return 1 success, <=0 failure
+ */
+int isoburn_igopt_set_part_offset(struct isoburn_imgen_opts  *opts,
+                                  uint32_t block_offset_2k,
+                                  int secs_512_per_head, int heads_per_cyl);
+int isoburn_igopt_get_part_offset(struct isoburn_imgen_opts *opts,
+                                  uint32_t *block_offset_2k,
+                                  int *secs_512_per_head, int *heads_per_cyl);
+
+
 /** Explicitely set the four timestamps of the emerging ISO image.
     Default with all parameters is 0.
     @since 0.5.4
@@ -1259,6 +1297,7 @@ int isoburn_igopt_get_pvd_times(struct isoburn_imgen_opts *opts,
                       time_t *creation_time, time_t *modification_time,
                       time_t *expiration_time, time_t *effective_time,
                       char uuid[17]);
+
 
 /* ----------------------------------------------------------------------- */
 /*                      End of Options for image generation                */
