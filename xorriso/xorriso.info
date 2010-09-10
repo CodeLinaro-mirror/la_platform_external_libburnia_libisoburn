@@ -1856,7 +1856,7 @@ will be written according to the setting of option -acl.
      literally.  It must consist of 16 decimal digits which form
      YYYYMMDDhhmmsscc, with YYYY between 1970 and 2999. Time zone is
      GMT.  It is supposed to match this GRUB line:
-     search -fs-uuid -set YYYY-MM-DD-hh-mm-ss-cc
+     search --fs-uuid --set YYYY-MM-DD-hh-mm-ss-cc
      E.g. 2010040711405800 is 7 Apr 2010 11:40:58 (+0 centiseconds).
      Timestrings for the other types may be given as with option
      -alter_date.  They are prone to timezone computations. The
@@ -2129,15 +2129,16 @@ of the existing sessions, unless one can assume overwriteable media.
      when the new System Area is written.
      Special "system_area=/dev/zero" causes 32k of NUL-bytes.  Use this
      to discard an MBR which eventually was loaded with the ISO image.
-     *partition_offset=*2kb_block_adr causes a partition table where the
-     first partition begins at the given block address. This is counted
-     in 2 kB blocks, not in 512 byte blocks. If the block address is
-     non-zero then it must be at least 16. A non-zero partition offset
-     causes two susperblocks to be generated and two sets of directory
-     trees. The image is then mountable from its absolute start as well
-     as from the partition start.
-     Preliminary restrictions: Non-zero offset works only with blank
-     output media and implies -compliance no_emul_toc.
+     *partition_offset=*2kb_block_adr causes a partition table with a
+     single partition that begins at the given block address. This is
+     counted in 2048 byte blocks, not in 512 byte blocks. If the block
+     address is non-zero then it must be at least 16. A non-zero
+     partition offset causes two superblocks to be generated and two
+     sets of directory trees. The image is then mountable from its
+     absolute start as well as from the partition start.
+     The offset value of an ISO image gets preserved when a new session
+     is added.  So the value defined here is only in effect if a new
+     ISO image gets written.
      *partition_sec_hd=*number gives the number of sectors per head for
      partition offset. 0 chooses a default value.
      *partition_hd_cyl=*number gives the number of heads per cylinder
@@ -2950,7 +2951,9 @@ programs trigger comparable actions.
      where FILE is one of the Syslinux files mbr/isohdp[fp]x*.bin . Use
      this instead of -G to apply the effect of -boot_image isolinux
      partition_table=on.
-     -boot-catalog-hide is -boot_image any cat_hidden=on.
+     --boot-catalog-hide is -boot_image any cat_hidden=on.
+     -partition_offset number is -boot_image any
+     partition_offset=number.
      Personalites "*xorrisofs*", "*genisoimage*", and "*genisofs*" are
      aliases for "mkisofs".
      If xorriso is started with one of the leafnames "xorrisofs",
@@ -3870,7 +3873,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -out_charset   sets output character set: SetWrite.         (line 156)
 * -outdev   aquires a drive for output:  AqDrive.             (line  29)
 * -overwrite   enables overwriting in ISO: SetInsert.         (line 127)
-* -pacifier   controls pacifier text form: Emulation.         (line 121)
+* -pacifier   controls pacifier text form: Emulation.         (line 123)
 * -padding   sets amount of image padding: SetWrite.          (line 239)
 * -page   set terminal geometry:         DialogCtl.           (line  15)
 * -paste_in   copies file into disk file: Restore.            (line 117)
@@ -3890,7 +3893,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -quoted_not_list   sets exclusions:    SetInsert.           (line  72)
 * -quoted_path_list   inserts paths from disk file: Insert.   (line  80)
 * -read_mkisofsrc   searches and reads .mkisofsrc file: Emulation.
-                                                              (line 109)
+                                                              (line 111)
 * -reassure   enables confirmation question: DialogCtl.       (line  28)
 * -report_about   controls verbosity:    Exception.           (line  55)
 * -return_with   controls exit value:    Exception.           (line  39)
@@ -3900,7 +3903,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -rollback   discards pending changes:  Writing.             (line   9)
 * -rollback_end   ends program without writing: Scripting.    (line 125)
 * -rom_toc_scan   searches for sessions: Loading.             (line 184)
-* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 131)
+* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 133)
 * -scsi_log   reports SCSI commands:     Scripting.           (line 113)
 * -session_log   logs written sessions:  Scripting.           (line 104)
 * -session_string   composes session info line: Inquiry.      (line  56)
@@ -3956,11 +3959,11 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Backslash Interpretation, _definition: Processing.          (line  49)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 163)
 * Backup, enable features, -for_backup:  Loading.             (line 158)
-* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 131)
+* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 133)
 * Blank media, _definition:              Media.               (line  29)
 * Blind growing, _definition:            Methods.             (line  40)
 * Bootability, control, -boot_image:     Bootable.            (line  20)
-* cdrecord, Emulation:                   Emulation.           (line  76)
+* cdrecord, Emulation:                   Emulation.           (line  78)
 * Character Set, _definition:            Charset.             (line   6)
 * Character Set, for input, -in_charset: Loading.             (line  73)
 * Character Set, for input/output, -charset: Charset.         (line  43)
@@ -3995,10 +3998,10 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, write and eject, -commit_eject: Writing.             (line  40)
 * El Torito, _definiton:                 Extras.              (line  19)
 * Emulation, -as:                        Emulation.           (line  13)
-* Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 109)
-* Emulation, cdrecord, -as:              Emulation.           (line  76)
+* Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 111)
+* Emulation, cdrecord, -as:              Emulation.           (line  78)
 * Emulation, mkisofs, -as:               Emulation.           (line  16)
-* Emulation, pacifier form, -pacifier:   Emulation.           (line 121)
+* Emulation, pacifier form, -pacifier:   Emulation.           (line 123)
 * Examples:                              Examples.            (line   6)
 * Filter, _definition:                   Filter.              (line   6)
 * Filter, apply to file tree, -set_filter_r: Filter.          (line  84)
@@ -4196,38 +4199,38 @@ Node: CmdFind65439
 Node: Filter75390
 Node: Writing79739
 Node: SetWrite86028
-Node: Bootable97977
-Node: Charset107016
-Node: Exception109770
-Node: DialogCtl114285
-Node: Inquiry116630
-Node: Navigate120760
-Node: Verify128358
-Node: Restore136778
-Node: Emulation143434
-Node: Scripting151157
-Node: Frontend156719
-Node: Examples157920
-Node: ExDevices159089
-Node: ExCreate159723
-Node: ExDialog160997
-Node: ExGrowing162259
-Node: ExModifying163061
-Node: ExBootable163562
-Node: ExCharset164109
-Node: ExPseudo164937
-Node: ExCdrecord165831
-Node: ExMkisofs166146
-Node: ExGrowisofs167149
-Node: ExException168273
-Node: ExTime168727
-Node: ExIncBackup169186
-Node: ExRestore172658
-Node: ExRecovery173627
-Node: Files174193
-Node: Seealso175421
-Node: Legal175945
-Node: CommandIdx176867
-Node: ConceptIdx190673
+Node: Bootable97979
+Node: Charset107071
+Node: Exception109825
+Node: DialogCtl114340
+Node: Inquiry116685
+Node: Navigate120815
+Node: Verify128413
+Node: Restore136833
+Node: Emulation143489
+Node: Scripting151292
+Node: Frontend156854
+Node: Examples158055
+Node: ExDevices159224
+Node: ExCreate159858
+Node: ExDialog161132
+Node: ExGrowing162394
+Node: ExModifying163196
+Node: ExBootable163697
+Node: ExCharset164244
+Node: ExPseudo165072
+Node: ExCdrecord165966
+Node: ExMkisofs166281
+Node: ExGrowisofs167284
+Node: ExException168408
+Node: ExTime168862
+Node: ExIncBackup169321
+Node: ExRestore172793
+Node: ExRecovery173762
+Node: Files174328
+Node: Seealso175556
+Node: Legal176080
+Node: CommandIdx177002
+Node: ConceptIdx190808
 
 End Tag Table
