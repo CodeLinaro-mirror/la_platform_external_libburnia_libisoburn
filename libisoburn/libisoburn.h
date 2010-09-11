@@ -1222,21 +1222,17 @@ int isoburn_igopt_set_system_area(struct isoburn_imgen_opts *o,
 int isoburn_igopt_get_system_area(struct isoburn_imgen_opts *o,
                                   char data[32768], int *options);
 
-/** >>> TWINTREE : Under Construction.
-                   Do not use yet for multi-session
-
- Control production of a second set of volume descriptors (ISO 9660 superblock)
- and directory trees, together with a partition table entry in the MBR which
- has non-zero start address.
- The second volume descriptor set and trees will allow to mount the ISO image
- at the start of the first partition, while it is still possible to mount it
- via the normal fist volume descriptor set and tree at the start of the device.
- This makes few sense on optical media. Nevertheless it creates a conventional
- partition table on USB sticks which then are mountable on Linux via /dev/sdb
- and /dev/sdb1 alike.
-
- >>> Not combinable with multi-session yet.
-
+/** Control production of a second set of volume descriptors (superblock)
+    and directory trees, together with a partition table in the MBR where the
+    first partition has non-zero start address and the others are zeroed.
+    The first partition stretches to the end of the whole ISO image.
+    The additional volume descriptor set and trees will allow to mount the
+    ISO image at the start of the first partition, while it is still possible
+    to mount it via the normal first volume descriptor set and tree at the
+    start of the image resp. storage device.
+    This makes few sense on optical media. But on USB sticks it creates a
+    conventional partition table which makes it mountable on e.g. Linux via
+    /dev/sdb and /dev/sdb1 alike.
     @since 0.6.2
     @param opts
            The option set to be manipulated.
@@ -1361,8 +1357,7 @@ int isoburn_set_read_pacifier(struct burn_drive *drive,
                               int (*read_pacifier)(IsoImage*, IsoFileSource*),
                               void *app_handle);
 
-/** TWINTREE:
-    Inquire the partition offset of the loaded image. The first 512 bytes of
+/** Inquire the partition offset of the loaded image. The first 512 bytes of
     the image get examined whether they bear an MBR signature and a first
     partition table entry which matches the size of the image. In this case
     the start address is recorded as partition offset and internal buffers

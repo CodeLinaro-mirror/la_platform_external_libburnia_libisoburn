@@ -355,9 +355,8 @@ int isoburn_msgs_submit(struct isoburn *o, int error_code, char msg_text[],
 }
 
 
-/* TWINTREE: 
-   Check whether size of target_iso_head matches partition offset.
-   Eventually adjust size.
+/** Check whether the size of target_iso_head matches the given partition 
+    offset. Eventually adjust size.
 */
 int isoburn_adjust_target_iso_head(struct isoburn *o,
                                    uint32_t offst, int flag)
