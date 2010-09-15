@@ -233,6 +233,7 @@ EXTRA_DIST = \
 	COPYRIGHT \
 	COPYING \
 	INSTALL \
+	ChangeLog \
 	libisoburn/libisoburn.ver \
 	xorriso/changelog.txt \
 	xorriso/xorriso_buildstamp_none.h \
