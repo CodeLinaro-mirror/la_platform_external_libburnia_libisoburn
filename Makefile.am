@@ -228,6 +228,7 @@ EXTRA_DIST = \
 	version.h.in \
 	doc/comments \
 	doc/doxygen.conf.in \
+	doc/partition_offset.wiki \
 	README \
 	AUTHORS \
 	CONTRIBUTORS \

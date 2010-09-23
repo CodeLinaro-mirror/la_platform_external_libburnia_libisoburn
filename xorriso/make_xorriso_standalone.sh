@@ -204,6 +204,9 @@ copy_files xorriso/xorriso_buildstamp_none.h \
 copy_files xorriso/xorriso_buildstamp_none.h \
            "$lone_dir"/xorriso/xorriso_buildstamp_none.h
 
+create_dir "$lone_dir"/doc
+copy_files doc/partition_offset.wiki "$lone_dir"/doc
+
 create_dir "$lone_dir"/test
 copy_files \
  test/compare_file.c \
@@ -214,7 +217,6 @@ copy_files \
 
 create_dir "$lone_dir"/libisofs
 create_dir "$lone_dir"/libisofs/filters
-create_dir "$lone_dir"/doc
 goto_dir   "$current_dir"/nglibisofs-develop
 copy_files libisofs/*.[ch] "$lone_dir"/libisofs
 copy_files libisofs/filters/*.[ch] "$lone_dir"/libisofs/filters
