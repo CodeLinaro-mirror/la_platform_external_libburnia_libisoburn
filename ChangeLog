@@ -1,3 +1,8 @@
+SVN trunk (to become libisoburn-0.6.r4pl00.tar.gz)
+===============================================================================
+* New API calls isoburn_igopt_attach_jte() and isoburn_igopt_detach_jte()
+
+
 libisoburn-0.6.2.pl00.tar.gz Sat Sep 18 2010
 ===============================================================================
 libisoburn novelties:
