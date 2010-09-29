@@ -223,6 +223,8 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
 
 #ifdef Xorriso_with_libjtE
  m->libjte_handle= NULL;
+ m->jigdo_params= NULL;
+ m->jigdo_values= NULL;
 #endif
 
  m->loaded_boot_bin_lba= 0;
@@ -430,6 +432,8 @@ int Xorriso_destroy(struct XorrisO **xorriso, int flag)
 #ifdef Xorriso_with_libjtE
  if(m->libjte_handle)
    libjte_destroy(&(m->libjte_handle));
+ Xorriso_lst_destroy_all(&(m->jigdo_params), 0);
+ Xorriso_lst_destroy_all(&(m->jigdo_values), 0);
 #endif
 
  Xorriso_detach_libraries(m, flag&1);

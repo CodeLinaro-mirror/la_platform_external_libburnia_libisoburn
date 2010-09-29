@@ -130,6 +130,8 @@ char *Xorriso_lst_get_text(struct Xorriso_lsT *entry, int flag);
 
 int Xorriso_lst_detach_text(struct Xorriso_lsT *entry, int flag);
 
+int Xorriso_lst_get_last(struct Xorriso_lsT *entry, struct Xorriso_lsT **last,
+                         int flag);
 
 
 int Exclusions_new(struct ExclusionS **o, int flag);
