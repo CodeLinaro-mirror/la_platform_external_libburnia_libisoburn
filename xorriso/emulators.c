@@ -861,7 +861,7 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
  int *delay_opt_list= NULL, delay_opt_count= 0;
  char sfe[5*SfileadrL], adr[SfileadrL+8], ra_text[80], pathspec[2*SfileadrL];
  char *ept, *add_pt, eff_path[SfileadrL], indev[SfileadrL+8], msc[80], *cpt;
- char *boot_path, *jkey;
+ char *boot_path;
  static char *sort_weight_args[4]= {"", "-exec", "sort_weight", ""};
 
  strcpy(ra_text, xorriso->report_about_text);
@@ -1318,7 +1318,12 @@ not_enough_args:;
      if(ret<=0)
        goto problem_handler_2;
      file_mode= mode_or;
+
+#ifdef NIX
+
    } else if(strncmp(argv[i], "-jigdo-", 7) == 0) {
+     char *jkey;
+
      if(i+1>=argc)
        goto not_enough_args;
      i++;
@@ -1352,6 +1357,25 @@ not_enough_args:;
 
    } else if(argv[i][0]=='-' && argv[i][1]!=0) {
 is_unknown_option_2:;
+
+#else /* NIX */
+
+   } else if(strcmp(argv[i], "-jigdo-jigdo") == 0 ||
+             strcmp(argv[i], "-jigdo-template") == 0 ||     
+             strcmp(argv[i], "-jigdo-min-file-size") == 0 ||     
+             strcmp(argv[i], "-jigdo-exclude") == 0 ||     
+             strcmp(argv[i], "-jigdo-force-md5") == 0 ||     
+             strcmp(argv[i], "-jigdo-map") == 0 ||     
+             strcmp(argv[i], "-md5-list") == 0) {
+     i++;
+     ret= Xorriso_option_jigdo(xorriso, argv[i - 1], argv[i], 0);
+     if(ret <= 0)
+       goto problem_handler_2;
+
+   } else if(argv[i][0]=='-' && argv[i][1]!=0) {
+
+#endif /* ! NIX */
+
      ret= Xorriso_genisofs_count_args(xorriso, argc - i, argv + i, &count, 1);
      if(ret > 0) {
        sprintf(xorriso->info_text, "-as %s: Unsupported option %s",

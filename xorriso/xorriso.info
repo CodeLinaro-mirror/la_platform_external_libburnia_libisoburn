@@ -503,6 +503,7 @@ inner dashes are interpreted as underscores.
 * Writing::             Writing the result, drive control
 * SetWrite::            Settings for result writing
 * Bootable::            El Torito bootable ISO images
+* Jigdo::               Jigdo Template Extraction
 * Charset::             Character sets
 * Exception::           Exception processing
 * DialogCtl::           Dialog mode control
@@ -1988,7 +1989,7 @@ will be written according to the setting of option -acl.
      0 .
 
 
-File: xorriso.info,  Node: Bootable,  Next: Charset,  Prev: SetWrite,  Up: Options
+File: xorriso.info,  Node: Bootable,  Next: Jigdo,  Prev: SetWrite,  Up: Options
 
 9.10 El Torito bootable ISO images
 ==================================
@@ -2145,9 +2146,66 @@ of the existing sessions, unless one can assume overwriteable media.
      for partition offset. 0 chooses a default value.
 
 
-File: xorriso.info,  Node: Charset,  Next: Exception,  Prev: Bootable,  Up: Options
+File: xorriso.info,  Node: Jigdo,  Next: Charset,  Prev: Bootable,  Up: Options
 
-9.11 Character sets
+9.11 Jigdo Template Extraction
+==============================
+
+From man genisoimage: "Jigdo is a tool to help in the distribution of
+large files like CD and DVD images; see http://atterer.net/jigdo/ for
+more details. Debian CDs and DVD ISO images are published on the web in
+jigdo format to allow end users to download them more efficiently."
+xorriso can produce a .jigdo and a .template file together with a
+single-session ISO image.  The .jigdo file contains checksums and file
+download addresses.  The .template file contains the compressed ISO
+image with reference tags instead of the content bytes of the listed
+files.
+Input for this process are the normal arguments for a xorriso session
+on a blank -outdev, and a .md5 file which lists those files which shall
+be listed in the .jigdo file and externally referenced in the .template
+file.  Each desired file is represented in the .md5 file by a single
+text line:
+MD5 as 32 hex digits, 2 blanks, size as 12 decimal digits or blanks, 2
+blanks, absolute path in the disk filesystem as given to xorriso.
+If the list of jigdo parameters is not empty, then xorriso will refuse
+to write to non-blank targets, it will disable multi-session emulation
+and padding.
+
+-jigdo parameter_name value
+     Clear Jigdo Template Extraction parameter list or add a parameter
+     to that list.  The alias names are the corresponding genisoimage
+     options. They are accepted as parameter names as well. Especially
+     they are recognized by the -as mkisofs emulation command.
+     Parameter *clear* with any value empties the whole list.  No
+     .jigdo and .template file will be produced.
+     *template_path* sets the disk_path for the .template file with the
+     holed and compressed ISO image copy.  Alias: -jigdo-template
+     *jigdo_path* sets the disk_path for the .jigdo file with the
+     checksums and download addresses for filling the holes in
+     .template.  Alias: -jigdo-jigdo
+     *md5_path* sets the disk_path where to find the .md5 input file.
+     Alias: -md5-list
+     *min_size* sets the minimum size for a data file to be listed in
+     the .jigdo file and being a hole in the .template file.  Alias:
+     -jigdo-min-file-size
+     *exclude* adds a regular expression pattern which will get compared
+     with the absolute disk_path of any data file. A match causes the
+     file to stay in .template in any case.  Alias: -jigdo-exclude
+     *demand_md5* adds a regular expression pattern which will get
+     compared with the absolute disk_path of any data file that was not
+     found in the .md5 list. A match currently causes sudden program
+     abort.  (Should become a MISHAP event.)  Alias: -jigdo-force-md5
+     *mapping* adds a string pair of the form To=From to the parameter
+     list.  The absolute disk_path of any file that will be listed in
+     the .jigdo file will be checked whether it begins with the From
+     string. If so, this string will be replaced by the To string and a
+     ':' character. E.g. "Debian=/mirror/debian".
+Alias: -jigdo-map
+
+
+File: xorriso.info,  Node: Charset,  Next: Exception,  Prev: Jigdo,  Up: Options
+
+9.12 Character sets
 ===================
 
 File names are strings of non-zero bytes with 8 bit each. Unfortunately
@@ -2199,7 +2257,7 @@ display on your terminal.
 
 File: xorriso.info,  Node: Exception,  Next: DialogCtl,  Prev: Charset,  Up: Options
 
-9.12 Exception processing
+9.13 Exception processing
 =========================
 
 Since the tasks of xorriso are manifold and prone to external
@@ -2288,7 +2346,7 @@ failed unexpectedly.
 
 File: xorriso.info,  Node: DialogCtl,  Next: Inquiry,  Prev: Exception,  Up: Options
 
-9.13 Dialog mode control
+9.14 Dialog mode control
 ========================
 
 -dialog "on"|"off"|"single_line"
@@ -2339,7 +2397,7 @@ File: xorriso.info,  Node: DialogCtl,  Next: Inquiry,  Prev: Exception,  Up: Opt
 
 File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Options
 
-9.14 Drive and media related inquiry actions
+9.15 Drive and media related inquiry actions
 ============================================
 
 -devices
@@ -2422,7 +2480,7 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Opti
 
 File: xorriso.info,  Node: Navigate,  Next: Verify,  Prev: Inquiry,  Up: Options
 
-9.15 Navigation in ISO image and disk filesystem
+9.16 Navigation in ISO image and disk filesystem
 ================================================
 
 -cd iso_rr_path
@@ -2596,7 +2654,7 @@ File: xorriso.info,  Node: Navigate,  Next: Verify,  Prev: Inquiry,  Up: Options
 
 File: xorriso.info,  Node: Verify,  Next: Restore,  Prev: Navigate,  Up: Options
 
-9.16 Evaluation of readability and recovery
+9.17 Evaluation of readability and recovery
 ===========================================
 
 It is not uncommon that optical media produce read errors. The reasons
@@ -2759,7 +2817,7 @@ transmission errors.
 
 File: xorriso.info,  Node: Restore,  Next: Emulation,  Prev: Verify,  Up: Options
 
-9.17 osirrox ISO-to-disk restore options
+9.18 osirrox ISO-to-disk restore options
 ========================================
 
 Normally xorriso only writes to disk files which were given as stdio:
@@ -2888,7 +2946,7 @@ The directory permissions on disk have to allow rwx.
 
 File: xorriso.info,  Node: Emulation,  Next: Scripting,  Prev: Restore,  Up: Options
 
-9.18 Command compatibility emulations (cdrtools)
+9.19 Command compatibility emulations (cdrtools)
 ================================================
 
 Writing of ISO 9660 on CD is traditionally done by program mkisofs as
@@ -2954,6 +3012,9 @@ programs trigger comparable actions.
      --boot-catalog-hide is -boot_image any cat_hidden=on.
      -partition_offset number is -boot_image any
      partition_offset=number.
+     The options of genisoimage Jigdo Template Extraction are
+     recognized and performed via xorriso option -jigdo. See the
+     "Alias:" names there for the meaning of the genisoimage options.
      Personalites "*xorrisofs*", "*genisoimage*", and "*genisofs*" are
      aliases for "mkisofs".
      If xorriso is started with one of the leafnames "xorrisofs",
@@ -3031,7 +3092,7 @@ programs trigger comparable actions.
 
 File: xorriso.info,  Node: Scripting,  Next: Frontend,  Prev: Emulation,  Up: Options
 
-9.19 Scripting, dialog and program control features
+9.20 Scripting, dialog and program control features
 ===================================================
 
 -no_rc
@@ -3163,7 +3224,7 @@ File: xorriso.info,  Node: Scripting,  Next: Frontend,  Prev: Emulation,  Up: Op
 
 File: xorriso.info,  Node: Frontend,  Next: ExDevices,  Prev: Scripting,  Up: Options
 
-9.20 Support for frontend programs via stdin and stdout
+9.21 Support for frontend programs via stdin and stdout
 =======================================================
 
 -pkt_output "on"|"off"
@@ -3838,6 +3899,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -in_charset   sets input character set: Loading.            (line  73)
 * -indev   aquires a drive for input:    AqDrive.             (line  22)
 * -iso_rr_pattern   controls pattern expansion: Manip.        (line  10)
+* -jigdo   clears JTE or sets input/output character set: Jigdo.
+                                                              (line  27)
 * -joliet   enables production of Joliet tree: SetWrite.      (line  10)
 * -list_delimiter   replaces '--':       Scripting.           (line  38)
 * -list_formats   lists available formats: Writing.           (line 107)
@@ -3873,7 +3936,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -out_charset   sets output character set: SetWrite.         (line 156)
 * -outdev   aquires a drive for output:  AqDrive.             (line  29)
 * -overwrite   enables overwriting in ISO: SetInsert.         (line 127)
-* -pacifier   controls pacifier text form: Emulation.         (line 123)
+* -pacifier   controls pacifier text form: Emulation.         (line 126)
 * -padding   sets amount of image padding: SetWrite.          (line 239)
 * -page   set terminal geometry:         DialogCtl.           (line  15)
 * -paste_in   copies file into disk file: Restore.            (line 117)
@@ -3893,7 +3956,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -quoted_not_list   sets exclusions:    SetInsert.           (line  72)
 * -quoted_path_list   inserts paths from disk file: Insert.   (line  80)
 * -read_mkisofsrc   searches and reads .mkisofsrc file: Emulation.
-                                                              (line 111)
+                                                              (line 114)
 * -reassure   enables confirmation question: DialogCtl.       (line  28)
 * -report_about   controls verbosity:    Exception.           (line  55)
 * -return_with   controls exit value:    Exception.           (line  39)
@@ -3903,7 +3966,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -rollback   discards pending changes:  Writing.             (line   9)
 * -rollback_end   ends program without writing: Scripting.    (line 125)
 * -rom_toc_scan   searches for sessions: Loading.             (line 184)
-* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 133)
+* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 136)
 * -scsi_log   reports SCSI commands:     Scripting.           (line 113)
 * -session_log   logs written sessions:  Scripting.           (line 104)
 * -session_string   composes session info line: Inquiry.      (line  56)
@@ -3959,11 +4022,11 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Backslash Interpretation, _definition: Processing.          (line  49)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 163)
 * Backup, enable features, -for_backup:  Loading.             (line 158)
-* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 133)
+* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 136)
 * Blank media, _definition:              Media.               (line  29)
 * Blind growing, _definition:            Methods.             (line  40)
 * Bootability, control, -boot_image:     Bootable.            (line  20)
-* cdrecord, Emulation:                   Emulation.           (line  78)
+* cdrecord, Emulation:                   Emulation.           (line  81)
 * Character Set, _definition:            Charset.             (line   6)
 * Character Set, for input, -in_charset: Loading.             (line  73)
 * Character Set, for input/output, -charset: Charset.         (line  43)
@@ -3998,10 +4061,10 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, write and eject, -commit_eject: Writing.             (line  40)
 * El Torito, _definiton:                 Extras.              (line  19)
 * Emulation, -as:                        Emulation.           (line  13)
-* Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 111)
-* Emulation, cdrecord, -as:              Emulation.           (line  78)
+* Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 114)
+* Emulation, cdrecord, -as:              Emulation.           (line  81)
 * Emulation, mkisofs, -as:               Emulation.           (line  16)
-* Emulation, pacifier form, -pacifier:   Emulation.           (line 123)
+* Emulation, pacifier form, -pacifier:   Emulation.           (line 126)
 * Examples:                              Examples.            (line   6)
 * Filter, _definition:                   Filter.              (line   6)
 * Filter, apply to file tree, -set_filter_r: Filter.          (line  84)
@@ -4055,6 +4118,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Insert, pathspecs, -add:               Insert.              (line  42)
 * Insert, piece of data file, -cut_out:  Insert.              (line 126)
 * iso_rr_path, _definition:              Insert.              (line   7)
+* Jigdo Template Extraction, -jigdo:     Jigdo.               (line  27)
+* Jigdo Template Extraction, _definition: Jigdo.              (line   6)
 * List delimiter, _definiton:            Processing.          (line   8)
 * MBR, _definiton:                       Extras.              (line  26)
 * MBR, set, -boot_image system_area=:    Bootable.            (line 117)
@@ -4190,47 +4255,48 @@ Node: Extras14601
 Node: Processing18028
 Node: Dialog21524
 Node: Options23181
-Node: AqDrive24749
-Node: Loading27655
-Node: Insert39834
-Node: SetInsert48191
-Node: Manip56758
-Node: CmdFind65439
-Node: Filter75390
-Node: Writing79739
-Node: SetWrite86028
-Node: Bootable97979
-Node: Charset107071
-Node: Exception109825
-Node: DialogCtl114340
-Node: Inquiry116685
-Node: Navigate120815
-Node: Verify128413
-Node: Restore136833
-Node: Emulation143489
-Node: Scripting151292
-Node: Frontend156854
-Node: Examples158055
-Node: ExDevices159224
-Node: ExCreate159858
-Node: ExDialog161132
-Node: ExGrowing162394
-Node: ExModifying163196
-Node: ExBootable163697
-Node: ExCharset164244
-Node: ExPseudo165072
-Node: ExCdrecord165966
-Node: ExMkisofs166281
-Node: ExGrowisofs167284
-Node: ExException168408
-Node: ExTime168862
-Node: ExIncBackup169321
-Node: ExRestore172793
-Node: ExRecovery173762
-Node: Files174328
-Node: Seealso175556
-Node: Legal176080
-Node: CommandIdx177002
-Node: ConceptIdx190808
+Node: AqDrive24799
+Node: Loading27705
+Node: Insert39884
+Node: SetInsert48241
+Node: Manip56808
+Node: CmdFind65489
+Node: Filter75440
+Node: Writing79789
+Node: SetWrite86078
+Node: Bootable98029
+Node: Jigdo107119
+Node: Charset110231
+Node: Exception112982
+Node: DialogCtl117497
+Node: Inquiry119842
+Node: Navigate123972
+Node: Verify131570
+Node: Restore139990
+Node: Emulation146646
+Node: Scripting154646
+Node: Frontend160208
+Node: Examples161409
+Node: ExDevices162578
+Node: ExCreate163212
+Node: ExDialog164486
+Node: ExGrowing165748
+Node: ExModifying166550
+Node: ExBootable167051
+Node: ExCharset167598
+Node: ExPseudo168426
+Node: ExCdrecord169320
+Node: ExMkisofs169635
+Node: ExGrowisofs170638
+Node: ExException171762
+Node: ExTime172216
+Node: ExIncBackup172675
+Node: ExRestore176147
+Node: ExRecovery177116
+Node: Files177682
+Node: Seealso178910
+Node: Legal179434
+Node: CommandIdx180356
+Node: ConceptIdx194300
 
 End Tag Table
