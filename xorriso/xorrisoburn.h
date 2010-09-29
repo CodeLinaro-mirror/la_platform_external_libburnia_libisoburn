@@ -540,5 +540,8 @@ int Xorriso_set_hidden(struct XorrisO *xorriso, void *in_node, char *path,
 int Xorriso_preparer_string(struct XorrisO *xorriso, char xorriso_id[129],
                             int flag);
 
+int Xorriso_jigdo_interpreter(struct XorrisO *xorriso, char *aspect, char *arg,
+                              int flag);
+
 #endif /* Xorrisoburn_includeD */
 

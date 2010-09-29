@@ -25,6 +25,11 @@
 #include <sys/time.h>
 #include <time.h>
 #include <errno.h>
+#include <stdint.h>
+
+#ifdef Xorriso_with_libjtE
+#include <libjte/libjte.h>
+#endif
 
 #include "xorriso.h"
 #include "xorriso_private.h"
@@ -215,6 +220,11 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->vol_expiration_time= 0;
  m->vol_effective_time= 0;
  m->vol_uuid[0]= 0;
+
+#ifdef Xorriso_with_libjtE
+ m->libjte_handle= NULL;
+#endif
+
  m->loaded_boot_bin_lba= 0;
  m->loaded_boot_cat_path[0]= 0;
  m->allow_graft_points= 0;
@@ -416,6 +426,11 @@ int Xorriso_destroy(struct XorrisO **xorriso, int flag)
  Xorriso_destroy_node_array(m, 0);
  Xorriso_destroy_hln_array(m, 0);
  Xorriso_destroy_di_array(m, 0);
+
+#ifdef Xorriso_with_libjtE
+ if(m->libjte_handle)
+   libjte_destroy(&(m->libjte_handle));
+#endif
 
  Xorriso_detach_libraries(m, flag&1);
 
