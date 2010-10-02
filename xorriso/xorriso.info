@@ -1,5 +1,5 @@
-This is xorriso.info, produced by makeinfo version 4.8 from
-./xorriso.texi.
+This is xorriso/xorriso.info, produced by makeinfo version 4.8 from
+./xorriso/xorriso.texi.
 
 INFO-DIR-SECTION Archiving
 START-INFO-DIR-ENTRY
@@ -2168,8 +2168,8 @@ text line:
 MD5 as 32 hex digits, 2 blanks, size as 12 decimal digits or blanks, 2
 blanks, absolute path in the disk filesystem as given to xorriso.
 If the list of jigdo parameters is not empty, then xorriso will refuse
-to write to non-blank targets, it will disable multi-session emulation
-and padding.
+to write to non-blank targets, it will disable multi-session emulation,
+and eventual padding will be counted as part of the ISO image.
 
 -jigdo parameter_name value
      Clear Jigdo Template Extraction parameter list or add a parameter
@@ -4248,58 +4248,58 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 
 
 Tag Table:
-Node: Top420
-Node: Overview1324
-Node: Model3209
-Node: Media6089
-Node: Methods8739
-Node: Drives11295
-Node: Extras14601
-Node: Processing18028
-Node: Dialog21524
-Node: Options23181
-Node: AqDrive24799
-Node: Loading27705
-Node: Insert39884
-Node: SetInsert48241
-Node: Manip56808
-Node: CmdFind65489
-Node: Filter75440
-Node: Writing79789
-Node: SetWrite86078
-Node: Bootable98029
-Node: Jigdo107119
-Node: Charset110410
-Node: Exception113161
-Node: DialogCtl117676
-Node: Inquiry120021
-Node: Navigate124151
-Node: Verify131749
-Node: Restore140169
-Node: Emulation146825
-Node: Scripting154825
-Node: Frontend160387
-Node: Examples161588
-Node: ExDevices162757
-Node: ExCreate163391
-Node: ExDialog164665
-Node: ExGrowing165927
-Node: ExModifying166729
-Node: ExBootable167230
-Node: ExCharset167777
-Node: ExPseudo168605
-Node: ExCdrecord169499
-Node: ExMkisofs169814
-Node: ExGrowisofs170817
-Node: ExException171941
-Node: ExTime172395
-Node: ExIncBackup172854
-Node: ExRestore176326
-Node: ExRecovery177295
-Node: Files177861
-Node: Seealso179089
-Node: Legal179613
-Node: CommandIdx180535
-Node: ConceptIdx194479
+Node: Top436
+Node: Overview1340
+Node: Model3225
+Node: Media6105
+Node: Methods8755
+Node: Drives11311
+Node: Extras14617
+Node: Processing18044
+Node: Dialog21540
+Node: Options23197
+Node: AqDrive24815
+Node: Loading27721
+Node: Insert39900
+Node: SetInsert48257
+Node: Manip56824
+Node: CmdFind65505
+Node: Filter75456
+Node: Writing79805
+Node: SetWrite86094
+Node: Bootable98045
+Node: Jigdo107135
+Node: Charset110477
+Node: Exception113228
+Node: DialogCtl117743
+Node: Inquiry120088
+Node: Navigate124218
+Node: Verify131816
+Node: Restore140236
+Node: Emulation146892
+Node: Scripting154892
+Node: Frontend160454
+Node: Examples161655
+Node: ExDevices162824
+Node: ExCreate163458
+Node: ExDialog164732
+Node: ExGrowing165994
+Node: ExModifying166796
+Node: ExBootable167297
+Node: ExCharset167844
+Node: ExPseudo168672
+Node: ExCdrecord169566
+Node: ExMkisofs169881
+Node: ExGrowisofs170884
+Node: ExException172008
+Node: ExTime172462
+Node: ExIncBackup172921
+Node: ExRestore176393
+Node: ExRecovery177362
+Node: Files177928
+Node: Seealso179156
+Node: Legal179680
+Node: CommandIdx180602
+Node: ConceptIdx194546
 
 End Tag Table

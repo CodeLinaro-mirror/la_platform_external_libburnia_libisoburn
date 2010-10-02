@@ -2907,8 +2907,8 @@ MD5 as 32 hex digits, 2 blanks, size as 12 decimal digits or blanks, 2 blanks,
 absolute path in the disk filesystem as given to xorriso.
 @*
 If the list of jigdo parameters is not empty, then xorriso will refuse to
-write to non-blank targets, it will disable multi-session emulation and
-padding.
+write to non-blank targets, it will disable multi-session emulation, and
+eventual padding will be counted as part of the ISO image.
 @*
 @table @asis
 @sp 1
