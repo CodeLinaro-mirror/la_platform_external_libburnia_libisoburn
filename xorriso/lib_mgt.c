@@ -503,7 +503,7 @@ int Xorriso_preparer_string(struct XorrisO *xorriso, char xorriso_id[129],
  int major, minor, micro;
 
  xorriso_id[0]= 0;
- sprintf(xorriso_id, "XORRISO-%d.%d.%d",
+ sprintf(xorriso_id, "XORRISO-%d.%d.%d ",
          Xorriso_header_version_majoR, Xorriso_header_version_minoR,
          Xorriso_header_version_micrO);
  if(strlen(xorriso_id) + strlen(Xorriso_timestamP) < 128)
