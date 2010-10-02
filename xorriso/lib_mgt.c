@@ -600,7 +600,8 @@ int Xorriso_jigdo_interpreter(struct XorrisO *xorriso, char *aspect, char *arg,
    ret= libjte_set_checksum_template(jte, arg);
    if(ret <= 0)
      goto jte_failed;
- } else if(strcmp(aspect, "compression") == 0) {
+ } else if(strcmp(aspect, "compression") == 0 ||
+           strcmp(aspect, "-jigdo-template-compress") == 0) {
    ret= libjte_set_compression(jte, arg);
    if(ret <= 0)
      goto jte_failed;

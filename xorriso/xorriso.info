@@ -2199,8 +2199,11 @@ and padding.
      list.  The absolute disk_path of any file that will be listed in
      the .jigdo file will be checked whether it begins with the From
      string. If so, this string will be replaced by the To string and a
-     ':' character. E.g. "Debian=/mirror/debian".
+     ':' character. The From string should end by a '/' character.
 Alias: -jigdo-map
+*compression* chooses one of "bzip2" or "gzip" for the compression of
+the template file. The jigdo file is put out uncompressed.  Alias:
+-jigdo-template-compress
 
 
 File: xorriso.info,  Node: Charset,  Next: Exception,  Prev: Jigdo,  Up: Options
@@ -4266,37 +4269,37 @@ Node: Writing79789
 Node: SetWrite86078
 Node: Bootable98029
 Node: Jigdo107119
-Node: Charset110231
-Node: Exception112982
-Node: DialogCtl117497
-Node: Inquiry119842
-Node: Navigate123972
-Node: Verify131570
-Node: Restore139990
-Node: Emulation146646
-Node: Scripting154646
-Node: Frontend160208
-Node: Examples161409
-Node: ExDevices162578
-Node: ExCreate163212
-Node: ExDialog164486
-Node: ExGrowing165748
-Node: ExModifying166550
-Node: ExBootable167051
-Node: ExCharset167598
-Node: ExPseudo168426
-Node: ExCdrecord169320
-Node: ExMkisofs169635
-Node: ExGrowisofs170638
-Node: ExException171762
-Node: ExTime172216
-Node: ExIncBackup172675
-Node: ExRestore176147
-Node: ExRecovery177116
-Node: Files177682
-Node: Seealso178910
-Node: Legal179434
-Node: CommandIdx180356
-Node: ConceptIdx194300
+Node: Charset110410
+Node: Exception113161
+Node: DialogCtl117676
+Node: Inquiry120021
+Node: Navigate124151
+Node: Verify131749
+Node: Restore140169
+Node: Emulation146825
+Node: Scripting154825
+Node: Frontend160387
+Node: Examples161588
+Node: ExDevices162757
+Node: ExCreate163391
+Node: ExDialog164665
+Node: ExGrowing165927
+Node: ExModifying166729
+Node: ExBootable167230
+Node: ExCharset167777
+Node: ExPseudo168605
+Node: ExCdrecord169499
+Node: ExMkisofs169814
+Node: ExGrowisofs170817
+Node: ExException171941
+Node: ExTime172395
+Node: ExIncBackup172854
+Node: ExRestore176326
+Node: ExRecovery177295
+Node: Files177861
+Node: Seealso179089
+Node: Legal179613
+Node: CommandIdx180535
+Node: ConceptIdx194479
 
 End Tag Table
