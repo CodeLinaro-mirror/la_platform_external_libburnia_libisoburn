@@ -1,8 +1,9 @@
 SVN trunk (to become libisoburn-0.6.4.pl00.tar.gz)
 ===============================================================================
 * New API calls isoburn_igopt_attach_jte() and isoburn_igopt_detach_jte()
-* New -as mkisofs options -jigdo-* and -md5-list as of genisoimage
 * New option -jigdo
+* New -as mkisofs options -jigdo-* and -md5-list as of genisoimage
+* New -as mkisofs options -checksum_algorithm_iso, -checksum_algorithm_template
 * New API call isoburn_igopt_set_tail_blocks()
 
 
