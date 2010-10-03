@@ -592,11 +592,13 @@ int Xorriso_jigdo_interpreter(struct XorrisO *xorriso, char *aspect, char *arg,
    ret= libjte_set_min_size(jte, num);
    if(ret <= 0)
      goto jte_failed;
- } else if(strcmp(aspect, "checksum_iso") == 0) {
+ } else if(strcmp(aspect, "checksum_iso") == 0 ||
+           strcmp(aspect, "-checksum_algorithm_iso") == 0) {
    ret= libjte_set_checksum_iso(jte, arg);
    if(ret <= 0)
      goto jte_failed;
- } else if(strcmp(aspect, "checksum_template") == 0) {
+ } else if(strcmp(aspect, "checksum_template") == 0 ||
+           strcmp(aspect, "-checksum_algorithm_template") == 0) {
    ret= libjte_set_checksum_template(jte, arg);
    if(ret <= 0)
      goto jte_failed;

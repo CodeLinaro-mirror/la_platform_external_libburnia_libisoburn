@@ -1,5 +1,5 @@
-This is xorriso/xorriso.info, produced by makeinfo version 4.8 from
-./xorriso/xorriso.texi.
+This is xorriso.info, produced by makeinfo version 4.8 from
+./xorriso.texi.
 
 INFO-DIR-SECTION Archiving
 START-INFO-DIR-ENTRY
@@ -2166,7 +2166,8 @@ be listed in the .jigdo file and externally referenced in the .template
 file.  Each desired file is represented in the .md5 file by a single
 text line:
 MD5 as 32 hex digits, 2 blanks, size as 12 decimal digits or blanks, 2
-blanks, absolute path in the disk filesystem as given to xorriso.
+blanks, basename of file in the disk filesystem (directory path is
+allowed but gets ignored).
 If the list of jigdo parameters is not empty, then xorriso will refuse
 to write to non-blank targets, it will disable multi-session emulation,
 and eventual padding will be counted as part of the ISO image.
@@ -2200,10 +2201,17 @@ and eventual padding will be counted as part of the ISO image.
      the .jigdo file will be checked whether it begins with the From
      string. If so, this string will be replaced by the To string and a
      ':' character. The From string should end by a '/' character.
-Alias: -jigdo-map
-*compression* chooses one of "bzip2" or "gzip" for the compression of
-the template file. The jigdo file is put out uncompressed.  Alias:
--jigdo-template-compress
+     Alias: -jigdo-map
+     *compression* chooses one of "bzip2" or "gzip" for the compression
+     of the template file. The jigdo file is put out uncompressed.
+     Alias: -jigdo-template-compress
+     *checksum_iso* chooses one or more of "md5", "sha1", "sha256",
+     "sha512" for the auxiliary "# Image Hex" checksums in the jigdo
+     file. The value may e.g.  look like "md5,sha1,sha512". Value "all"
+     chooses all available algorithms.  Note that MD5 stays always
+     enabled.  Alias: -checksum_algorithm_iso
+     *checksum_template* is like checksum_iso but for "# Template Hex".
+     Alias: -checksum_algorithm_template
 
 
 File: xorriso.info,  Node: Charset,  Next: Exception,  Prev: Jigdo,  Up: Options
@@ -3903,7 +3911,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -indev   aquires a drive for input:    AqDrive.             (line  22)
 * -iso_rr_pattern   controls pattern expansion: Manip.        (line  10)
 * -jigdo   clears JTE or sets input/output character set: Jigdo.
-                                                              (line  27)
+                                                              (line  28)
 * -joliet   enables production of Joliet tree: SetWrite.      (line  10)
 * -list_delimiter   replaces '--':       Scripting.           (line  38)
 * -list_formats   lists available formats: Writing.           (line 107)
@@ -4121,7 +4129,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Insert, pathspecs, -add:               Insert.              (line  42)
 * Insert, piece of data file, -cut_out:  Insert.              (line 126)
 * iso_rr_path, _definition:              Insert.              (line   7)
-* Jigdo Template Extraction, -jigdo:     Jigdo.               (line  27)
+* Jigdo Template Extraction, -jigdo:     Jigdo.               (line  28)
 * Jigdo Template Extraction, _definition: Jigdo.              (line   6)
 * List delimiter, _definiton:            Processing.          (line   8)
 * MBR, _definiton:                       Extras.              (line  26)
@@ -4248,58 +4256,58 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 
 
 Tag Table:
-Node: Top436
-Node: Overview1340
-Node: Model3225
-Node: Media6105
-Node: Methods8755
-Node: Drives11311
-Node: Extras14617
-Node: Processing18044
-Node: Dialog21540
-Node: Options23197
-Node: AqDrive24815
-Node: Loading27721
-Node: Insert39900
-Node: SetInsert48257
-Node: Manip56824
-Node: CmdFind65505
-Node: Filter75456
-Node: Writing79805
-Node: SetWrite86094
-Node: Bootable98045
-Node: Jigdo107135
-Node: Charset110477
-Node: Exception113228
-Node: DialogCtl117743
-Node: Inquiry120088
-Node: Navigate124218
-Node: Verify131816
-Node: Restore140236
-Node: Emulation146892
-Node: Scripting154892
-Node: Frontend160454
-Node: Examples161655
-Node: ExDevices162824
-Node: ExCreate163458
-Node: ExDialog164732
-Node: ExGrowing165994
-Node: ExModifying166796
-Node: ExBootable167297
-Node: ExCharset167844
-Node: ExPseudo168672
-Node: ExCdrecord169566
-Node: ExMkisofs169881
-Node: ExGrowisofs170884
-Node: ExException172008
-Node: ExTime172462
-Node: ExIncBackup172921
-Node: ExRestore176393
-Node: ExRecovery177362
-Node: Files177928
-Node: Seealso179156
-Node: Legal179680
-Node: CommandIdx180602
-Node: ConceptIdx194546
+Node: Top420
+Node: Overview1324
+Node: Model3209
+Node: Media6089
+Node: Methods8739
+Node: Drives11295
+Node: Extras14601
+Node: Processing18028
+Node: Dialog21524
+Node: Options23181
+Node: AqDrive24799
+Node: Loading27705
+Node: Insert39884
+Node: SetInsert48241
+Node: Manip56808
+Node: CmdFind65489
+Node: Filter75440
+Node: Writing79789
+Node: SetWrite86078
+Node: Bootable98029
+Node: Jigdo107119
+Node: Charset110943
+Node: Exception113694
+Node: DialogCtl118209
+Node: Inquiry120554
+Node: Navigate124684
+Node: Verify132282
+Node: Restore140702
+Node: Emulation147358
+Node: Scripting155358
+Node: Frontend160920
+Node: Examples162121
+Node: ExDevices163290
+Node: ExCreate163924
+Node: ExDialog165198
+Node: ExGrowing166460
+Node: ExModifying167262
+Node: ExBootable167763
+Node: ExCharset168310
+Node: ExPseudo169138
+Node: ExCdrecord170032
+Node: ExMkisofs170347
+Node: ExGrowisofs171350
+Node: ExException172474
+Node: ExTime172928
+Node: ExIncBackup173387
+Node: ExRestore176859
+Node: ExRecovery177828
+Node: Files178394
+Node: Seealso179622
+Node: Legal180146
+Node: CommandIdx181068
+Node: ConceptIdx195012
 
 End Tag Table
