@@ -418,7 +418,11 @@ int Xorriso_process_msg_queues(struct XorrisO *xorriso, int flag)
 {
  int ret, error_code= 0, os_errno= 0, count= 0, pass, imgid, tunneled;
  int name_prefix_code;
- char severity[80], *msg;
+ char severity[80];
+
+#ifdef Xorriso_with_libjtE
+ char *msg;
+#endif
 
  if(!xorriso->libs_are_started)
    return(1);
