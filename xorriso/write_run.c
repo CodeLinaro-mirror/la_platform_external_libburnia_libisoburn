@@ -747,6 +747,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
 #ifdef Xorriso_with_libjtE
  if(xorriso->libjte_handle) {
    ret= libjte_set_outfile(xorriso->libjte_handle, xorriso->outdev);
+   Xorriso_process_msg_queues(xorriso, 0);
    if(ret <= 0)
      goto ex;
 
