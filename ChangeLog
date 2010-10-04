@@ -1,5 +1,6 @@
 SVN trunk (to become libisoburn-0.6.4.pl00.tar.gz)
 ===============================================================================
+* Tests for version of libjte, new API call isoburn_libjte_req()
 * New API calls isoburn_igopt_attach_jte() and isoburn_igopt_detach_jte()
 * New option -jigdo
 * New -as mkisofs options -jigdo-* and -md5-list as of genisoimage

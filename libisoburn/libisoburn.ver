@@ -55,6 +55,7 @@ isoburn_initialize;
 isoburn_is_compatible;
 isoburn_libburn_req;
 isoburn_libisofs_req;
+isoburn_libjte_req;
 isoburn_needs_emulation;
 isoburn_prepare_blind_grow;
 isoburn_prepare_disc;
