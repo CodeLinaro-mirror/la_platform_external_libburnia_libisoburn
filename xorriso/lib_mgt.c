@@ -279,6 +279,16 @@ int Xorriso_report_lib_versions(struct XorrisO *xorriso, int flag)
          "libisofs   in use :  %d.%d.%d  (min. %d.%d.%d)\n",
          major, minor, micro, req_major, req_minor, req_micro);
  Xorriso_result(xorriso, 0);
+
+#ifdef Xorriso_with_libjtE
+ libjte__version(&major, &minor, &micro);
+ isoburn_libjte_req(&req_major, &req_minor, &req_micro);
+ sprintf(xorriso->result_line,
+         "libjte     in use :  %d.%d.%d  (min. %d.%d.%d)\n",
+         major, minor, micro, req_major, req_minor, req_micro);
+ Xorriso_result(xorriso, 0);
+#endif
+
  burn_version(&major, &minor, &micro);
  isoburn_libburn_req(&req_major, &req_minor, &req_micro);
  sprintf(xorriso->result_line,
