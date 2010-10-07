@@ -38,7 +38,7 @@
 
 #else
 
-#ifdef Libisofs_with_libjtE
+#ifdef Xorriso_with_libjtE
 #include <libjte/libjte.h>
 #endif
 
