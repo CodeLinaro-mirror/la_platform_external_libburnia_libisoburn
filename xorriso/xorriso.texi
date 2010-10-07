@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Oct 03, 2010"
+@c man .TH XORRISO 1 "Oct 07, 2010"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2894,21 +2894,24 @@ end users to download them more efficiently."
 @*
 xorriso can produce a .jigdo and a .template file together with a
 single-session ISO image.
-The .jigdo file contains checksums and file download addresses.
+The .jigdo file contains checksums and symbolic file addresses.
 The .template file contains the compressed ISO image with reference tags
 instead of the content bytes of the listed files.
 @*
 Input for this process are the normal arguments for a xorriso session
-on a blank -outdev, and a .md5 file which lists those files which shall be
+on a blank -outdev, and a .md5 file which lists those data files which may be
 listed in the .jigdo file and externally referenced in the .template file.
-Each desired file is represented in the .md5 file by a single text line:
+Each designated file is represented in the .md5 file by a single text line:
 @*
 MD5 as 32 hex digits, 2 blanks, size as 12 decimal digits or blanks, 2 blanks,
-file address
+symbolic file address
 @*
 The file address in an .md5 line has to bear the same basename as the
-absolute disk_path of the file which it shall match. The directory path of
+disk_path of the file which it shall match. The directory path of
 the file address is decisive for To=From mapping, not for file recognition.
+After eventual To=From mapping, the file address gets written into the .jigdo
+file. Jigdo restore tools will convert these addresses into really
+reachable data source addresses from which they can read.
 @*
 If the list of jigdo parameters is not empty, then xorriso will refuse to
 write to non-blank targets, it will disable multi-session emulation, and
@@ -2955,8 +2958,7 @@ Alias: -jigdo-exclude
 @*
 @strong{demand_md5} adds a regular expression pattern which will get compared
 with the absolute disk_path of any data file that was not found in the .md5
-list. A match currently causes sudden program abort.
-(Should become a MISHAP event.)
+list. A match causes a MISHAP event.
 @*
 Alias: -jigdo-force-md5
 @*

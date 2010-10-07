@@ -2156,21 +2156,23 @@ large files like CD and DVD images; see http://atterer.net/jigdo/ for
 more details. Debian CDs and DVD ISO images are published on the web in
 jigdo format to allow end users to download them more efficiently."
 xorriso can produce a .jigdo and a .template file together with a
-single-session ISO image.  The .jigdo file contains checksums and file
-download addresses.  The .template file contains the compressed ISO
-image with reference tags instead of the content bytes of the listed
-files.
+single-session ISO image.  The .jigdo file contains checksums and
+symbolic file addresses.  The .template file contains the compressed
+ISO image with reference tags instead of the content bytes of the
+listed files.
 Input for this process are the normal arguments for a xorriso session
-on a blank -outdev, and a .md5 file which lists those files which shall
-be listed in the .jigdo file and externally referenced in the .template
-file.  Each desired file is represented in the .md5 file by a single
-text line:
+on a blank -outdev, and a .md5 file which lists those data files which
+may be listed in the .jigdo file and externally referenced in the
+.template file.  Each designated file is represented in the .md5 file
+by a single text line:
 MD5 as 32 hex digits, 2 blanks, size as 12 decimal digits or blanks, 2
-blanks, file address
+blanks, symbolic file address
 The file address in an .md5 line has to bear the same basename as the
-absolute disk_path of the file which it shall match. The directory path
-of the file address is decisive for To=From mapping, not for file
-recognition.
+disk_path of the file which it shall match. The directory path of the
+file address is decisive for To=From mapping, not for file recognition.
+After eventual To=From mapping, the file address gets written into the
+.jigdo file. Jigdo restore tools will convert these addresses into
+really reachable data source addresses from which they can read.
 If the list of jigdo parameters is not empty, then xorriso will refuse
 to write to non-blank targets, it will disable multi-session emulation,
 and eventual padding will be counted as part of the ISO image.
@@ -2200,8 +2202,7 @@ and eventual padding will be counted as part of the ISO image.
      Alias: -jigdo-exclude
      *demand_md5* adds a regular expression pattern which will get
      compared with the absolute disk_path of any data file that was not
-     found in the .md5 list. A match currently causes sudden program
-     abort.  (Should become a MISHAP event.)
+     found in the .md5 list. A match causes a MISHAP event.
      Alias: -jigdo-force-md5
      *mapping* adds a string pair of the form To=From to the parameter
      list.  If a data file gets listed in the .jigdo file, then it is
@@ -3921,7 +3922,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -indev   aquires a drive for input:    AqDrive.             (line  22)
 * -iso_rr_pattern   controls pattern expansion: Manip.        (line  10)
 * -jigdo   clears JTE or sets input/output character set: Jigdo.
-                                                              (line  31)
+                                                              (line  33)
 * -joliet   enables production of Joliet tree: SetWrite.      (line  10)
 * -list_delimiter   replaces '--':       Scripting.           (line  38)
 * -list_formats   lists available formats: Writing.           (line 107)
@@ -4139,7 +4140,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Insert, pathspecs, -add:               Insert.              (line  42)
 * Insert, piece of data file, -cut_out:  Insert.              (line 126)
 * iso_rr_path, _definition:              Insert.              (line   7)
-* Jigdo Template Extraction, -jigdo:     Jigdo.               (line  31)
+* Jigdo Template Extraction, -jigdo:     Jigdo.               (line  33)
 * Jigdo Template Extraction, _definition: Jigdo.              (line   6)
 * List delimiter, _definiton:            Processing.          (line   8)
 * MBR, _definiton:                       Extras.              (line  26)
@@ -4287,37 +4288,37 @@ Node: Writing79789
 Node: SetWrite86078
 Node: Bootable98029
 Node: Jigdo107119
-Node: Charset111222
-Node: Exception113973
-Node: DialogCtl118488
-Node: Inquiry120833
-Node: Navigate124963
-Node: Verify132561
-Node: Restore140981
-Node: Emulation147637
-Node: Scripting155637
-Node: Frontend161199
-Node: Examples162400
-Node: ExDevices163569
-Node: ExCreate164203
-Node: ExDialog165477
-Node: ExGrowing166739
-Node: ExModifying167541
-Node: ExBootable168042
-Node: ExCharset168589
-Node: ExPseudo169417
-Node: ExCdrecord170311
-Node: ExMkisofs170626
-Node: ExGrowisofs171629
-Node: ExException172753
-Node: ExTime173207
-Node: ExIncBackup173666
-Node: ExRestore177138
-Node: ExRecovery178107
-Node: Files178673
-Node: Seealso179901
-Node: Legal180425
-Node: CommandIdx181347
-Node: ConceptIdx195291
+Node: Charset111377
+Node: Exception114128
+Node: DialogCtl118643
+Node: Inquiry120988
+Node: Navigate125118
+Node: Verify132716
+Node: Restore141136
+Node: Emulation147792
+Node: Scripting155792
+Node: Frontend161354
+Node: Examples162555
+Node: ExDevices163724
+Node: ExCreate164358
+Node: ExDialog165632
+Node: ExGrowing166894
+Node: ExModifying167696
+Node: ExBootable168197
+Node: ExCharset168744
+Node: ExPseudo169572
+Node: ExCdrecord170466
+Node: ExMkisofs170781
+Node: ExGrowisofs171784
+Node: ExException172908
+Node: ExTime173362
+Node: ExIncBackup173821
+Node: ExRestore177293
+Node: ExRecovery178262
+Node: Files178828
+Node: Seealso180056
+Node: Legal180580
+Node: CommandIdx181502
+Node: ConceptIdx195446
 
 End Tag Table
