@@ -297,9 +297,13 @@ int isoburn_libburn_req(int *major, int *minor, int *micro)
 /* API @since 0.6.4 */
 int isoburn_libjte_req(int *major, int *minor, int *micro)
 {
+#ifdef Xorriso_with_libjtE
  *major= LIBJTE_VERSION_MAJOR;
  *minor= LIBJTE_VERSION_MINOR;
  *micro= LIBJTE_VERSION_MICRO;
+#else
+ *major= *minor= *micro= 0;
+#endif /* ! Xorriso_with_libjtE */
  return(1);
 }
 
