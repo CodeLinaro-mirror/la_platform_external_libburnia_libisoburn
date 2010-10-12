@@ -558,5 +558,8 @@ struct XorrisO { /* the global context of xorriso */
 #include "parse_exec.h"
 
 
+/* <<< */
+#define Xorriso_mips_boot_file_pathS 1
+
 #endif /* Xorriso_private_includeD */
 
