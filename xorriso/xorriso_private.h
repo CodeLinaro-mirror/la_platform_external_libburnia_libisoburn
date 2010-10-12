@@ -300,6 +300,10 @@ struct XorrisO { /* the global context of xorriso */
                                                (a simple partition table)
                                          bit1= isohybrid boot image pointer
                                                and partition table
+                                         bit2-7= System area type
+                                               0= with bit0 or bit1: MBR
+                                                  else: unspecified type 
+                                               1= MIPS Big Endian Volume Header
                                        */
  int patch_system_area;               /* Bits as of system_area_options.
                                          to be applied to the loaded system
