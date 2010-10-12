@@ -1234,6 +1234,16 @@ int isoburn_igopt_get_scdbackup_tag(struct isoburn_imgen_opts *o,
                           SYSLINUX plus an ISOLINUX boot image (see
                           iso_image_set_boot_image()) and only if not bit0
                           is set.
+                    bit2-7= System area type
+                          0= with bit0 or bit1: MBR
+                             else: unspecified type 
+                          @since 0.6.4
+                          1= MIPS Big Endian Volume Header
+                   >>> EXPERIMENTAL:
+                   Submit MIPS boot image files as El Torito Boot image to
+                   iso_image_set_boot_image() , iso_image_add_boot_image().
+                   No El Torito info will be produced with system area type 1.
+
     @return 1 success, 0 no data to get, <0 failure
 */
 int isoburn_igopt_set_system_area(struct isoburn_imgen_opts *o,
