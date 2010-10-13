@@ -2144,6 +2144,14 @@ of the existing sessions, unless one can assume overwriteable media.
      partition offset. 0 chooses a default value.
      *partition_hd_cyl=*number gives the number of heads per cylinder
      for partition offset. 0 chooses a default value.
+     *mips_path=*iso_rr_path declares a data file in the image to be a
+     MIPS Big Endian boot file. Enable production of a MIPS Big Endian
+     Volume Header. This is mutually exclusive with any MBR production.
+     It will overwrite the first 512 bytes of any data eventually
+     provided by system_area=.  Up to 15 boot files can be declared by
+     mips_path=.
+     *mips_discard* revokes any boot file declarations made by
+     mips_path=.  This removes the ban on MBR production.
 
 
 File: xorriso.info,  Node: Jigdo,  Next: Charset,  Prev: Bootable,  Up: Options
@@ -3032,6 +3040,7 @@ programs trigger comparable actions.
      this instead of -G to apply the effect of -boot_image isolinux
      partition_table=on.
      --boot-catalog-hide is -boot_image any cat_hidden=on.
+     -mips-boot is the same as -boot_image any mips_path= .
      -partition_offset number is -boot_image any
      partition_offset=number.
      The options of genisoimage Jigdo Template Extraction are
@@ -3958,7 +3967,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -out_charset   sets output character set: SetWrite.         (line 156)
 * -outdev   aquires a drive for output:  AqDrive.             (line  29)
 * -overwrite   enables overwriting in ISO: SetInsert.         (line 127)
-* -pacifier   controls pacifier text form: Emulation.         (line 126)
+* -pacifier   controls pacifier text form: Emulation.         (line 127)
 * -padding   sets amount of image padding: SetWrite.          (line 239)
 * -page   set terminal geometry:         DialogCtl.           (line  15)
 * -paste_in   copies file into disk file: Restore.            (line 117)
@@ -3978,7 +3987,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -quoted_not_list   sets exclusions:    SetInsert.           (line  72)
 * -quoted_path_list   inserts paths from disk file: Insert.   (line  80)
 * -read_mkisofsrc   searches and reads .mkisofsrc file: Emulation.
-                                                              (line 114)
+                                                              (line 115)
 * -reassure   enables confirmation question: DialogCtl.       (line  28)
 * -report_about   controls verbosity:    Exception.           (line  55)
 * -return_with   controls exit value:    Exception.           (line  39)
@@ -3988,7 +3997,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -rollback   discards pending changes:  Writing.             (line   9)
 * -rollback_end   ends program without writing: Scripting.    (line 125)
 * -rom_toc_scan   searches for sessions: Loading.             (line 184)
-* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 136)
+* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 137)
 * -scsi_log   reports SCSI commands:     Scripting.           (line 113)
 * -session_log   logs written sessions:  Scripting.           (line 104)
 * -session_string   composes session info line: Inquiry.      (line  56)
@@ -4044,11 +4053,11 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Backslash Interpretation, _definition: Processing.          (line  49)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 163)
 * Backup, enable features, -for_backup:  Loading.             (line 158)
-* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 136)
+* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 137)
 * Blank media, _definition:              Media.               (line  29)
 * Blind growing, _definition:            Methods.             (line  40)
 * Bootability, control, -boot_image:     Bootable.            (line  20)
-* cdrecord, Emulation:                   Emulation.           (line  81)
+* cdrecord, Emulation:                   Emulation.           (line  82)
 * Character Set, _definition:            Charset.             (line   6)
 * Character Set, for input, -in_charset: Loading.             (line  73)
 * Character Set, for input/output, -charset: Charset.         (line  43)
@@ -4083,10 +4092,10 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, write and eject, -commit_eject: Writing.             (line  40)
 * El Torito, _definiton:                 Extras.              (line  19)
 * Emulation, -as:                        Emulation.           (line  13)
-* Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 114)
-* Emulation, cdrecord, -as:              Emulation.           (line  81)
+* Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 115)
+* Emulation, cdrecord, -as:              Emulation.           (line  82)
 * Emulation, mkisofs, -as:               Emulation.           (line  16)
-* Emulation, pacifier form, -pacifier:   Emulation.           (line 126)
+* Emulation, pacifier form, -pacifier:   Emulation.           (line 127)
 * Examples:                              Examples.            (line   6)
 * Filter, _definition:                   Filter.              (line   6)
 * Filter, apply to file tree, -set_filter_r: Filter.          (line  84)
@@ -4149,6 +4158,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Media, erase, -blank:                  Writing.             (line  45)
 * Media, format, -format:                Writing.             (line  69)
 * Media, list formats, -list_formats:    Writing.             (line 107)
+* MIPS boot file, activation:            Bootable.            (line 156)
 * mkisofs, Emulation:                    Emulation.           (line  16)
 * Modifying, _definition:                Methods.             (line  27)
 * Multi-session media, _definition:      Media.               (line   7)
@@ -4287,38 +4297,38 @@ Node: Filter75440
 Node: Writing79789
 Node: SetWrite86078
 Node: Bootable98029
-Node: Jigdo107119
-Node: Charset111377
-Node: Exception114128
-Node: DialogCtl118643
-Node: Inquiry120988
-Node: Navigate125118
-Node: Verify132716
-Node: Restore141136
-Node: Emulation147792
-Node: Scripting155792
-Node: Frontend161354
-Node: Examples162555
-Node: ExDevices163724
-Node: ExCreate164358
-Node: ExDialog165632
-Node: ExGrowing166894
-Node: ExModifying167696
-Node: ExBootable168197
-Node: ExCharset168744
-Node: ExPseudo169572
-Node: ExCdrecord170466
-Node: ExMkisofs170781
-Node: ExGrowisofs171784
-Node: ExException172908
-Node: ExTime173362
-Node: ExIncBackup173821
-Node: ExRestore177293
-Node: ExRecovery178262
-Node: Files178828
-Node: Seealso180056
-Node: Legal180580
-Node: CommandIdx181502
-Node: ConceptIdx195446
+Node: Jigdo107608
+Node: Charset111866
+Node: Exception114617
+Node: DialogCtl119132
+Node: Inquiry121477
+Node: Navigate125607
+Node: Verify133205
+Node: Restore141625
+Node: Emulation148281
+Node: Scripting156341
+Node: Frontend161903
+Node: Examples163104
+Node: ExDevices164273
+Node: ExCreate164907
+Node: ExDialog166181
+Node: ExGrowing167443
+Node: ExModifying168245
+Node: ExBootable168746
+Node: ExCharset169293
+Node: ExPseudo170121
+Node: ExCdrecord171015
+Node: ExMkisofs171330
+Node: ExGrowisofs172333
+Node: ExException173457
+Node: ExTime173911
+Node: ExIncBackup174370
+Node: ExRestore177842
+Node: ExRecovery178811
+Node: Files179377
+Node: Seealso180605
+Node: Legal181129
+Node: CommandIdx182051
+Node: ConceptIdx195995
 
 End Tag Table

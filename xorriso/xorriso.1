@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Oct 07, 2010"
+.TH XORRISO 1 "Oct 13, 2010"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -2409,6 +2409,15 @@ partition offset. 0 chooses a default value.
 \fBpartition_hd_cyl=\fRnumber gives the number of heads per cylinder for
 partition offset. 0 chooses a default value.
 .br
+\fBmips_path=\fRiso_rr_path declares a data file in the image to be a
+MIPS Big Endian boot file. Enable production of a MIPS Big Endian Volume
+Header. This is mutually exclusive with any MBR production. It will overwrite
+the first 512 bytes of any data eventually provided by system_area=.
+Up to 15 boot files can be declared by mips_path=.
+.br
+\fBmips_discard\fR revokes any boot file declarations made by mips_path=.
+This removes the ban on MBR production.
+.br
 .TP
 .B Jigdo Template Extraction:
 .PP
@@ -3402,6 +3411,8 @@ FILE is one of the Syslinux files mbr/isohdp[fp]x*.bin . Use this
 instead of -G to apply the effect of -boot_image isolinux partition_table=on.
 .br
 --boot-catalog-hide is -boot_image any cat_hidden=on.
+.br
+-mips-boot is the same as -boot_image any mips_path= .
 .br
 -partition_offset number is
 -boot_image any partition_offset=number.
