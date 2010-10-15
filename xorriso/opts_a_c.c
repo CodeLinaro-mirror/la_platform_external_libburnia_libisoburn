@@ -745,7 +745,21 @@ treatment_patch:;
    if(ret <= 0)
      return(ret);
 
- } else if(strcmp(treatpt, "mips_discard") == 0) {
+ } else if(strncmp(treatpt, "mipsel_path=", 12) == 0) {
+   sprintf(eff_path, "-boot_image %s mipsel_path=", formpt);
+   ret= Xorriso_coordinate_system_area(xorriso, 2, 0, eff_path, 0);
+   if(ret <= 0)
+     return(ret);
+   ret= Xorriso_normalize_img_path(xorriso, xorriso->wdi, treatpt + 12,
+                                   eff_path, 2);
+   if(ret <= 0)
+     return(ret);
+   ret= Xorriso_add_mips_boot_file(xorriso, eff_path, 2);
+   if(ret <= 0)
+     return(ret);
+
+ } else if(strcmp(treatpt, "mips_discard") == 0 ||
+           strcmp(treatpt, "mipsel_discard") == 0) {
    xorriso->system_area_options&= ~0xfc; /* system area type 0 */
    Xorriso_add_mips_boot_file(xorriso, "", 1); /* give up MIPS boot files */
 

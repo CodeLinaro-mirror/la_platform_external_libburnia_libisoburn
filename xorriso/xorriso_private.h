@@ -304,6 +304,7 @@ struct XorrisO { /* the global context of xorriso */
                                                0= with bit0 or bit1: MBR
                                                   else: unspecified type 
                                                1= MIPS Big Endian Volume Header
+                                               2= MIPS Little Endian Boot Block
                                        */
  int patch_system_area;               /* Bits as of system_area_options.
                                          to be applied to the loaded system
@@ -557,9 +558,6 @@ struct XorrisO { /* the global context of xorriso */
 #include "cmp_update.h"
 #include "parse_exec.h"
 
-
-/* <<< */
-#define Xorriso_mips_boot_file_pathS 1
 
 #endif /* Xorriso_private_includeD */
 

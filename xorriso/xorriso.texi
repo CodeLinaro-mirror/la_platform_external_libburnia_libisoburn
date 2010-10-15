@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Oct 13, 2010"
+@c man .TH XORRISO 1 "Oct 15, 2010"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2882,9 +2882,16 @@ partition offset. 0 chooses a default value.
 @cindex MIPS boot file, activation
 @strong{mips_path=}iso_rr_path declares a data file in the image to be a
 MIPS Big Endian boot file. Enable production of a MIPS Big Endian Volume
-Header. This is mutually exclusive with MBR production. It will overwrite
-the first 512 bytes of any data eventually provided by system_area=.
+Header. This is mutually exclusive with MBR production and mipsel_path=.
+It will overwrite the first 512 bytes of any data eventually provided by
+system_area=.
 Up to 15 boot files can be declared by mips_path=.
+@*
+@strong{mipsel_path=}iso_rr_path declares a data file in the image to be the
+MIPS Little Endian boot file. This is mutually exclusive with MBR production
+and mips_path=. It will overwrite the first 512 bytes of any data eventually
+provided by system_area=.
+Only a single boot file can be declared by mipsel_path=.
 @*
 @strong{mips_discard} revokes any boot file declarations made by mips_path=.
 This removes the ban on MBR production.
