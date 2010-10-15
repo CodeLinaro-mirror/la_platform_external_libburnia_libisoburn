@@ -247,11 +247,6 @@ if test x$ZLIB_DEF = xyes
 then
     AC_DEFINE([Xorriso_with_libjtE], [])
     AC_DEFINE([Libisofs_with_libjtE], [])
-
-# >>> Only until built-in libjte becomes default with xorriso-standalone
-    AH_TEMPLATE([Xorriso_jte_standalonE], [Preliminary switch])
-    AC_DEFINE([Xorriso_jte_standalonE], [])
-
     LIBJTE_DEF=yes
     echo "enabled  built-in libjte"
 else

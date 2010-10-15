@@ -34,30 +34,21 @@
 #ifndef Xorriso_standalonE
 
 #include <libburn/libburn.h>
-
 #include <libisofs/libisofs.h>
+#ifdef Xorriso_with_libjtE
+#include <libjte/libjte.h>
+#endif
 
 #else /* ! Xorriso_standalonE */
 
 #include "../libisofs/libisofs.h"
 #include "../libburn/libburn.h"
-
-#endif /* Xorriso_standalonE */
-
-/* >>> later change this to  Xorriso_standalonE */
-#ifdef Xorriso_jte_standalonE
-
 #ifdef Xorriso_with_libjtE
 #include "../libjte/libjte.h"
 #endif
 
-#else
+#endif /* Xorriso_standalonE */
 
-#ifdef Xorriso_with_libjtE
-#include <libjte/libjte.h>
-#endif
-
-#endif /* ! Xorriso_jte_standalonE */
 
 #include "libisoburn.h"
 #include "isoburn.h"
