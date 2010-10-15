@@ -32,18 +32,6 @@ xorriso_xorriso_CFLAGS =
 xorriso_xorriso_LDADD = $(THREAD_LIBS) $(LIBBURN_ARCH_LIBS)
 
 
-# This looks quite ugly with make install: xorriso.c is compiled twice again
-#
-# Trying to create a build timestamp file
-#
-# BUILT_SOURCES = xorriso/xorriso_buildstamp.h
-# phony targets get rebuilt every time
-# .PHONY: xorriso/xorriso_buildstamp.h
-# xorriso/xorriso_buildstamp.h:
-# 	date -u '+#define Xorriso_build_timestamP "%Y.%m.%d.%H%M%S"' >xorriso/xorriso_buildstamp.h
-# 	cat xorriso/xorriso_buildstamp.h
-
-
 xorriso_xorriso_SOURCES = \
 	\
 	xorriso/xorriso.h \
@@ -164,6 +152,26 @@ xorriso_xorriso_SOURCES = \
 	libisofs/md5.h \
 	libisofs/md5.c \
 	\
+	libjte/libjte.h \
+	libjte/libjte_private.h \
+	libjte/libjte.c \
+	libjte/jte.h \
+	libjte/jte.c \
+	libjte/checksum.h \
+	libjte/checksum.c \
+	libjte/endian.c \
+	libjte/endianconv.h \
+	libjte/md5.h \
+	libjte/md5.c \
+	libjte/rsync.h \
+	libjte/rsync.c \
+	libjte/sha1.h \
+	libjte/sha1.c \
+	libjte/sha256.h \
+	libjte/sha256.c \
+	libjte/sha512.h \
+	libjte/sha512.c \
+	\
 	libburn/async.c \
 	libburn/async.h \
 	libburn/back_hacks.h \
@@ -253,7 +261,6 @@ install-exec-hook:
 
 
 
-# Alternative to the disabled .PHONY above.
 # Trying to create a build timestamp file semi-manually:  make buildstamped
 #
 buildstamp:
@@ -283,8 +290,6 @@ indent: $(indent_files)
 ## ========================================================================= ##
 
 # Extra things
-# nodist_pkgconfig_DATA = \
-#	xorriso.pc
 
 man_MANS = xorriso/xorriso.1
 
