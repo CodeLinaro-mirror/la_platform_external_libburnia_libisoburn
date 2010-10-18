@@ -322,6 +322,10 @@ struct XorrisO { /* the global context of xorriso */
  /* 1 to 255, 0= disabled/default */
  int partition_heads_per_cyl;
 
+ /* Path and type of image files to be appended as MBR partitions */
+ char appended_partitions[4][SfileadrL];
+ uint8_t appended_part_types[4];
+
  /* User settable PVD time stamps */
  time_t vol_creation_time;
  time_t vol_modification_time;

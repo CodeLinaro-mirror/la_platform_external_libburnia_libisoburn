@@ -114,6 +114,7 @@ Xorriso_option_acl;
 Xorriso_option_add;
 Xorriso_option_add_plainly;
 Xorriso_option_alter_date;
+Xorriso_option_append_partition;
 Xorriso_option_application_id;
 Xorriso_option_as;
 Xorriso_option_assert_volid;

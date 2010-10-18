@@ -570,6 +570,10 @@ int Xorriso_genisofs_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "--scdbackup_tag", "--sort-weight",
     ""
  };
+ static char arg3_options[][41]= {
+    "-append_partition",
+    ""
+ };
  static char final_options[][41]= {
     "-find",
     ""
@@ -590,6 +594,10 @@ int Xorriso_genisofs_count_args(struct XorrisO *xorriso, int argc, char **argv,
  *count= 2;
  for(i=0; arg2_options[i][0]!=0; i++)
    if(strcmp(arg2_options[i], cmd)==0)
+     return(1);
+ *count= 3;
+ for(i=0; arg3_options[i][0]!=0; i++)
+   if(strcmp(arg3_options[i], cmd)==0)
      return(1);
  *count= argc - 1;
  for(i=0; final_options[i][0]!=0; i++)
@@ -746,6 +754,8 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 "  -partition_sec_hd NUMBER    Define number of sectors per head",
 "  -partition_hd_cyl NUMBER    Define number of heads per cylinder",
 "  -mips-boot FILE             Set mips boot image name (relative to image root)",
+"  -append_partition NUMBER TYPE FILE",
+"                              Append FILE after image. TYPE is hex: 0x..",
 "  --modification-date=YYYYMMDDhhmmsscc",
 "                              Override date of creation and modification",
 "  -isohybrid-mbr FILE         Set SYSLINUX mbr/isohdp[fp]x*.bin for isohybrid",
@@ -1343,6 +1353,13 @@ not_enough_args:;
      ret= Xorriso_option_jigdo(xorriso, argv[i - 1], argv[i], 0);
      if(ret <= 0)
        goto problem_handler_2;
+   } else if(strcmp(argv[i], "-append_partition") == 0) {
+     i+= 3;
+     ret= Xorriso_option_append_partition(xorriso, argv[i - 2], argv[i - 1],
+                                          argv[i], 0);
+     if(ret <= 0)
+       goto problem_handler_2;
+
    } else if(argv[i][0]=='-' && argv[i][1]!=0) {
      ret= Xorriso_genisofs_count_args(xorriso, argc - i, argv + i, &count, 1);
      if(ret > 0) {
