@@ -1,11 +1,15 @@
 SVN trunk (to become libisoburn-0.6.4.pl00.tar.gz)
 ===============================================================================
-* Tests for version of libjte, new API call isoburn_libjte_req()
-* New API calls isoburn_igopt_attach_jte() and isoburn_igopt_detach_jte()
 * New option -jigdo
 * New -as mkisofs options -jigdo-* and -md5-list as of genisoimage
 * New -as mkisofs options -checksum_algorithm_iso, -checksum_algorithm_template
+* New bootspecs mips_path= and mipsel_path= for Debian MIPS releases
+* New -as mkisofs options -mips-boot and -mipsel-boot
+* New option -append_partition, -as mkisofs -append_partition
+* New API call isoburn_libjte_req()
+* New API calls isoburn_igopt_attach_jte() and isoburn_igopt_detach_jte()
 * New API call isoburn_igopt_set_tail_blocks()
+* New API call isoburn_libjte_req()
 
 
 libisoburn-0.6.2.pl00.tar.gz Sat Sep 18 2010
