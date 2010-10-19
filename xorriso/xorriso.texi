@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Oct 18, 2010"
+@c man .TH XORRISO 1 "Oct 19, 2010"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -4103,6 +4103,8 @@ instead of -G to apply the effect of -boot_image isolinux partition_table=on.
 @*
 @minus{}mips-boot is the same as -boot_image any mips_path= .
 @*
+@minus{}mipsel-boot leads to mipsel_path= .
+@*
 @minus{}partition_offset number is
 @minus{}boot_image any partition_offset=number.
 @*
@@ -4112,6 +4114,8 @@ The options of genisoimage Jigdo Template Extraction are recognized and
 performed via xorriso option -jigdo. See the "Alias:" names there for the
 meaning of the genisoimage options.
 @*
+@sp 1
+
 Personalites "@strong{xorrisofs}", "@strong{genisoimage}",
 and "@strong{genisofs}" are aliases for "mkisofs".
 @*
