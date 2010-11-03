@@ -324,6 +324,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->last_update_time= 0.0;
  m->find_compare_result= 1;
  m->find_check_md5_result= 0;
+ m->last_abort_file_time= 0.0;
 
  m->node_counter= 0;
  m->node_array_size= 0;

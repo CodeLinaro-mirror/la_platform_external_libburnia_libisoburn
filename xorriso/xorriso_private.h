@@ -508,6 +508,8 @@ struct XorrisO { /* the global context of xorriso */
                                bit3= seen match
                              */
 
+ double last_abort_file_time; /* most recent check for aborting -check_md5 */
+
  /* Tree node collection and LBA sorting facility */
  int node_counter;
  int node_array_size;
