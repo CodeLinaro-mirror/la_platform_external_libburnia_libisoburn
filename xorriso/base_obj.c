@@ -225,10 +225,11 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->partition_offset= 0;
  m->partition_secs_per_head= 0;
  m->partition_heads_per_cyl= 0;
- for(i= 0; i < 4; i++) {
-   m->appended_partitions[i][0]= 0;
+ for(i= 0; i < Xorriso_max_appended_partitionS; i++) {
+   m->appended_partitions[i]= NULL;
    m->appended_part_types[i]= 0;
  }
+ m->ascii_disc_label[0]= 0;
  m->vol_creation_time= 0;
  m->vol_modification_time= 0;
  m->vol_expiration_time= 0;
@@ -424,6 +425,7 @@ int Xorriso_destroy_re(struct XorrisO *m, int flag)
 int Xorriso_destroy(struct XorrisO **xorriso, int flag)
 {
  struct XorrisO *m;
+ int i;
 
  m= *xorriso;
  if(m==NULL)
@@ -451,6 +453,10 @@ int Xorriso_destroy(struct XorrisO **xorriso, int flag)
 
  Xorriso_lst_destroy_all(&(m->jigdo_params), 0);
  Xorriso_lst_destroy_all(&(m->jigdo_values), 0);
+ for(i= 0; i < Xorriso_max_appended_partitionS; i++)
+   if(m->appended_partitions[i] != NULL)
+     free(m->appended_partitions[i]);
+
  Xorriso_detach_libraries(m, flag&1);
 
  free((char *) m);

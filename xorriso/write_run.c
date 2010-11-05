@@ -532,7 +532,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
 {
  int ret, relax= 0, i, pacifier_speed= 0, data_lba, ext, is_bootable= 0;
  int freshly_bootable= 0, hide_attr;
- char xorriso_id[256], *img_id, sfe[5*SfileadrL], *out_cs;
+ char xorriso_id[256], *img_id, sfe[5*SfileadrL], *out_cs, *part_image;
  struct isoburn_imgen_opts *sopts= NULL;
  struct burn_drive_info *dinfo, *source_dinfo;
  struct burn_drive *drive, *source_drive;
@@ -736,12 +736,20 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  isoburn_igopt_set_scdbackup_tag(sopts, xorriso->scdbackup_tag_name,
                                  xorriso->scdbackup_tag_time,
                                  xorriso->scdbackup_tag_written);
- for(i= 0; i < 4; i++) {
+ for(i= 0; i < Xorriso_max_appended_partitionS; i++) {
+   if(xorriso->appended_partitions[i] == NULL)
+ continue;
    if(xorriso->appended_partitions[i][0] == 0)
  continue;
-   ret= isoburn_igopt_set_partition_img(sopts, i + 1,
-             xorriso->appended_part_types[i], xorriso->appended_partitions[i]);
+   if(strcmp(xorriso->appended_partitions[i], ".") == 0)
+     part_image= "";
+   else
+     part_image= xorriso->appended_partitions[i];
+   isoburn_igopt_set_partition_img(sopts, i + 1,
+                                  xorriso->appended_part_types[i], part_image);
  }
+ isoburn_igopt_set_disc_label(sopts, xorriso->ascii_disc_label); 
+
  if(image!=NULL && 12+strlen(Xorriso_timestamP)<80) {
    strcpy(xorriso_id, xorriso->preparer_id);
    img_id= (char *) iso_image_get_data_preparer_id(image);
