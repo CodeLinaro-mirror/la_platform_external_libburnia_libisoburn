@@ -2009,7 +2009,7 @@ of the existing sessions, unless one can assume overwriteable media.
 There are booting mechanisms which do not use an El Torito record but
 rather start at the first bytes of the image: PC-BIOS MBR for
 hard-disk-like devices, MIPS Volume Header for old SGI computers, DEC
-Boot Block for old DECstation.
+Boot Block for old DECstation, SUN Disk Label for SPARC machines.
 The boot firmware EFI may use programs which are located in a FAT
 filesystem and announced by an MBR partition table entry.
 
@@ -2151,28 +2151,39 @@ filesystem and announced by an MBR partition table entry.
      *partition_hd_cyl=*number gives the number of heads per cylinder
      for partition offset. 0 chooses a default value.
      *mips_path=*iso_rr_path declares a data file in the image to be a
-     MIPS Big Endian boot file. Enable production of a MIPS Big Endian
-     Volume Header. This is mutually exclusive with MBR production and
-     mipsel_path=.  It will overwrite the first 512 bytes of any data
-     eventually provided by system_area=.  Up to 15 boot files can be
-     declared by mips_path=.
+     MIPS Big Endian boot file and causes production of a MIPS Big
+     Endian Volume Header. This is mutually exclusive with production
+     of other boot blocks like MBR.  It will overwrite the first 512
+     bytes of any data eventually provided by system_area=.  Up to 15
+     boot files can be declared by mips_path=.
      *mipsel_path=*iso_rr_path declares a data file in the image to be
      the MIPS Little Endian boot file. This is mutually exclusive with
-     MBR production and mips_path=. It will overwrite the first 512
-     bytes of any data eventually provided by system_area=.  Only a
-     single boot file can be declared by mipsel_path=.
-     *mips_discard* revokes any boot file declarations made by
-     mips_path=.  This removes the ban on MBR production.
+     other boot blocks.  It will overwrite the first 512 bytes of any
+     data eventually provided by system_area=.  Only a single boot file
+     can be declared by mipsel_path=.
+     *sparc_label=*text causes the production of a SUN Disk Label with
+     the given text as ASCII label. This boot block format allows to
+     append images for partitions 2 to 8. Partition 1 will always be
+     the ISO image.  See option -append_partition.  The first 512 bytes
+     of any data eventually provided by system_area= will be
+     overwritten.
+     *mips_discard* and *sparc_discard* revoke any boot file
+     declarations made by mips_path= or mipsel_path=. They also disable
+     production of SUN Disk Label.  This removes the ban on production
+     of other boot blocks.
 
 
 -append_partition partition_number type_code disk_path
      Cause a prepared filesystem image to be appended to the ISO image
-     and to be described by a partition table entry in an MBR at the
-     start of the emerging ISO image. The partition entry will bear the
-     size of the submitted file rounded up to the next multiple of 2048
-     bytes.
+     and to be described by a partition table entry in a boot block at
+     the start of the emerging ISO image. The partition entry will bear
+     the size of the submitted file rounded up to the next multiple of
+     2048 bytes.
      Beware of subsequent multi-session runs. The appended partition
      will get overwritten.
+     Partitions may be appended with boot block type MBR and with SUN
+     Disk Label.
+     With MBR:
      partition_number may be 1 to 4. Number 1 will put the whole ISO
      image into the unclaimed space before partition 1. So together
      with most xorriso MBR features, number 2 would be the most natural
@@ -2184,6 +2195,12 @@ filesystem and announced by an MBR partition table entry.
      The disk_path must provide the necessary data bytes at commit time.
      An empty disk_path disables this feature for the given partition
      number.
+     With SUN Disk Label (selected by -boot_image any sparc_label=):
+     partition_number may be 2 to 8. Number 1 will always be the ISO
+     image.  Partition start addresses are aligned to 320 KiB. The
+     type_code does not matter. Submit 0x0.
+     Partition image name "." causes the partition to become a copy of
+     the next lower valid one.
 
 
 File: xorriso.info,  Node: Jigdo,  Next: Charset,  Prev: Bootable,  Up: Options
@@ -3887,7 +3904,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -alter_date   sets timestamps in ISO image: Manip.          (line 146)
 * -alter_date_r   sets timestamps in ISO image: Manip.        (line 166)
 * -append_partition   adds arbitrary file after image end: Bootable.
-                                                              (line 178)
+                                                              (line 186)
 * -application_id   sets application id: SetWrite.            (line  90)
 * -as   emulates mkisofs or cdrecord:    Emulation.           (line  13)
 * -assert_volid   rejects undesired images: Loading.          (line  65)
@@ -4087,7 +4104,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * ACL, show in ISO image, -getfacl:      Navigate.            (line  69)
 * ACL, show in ISO image, -getfacl_r:    Navigate.            (line  76)
 * Appendable media, _definition:         Media.               (line  38)
-* Appended Filesystem Image, -append_partition: Bootable.     (line 178)
+* Appended Filesystem Image, -append_partition: Bootable.     (line 186)
 * Backslash Interpretation, _definition: Processing.          (line  49)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 163)
 * Backup, enable features, -for_backup:  Loading.             (line 158)
@@ -4274,6 +4291,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Session, mount command line, -mount_cmd: Inquiry.           (line  31)
 * Session, mount parameters, -mount_opts: Inquiry.            (line  47)
 * Session, select as input, -load:       Loading.             (line  11)
+* SUN Disk Label, production:            Bootable.            (line 173)
+* SUN SPARC boot images, activation:     Bootable.            (line 207)
 * System area, _definiton:               Bootable.            (line 123)
 * Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 184)
 * Table-of-content, show, -toc:          Inquiry.             (line  18)
@@ -4335,38 +4354,38 @@ Node: Filter75430
 Node: Writing79779
 Node: SetWrite86068
 Node: Bootable98019
-Node: Jigdo109361
-Node: Charset113619
-Node: Exception116370
-Node: DialogCtl120885
-Node: Inquiry123230
-Node: Navigate127360
-Node: Verify134958
-Node: Restore143378
-Node: Emulation150034
-Node: Scripting158181
-Node: Frontend163743
-Node: Examples164944
-Node: ExDevices166113
-Node: ExCreate166747
-Node: ExDialog168021
-Node: ExGrowing169283
-Node: ExModifying170085
-Node: ExBootable170586
-Node: ExCharset171133
-Node: ExPseudo171961
-Node: ExCdrecord172855
-Node: ExMkisofs173170
-Node: ExGrowisofs174173
-Node: ExException175297
-Node: ExTime175751
-Node: ExIncBackup176210
-Node: ExRestore179682
-Node: ExRecovery180651
-Node: Files181217
-Node: Seealso182445
-Node: Legal182969
-Node: CommandIdx183891
-Node: ConceptIdx197977
+Node: Jigdo110326
+Node: Charset114584
+Node: Exception117335
+Node: DialogCtl121850
+Node: Inquiry124195
+Node: Navigate128325
+Node: Verify135923
+Node: Restore144343
+Node: Emulation150999
+Node: Scripting159146
+Node: Frontend164708
+Node: Examples165909
+Node: ExDevices167078
+Node: ExCreate167712
+Node: ExDialog168986
+Node: ExGrowing170248
+Node: ExModifying171050
+Node: ExBootable171551
+Node: ExCharset172098
+Node: ExPseudo172926
+Node: ExCdrecord173820
+Node: ExMkisofs174135
+Node: ExGrowisofs175138
+Node: ExException176262
+Node: ExTime176716
+Node: ExIncBackup177175
+Node: ExRestore180647
+Node: ExRecovery181616
+Node: Files182182
+Node: Seealso183410
+Node: Legal183934
+Node: CommandIdx184856
+Node: ConceptIdx198942
 
 End Tag Table
