@@ -234,6 +234,7 @@ cat version.h.in >> "$lone_dir"/version.h.in
 create_dir "$lone_dir"/libjte
 goto_dir   "$current_dir"/jte-develop
 copy_files *.[ch] "$lone_dir"/libjte
+copy_files bin/jigdo-gen-md5-list doc/jigdo-gen-md5-list.1 "$lone_dir"/libjte
 copy_files COPYRIGHT "$lone_dir"/libjte
 
 
