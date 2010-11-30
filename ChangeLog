@@ -2,11 +2,13 @@ SVN trunk (to become libisoburn-0.6.6.pl00.tar.gz)
 ===============================================================================
 libisoburn novelties:
 * New API calls isoburn_igopt_set_disc_label(), isoburn_igopt_get_disc_label()
+* New API calls isoburn_ropt_set_displacement(), isoburn_ropt_get_displacement()
 xorriso novelties:
 * Bug fix: -as mkisofs -print-size printed the size but also produced ISO image
 * Build problem fix on Linux 2.4 in GNU xorriso libjte/checksum.c
 * New -as mkisofs option -joliet-long
 * New bootspec sparc_label=, new -as mkisofs options -sparc-boot , -sparc-label
+* New option -displacement
 
 libisoburn-0.6.4.pl00.tar.gz Tue Oct 26 2010
 ===============================================================================

@@ -169,6 +169,8 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->toc_emulation_flag= 0;
  m->image_start_mode= 0;
  m->image_start_value[0]= 0;
+ m->displacement= 0;
+ m->displacement_sign= 0;
  m->drives_exclusive= 1;
  m->do_calm_drive= 1;
  m->indev[0]= 0;

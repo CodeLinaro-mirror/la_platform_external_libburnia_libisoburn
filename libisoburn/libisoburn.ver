@@ -153,6 +153,7 @@ Xorriso_option_devices;
 Xorriso_option_dialog;
 Xorriso_option_disk_dev_ino;
 Xorriso_option_disk_pattern;
+Xorriso_option_displacement;
 Xorriso_option_drive_class;
 Xorriso_option_dummy;
 Xorriso_option_dvd_obs;
