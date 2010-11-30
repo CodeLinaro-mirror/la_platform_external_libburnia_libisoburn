@@ -69,7 +69,8 @@ int Xorriso_findx(struct XorrisO *xorriso, struct FindjoB *job,
                bit5= -extract_single: eventually do not insert directory tree
 */
 int Xorriso_restore_sorted(struct XorrisO *xorriso, int count,
-                           char **src_array, char **tgt_array, int flag);
+                           char **src_array, char **tgt_array, 
+                           int *problem_count, int flag);
 
 /* @param flag bit0= path is a directory
                bit2= recursion: do not reassure in mode 2 "tree"
