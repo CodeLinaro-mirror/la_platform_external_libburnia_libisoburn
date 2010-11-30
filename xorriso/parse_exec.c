@@ -1395,8 +1395,6 @@ eval_any_problems:
    goto next_command;
 
 ex:;
- if((!xorriso->is_dialog) && !(flag&1))
-   Xorriso_mark(xorriso,0);
  fflush(stdout);
  return(ret);
 }

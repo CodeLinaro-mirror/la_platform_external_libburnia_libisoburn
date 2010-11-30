@@ -4494,8 +4494,9 @@ channels, "I" for info messages, "R" for result lines, "M" for -mark texts.
 @item -mark text
 @kindex -mark   sets synchronizing message
 @cindex Process, set synchronizing message, -mark
-If text is not empty it will get put out on "M" channel each time after a
-dialog line has been processed.
+If text is not empty it will get put out on "M" channel each time xorriso
+is ready for the next dialog line or before xorriso performs a command that
+was entered to the pager prompt.
 @c man .TP
 @item -prog text
 @kindex -prog   sets program name
