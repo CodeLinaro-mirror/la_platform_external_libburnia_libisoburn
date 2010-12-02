@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Nov 05, 2010"
+@c man .TH XORRISO 1 "Dec 02, 2010"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -4115,6 +4115,9 @@ Directories and symbolic links are no valid -o targets.
 Writing to stdout is possible only if -as "mkisofs" was among the start
 arguments or if other start arguments pointed the output drive to
 standard output.
+@*
+-print-size inhibits automatic image production at program end. This ban is
+lifted only if the pending image changes get discarded.
 @*
 Not original mkisofs options are @minus{}@minus{}quoted_path_list ,
 @minus{}@minus{}hardlinks , @minus{}@minus{}acl ,

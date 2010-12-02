@@ -197,7 +197,9 @@ int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag);
 
 /* Inquire whether option -commit would make sense.
    @param xorriso The context object to inquire.
-   @param flag    unused yet, submit 0
+   @param flag    @since 0.6.6
+                  bit0= do not return 1 if -as mkisofs -print-size was
+                        performed on the current image.
    @return        0= -commit would have nothing to do
                   1= a new image session would emerge at -commit
 */

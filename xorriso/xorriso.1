@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Nov 05, 2010"
+.TH XORRISO 1 "Dec 02, 2010"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -3460,6 +3460,9 @@ Writing to stdout is possible only if -as "mkisofs" was among the start
 arguments or if other start arguments pointed the output drive to
 standard output.
 .br
+-print-size inhibits automatic image production at program end. This ban is
+lifted only if the pending image changes get discarded.
+.br
 Not original mkisofs options are --quoted_path_list ,
 --hardlinks , --acl ,
 --xattr , --md5 , --stdio_sync .
@@ -3775,8 +3778,9 @@ Copy output of a channel to the given file. Channel may be one of: "." for all
 channels, "I" for info messages, "R" for result lines, "M" for -mark texts.
 .TP
 \fB\-mark\fR text
-If text is not empty it will get put out on "M" channel each time after a
-dialog line has been processed.
+If text is not empty it will get put out on "M" channel each time xorriso
+is ready for the next dialog line or before xorriso performs a command that
+was entered to the pager prompt.
 .TP
 \fB\-prog\fR text
 Use text as name of this program in subsequent messages

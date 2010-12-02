@@ -269,7 +269,7 @@ int main(int argc, char **argv)
 
 end_sucessfully:; /* normal shutdown, including eventual -commit */
  Xorriso_process_msg_queues(xorriso, 0);
- if(Xorriso_change_is_pending(xorriso, 0))
+ if(Xorriso_change_is_pending(xorriso, 1))
    Xorriso_option_end(xorriso, 2);
  Xorriso_process_msg_queues(xorriso, 0);
  ret= Xorriso_make_return_value(xorriso, 0);

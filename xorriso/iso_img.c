@@ -854,6 +854,8 @@ int Xorriso_get_volume(struct XorrisO *xorriso, IsoImage **volume,
 
 int Xorriso_change_is_pending(struct XorrisO *xorriso, int flag)
 {
+ if(flag & 1)
+   return(xorriso->volset_change_pending == 1);
  return(!!xorriso->volset_change_pending);
 }
 
@@ -867,7 +869,9 @@ int Xorriso_set_change_pending(struct XorrisO *xorriso, int flag)
  ret= Xorriso_get_volume(xorriso, &image, 1);
  if(ret <= 0)
    return ret;
- xorriso->volset_change_pending= 1;
+ /* Do not override mark of -as mkisofs -print-size */
+ if(xorriso->volset_change_pending != 2)
+    xorriso->volset_change_pending= 1;
  if(!(flag & 1))
    xorriso->hln_change_pending= 1;
  return(1);

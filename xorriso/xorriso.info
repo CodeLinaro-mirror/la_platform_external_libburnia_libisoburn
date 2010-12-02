@@ -3082,6 +3082,8 @@ programs trigger comparable actions.
      Writing to stdout is possible only if -as "mkisofs" was among the
      start arguments or if other start arguments pointed the output
      drive to standard output.
+     -print-size inhibits automatic image production at program end.
+     This ban is lifted only if the pending image changes get discarded.
      Not original mkisofs options are --quoted_path_list , --hardlinks
      , --acl , --xattr , --md5 , --stdio_sync .  They work like the
      xorriso options with the same name and hardcoded argument "on",
@@ -3344,7 +3346,8 @@ File: xorriso.info,  Node: Frontend,  Next: ExDevices,  Prev: Scripting,  Up: Op
 
 -mark text
      If text is not empty it will get put out on "M" channel each time
-     after a dialog line has been processed.
+     xorriso is ready for the next dialog line or before xorriso
+     performs a command that was entered to the pager prompt.
 
 -prog text
      Use text as name of this program in subsequent messages
@@ -4037,7 +4040,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -out_charset   sets output character set: SetWrite.         (line 156)
 * -outdev   aquires a drive for output:  AqDrive.             (line  29)
 * -overwrite   enables overwriting in ISO: SetInsert.         (line 127)
-* -pacifier   controls pacifier text form: Emulation.         (line 130)
+* -pacifier   controls pacifier text form: Emulation.         (line 132)
 * -padding   sets amount of image padding: SetWrite.          (line 239)
 * -page   set terminal geometry:         DialogCtl.           (line  15)
 * -paste_in   copies file into disk file: Restore.            (line 117)
@@ -4047,8 +4050,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -preparer_id   sets preparer id:       SetWrite.            (line 144)
 * -print   prints text line:             Scripting.           (line  77)
 * -print_size   predicts image size:     Inquiry.             (line  69)
-* -prog   sets program name:             Frontend.            (line  29)
-* -prog_help   prints help text:         Frontend.            (line  32)
+* -prog   sets program name:             Frontend.            (line  30)
+* -prog_help   prints help text:         Frontend.            (line  33)
 * -prompt   prompts for enter key:       Scripting.           (line  80)
 * -publisher   sets publisher id:        SetWrite.            (line  84)
 * -pvd_info   shows image id strings:    Inquiry.             (line  78)
@@ -4057,7 +4060,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -quoted_not_list   sets exclusions:    SetInsert.           (line  72)
 * -quoted_path_list   inserts paths from disk file: Insert.   (line  80)
 * -read_mkisofsrc   searches and reads .mkisofsrc file: Emulation.
-                                                              (line 118)
+                                                              (line 120)
 * -reassure   enables confirmation question: DialogCtl.       (line  28)
 * -report_about   controls verbosity:    Exception.           (line  55)
 * -return_with   controls exit value:    Exception.           (line  39)
@@ -4067,7 +4070,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -rollback   discards pending changes:  Writing.             (line   9)
 * -rollback_end   ends program without writing: Scripting.    (line 125)
 * -rom_toc_scan   searches for sessions: Loading.             (line 198)
-* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 140)
+* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 142)
 * -scsi_log   reports SCSI commands:     Scripting.           (line 113)
 * -session_log   logs written sessions:  Scripting.           (line 104)
 * -session_string   composes session info line: Inquiry.      (line  56)
@@ -4124,11 +4127,11 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Backslash Interpretation, _definition: Processing.          (line  49)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 177)
 * Backup, enable features, -for_backup:  Loading.             (line 172)
-* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 140)
+* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 142)
 * Blank media, _definition:              Media.               (line  29)
 * Blind growing, _definition:            Methods.             (line  40)
 * Bootability, control, -boot_image:     Bootable.            (line  26)
-* cdrecord, Emulation:                   Emulation.           (line  85)
+* cdrecord, Emulation:                   Emulation.           (line  87)
 * Character Set, _definition:            Charset.             (line   6)
 * Character Set, for input, -in_charset: Loading.             (line  87)
 * Character Set, for input/output, -charset: Charset.         (line  43)
@@ -4163,10 +4166,10 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, write and eject, -commit_eject: Writing.             (line  40)
 * El Torito, _definiton:                 Extras.              (line  19)
 * Emulation, -as:                        Emulation.           (line  13)
-* Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 118)
-* Emulation, cdrecord, -as:              Emulation.           (line  85)
+* Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 120)
+* Emulation, cdrecord, -as:              Emulation.           (line  87)
 * Emulation, mkisofs, -as:               Emulation.           (line  16)
-* Emulation, pacifier form, -pacifier:   Emulation.           (line 130)
+* Emulation, pacifier form, -pacifier:   Emulation.           (line 132)
 * Examples:                              Examples.            (line   6)
 * Filter, _definition:                   Filter.              (line   6)
 * Filter, apply to file tree, -set_filter_r: Filter.          (line  84)
@@ -4279,12 +4282,12 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Program, end and write, -end:          Scripting.           (line 122)
 * Program, end without writing, -rollback_end: Scripting.     (line 125)
 * Program, print help text, -help:       Scripting.           (line  16)
-* Program, print help text, -prog_help:  Frontend.            (line  32)
+* Program, print help text, -prog_help:  Frontend.            (line  33)
 * Program, print text line, -print:      Scripting.           (line  77)
 * Program, print version, -version:      Scripting.           (line  19)
 * Program, prompt for enter key, -prompt: Scripting.          (line  80)
 * Program, replace --, -list_delimiter:  Scripting.           (line  38)
-* Program, set name, -prog:              Frontend.            (line  29)
+* Program, set name, -prog:              Frontend.            (line  30)
 * Program, show current settings, -status: Scripting.         (line  25)
 * Program, status history, -status_history_max: Scripting.    (line  34)
 * Quoted input, _definiton:              Processing.          (line  43)
@@ -4380,29 +4383,29 @@ Node: Navigate129044
 Node: Verify136642
 Node: Restore145062
 Node: Emulation151718
-Node: Scripting159865
-Node: Frontend165427
-Node: Examples166640
-Node: ExDevices167809
-Node: ExCreate168443
-Node: ExDialog169717
-Node: ExGrowing170979
-Node: ExModifying171781
-Node: ExBootable172282
-Node: ExCharset172829
-Node: ExPseudo173657
-Node: ExCdrecord174551
-Node: ExMkisofs174866
-Node: ExGrowisofs175869
-Node: ExException176993
-Node: ExTime177447
-Node: ExIncBackup177906
-Node: ExRestore181378
-Node: ExRecovery182347
-Node: Files182913
-Node: Seealso184141
-Node: Legal184665
-Node: CommandIdx185587
-Node: ConceptIdx199812
+Node: Scripting160007
+Node: Frontend165569
+Node: Examples166864
+Node: ExDevices168033
+Node: ExCreate168667
+Node: ExDialog169941
+Node: ExGrowing171203
+Node: ExModifying172005
+Node: ExBootable172506
+Node: ExCharset173053
+Node: ExPseudo173881
+Node: ExCdrecord174775
+Node: ExMkisofs175090
+Node: ExGrowisofs176093
+Node: ExException177217
+Node: ExTime177671
+Node: ExIncBackup178130
+Node: ExRestore181602
+Node: ExRecovery182571
+Node: Files183137
+Node: Seealso184365
+Node: Legal184889
+Node: CommandIdx185811
+Node: ConceptIdx200036
 
 End Tag Table

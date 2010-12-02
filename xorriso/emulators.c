@@ -1678,8 +1678,8 @@ ex:;
  if(was_path && !do_print_size)
    Xorriso_pacifier_callback(xorriso, "files added", xorriso->pacifier_count,
                              xorriso->pacifier_total, "", 1);
- if(do_print_size && xorriso->volset_change_pending)
-   Xorriso_option_rollback(xorriso, 0);
+ if(do_print_size && xorriso->volset_change_pending == 1)
+   xorriso->volset_change_pending= 2;
  if(weight_list != NULL)
    free(weight_list);
  if(delay_opt_list != NULL)
