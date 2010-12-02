@@ -1538,6 +1538,11 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Options
           "joliet", "off".
           E.g.:
           -find / -disk_name *_secret -exec hide on
+    estimate_size
+          prints a lower and an upper estimation of the number of
+          blocks which the found files together will occupy in the
+          emering ISO image.  This does not account for the superblock,
+          for the directories in the -find path, or for image padding.
     find
           performs another run of -find on the matching file address.
           It accepts the same params as -find, except iso_rr_path.
@@ -4370,42 +4375,42 @@ Node: Insert40593
 Node: SetInsert48950
 Node: Manip57517
 Node: CmdFind66198
-Node: Filter76149
-Node: Writing80498
-Node: SetWrite86787
-Node: Bootable98738
-Node: Jigdo111045
-Node: Charset115303
-Node: Exception118054
-Node: DialogCtl122569
-Node: Inquiry124914
-Node: Navigate129044
-Node: Verify136642
-Node: Restore145062
-Node: Emulation151718
-Node: Scripting160007
-Node: Frontend165569
-Node: Examples166864
-Node: ExDevices168033
-Node: ExCreate168667
-Node: ExDialog169941
-Node: ExGrowing171203
-Node: ExModifying172005
-Node: ExBootable172506
-Node: ExCharset173053
-Node: ExPseudo173881
-Node: ExCdrecord174775
-Node: ExMkisofs175090
-Node: ExGrowisofs176093
-Node: ExException177217
-Node: ExTime177671
-Node: ExIncBackup178130
-Node: ExRestore181602
-Node: ExRecovery182571
-Node: Files183137
-Node: Seealso184365
-Node: Legal184889
-Node: CommandIdx185811
-Node: ConceptIdx200036
+Node: Filter76443
+Node: Writing80792
+Node: SetWrite87081
+Node: Bootable99032
+Node: Jigdo111339
+Node: Charset115597
+Node: Exception118348
+Node: DialogCtl122863
+Node: Inquiry125208
+Node: Navigate129338
+Node: Verify136936
+Node: Restore145356
+Node: Emulation152012
+Node: Scripting160301
+Node: Frontend165863
+Node: Examples167158
+Node: ExDevices168327
+Node: ExCreate168961
+Node: ExDialog170235
+Node: ExGrowing171497
+Node: ExModifying172299
+Node: ExBootable172800
+Node: ExCharset173347
+Node: ExPseudo174175
+Node: ExCdrecord175069
+Node: ExMkisofs175384
+Node: ExGrowisofs176387
+Node: ExException177511
+Node: ExTime177965
+Node: ExIncBackup178424
+Node: ExRestore181896
+Node: ExRecovery182865
+Node: Files183431
+Node: Seealso184659
+Node: Legal185183
+Node: CommandIdx186105
+Node: ConceptIdx200330
 
 End Tag Table

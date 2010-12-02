@@ -552,5 +552,9 @@ int Xorriso_preparer_string(struct XorrisO *xorriso, char xorriso_id[129],
 int Xorriso_jigdo_interpreter(struct XorrisO *xorriso, char *aspect, char *arg,
                               int flag);
 
+
+int Xorriso_estimate_file_size(struct XorrisO *xorriso, struct FindjoB *job,
+                      char *basename, mode_t st_mode, off_t st_size, int flag);
+
 #endif /* Xorrisoburn_includeD */
 

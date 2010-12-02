@@ -1712,6 +1712,12 @@ E.g.:
 .br
   -find / -disk_name *_secret -exec hide on
 .br
+\fBestimate_size\fR
+prints a lower and an upper estimation of the number of blocks which the
+found files together will occupy in the emering ISO image.
+This does not account for the superblock,
+for the directories in the -find path, or for image padding.
+.br
 \fBfind\fR
 performs another run of -find on the matching file address.
 It accepts the same params as -find, except iso_rr_path.
