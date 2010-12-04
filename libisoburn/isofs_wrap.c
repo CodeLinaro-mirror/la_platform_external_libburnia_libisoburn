@@ -201,6 +201,7 @@ create_blank_image:;
    if(read_opts->displacement_sign == -1) {
      if(ms_block+ read_opts->displacement < ms_block) {
 displacement_rollover:;
+       sprintf(msg, "Displacement offset leads outside 32 bit range.");
        isoburn_msgs_submit(o, 0x00060000, msg, 0, "FAILURE", 0);
        return 0;
      }
