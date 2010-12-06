@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Dec 04, 2010"
+@c man .TH XORRISO 1 "Dec 06, 2010"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -842,8 +842,11 @@ will be reset to "auto".
 @cindex Session, altered start address, -displacement
 Compensate an eventual displacement of the image versus the start address
 for which the image was prepared. This affects only loading of ISO images
-and reading of their files. Writing is not allowed as long as -displacement
-is non-zero.
+and reading of their files. The multi-session method of growing is not allowed
+as long as -displacement is non-zero. I.e. -indev and -outdev must be
+different. Eventually the displacement is reset to 0 before the drive
+gets re-aquired after writing.
+@*
 Examples:
 @*
 If a track of a CD starts at block 123456 and gets copied to a disk file
