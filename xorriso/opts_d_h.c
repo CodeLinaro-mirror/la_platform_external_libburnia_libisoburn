@@ -1045,11 +1045,11 @@ ex:;
    Xorriso_report_md5_outcome(xorriso, first_job->target, 0);
  if(first_job->action == 40) {
    sprintf(xorriso->result_line,"Size lower   : %lus\n",
-          (unsigned long) (job->estim_lower_size / (off_t) 2048));
+          (unsigned long) (first_job->estim_lower_size / (off_t) 2048));
    Xorriso_result(xorriso,0);
    sprintf(xorriso->result_line,"Size upper   : %lus\n",
-          (unsigned long) ((job->estim_upper_size / (off_t) 2048) +
-                           !!(job->estim_upper_size % 2048)));
+          (unsigned long) ((first_job->estim_upper_size / (off_t) 2048) +
+                           !!(first_job->estim_upper_size % 2048)));
    Xorriso_result(xorriso,0);
  }
  if(access_acl_text != NULL)
