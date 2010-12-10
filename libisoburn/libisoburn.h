@@ -224,7 +224,7 @@ void isoburn_version(int *major, int *minor, int *micro);
 */
 #define isoburn_libisofs_req_major  0
 #define isoburn_libisofs_req_minor  6
-#define isoburn_libisofs_req_micro 39 
+#define isoburn_libisofs_req_micro 40 
 
 /** The minimum version of libburn to be used with this version of libisoburn
     at compile time.
