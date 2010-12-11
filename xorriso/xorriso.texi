@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Dec 06, 2010"
+@c man .TH XORRISO 1 "Dec 10, 2010"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -504,9 +504,8 @@ characters. Rock Ridge fulfills this demand.
 @sp 1
 @cindex El Torito, _definiton
 An @strong{El Torito}
-boot record connects one or more boot images, which are binary program files
-stored in the ISO image, with the bootstrapping facility of
-contemporary computers.
+boot record points the BIOS bootstrapping facility to one or more boot
+images, which are binary program files stored in the ISO image.
 The content of the boot image files is not in the scope of El Torito.
 @*
 Most bootable GNU/Linux CDs are equipped with ISOLINUX or GRUB boot images.
@@ -526,7 +525,8 @@ Emulation -as mkisofs supports the example options out of the ISOLINUX wiki,
 the options used in GRUB script grub-mkrescue, and the example in the
 FreeBSD AvgLiveCD wiki.
 @*
-The support for other boot image types is sparse.
+There is support for boot facilities other than PC BIOS:
+EFI, MIPS Big Endian (SGI), MIPS Little Endian (DEC), SUN SPARC.
 @*
 @c man .PP
 @sp 1
@@ -1852,6 +1852,9 @@ Matches files which use data blocks marked as damaged by a previous
 run of -check_media. The damage info vanishes when a new ISO image gets
 loaded.
 @*
+Note that a MD5 session mismatch marks all files of the session as damaged.
+If finer distinction is desired, perform -md5 off before -check_media.
+@*
 @item -pending_data :
 Matches files which get their content from outside the loaded ISO image.
 @*
@@ -2083,7 +2086,7 @@ E.g.:
 @*
 @item estimate_size
 prints a lower and an upper estimation of the number of blocks which the
-found files together will occupy in the emering ISO image.
+found files together will occupy in the emerging ISO image.
 This does not account for the superblock,
 for the directories in the -find path, or for image padding.
 @*
@@ -3633,7 +3636,7 @@ actions it will always perform action "echo".
 @table @asis
 @sp 1
 @item in_iso
-reports the path if its counterpart exist in the ISO image.
+reports the path if its counterpart exists in the ISO image.
 For this the disk_path of the -findx command gets replaced
 by the iso_rr_path given as parameter.
 @*
@@ -3657,6 +3660,12 @@ contains files. To be used with -type "m" to report mount points.
 @item empty_iso_dir
 deletes all files from the counterpart
 in the ISO image. To be used with -type "m" to truncate mount points.
+@*
+@item estimate_size
+prints a lower and an upper estimation of the number of blocks which the
+found files together will occupy in the emerging ISO image.
+This does not account for the superblock,
+for the directories in the -findx path, or for image padding.
 @end table
 @c man .TP
 @item -compare disk_path iso_rr_path
@@ -3791,6 +3800,8 @@ Non-default options are:
 @item report="files"
 lists the files which use damaged blocks (not with use=outdev).
 The format is like with find -exec report_damage.
+Note that a MD5 session mismatch marks all files of the session as damaged.
+If finer distinction is desired, perform -md5 off before -check_media.
 @*
 @item report="blocks_files"
 first lists damaged blocks and then affected files.
