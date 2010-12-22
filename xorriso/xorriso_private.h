@@ -154,6 +154,7 @@ struct XorrisO { /* the global context of xorriso */
  char scdbackup_tag_listname[SfileadrL];
 
  int relax_compliance;        /* opaque bitfield to be set by xorrisoburn */
+ int untranslated_name_len;
  int do_follow_pattern;
  int do_follow_param;
  int do_follow_links;

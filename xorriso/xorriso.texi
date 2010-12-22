@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Dec 10, 2010"
+@c man .TH XORRISO 1 "Dec 22, 2010"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -965,12 +965,6 @@ are both in effect. This restricts hard linking to other files restored by
 the same single extract command. -hardlinks "normal_extract" re-enables
 wide and expensive hardlink accumulation.
 @*
-@c B00613 : disabled because implemented faulty from beginning:
-@c Hardlink processing automatically enables @strong{-compliance new_rr}.
-@c This may be overridden by a following -compliance old_rr . In this case
-@c the resulting image will violate the RRIP-1.10 specs for entry PX in
-@c the same way as mkisofs does.
-@c man .TP
 @item -acl "on"|"off"
 @kindex -acl   controls handling of ACLs
 @cindex ACL, control handling, -acl
@@ -2423,6 +2417,16 @@ Rule keywords are:
 "lowercase" allow lowercase characters in ISO file names.
 @*
 "full_ascii" allow all ASCII characters in ISO file names.
+@*
+"untranslated_names" might be dangerous for inadverted reader programs
+which rely on the restriction to at most 37 characters in ISO file names.
+This option allows ISO file names up to 96 characters with no character
+conversion. If a file name has more characters, then image production will
+fail deliberately.
+@*
+"untranslated_name_len="number enables untranslated_names with a smaller limit
+for the length of file names. 0 disables this feature, -1 chooses maximum
+length limit, numbers larger than 0 give the desired length limit.
 @*
 "joliet_long_paths" allow Joliet paths longer than 240 characters.
 @*
