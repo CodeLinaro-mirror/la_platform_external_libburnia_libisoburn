@@ -3140,6 +3140,8 @@ programs trigger comparable actions.
      -partition_offset number is -boot_image any
      partition_offset=number.
      Option -append_partition is supported.
+     -untranslated_name_len number is -compliance
+     untranslated_name_len=number.
      The options of genisoimage Jigdo Template Extraction are
      recognized and performed via xorriso option -jigdo. See the
      "Alias:" names there for the meaning of the genisoimage options.
@@ -4070,7 +4072,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -out_charset   sets output character set: SetWrite.         (line 165)
 * -outdev   aquires a drive for output:  AqDrive.             (line  29)
 * -overwrite   enables overwriting in ISO: SetInsert.         (line 127)
-* -pacifier   controls pacifier text form: Emulation.         (line 132)
+* -pacifier   controls pacifier text form: Emulation.         (line 134)
 * -padding   sets amount of image padding: SetWrite.          (line 248)
 * -page   set terminal geometry:         DialogCtl.           (line  15)
 * -paste_in   copies file into disk file: Restore.            (line 117)
@@ -4090,7 +4092,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -quoted_not_list   sets exclusions:    SetInsert.           (line  72)
 * -quoted_path_list   inserts paths from disk file: Insert.   (line  80)
 * -read_mkisofsrc   searches and reads .mkisofsrc file: Emulation.
-                                                              (line 120)
+                                                              (line 122)
 * -reassure   enables confirmation question: DialogCtl.       (line  28)
 * -report_about   controls verbosity:    Exception.           (line  55)
 * -return_with   controls exit value:    Exception.           (line  39)
@@ -4100,7 +4102,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -rollback   discards pending changes:  Writing.             (line   9)
 * -rollback_end   ends program without writing: Scripting.    (line 125)
 * -rom_toc_scan   searches for sessions: Loading.             (line 203)
-* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 142)
+* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 144)
 * -scsi_log   reports SCSI commands:     Scripting.           (line 113)
 * -session_log   logs written sessions:  Scripting.           (line 104)
 * -session_string   composes session info line: Inquiry.      (line  56)
@@ -4157,11 +4159,11 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Backslash Interpretation, _definition: Processing.          (line  49)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 182)
 * Backup, enable features, -for_backup:  Loading.             (line 177)
-* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 142)
+* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 144)
 * Blank media, _definition:              Media.               (line  29)
 * Blind growing, _definition:            Methods.             (line  40)
 * Bootability, control, -boot_image:     Bootable.            (line  26)
-* cdrecord, Emulation:                   Emulation.           (line  87)
+* cdrecord, Emulation:                   Emulation.           (line  89)
 * Character Set, _definition:            Charset.             (line   6)
 * Character Set, for input, -in_charset: Loading.             (line  92)
 * Character Set, for input/output, -charset: Charset.         (line  43)
@@ -4196,10 +4198,10 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, write and eject, -commit_eject: Writing.             (line  40)
 * El Torito, _definiton:                 Extras.              (line  19)
 * Emulation, -as:                        Emulation.           (line  13)
-* Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 120)
-* Emulation, cdrecord, -as:              Emulation.           (line  87)
+* Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 122)
+* Emulation, cdrecord, -as:              Emulation.           (line  89)
 * Emulation, mkisofs, -as:               Emulation.           (line  16)
-* Emulation, pacifier form, -pacifier:   Emulation.           (line 132)
+* Emulation, pacifier form, -pacifier:   Emulation.           (line 134)
 * Examples:                              Examples.            (line   6)
 * Filter, _definition:                   Filter.              (line   6)
 * Filter, apply to file tree, -set_filter_r: Filter.          (line  84)
@@ -4413,29 +4415,29 @@ Node: Navigate130386
 Node: Verify138281
 Node: Restore146870
 Node: Emulation153526
-Node: Scripting161815
-Node: Frontend167377
-Node: Examples168672
-Node: ExDevices169841
-Node: ExCreate170475
-Node: ExDialog171749
-Node: ExGrowing173011
-Node: ExModifying173813
-Node: ExBootable174314
-Node: ExCharset174861
-Node: ExPseudo175689
-Node: ExCdrecord176583
-Node: ExMkisofs176898
-Node: ExGrowisofs177901
-Node: ExException179025
-Node: ExTime179479
-Node: ExIncBackup179938
-Node: ExRestore183410
-Node: ExRecovery184379
-Node: Files184945
-Node: Seealso186173
-Node: Legal186697
-Node: CommandIdx187619
-Node: ConceptIdx201845
+Node: Scripting161900
+Node: Frontend167462
+Node: Examples168757
+Node: ExDevices169926
+Node: ExCreate170560
+Node: ExDialog171834
+Node: ExGrowing173096
+Node: ExModifying173898
+Node: ExBootable174399
+Node: ExCharset174946
+Node: ExPseudo175774
+Node: ExCdrecord176668
+Node: ExMkisofs176983
+Node: ExGrowisofs177986
+Node: ExException179110
+Node: ExTime179564
+Node: ExIncBackup180023
+Node: ExRestore183495
+Node: ExRecovery184464
+Node: Files185030
+Node: Seealso186258
+Node: Legal186782
+Node: CommandIdx187704
+Node: ConceptIdx201930
 
 End Tag Table

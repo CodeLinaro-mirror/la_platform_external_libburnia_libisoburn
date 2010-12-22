@@ -4183,6 +4183,9 @@ instead of -G to apply the effect of -boot_image isolinux partition_table=on.
 @*
 Option @minus{}append_partition is supported.
 @*
+@minus{}untranslated_name_len number is
+@minus{}compliance untranslated_name_len=number.
+@*
 The options of genisoimage Jigdo Template Extraction are recognized and
 performed via xorriso option -jigdo. See the "Alias:" names there for the
 meaning of the genisoimage options.
