@@ -120,6 +120,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  strcpy(m->list_delimiter, "--");
  m->ino_behavior= 7;
  m->do_joliet= 0;
+ m->do_iso1999= 0;
  m->do_aaip= 0;
  m->do_md5= 0;
  m->no_emul_toc= 0;

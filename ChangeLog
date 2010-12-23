@@ -1,6 +1,11 @@
 SVN trunk (to become libisoburn-0.6.8.pl00.tar.gz)
 ===============================================================================
-- no novelties yet
+libisoburn novelties:
+* New API call isoburn_igopt_set_untranslated_name_len()
+xorriso novelties:
+* New -compliance options untranslated_names , untranslated_name_len=
+* New -as mkisofs option -untranslated_name_len
+* New -compliance option iso_9660_1999, -as mkisofs option -iso-level 4
 
 libisoburn-0.6.6.pl00.tar.gz  Sun Dec 12 2010
 ===============================================================================
