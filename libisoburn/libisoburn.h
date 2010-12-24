@@ -952,6 +952,7 @@ int isoburn_igopt_destroy(struct isoburn_imgen_opts **o, int flag);
     @param level is a term of the ISO 9660 standard. It should be one of:
                  1= filenames restricted to form 8.3
                  2= filenames allowed up to 31 characters
+                 3= file content may be larger than 4 GB - 1.
     @return      1 success, <=0 failure
 */
 int isoburn_igopt_set_level(struct isoburn_imgen_opts *o, int level);
