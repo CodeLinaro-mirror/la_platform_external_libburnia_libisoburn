@@ -119,6 +119,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->split_size= 0;
  strcpy(m->list_delimiter, "--");
  m->ino_behavior= 7;
+ m->iso_level= 3;
  m->do_joliet= 0;
  m->do_iso1999= 0;
  m->do_aaip= 0;

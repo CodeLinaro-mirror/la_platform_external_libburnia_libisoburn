@@ -123,6 +123,7 @@ struct XorrisO { /* the global context of xorriso */
                             Do not create or use hln arrays if sort_lba_on
                     */
 
+ int iso_level;
  int do_joliet;
  int do_iso1999;
 
