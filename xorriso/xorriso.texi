@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Dec 24, 2010"
+@c man .TH XORRISO 1 "Dec 25, 2010"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2405,6 +2405,12 @@ and -file_size_limit <= 4g - 1, or level 2 with ISO names up to
 length 32 and the same -file_size_limit, or level 3 with ISO names up to
 length 32 and -file_size_limit >= 400g -200k. If necessary -file_size_limit
 gets adjusted.
+@*
+"allow_dir_id_ext" allows ISO names of directories to have a name extension
+as with other file types. It does not force dots and it omits the version
+number, though. This is a bad tradition of mkisofs which violates ECMA-119.
+Especially ISO level 1 only allows 8 characters in a directory name and
+not 8.3.
 @*
 "omit_version" does not add versions (";1") to ISO and Joliet file names.
 @*
