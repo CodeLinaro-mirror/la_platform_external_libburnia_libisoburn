@@ -466,6 +466,7 @@ int isoburn_prepare_disc_aux(struct burn_drive *in_d, struct burn_drive *out_d,
    iso_write_opts_set_rrip_1_10_px_ino(wopts, 1);
  iso_write_opts_set_aaip(wopts, opts->aaip);
  iso_write_opts_set_untranslated_name_len(wopts, opts->untranslated_name_len);
+ iso_write_opts_set_allow_dir_id_ext(wopts, opts->allow_dir_id_ext);
  iso_write_opts_set_omit_version_numbers(wopts, opts->omit_version_numbers);
  iso_write_opts_set_allow_deep_paths(wopts, opts->allow_deep_paths);
  iso_write_opts_set_allow_longer_paths(wopts, opts->allow_longer_paths);
@@ -934,6 +935,7 @@ int isoburn_igopt_new(struct isoburn_imgen_opts **new_o, int flag)
  o->hardlinks= 0;
  o->aaip = 0;
  o->untranslated_name_len = 0;
+ o->allow_dir_id_ext = 0;
  o->omit_version_numbers= 0;
  o->allow_deep_paths= 1;
  o->allow_longer_paths= 0;
@@ -1048,6 +1050,7 @@ int isoburn_igopt_set_relaxed(struct isoburn_imgen_opts *o, int relax)
  o->rrip_version_1_10= !!(relax & isoburn_igopt_rrip_version_1_10);
  o->dir_rec_mtime= !!(relax & isoburn_igopt_dir_rec_mtime);
  o->aaip_susp_1_10= !!(relax & isoburn_igopt_aaip_susp_1_10);
+ o->allow_dir_id_ext= !!(relax & isoburn_igopt_allow_dir_id_ext);
  return(1);
 }
 
@@ -1061,7 +1064,8 @@ int isoburn_igopt_get_relaxed(struct isoburn_imgen_opts *o, int *relax)
          ((!!o->always_gmt)<<8)         | ((!!o->rrip_version_1_10)<<9) |
          ((!!o->dir_rec_mtime)<<10)     | ((!!o->aaip_susp_1_10)<<11) |
          ((!!(o->omit_version_numbers & 2))<<12) |
-         ((!!(o->no_force_dots & 2))<<13);
+         ((!!(o->no_force_dots & 2))<<13) |
+         ((!!o->allow_dir_id_ext) << 14);
  return(1);
 }
 
