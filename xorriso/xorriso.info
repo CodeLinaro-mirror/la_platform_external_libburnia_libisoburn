@@ -2596,7 +2596,8 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Opti
 -print_size
      Print the foreseeable consumption of 2048 byte blocks by next
      -commit. This can last a while as a -commit gets prepared and only
-     in last moment is revoked by this option.
+     in last moment is revoked by this option.  The result depends on
+     several settings and also on the kind of output device.
 
 -tell_media_space
      Print available space on output media and the free space after
@@ -3138,7 +3139,10 @@ programs trigger comparable actions.
      , --acl , --xattr , --md5 , --stdio_sync .  They work like the
      xorriso options with the same name and hardcoded argument "on",
      e.g. -acl "on".  Explicit arguments are expected by --stdio_sync
-     and --scdbackup_tag.  --no-emul-toc is -compliance no_emul_toc.
+     and --scdbackup_tag.
+     The capability to preserve multi-session history on overwriteable
+     media gets disabled by default. It can be enabled by using
+     --emul-toc with the first session. See -compliance no_emul_toc.
      --sort-weight gets as arguments a number and an iso_rr_path.  The
      number becomes the LBA sorting weight of regular file iso_rr_path
      or of all regular files underneath directory iso_rr_path.  (See
@@ -4092,7 +4096,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -out_charset   sets output character set: SetWrite.         (line 180)
 * -outdev   aquires a drive for output:  AqDrive.             (line  29)
 * -overwrite   enables overwriting in ISO: SetInsert.         (line 127)
-* -pacifier   controls pacifier text form: Emulation.         (line 139)
+* -pacifier   controls pacifier text form: Emulation.         (line 142)
 * -padding   sets amount of image padding: SetWrite.          (line 263)
 * -page   set terminal geometry:         DialogCtl.           (line  15)
 * -paste_in   copies file into disk file: Restore.            (line 117)
@@ -4106,13 +4110,13 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -prog_help   prints help text:         Frontend.            (line  33)
 * -prompt   prompts for enter key:       Scripting.           (line  80)
 * -publisher   sets publisher id:        SetWrite.            (line 108)
-* -pvd_info   shows image id strings:    Inquiry.             (line  78)
+* -pvd_info   shows image id strings:    Inquiry.             (line  79)
 * -pwd   tells working directory in ISO: Navigate.            (line  20)
 * -pwdx   tells working directory on disk: Navigate.          (line  23)
 * -quoted_not_list   sets exclusions:    SetInsert.           (line  72)
 * -quoted_path_list   inserts paths from disk file: Insert.   (line  80)
 * -read_mkisofsrc   searches and reads .mkisofsrc file: Emulation.
-                                                              (line 127)
+                                                              (line 130)
 * -reassure   enables confirmation question: DialogCtl.       (line  28)
 * -report_about   controls verbosity:    Exception.           (line  55)
 * -return_with   controls exit value:    Exception.           (line  39)
@@ -4122,7 +4126,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -rollback   discards pending changes:  Writing.             (line   9)
 * -rollback_end   ends program without writing: Scripting.    (line 125)
 * -rom_toc_scan   searches for sessions: Loading.             (line 203)
-* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 149)
+* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 152)
 * -scsi_log   reports SCSI commands:     Scripting.           (line 113)
 * -session_log   logs written sessions:  Scripting.           (line 104)
 * -session_string   composes session info line: Inquiry.      (line  56)
@@ -4143,7 +4147,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -stdio_sync   controls stdio buffer:   SetWrite.            (line 240)
 * -stream_recording   controls defect management: SetWrite.   (line 221)
 * -system_id   sets system id:           SetWrite.            (line 123)
-* -tell_media_space   reports free space: Inquiry.            (line  74)
+* -tell_media_space   reports free space: Inquiry.            (line  75)
 * -temp_mem_limit   curbs memory consumption: Scripting.      (line  70)
 * -toc   shows list of sessions:         Inquiry.             (line  18)
 * -uid   sets global ownership:          SetWrite.            (line 186)
@@ -4179,11 +4183,11 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Backslash Interpretation, _definition: Processing.          (line  49)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 182)
 * Backup, enable features, -for_backup:  Loading.             (line 177)
-* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 149)
+* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 152)
 * Blank media, _definition:              Media.               (line  29)
 * Blind growing, _definition:            Methods.             (line  40)
 * Bootability, control, -boot_image:     Bootable.            (line  26)
-* cdrecord, Emulation:                   Emulation.           (line  94)
+* cdrecord, Emulation:                   Emulation.           (line  97)
 * Character Set, _definition:            Charset.             (line   6)
 * Character Set, for input, -in_charset: Loading.             (line  92)
 * Character Set, for input/output, -charset: Charset.         (line  43)
@@ -4218,10 +4222,10 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, write and eject, -commit_eject: Writing.             (line  40)
 * El Torito, _definiton:                 Extras.              (line  19)
 * Emulation, -as:                        Emulation.           (line  13)
-* Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 127)
-* Emulation, cdrecord, -as:              Emulation.           (line  94)
+* Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 130)
+* Emulation, cdrecord, -as:              Emulation.           (line  97)
 * Emulation, mkisofs, -as:               Emulation.           (line  16)
-* Emulation, pacifier form, -pacifier:   Emulation.           (line 139)
+* Emulation, pacifier form, -pacifier:   Emulation.           (line 142)
 * Examples:                              Examples.            (line   6)
 * Filter, _definition:                   Filter.              (line   6)
 * Filter, apply to file tree, -set_filter_r: Filter.          (line  84)
@@ -4251,7 +4255,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Image, set volume id, -volid:          SetWrite.            (line  84)
 * Image, set volume set id, -volset_id:  SetWrite.            (line 103)
 * Image, set volume timestamp, -volume_date: SetWrite.        (line 130)
-* Image, show id strings, -pvd_info:     Inquiry.             (line  78)
+* Image, show id strings, -pvd_info:     Inquiry.             (line  79)
 * Insert, enable overwriting, -overwrite: SetInsert.          (line 127)
 * Insert, file exclusion absolute, -not_paths: SetInsert.     (line  55)
 * Insert, file exclusion from file, -not_list: SetInsert.     (line  67)
@@ -4387,7 +4391,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Write, defect management, -stream_recording: SetWrite.      (line 221)
 * Write, enable Joliet, -joliet:         SetWrite.            (line  10)
 * Write, fifo size, -fs:                 SetWrite.            (line 250)
-* Write, free space, -tell_media_space:  Inquiry.             (line  74)
+* Write, free space, -tell_media_space:  Inquiry.             (line  75)
 * Write, log problematic disk files, -errfile_log: Scripting. (line  84)
 * Write, log written sessions, -session_log: Scripting.       (line 104)
 * Write, padding image, -padding:        SetWrite.            (line 263)
@@ -4431,33 +4435,33 @@ Node: Charset117519
 Node: Exception120270
 Node: DialogCtl124785
 Node: Inquiry127130
-Node: Navigate131260
-Node: Verify139155
-Node: Restore147744
-Node: Emulation154400
-Node: Scripting163071
-Node: Frontend168633
-Node: Examples169928
-Node: ExDevices171097
-Node: ExCreate171731
-Node: ExDialog173005
-Node: ExGrowing174267
-Node: ExModifying175069
-Node: ExBootable175570
-Node: ExCharset176117
-Node: ExPseudo176945
-Node: ExCdrecord177839
-Node: ExMkisofs178154
-Node: ExGrowisofs179157
-Node: ExException180281
-Node: ExTime180735
-Node: ExIncBackup181194
-Node: ExRestore184666
-Node: ExRecovery185635
-Node: Files186201
-Node: Seealso187429
-Node: Legal187953
-Node: CommandIdx188875
-Node: ConceptIdx203101
+Node: Navigate131344
+Node: Verify139239
+Node: Restore147828
+Node: Emulation154484
+Node: Scripting163316
+Node: Frontend168878
+Node: Examples170173
+Node: ExDevices171342
+Node: ExCreate171976
+Node: ExDialog173250
+Node: ExGrowing174512
+Node: ExModifying175314
+Node: ExBootable175815
+Node: ExCharset176362
+Node: ExPseudo177190
+Node: ExCdrecord178084
+Node: ExMkisofs178399
+Node: ExGrowisofs179402
+Node: ExException180526
+Node: ExTime180980
+Node: ExIncBackup181439
+Node: ExRestore184911
+Node: ExRecovery185880
+Node: Files186446
+Node: Seealso187674
+Node: Legal188198
+Node: CommandIdx189120
+Node: ConceptIdx203346
 
 End Tag Table
