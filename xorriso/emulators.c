@@ -1526,10 +1526,6 @@ problem_handler_2:;
  continue;
    goto ex;
  }
- if(do_print_size) {
-   ret= Xorriso_option_print_size(xorriso, 1);
-   goto ex;
- }
  if(lower_r) {
    static char *lower_r_args[3]= {"/", "-exec", "mkisofs_r"};
    zero= 0;
@@ -1722,6 +1718,11 @@ problem_handler_boot:;
      xorriso->boot_image_cat_hidden|= ret;
    else if(ret < 0)
      was_failure= 1;
+ }
+
+ if(do_print_size) {
+   ret= Xorriso_option_print_size(xorriso, 1);
+   goto ex;
  }
 
  ret= !was_failure;
