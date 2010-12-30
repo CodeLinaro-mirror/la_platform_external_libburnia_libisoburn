@@ -19,6 +19,14 @@ extend the unclaimed area into vital blocks of the ISO image.
 
 --------------------------------------------------------------------------
 
+Meanwhile Debian
+[http://cdimage.debian.org/cdimage/daily-builds/daily/current/ daily]
+and [http://cdimage.debian.org/cdimage/weekly-builds/ weekly] builds make
+use of this feature with their bootable ISO images for i386 and amd64. E.g. 
+[http://cdimage.debian.org/cdimage/daily-builds/daily/current/i386/iso-cd/debian-testing-i386-businesscard.iso debian-testing-i386-businesscard.iso].
+
+--------------------------------------------------------------------------
+
 Example:
 
 Testing mountability and ISOLINUX bootability from USB stick and CD.
