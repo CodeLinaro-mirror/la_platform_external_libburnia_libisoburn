@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2010 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2011 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -52,6 +52,7 @@ int Xorriso_option_abort_on(struct XorrisO *xorriso, char *severity, int flag)
  if(Sfile_str(xorriso->abort_on_text,severity,0)<=0)
    return(-1);
  xorriso->abort_on_severity= sev;
+ xorriso->abort_on_is_default= 0;
  Xorriso_set_abort_severity(xorriso, 0);
  return(1);
 }
