@@ -3,9 +3,14 @@ SVN trunk (to become libisoburn-0.6.8.pl00.tar.gz)
 libisoburn novelties:
 * New API call isoburn_igopt_set_untranslated_name_len()
 xorriso novelties:
+* Bug fix: -as mkisofs -print-size did not account for -partition_offset
+* Default -abort_on value is now "FAILURE" with batch and "NEVER" with dialog
 * New -compliance options untranslated_names , untranslated_name_len=
 * New -as mkisofs option -untranslated_name_len
 * New -compliance option iso_9660_1999, -as mkisofs option -iso-level 4
+* New -compliance option iso_9660_level=number
+* New -compliance option allow_dir_id_ext, -as mkisofs -disallow_dir_id_ext
+* Disabled TOC emulation with -as mkisofs. May be re-enabled by --emul-toc.
 
 libisoburn-0.6.6.pl00.tar.gz  Sun Dec 12 2010
 ===============================================================================
