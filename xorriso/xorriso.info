@@ -2484,10 +2484,10 @@ File: xorriso.info,  Node: DialogCtl,  Next: Inquiry,  Prev: Exception,  Up: Opt
      Enable or disable to enter dialog mode after all arguments are
      processed.  In dialog mode input lines get prompted via readline
      or from stdin.
-     If no -abort_on severity was set when dialog starts, then "FATAL"
-     is set to avoid abort in most cases of wrong input. Before dialog
-     begins the default is "FAILURE" which e.g. aborts on unknown
-     commands.
+     If no -abort_on severity was set when dialog starts, then "NEVER"
+     is set to avoid abort in most cases of wrong input or other
+     problems. Before dialog begins, the default is "FAILURE" which
+     e.g. aborts on unknown commands.
      Mode "on" supports input of newline characters within quotation
      marks and line continuation by trailing backslash outside
      quotation marks.  Mode "single_line" does not.
@@ -4441,34 +4441,34 @@ Node: Jigdo113261
 Node: Charset117519
 Node: Exception120270
 Node: DialogCtl124785
-Node: Inquiry127353
-Node: Navigate131686
-Node: Verify139581
-Node: Restore148170
-Node: Emulation154826
-Node: Scripting163658
-Node: Frontend169220
-Node: Examples170515
-Node: ExDevices171684
-Node: ExCreate172318
-Node: ExDialog173592
-Node: ExGrowing174854
-Node: ExModifying175656
-Node: ExBootable176157
-Node: ExCharset176704
-Node: ExPseudo177532
-Node: ExCdrecord178426
-Node: ExMkisofs178741
-Node: ExGrowisofs179744
-Node: ExException180868
-Node: ExTime181322
-Node: ExIncBackup181781
-Node: ExRestore185271
-Node: ExRecovery186240
-Node: Files186806
-Node: Seealso188034
-Node: Legal188558
-Node: CommandIdx189480
-Node: ConceptIdx203706
+Node: Inquiry127372
+Node: Navigate131705
+Node: Verify139600
+Node: Restore148189
+Node: Emulation154845
+Node: Scripting163677
+Node: Frontend169239
+Node: Examples170534
+Node: ExDevices171703
+Node: ExCreate172337
+Node: ExDialog173611
+Node: ExGrowing174873
+Node: ExModifying175675
+Node: ExBootable176176
+Node: ExCharset176723
+Node: ExPseudo177551
+Node: ExCdrecord178445
+Node: ExMkisofs178760
+Node: ExGrowisofs179763
+Node: ExException180887
+Node: ExTime181341
+Node: ExIncBackup181800
+Node: ExRestore185290
+Node: ExRecovery186259
+Node: Files186825
+Node: Seealso188053
+Node: Legal188577
+Node: CommandIdx189499
+Node: ConceptIdx203725
 
 End Tag Table
