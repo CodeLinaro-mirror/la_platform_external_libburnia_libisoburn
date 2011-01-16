@@ -140,7 +140,8 @@ as above RIPLinux example. It boots to a GRUB prompt.
 
 Due to options -no-pad --no-emul-toc the image is about 300 kB smaller than
 the image produced by original grub-mkrescue. Else it would have grown by
-about 130 kB.
+about 130 kB. The mkisofs emulation of newer versions of xorriso has
+--no-emul-toc as default. Thus the overhead would only be about 50 kB.
 
 --------------------------------------------------------------------------
 
