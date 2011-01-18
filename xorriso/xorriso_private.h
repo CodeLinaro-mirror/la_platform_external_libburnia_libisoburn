@@ -20,7 +20,13 @@
 
 
 /* for uint32_t */
+#ifdef HAVE_STDINT_H
 #include <stdint.h>
+#else
+#ifdef HAVE_INTTYPES_H
+#include <inttypes.h>
+#endif
+#endif
 
 
 /** The source code release timestamp */
