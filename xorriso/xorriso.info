@@ -3141,6 +3141,9 @@ programs trigger comparable actions.
      directory names get allowed to violate the standard by -compliance
      option allow_dir_id_ext.  This may be avoided by option
      -disallow_dir_id_ext.
+     Currently there is no emulation for -root and -old-root.
+     Incremental backups can be done by native xorriso command
+     -update_r. See also EXAMPLES section.
      Not original mkisofs options are --quoted_path_list , --hardlinks
      , --acl , --xattr , --md5 , --stdio_sync .  They work like the
      xorriso options with the same name and hardcoded argument "on",
@@ -3825,6 +3828,9 @@ stored safely on a different media.  Always have a blank media ready to
 perform a full backup in case the update attempt fails due to
 insufficient remaining capacity.
 
+This example produces a result similar to  -root / -old-root / with
+mkisofs.
+
 
 File: xorriso.info,  Node: ExRestore,  Next: ExRecovery,  Prev: ExIncBackup,  Up: Examples
 
@@ -3950,7 +3956,7 @@ for libburnia-project.org
 13.2 Copyright
 ==============
 
-Copyright (c) 2007 - 2010 Thomas Schmitt
+Copyright (c) 2007 - 2011 Thomas Schmitt
 Permission is granted to distribute this text freely. It shall only be
 modified in sync with the technical properties of xorriso. If you make
 use of the license to derive modified versions of xorriso then you are
@@ -4103,7 +4109,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -out_charset   sets output character set: SetWrite.         (line 180)
 * -outdev   aquires a drive for output:  AqDrive.             (line  29)
 * -overwrite   enables overwriting in ISO: SetInsert.         (line 127)
-* -pacifier   controls pacifier text form: Emulation.         (line 142)
+* -pacifier   controls pacifier text form: Emulation.         (line 145)
 * -padding   sets amount of image padding: SetWrite.          (line 263)
 * -page   set terminal geometry:         DialogCtl.           (line  19)
 * -paste_in   copies file into disk file: Restore.            (line 117)
@@ -4123,7 +4129,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -quoted_not_list   sets exclusions:    SetInsert.           (line  72)
 * -quoted_path_list   inserts paths from disk file: Insert.   (line  80)
 * -read_mkisofsrc   searches and reads .mkisofsrc file: Emulation.
-                                                              (line 130)
+                                                              (line 133)
 * -reassure   enables confirmation question: DialogCtl.       (line  32)
 * -report_about   controls verbosity:    Exception.           (line  55)
 * -return_with   controls exit value:    Exception.           (line  39)
@@ -4133,7 +4139,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -rollback   discards pending changes:  Writing.             (line   9)
 * -rollback_end   ends program without writing: Scripting.    (line 125)
 * -rom_toc_scan   searches for sessions: Loading.             (line 203)
-* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 152)
+* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 155)
 * -scsi_log   reports SCSI commands:     Scripting.           (line 113)
 * -session_log   logs written sessions:  Scripting.           (line 104)
 * -session_string   composes session info line: Inquiry.      (line  56)
@@ -4190,11 +4196,11 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Backslash Interpretation, _definition: Processing.          (line  49)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 182)
 * Backup, enable features, -for_backup:  Loading.             (line 177)
-* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 152)
+* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 155)
 * Blank media, _definition:              Media.               (line  29)
 * Blind growing, _definition:            Methods.             (line  40)
 * Bootability, control, -boot_image:     Bootable.            (line  26)
-* cdrecord, Emulation:                   Emulation.           (line  97)
+* cdrecord, Emulation:                   Emulation.           (line 100)
 * Character Set, _definition:            Charset.             (line   6)
 * Character Set, for input, -in_charset: Loading.             (line  92)
 * Character Set, for input/output, -charset: Charset.         (line  43)
@@ -4229,10 +4235,10 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, write and eject, -commit_eject: Writing.             (line  40)
 * El Torito, _definiton:                 Extras.              (line  19)
 * Emulation, -as:                        Emulation.           (line  13)
-* Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 130)
-* Emulation, cdrecord, -as:              Emulation.           (line  97)
+* Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 133)
+* Emulation, cdrecord, -as:              Emulation.           (line 100)
 * Emulation, mkisofs, -as:               Emulation.           (line  16)
-* Emulation, pacifier form, -pacifier:   Emulation.           (line 142)
+* Emulation, pacifier form, -pacifier:   Emulation.           (line 145)
 * Examples:                              Examples.            (line   6)
 * Filter, _definition:                   Filter.              (line   6)
 * Filter, apply to file tree, -set_filter_r: Filter.          (line  84)
@@ -4446,29 +4452,29 @@ Node: Navigate131705
 Node: Verify139600
 Node: Restore148189
 Node: Emulation154845
-Node: Scripting163677
-Node: Frontend169239
-Node: Examples170534
-Node: ExDevices171703
-Node: ExCreate172337
-Node: ExDialog173611
-Node: ExGrowing174873
-Node: ExModifying175675
-Node: ExBootable176176
-Node: ExCharset176723
-Node: ExPseudo177551
-Node: ExCdrecord178445
-Node: ExMkisofs178760
-Node: ExGrowisofs179763
-Node: ExException180887
-Node: ExTime181341
-Node: ExIncBackup181800
-Node: ExRestore185290
-Node: ExRecovery186259
-Node: Files186825
-Node: Seealso188053
-Node: Legal188577
-Node: CommandIdx189499
-Node: ConceptIdx203725
+Node: Scripting163845
+Node: Frontend169407
+Node: Examples170702
+Node: ExDevices171871
+Node: ExCreate172505
+Node: ExDialog173779
+Node: ExGrowing175041
+Node: ExModifying175843
+Node: ExBootable176344
+Node: ExCharset176891
+Node: ExPseudo177719
+Node: ExCdrecord178613
+Node: ExMkisofs178928
+Node: ExGrowisofs179931
+Node: ExException181055
+Node: ExTime181509
+Node: ExIncBackup181968
+Node: ExRestore185536
+Node: ExRecovery186505
+Node: Files187071
+Node: Seealso188299
+Node: Legal188823
+Node: CommandIdx189745
+Node: ConceptIdx203971
 
 End Tag Table
