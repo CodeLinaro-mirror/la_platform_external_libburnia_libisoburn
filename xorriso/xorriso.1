@@ -2056,6 +2056,10 @@ but makes the image incapable of displaying its session history.
 compliant to ISO 9660:1999. It can record long filenames for readers which
 do not understand Rock Ridge.
 .br
+"old_empty" uses the old way of of giving block addresses in the range
+of [0,31] to files with no own data content. The new way is to have
+a dedicated block to which all such files will point.
+.br
 Default setting is
 .br
  "clear:only_iso_version:deep_paths:long_paths:no_j_force_dots:
@@ -3568,6 +3572,8 @@ Option -append_partition is supported.
 .br
 -untranslated_name_len number is
 -compliance untranslated_name_len=number.
+.br
+--old-empty is -compliance old_empty.
 .br
 The options of genisoimage Jigdo Template Extraction are recognized and
 performed via xorriso option -jigdo. See the "Alias:" names there for the
