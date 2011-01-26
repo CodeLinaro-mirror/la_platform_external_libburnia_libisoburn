@@ -465,7 +465,7 @@ int isoburn_prepare_disc_aux(struct burn_drive *in_d, struct burn_drive *out_d,
  if(opts->hardlinks)
    iso_write_opts_set_rrip_1_10_px_ino(wopts, 1);
  iso_write_opts_set_aaip(wopts, opts->aaip);
- iso_write_opts_set_high_empty_address(wopts, !opts->old_empty);
+ iso_write_opts_set_old_empty(wopts, !!opts->old_empty);
  iso_write_opts_set_untranslated_name_len(wopts, opts->untranslated_name_len);
  iso_write_opts_set_allow_dir_id_ext(wopts, opts->allow_dir_id_ext);
  iso_write_opts_set_omit_version_numbers(wopts, opts->omit_version_numbers);
