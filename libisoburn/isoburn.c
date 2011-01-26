@@ -465,6 +465,7 @@ int isoburn_prepare_disc_aux(struct burn_drive *in_d, struct burn_drive *out_d,
  if(opts->hardlinks)
    iso_write_opts_set_rrip_1_10_px_ino(wopts, 1);
  iso_write_opts_set_aaip(wopts, opts->aaip);
+ iso_write_opts_set_high_empty_address(wopts, !opts->old_empty);
  iso_write_opts_set_untranslated_name_len(wopts, opts->untranslated_name_len);
  iso_write_opts_set_allow_dir_id_ext(wopts, opts->allow_dir_id_ext);
  iso_write_opts_set_omit_version_numbers(wopts, opts->omit_version_numbers);
@@ -934,6 +935,10 @@ int isoburn_igopt_new(struct isoburn_imgen_opts **new_o, int flag)
  o->iso1999= 0;
  o->hardlinks= 0;
  o->aaip = 0;
+ o->session_md5= 0;
+ o->file_md5= 0;
+ o->no_emul_toc= 0;
+ o->old_empty= 0;
  o->untranslated_name_len = 0;
  o->allow_dir_id_ext = 0;
  o->omit_version_numbers= 0;
@@ -1020,6 +1025,7 @@ int isoburn_igopt_set_extensions(struct isoburn_imgen_opts *o, int ext)
  o->file_md5= (ext & (128 | 256)) >> 7;
  o->no_emul_toc= !!(ext & 512);
  o->will_cancel= !!(ext & 1024);
+ o->old_empty= !!(ext & 2048);
  return(1);
 }
 
@@ -1029,7 +1035,8 @@ int isoburn_igopt_get_extensions(struct isoburn_imgen_opts *o, int *ext)
  *ext= (!!o->rockridge) | ((!!o->joliet)<<1) | ((!!o->iso1999)<<2) |
        ((!!o->hardlinks) << 3) | ((!!o->aaip) << 5) |
        ((!!o->session_md5) << 6) | ((o->file_md5 & 3) << 7) |
-       ((!!o->no_emul_toc) << 9) | ((o->will_cancel) << 10);
+       ((!!o->no_emul_toc) << 9) | ((o->will_cancel) << 10) |
+       ((!!o->old_empty) << 11);
  return(1);
 }
 
