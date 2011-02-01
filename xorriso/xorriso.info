@@ -987,6 +987,15 @@ filesystem.
      directory generates a WARNING event, existence as other file
      causes a FAILURE event.
 
+-clone iso_rr_path_original iso_rr_path_copy
+     Create a copy of the ISO file object iso_rr_path_original with the
+     new address iso_rr_path_copy. If the original is a directory then
+     copy all files and directories underneath. Boot catalog are not
+     copied but silently ignored.
+     The copied ISO file objects have the same attributes. Copied data
+     files refer to the same content source as their originals.  The
+     copies may then be manipulated independendly of their originals.
+
 
 File: xorriso.info,  Node: SetInsert,  Next: Manip,  Prev: Insert,  Up: Options
 
@@ -4018,6 +4027,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -chmod_r   sets permissions in ISO image: Manip.            (line  70)
 * -chown   sets ownership in ISO image:  Manip.               (line  42)
 * -chown_r   sets ownership in ISO image: Manip.              (line  47)
+* -clone   copies ISO directory tree:    Insert.              (line 171)
 * -close   controls media closing:       SetWrite.            (line 260)
 * -close_filter_list   bans filter registration: Filter.      (line  52)
 * -commit   writes pending ISO image:    Writing.             (line  13)
@@ -4222,6 +4232,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Dialog, enable dialog mode, -dialog:   DialogCtl.           (line   7)
 * Dialog, line editing, -use_readline:   DialogCtl.           (line  28)
 * Dialog, terminal geometry, -page:      DialogCtl.           (line  19)
+* Directory, copy, -clone:               Insert.              (line 171)
 * Directory, create, -mkdir:             Insert.              (line 166)
 * Directory, delete, -rmdir:             Manip.               (line  32)
 * disk_path, _definition:                Insert.              (line   6)
@@ -4440,45 +4451,45 @@ Node: Options23227
 Node: AqDrive24835
 Node: Loading27741
 Node: Insert40885
-Node: SetInsert49242
-Node: Manip57809
-Node: CmdFind66490
-Node: Filter76914
-Node: Writing81263
-Node: SetWrite87552
-Node: Bootable101162
-Node: Jigdo113469
-Node: Charset117727
-Node: Exception120478
-Node: DialogCtl124993
-Node: Inquiry127580
-Node: Navigate131913
-Node: Verify139808
-Node: Restore148397
-Node: Emulation155053
-Node: Scripting164096
-Node: Frontend169658
-Node: Examples170953
-Node: ExDevices172122
-Node: ExCreate172756
-Node: ExDialog174030
-Node: ExGrowing175292
-Node: ExModifying176094
-Node: ExBootable176595
-Node: ExCharset177142
-Node: ExPseudo177970
-Node: ExCdrecord178864
-Node: ExMkisofs179179
-Node: ExGrowisofs180182
-Node: ExException181306
-Node: ExTime181760
-Node: ExIncBackup182219
-Node: ExRestore185787
-Node: ExRecovery186756
-Node: Files187322
-Node: Seealso188550
-Node: Legal189074
-Node: CommandIdx189996
-Node: ConceptIdx204222
+Node: SetInsert49744
+Node: Manip58311
+Node: CmdFind66992
+Node: Filter77416
+Node: Writing81765
+Node: SetWrite88054
+Node: Bootable101664
+Node: Jigdo113971
+Node: Charset118229
+Node: Exception120980
+Node: DialogCtl125495
+Node: Inquiry128082
+Node: Navigate132415
+Node: Verify140310
+Node: Restore148899
+Node: Emulation155555
+Node: Scripting164598
+Node: Frontend170160
+Node: Examples171455
+Node: ExDevices172624
+Node: ExCreate173258
+Node: ExDialog174532
+Node: ExGrowing175794
+Node: ExModifying176596
+Node: ExBootable177097
+Node: ExCharset177644
+Node: ExPseudo178472
+Node: ExCdrecord179366
+Node: ExMkisofs179681
+Node: ExGrowisofs180684
+Node: ExException181808
+Node: ExTime182262
+Node: ExIncBackup182721
+Node: ExRestore186289
+Node: ExRecovery187258
+Node: Files187824
+Node: Seealso189052
+Node: Legal189576
+Node: CommandIdx190498
+Node: ConceptIdx204797
 
 End Tag Table

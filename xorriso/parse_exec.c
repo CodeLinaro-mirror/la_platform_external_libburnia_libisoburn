@@ -477,7 +477,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     ""
  };
  static char arg2_commands[][40]= {
-    "assert_volid","boot_image","compare","compare_r","drive_class",
+    "assert_volid","boot_image","clone","compare","compare_r","drive_class",
     "errfile_log","error_behavior","extract","extract_single",
     "jigdo","load","logfile",
     "map","map_single","page","return_with",
@@ -747,6 +747,10 @@ next_command:;
  } else if(strcmp(cmd,"chown")==0 || strcmp(cmd,"chowni")==0) {
    (*idx)+= 1;
    ret= Xorriso_option_chowni(xorriso, arg1, argc, argv, idx, 0);   
+
+ } else if(strcmp(cmd,"clone")==0) {
+   (*idx)+= 2;
+   ret= Xorriso_option_clone(xorriso, arg1, arg2, 1);
 
  } else if(strcmp(cmd,"close")==0) {
    (*idx)++;

@@ -576,7 +576,14 @@ cdrecord and mkisofs.</DT>
 <DT><H3>Development snapshot, version 1.0.1 :</H3></DT>
 <DD>Bug fixes towards xorriso-1.0.0:
 <UL>
-<LI>- none yet -</LI>
+<LI>
+ECMA-119 standards violation with Volume Descriptor Set Terminator
+(hampers libarchive, but not mounting on Linux, FreeBSD, Solaris,
+or booting by ISOLINUX or GRUB2).
+</LI>
+<LI>
+Bug fix: Option -mkdir yielded SIGSEGV due to a NULL pointer.
+</LI>
 <!-- 
 <LI>- none yet -</LI>
  -->
@@ -584,8 +591,9 @@ cdrecord and mkisofs.</DT>
 </DD>
 <DD>Enhancements towards stable version 1.0.0:
 <UL>
-<LI>- none yet -</LI>
+<LI>New option -clone</LI>
 <!-- 
+<LI>- none yet -</LI>
  -->
 </UL>
 

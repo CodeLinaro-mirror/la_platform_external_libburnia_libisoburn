@@ -1672,6 +1672,17 @@ ex:;
 }
 
 
+/* Option -clone */
+int Xorriso_option_clone(struct XorrisO *xorriso, char *origin, char *dest,
+                         int flag)
+{
+ int ret;
+ 
+ ret= Xorriso_clone_tree(xorriso, NULL, origin, dest, 0);
+ return(ret);
+}
+
+
 /* Option -close "on"|"off" */
 int Xorriso_option_close(struct XorrisO *xorriso, char *mode, int flag)
 {
