@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Jan 29, 2011"
+@c man .TH XORRISO 1 "Feb 02, 2011"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1317,12 +1317,15 @@ other file causes a FAILURE event.
 @cindex Directory, copy, -clone
 Create a copy of the ISO file object iso_rr_path_original with the new
 address iso_rr_path_copy. If the original is a directory then copy all
-files and directories underneath. Boot catalog are not copied but
-silently ignored.
+files and directories underneath. An eventual boot catalog file gets
+not copied but is silently ignored.
 @*
 The copied ISO file objects have the same attributes. Copied data files
 refer to the same content source as their originals.
 The copies may then be manipulated independendly of their originals.
+@*
+This command will refuse execution if the address iso_rr_path_copy
+already exists in the ISO tree.
 @end table
 @c man .TP
 @c man .B Settings for file insertion:

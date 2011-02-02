@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Jan 29, 2011"
+.TH XORRISO 1 "Feb 02, 2011"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1053,12 +1053,15 @@ other file causes a FAILURE event.
 \fB\-clone\fR iso_rr_path_original iso_rr_path_copy
 Create a copy of the ISO file object iso_rr_path_original with the new
 address iso_rr_path_copy. If the original is a directory then copy all
-files and directories underneath. Boot catalog are not copied but
-silently ignored.
+files and directories underneath. An eventual boot catalog file gets
+not copied but is silently ignored.
 .br
 The copied ISO file objects have the same attributes. Copied data files
 refer to the same content source as their originals.
 The copies may then be manipulated independendly of their originals.
+.br
+This command will refuse execution if the address iso_rr_path_copy
+already exists in the ISO tree.
 .TP
 .B Settings for file insertion:
 .TP
