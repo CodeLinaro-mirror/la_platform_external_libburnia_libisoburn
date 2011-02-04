@@ -998,6 +998,16 @@ filesystem.
      This command will refuse execution if the address iso_rr_path_copy
      already exists in the ISO tree.
 
+-cp_clone iso_rr_path_original [***] iso_rr_path_dest
+     Create copies of one or more ISO file objects as with command
+     -clone.  Do not not overwrite existing ISO file objects.
+     The rules for generating the copy addresses are the same as with
+     command -cpr (see above) resp. shell command cp -r. Other than
+     with -cpr, relative iso_rr_path_original will get prepended the
+     -cd path and not the -cdx path. Consider to -mkdir
+     iso_rr_path_dest before -cp_clone so the copy address does not
+     depend on the number of iso_rr_path_original arguments.
+
 
 File: xorriso.info,  Node: SetInsert,  Next: Manip,  Prev: Insert,  Up: Options
 
@@ -4039,6 +4049,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -compare_r   reports ISO/disk differences: Navigate.        (line 152)
 * -compliance   controls standard compliance: SetWrite.       (line  14)
 * -copyright_file   sets copyright file name: SetWrite.       (line 152)
+* -cp_clone   copies ISO directory tree: Insert.              (line 182)
 * -cp_rx   copies file trees to disk:    Restore.             (line 104)
 * -cpax   copies files to disk:          Restore.             (line 100)
 * -cpr   inserts like with cp -r:        Insert.              (line 152)
@@ -4234,6 +4245,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Dialog, enable dialog mode, -dialog:   DialogCtl.           (line   7)
 * Dialog, line editing, -use_readline:   DialogCtl.           (line  28)
 * Dialog, terminal geometry, -page:      DialogCtl.           (line  19)
+* Directories, copy, -cp_clone:          Insert.              (line 182)
 * Directory, copy, -clone:               Insert.              (line 171)
 * Directory, create, -mkdir:             Insert.              (line 166)
 * Directory, delete, -rmdir:             Manip.               (line  32)
@@ -4453,45 +4465,45 @@ Node: Options23227
 Node: AqDrive24835
 Node: Loading27741
 Node: Insert40885
-Node: SetInsert49874
-Node: Manip58441
-Node: CmdFind67122
-Node: Filter77546
-Node: Writing81895
-Node: SetWrite88184
-Node: Bootable101794
-Node: Jigdo114101
-Node: Charset118359
-Node: Exception121110
-Node: DialogCtl125625
-Node: Inquiry128212
-Node: Navigate132545
-Node: Verify140440
-Node: Restore149029
-Node: Emulation155685
-Node: Scripting164728
-Node: Frontend170290
-Node: Examples171585
-Node: ExDevices172754
-Node: ExCreate173388
-Node: ExDialog174662
-Node: ExGrowing175924
-Node: ExModifying176726
-Node: ExBootable177227
-Node: ExCharset177774
-Node: ExPseudo178602
-Node: ExCdrecord179496
-Node: ExMkisofs179811
-Node: ExGrowisofs180814
-Node: ExException181938
-Node: ExTime182392
-Node: ExIncBackup182851
-Node: ExRestore186419
-Node: ExRecovery187388
-Node: Files187954
-Node: Seealso189182
-Node: Legal189706
-Node: CommandIdx190628
-Node: ConceptIdx204927
+Node: SetInsert50450
+Node: Manip59017
+Node: CmdFind67698
+Node: Filter78122
+Node: Writing82471
+Node: SetWrite88760
+Node: Bootable102370
+Node: Jigdo114677
+Node: Charset118935
+Node: Exception121686
+Node: DialogCtl126201
+Node: Inquiry128788
+Node: Navigate133121
+Node: Verify141016
+Node: Restore149605
+Node: Emulation156261
+Node: Scripting165304
+Node: Frontend170866
+Node: Examples172161
+Node: ExDevices173330
+Node: ExCreate173964
+Node: ExDialog175238
+Node: ExGrowing176500
+Node: ExModifying177302
+Node: ExBootable177803
+Node: ExCharset178350
+Node: ExPseudo179178
+Node: ExCdrecord180072
+Node: ExMkisofs180387
+Node: ExGrowisofs181390
+Node: ExException182514
+Node: ExTime182968
+Node: ExIncBackup183427
+Node: ExRestore186995
+Node: ExRecovery187964
+Node: Files188530
+Node: Seealso189758
+Node: Legal190282
+Node: CommandIdx191204
+Node: ConceptIdx205576
 
 End Tag Table

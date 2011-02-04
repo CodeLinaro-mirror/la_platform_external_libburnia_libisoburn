@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Feb 02, 2011"
+.TH XORRISO 1 "Feb 04, 2011"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1062,6 +1062,17 @@ The copies may then be manipulated independendly of their originals.
 .br
 This command will refuse execution if the address iso_rr_path_copy
 already exists in the ISO tree.
+.TP
+\fB\-cp_clone\fR iso_rr_path_original [***] iso_rr_path_dest
+Create copies of one or more ISO file objects as with command -clone.
+Do not not overwrite existing ISO file objects.
+.br
+The rules for generating the copy addresses are the same as with
+command -cpr (see above) resp. shell command cp -r. Other than with -cpr,
+relative iso_rr_path_original will get prepended the -cd path and not
+the -cdx path. Consider to -mkdir iso_rr_path_dest before -cp_clone
+so the copy address does not depend on the number of iso_rr_path_original
+arguments.
 .TP
 .B Settings for file insertion:
 .TP

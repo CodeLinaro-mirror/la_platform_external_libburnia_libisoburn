@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Feb 02, 2011"
+@c man .TH XORRISO 1 "Feb 04, 2011"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1326,6 +1326,19 @@ The copies may then be manipulated independendly of their originals.
 @*
 This command will refuse execution if the address iso_rr_path_copy
 already exists in the ISO tree.
+@c man .TP
+@item -cp_clone iso_rr_path_original [***] iso_rr_path_dest
+@kindex -cp_clone   copies ISO directory tree
+@cindex Directories, copy, -cp_clone
+Create copies of one or more ISO file objects as with command -clone.
+Do not not overwrite existing ISO file objects.
+@*
+The rules for generating the copy addresses are the same as with
+command -cpr (see above) resp. shell command cp -r. Other than with -cpr,
+relative iso_rr_path_original will get prepended the -cd path and not
+the -cdx path. Consider to -mkdir iso_rr_path_dest before -cp_clone
+so the copy address does not depend on the number of iso_rr_path_original
+arguments.
 @end table
 @c man .TP
 @c man .B Settings for file insertion:
