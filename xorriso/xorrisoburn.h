@@ -564,6 +564,9 @@ int Xorriso_estimate_file_size(struct XorrisO *xorriso, struct FindjoB *job,
 int Xorriso_clone_tree(struct XorrisO *xorriso, void *boss_iter,
                        char *origin, char *dest, int flag);
 
+int Xorriso_clone_under(struct XorrisO *xorriso, char *origin, char *dest,
+                        int flag);
+
 
 #endif /* Xorrisoburn_includeD */
 

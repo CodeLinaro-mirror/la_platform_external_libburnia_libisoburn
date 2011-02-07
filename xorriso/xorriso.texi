@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Feb 04, 2011"
+@c man .TH XORRISO 1 "Feb 07, 2011"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -4204,8 +4204,12 @@ directory is added to the image. At the same occasion directory names get
 allowed to violate the standard by -compliance option allow_dir_id_ext.
 This may be avoided by option -disallow_dir_id_ext.
 @*
-Currently there is no emulation for -root and -old-root. Incremental backups
-can be done by native xorriso command -update_r. See also EXAMPLES section.
+Option -root is supported. Option -old-root is implemented by xorriso
+commands -mkdir, -cp_clone, and -update_r. It sets command -disk_dev_ino
+to "ino_only" and -md5 to "on", by default. -disk_dev_ino can be set
+to "off" by @minus{}@minus{}old-root-no-ino
+resp. to "on" by @minus{}@minus{}old-root-devno .
+@minus{}md5 can be set to "off" by @minus{}@minus{}old-root-no-md5 .
 @*
 Not original mkisofs options are @minus{}@minus{}quoted_path_list ,
 @minus{}@minus{}hardlinks , @minus{}@minus{}acl ,

@@ -35,6 +35,9 @@ int Xorriso_get_node_by_path(struct XorrisO *xorriso,
                              char *in_path, char *eff_path,
                              IsoNode **node, int flag);
 
+int Xorriso_dir_from_path(struct XorrisO *xorriso, char *purpose,
+                          char *path, IsoDir **dir_node, int flag);
+
 int Xorriso_node_get_dev(struct XorrisO *xorriso, IsoNode *node,
                          char *path, dev_t *dev, int flag);
 
