@@ -1189,13 +1189,13 @@ illegal_c:;
        if(ret < 0)
          {ret= -(ret != -1); goto ex;}
      } else {
-       ret= Xorriso_option_cdi(xorriso, "/", 0);
+       strcpy(xorriso->wdi, "/");
+     }
+     if(strcmp(old_root, xorriso->wdi) != 0) {
+       ret= Xorriso_clone_under(xorriso, old_root, xorriso->wdi, 0);
        if(ret <= 0)
          goto ex;
      }
-     ret= Xorriso_clone_under(xorriso, old_root, xorriso->wdi, 0);
-     if(ret <= 0)
-       goto ex;
    }
  }
 
