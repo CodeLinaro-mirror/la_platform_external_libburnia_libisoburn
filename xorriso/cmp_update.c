@@ -758,7 +758,7 @@ int Xorriso_update_interpreter(struct XorrisO *xorriso,
                                int compare_result, char *disk_path,
                                char *iso_rr_path, int flag)
 {
- int ret, deleted= 0, is_split= 0, i, loop_count, late_hardlink_update= 0;
+ int ret= 1, deleted= 0, is_split= 0, i, loop_count, late_hardlink_update= 0;
  char sfe[5*SfileadrL];
  struct stat stbuf;
  struct SplitparT *split_parts= NULL;
