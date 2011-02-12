@@ -155,6 +155,9 @@ struct FindjoB {
    38= sort_weight number
    39= hide on|iso_rr|joliet|off
    40= estimate_size
+   41= update_merge disk_equiv
+   42= rm_merge
+   43= clear_merge
  */
  int action;
  int prune;

@@ -55,6 +55,7 @@
 #include "xorrisoburn.h"
 
 #include "lib_mgt.h"
+#include "iso_manip.h"
 
 
 int Xorriso_abort(struct XorrisO *xorriso, int flag)
@@ -202,6 +203,9 @@ LIBISOBURN_MISCONFIGURATION_ = 0;
    xorriso->zlib_level= xorriso->zlib_level_default=
        zisofs_ctrl.compression_level;
  }
+
+ iso_node_xinfo_make_clonable(Xorriso__mark_update_xinfo,
+                              Xorriso__mark_update_cloner, 0);
 
  /* Second initialization. This time with libs. */
  Xorriso_preparer_string(xorriso, xorriso->preparer_id, 0);

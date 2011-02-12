@@ -1953,14 +1953,20 @@ nondir_exists:;
      }
      ret= Xorriso_iso_lstat(xorriso, eff_dest, &stbuf, 0);
      if(pass == 0) {
+       /* It is ok if both are directories */;
+       if(ret >= 0 && S_ISDIR(stbuf.st_mode)) {
+         ret= Xorriso_iso_lstat(xorriso, eff_origin, &stbuf, 0);
+         if (ret >= 0  && S_ISDIR(stbuf.st_mode))
+           ret= -1;
+       }
        if(ret >= 0) {
-         sprintf(xorriso->info_text, "Cloning: Copy address already exists: ");
+         sprintf(xorriso->info_text, "Cloning: May not overwrite: ");
          Text_shellsafe(eff_dest, xorriso->info_text, 1);
          Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
          goto problem_handler;
        }
-     } else if(ret == -1) {
-       ret= Xorriso_clone_tree(xorriso, NULL, eff_origin, eff_dest, 0);
+     } else {
+       ret= Xorriso_clone_tree(xorriso, NULL, eff_origin, eff_dest, 1);
        if(ret <= 0)
          goto problem_handler;
        sprintf(xorriso->info_text, "Cloned in ISO image: ");

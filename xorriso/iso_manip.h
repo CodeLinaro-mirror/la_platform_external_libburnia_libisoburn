@@ -67,6 +67,8 @@ int Xorriso_all_node_array(struct XorrisO *xorriso, int addon_nodes, int flag);
 
 int Xorriso__file_start_lba(IsoNode *node, int *lba, int flag);
 
+int Xorriso__mark_update_xinfo(void *data, int flag);
+int Xorriso__mark_update_cloner(void *old_data, void **new_data, int flag);
 
 #endif /* ! Xorriso_pvt_iso_manip_includeD */
 

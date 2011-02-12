@@ -567,6 +567,8 @@ int Xorriso_clone_tree(struct XorrisO *xorriso, void *boss_iter,
 int Xorriso_clone_under(struct XorrisO *xorriso, char *origin, char *dest,
                         int flag);
 
+int Xorriso_mark_update_merge(struct XorrisO *xorriso, char *path,
+                              void *node, int flag);
 
 #endif /* Xorrisoburn_includeD */
 
