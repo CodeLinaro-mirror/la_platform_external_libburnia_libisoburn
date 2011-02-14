@@ -447,6 +447,10 @@ int Xorriso_destroy(struct XorrisO **xorriso, int flag)
  m= *xorriso;
  if(m==NULL)
    return(0);
+
+ /* Give up drives and image to unref all connected xorriso objects */
+ Xorriso_give_up_drive(m, 3);
+
  if(m->in_charset!=NULL)
    free(m->in_charset);
  if(m->out_charset!=NULL)

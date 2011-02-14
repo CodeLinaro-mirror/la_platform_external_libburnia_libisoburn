@@ -181,9 +181,9 @@ no_memory:;
 
  ret= 1;
 ex:;
+ if(patterns!=NULL)
+   free((char *) patterns);
  if(ret<=0) {
-   if(patterns!=NULL)
-     free((char *) patterns);
    Sfile_destroy_argv(&filec, &filev, 0);
  } else {
    *optc= filec;
