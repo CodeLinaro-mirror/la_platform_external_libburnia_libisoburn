@@ -2,6 +2,8 @@ SVN trunk (to become libisoburn-1.0.2.pl00.tar.gz)
 ===============================================================================
 * Bug fix: Option -mkdir yielded SIGSEGV due to a NULL pointer
 * Bug fix: ECMA-119 standards violation with Volume Descriptor Set Terminator
+* Bug fix: Images produced with -for_backup might be unreadable and
+           also fail -check_md5 verification.
 * Removed compiler obstacles of GNU xorriso on Solaris 9
 * New isoburn_igopt_set_extensions() option isoburn_igopt_old_empty
 * New -as mkisofs option --old-empty
