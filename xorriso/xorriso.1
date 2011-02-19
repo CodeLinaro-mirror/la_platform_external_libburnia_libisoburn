@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Feb 12, 2011"
+.TH XORRISO 1 "Feb 17, 2011"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -757,6 +757,7 @@ are both in effect. This restricts hard linking to other files restored by
 the same single extract command. -hardlinks "normal_extract" re-enables
 wide and expensive hardlink accumulation.
 .br
+.TP
 \fB\-acl\fR "on"|"off"
 Enable or disable processing of ACLs.
 If enabled, then xorriso will obtain ACLs from disk file objects,
@@ -4339,7 +4340,7 @@ older sessions in the table-of-content. E.g. as superuser:
  # osirrox -mount /dev/sr0 "volid" '*2008_12_05*' /mnt
 .br
 .sp 1
-This example produces a result similar to  -root / -old-root / with mkisofs.
+Above example produces a result similar to  -root / -old-root / with mkisofs.
 For getting the session trees accumulated in the new sessions, let all -update
 commands use a common parent directory and clone it after updating is done:
 .br

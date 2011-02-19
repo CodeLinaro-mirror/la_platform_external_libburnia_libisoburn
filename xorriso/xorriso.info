@@ -3860,7 +3860,7 @@ commands for older sessions in the table-of-content. E.g. as superuser:
 
 # osirrox -mount /dev/sr0 "volid" '*2008_12_05*' /mnt
 
-This example produces a result similar to  -root / -old-root / with
+Above example produces a result similar to  -root / -old-root / with
 mkisofs.  For getting the session trees accumulated in the new
 sessions, let all -update commands use a common parent directory and
 clone it after updating is done:
@@ -4125,8 +4125,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -in_charset   sets input character set: Loading.            (line  92)
 * -indev   aquires a drive for input:    AqDrive.             (line  22)
 * -iso_rr_pattern   controls pattern expansion: Manip.        (line  10)
-* -jigdo   clears JTE or sets input/output character set: Jigdo.
-                                                              (line  33)
+* -jigdo   clears JTE or or adds parameter to JTE: Jigdo.     (line  33)
 * -joliet   enables production of Joliet tree: SetWrite.      (line  10)
 * -list_delimiter   replaces '--':       Scripting.           (line  38)
 * -list_formats   lists available formats: Writing.           (line 107)
@@ -4524,12 +4523,12 @@ Node: ExGrowisofs182596
 Node: ExException183720
 Node: ExTime184174
 Node: ExIncBackup184633
-Node: ExRestore188553
-Node: ExRecovery189522
-Node: Files190088
-Node: Seealso191316
-Node: Legal191840
-Node: CommandIdx192762
-Node: ConceptIdx207134
+Node: ExRestore188554
+Node: ExRecovery189523
+Node: Files190089
+Node: Seealso191317
+Node: Legal191841
+Node: CommandIdx192763
+Node: ConceptIdx207070
 
 End Tag Table
