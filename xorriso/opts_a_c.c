@@ -1969,12 +1969,6 @@ nondir_exists:;
        ret= Xorriso_clone_tree(xorriso, NULL, eff_origin, eff_dest, 1);
        if(ret <= 0)
          goto problem_handler;
-       sprintf(xorriso->info_text, "Cloned in ISO image: ");
-       Text_shellsafe(eff_origin, xorriso->info_text, 1);
-       strcat(xorriso->info_text, " to ");
-       Text_shellsafe(eff_dest, xorriso->info_text, 1);
-       strcat(xorriso->info_text, "\n");
-       Xorriso_info(xorriso, 0);
      }
 
    continue; /* regular bottom of loop */
