@@ -1254,7 +1254,7 @@ not_enough_args:;
      xorriso->padding= 0;
    } else if(strcmp(argv[i], "-print-size")==0) {
      do_print_size= 1;
-   } else if(strcmp(argv[i], "-o")==0) {
+   } else if(strcmp(argv[i], "-o")==0 || strcmp(argv[i], "-output") == 0) {
      i++;
      /* was already handled in first argument scan */;
    } else if(strcmp(argv[i], "-M")==0  || strcmp(argv[i], "-dev")==0 ||
