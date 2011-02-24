@@ -398,7 +398,7 @@ int Xorriso_set_filter(struct XorrisO *xorriso, void *in_node,
      sprintf(xorriso->info_text,
           "-set_filter: UID and EUID differ. Will not run external programs.");
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FATAL", 0);
-     return(0);
+     ret= 0; goto ex;
    }
 #endif /* ! Xorriso_allow_extf_suiD */
 

@@ -399,6 +399,8 @@ int Xorriso_option_errfile_log(struct XorrisO *xorriso,
    sprintf(xorriso->info_text, "-errfile_log: Unknown mode %s",
            Text_shellsafe(mode, sfe, 0));
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+   if(fp != NULL)
+     fclose(fp);
    return(0);
  }
  
