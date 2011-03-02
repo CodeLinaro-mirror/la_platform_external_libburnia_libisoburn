@@ -98,7 +98,7 @@ int Xorriso_make_write_options(
 
 
 /* @param flag bit0= do not write but only prepare and return size in sectors
-               bit1= do not use isoburn wrappers
+               bit1= do not use isoburn wrappers, do not assume libisofs
 */
 int Xorriso_sanitize_image_size(struct XorrisO *xorriso,
                     struct burn_drive *drive, struct burn_disc *disc,
@@ -148,7 +148,6 @@ no_track:;
         sessions survive and confuse -rom_toc_scan.
       */
      xorriso->alignment= 32;
-
      s= isoburn_disc_get_status(drive);
      if(s == BURN_DISC_BLANK) {
        /* Count blocks before nwa as part of the image */;
@@ -159,6 +158,19 @@ no_track:;
      }
    }
  }
+
+ if(!(flag & 2)) {
+
+#ifdef Xorriso_with_libjtE
+   /* JTE : no multi-session, no_emul_toc, padding in libisofs */
+   if(xorriso->libjte_handle != NULL)
+     padding= 0;
+#endif /* ! Xorriso_with_libjtE */
+
+   if(xorriso->do_padding_by_libisofs)
+     padding= 0;
+ }
+
  if(xorriso->alignment > 0) {
    if(img_sectors > 0) {
      ret= isoburn_disc_track_lba_nwa(drive, burn_options, 0, &lba, &nwa);
@@ -167,14 +179,8 @@ no_track:;
      lba= (nwa + img_sectors + padding) % xorriso->alignment;
      if(lba > 0)
        padding+= xorriso->alignment - lba;
-   } else if(padding < xorriso->alignment)
-     padding= xorriso->alignment;
+   }
  }
-
-#ifdef Xorriso_with_libjtE
- if(xorriso->libjte_handle != NULL)
-   padding= 0;  /* JTE : no multi-session, no_emul_toc, padding in libisofs */
-#endif /* ! Xorriso_with_libjtE */
 
  burn_track_define_data(tracks[0], 0, padding * 2048, 0, BURN_MODE1);
  Xorriso_process_msg_queues(xorriso,0);
@@ -548,7 +554,7 @@ ex:;
 int Xorriso_write_session(struct XorrisO *xorriso, int flag)
 {
  int ret, relax= 0, i, pacifier_speed= 0, data_lba, ext, is_bootable= 0;
- int freshly_bootable= 0, hide_attr;
+ int freshly_bootable= 0, hide_attr, pad_by_libisofs= 0;
  char xorriso_id[256], *img_id, sfe[5*SfileadrL], *out_cs, *part_image;
  struct isoburn_imgen_opts *sopts= NULL;
  struct burn_drive_info *dinfo, *source_dinfo;
@@ -565,6 +571,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  int profile_number;
  char profile_name[80];
  IsoBoot *bootcat_node;
+ uint32_t padding;
 
  ret= Xorriso_finish_hl_update(xorriso, 0);
  if(ret <= 0)
@@ -809,12 +816,22 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
    if(ret <= 0)
      goto ex;
    isoburn_igopt_attach_jte(sopts, xorriso->libjte_handle);
-
-   /* Padding to be done by libisofs, not by libburn */
-   isoburn_igopt_set_tail_blocks(sopts, (uint32_t) (xorriso->padding / 2048));
+   pad_by_libisofs= 1;
  }
 #endif /* Xorriso_with_libjtE */
 
+ if(xorriso->do_padding_by_libisofs || pad_by_libisofs) {
+   /* Padding to be done by libisofs, not by libburn.
+   */
+   padding= xorriso->padding / 2048;
+   if(xorriso->padding > padding * 2048)
+     padding++;
+/*
+fprintf(stderr, "XORRISO_DEBUG: isoburn_igopt_set_tail_blocks(%d)\n",
+        (int) padding);
+*/
+   isoburn_igopt_set_tail_blocks(sopts, padding / 2048);
+ }
 
  /* Make final abort check before starting expensive activities */
  ret= Xorriso_eval_problem_status(xorriso, 1, 0);
@@ -2159,7 +2176,6 @@ int Xorriso_set_isolinux_options(struct XorrisO *xorriso,
    if(make_isohybrid_mbr) {
      sprintf(xorriso->info_text, "Will write isohybrid MBR.");
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
-     xorriso->alignment= 512;
    }
    ret= el_torito_set_isolinux_options(bootimg,
                                     patch_table | (make_isohybrid_mbr << 1),0);

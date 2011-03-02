@@ -1850,6 +1850,9 @@ problem_handler_boot:;
      was_failure= 1;
  }
 
+ if(xorriso->no_emul_toc & 1)
+   xorriso->do_padding_by_libisofs= 1;
+
  if(do_print_size) {
    ret= Xorriso_option_print_size(xorriso, 1);
    goto ex;
