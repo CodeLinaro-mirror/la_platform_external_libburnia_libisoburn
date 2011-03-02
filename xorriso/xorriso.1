@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Feb 17, 2011"
+.TH XORRISO 1 "Mar 02, 2011"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -2314,7 +2314,7 @@ any more (if possible at all with the given type of target media).
 This is the contrary of cdrecord, wodim, cdrskin option -multi,
 and is one aspect of growisofs option -dvd-compat.
 .TP
-\fB\-padding\fR number["k"|"m"]
+\fB\-padding\fR number["k"|"m"]|"included"|"appended"
 Append the given number of extra bytes to the image stream.
 This is a traditional remedy for a traditional bug in block
 device read drivers. Needed only for CD recordings in TAO mode.
@@ -2322,6 +2322,13 @@ Since one can hardly predict on what media an image might end up,
 xorriso adds the traditional 300k of padding by default to all images.
 .br
 For images which will never get to a CD it is safe to use -padding 0 .
+.br
+Normally padding is not written as part of the ISO image but appended
+after the image end. This is -padding mode "appended".
+.br
+Emulation command -as "mkisofs" and command -jigdo cause padding to be
+written as part of the image.
+The same effect is achieved by -padding mode "included".
 .TP
 .B Bootable ISO images:
 .PP
@@ -2514,11 +2521,15 @@ absolute start as well as from the partition start.
 The offset value of an ISO image gets preserved when a new session is added.
 So the value defined here is only in effect if a new ISO image gets written.
 .br
+\fBpartition_hd_cyl=\fRnumber gives the number of heads per cylinder for
+partition offset. 0 chooses a default value.
+.br
 \fBpartition_sec_hd=\fRnumber gives the number of sectors per head for
 partition offset. 0 chooses a default value.
 .br
-\fBpartition_hd_cyl=\fRnumber gives the number of heads per cylinder for
-partition offset. 0 chooses a default value.
+If the product of partition_sec_hd and partition_hd_cyl is too small to
+describe the image size by at most 1024 cylinders, then appropriate values
+of partition_hd_cyl are chosen with partition_sec_hd 32 or 63.
 .br
 \fBmips_path=\fRiso_rr_path declares a data file in the image to be a
 MIPS Big Endian boot file and causes production of a MIPS Big Endian Volume
@@ -2993,8 +3004,8 @@ Print the foreseeable consumption of 2048 byte blocks
 by next -commit. This can last a while as a -commit gets
 prepared and only in last moment is revoked by this option.
 The result depends on several settings and also on the kind of output device.
-If no -jidgo options are given, then -padding (300 kB by default) is not
-counted as part of the image size.
+If no -jidgo options are given and not command -as "mkisofs" was used,
+then -padding (300 kB by default) is not counted as part of the image size.
 .TP
 \fB\-tell_media_space\fR
 Print available space on output media and the free space after
@@ -3563,6 +3574,9 @@ standard output.
 .br
 -print-size inhibits automatic image production at program end. This ban is
 lifted only if the pending image changes get discarded.
+.br
+Eventual padding is counted as part of the ISO image if not option --emul-toc
+is given.
 .br
 If no -iso-level is given, then level 1 is chosen when the first file or
 directory is added to the image. At the same occasion directory names get
