@@ -1336,6 +1336,13 @@ int isoburn_igopt_get_scdbackup_tag(struct isoburn_imgen_opts *o,
                              numbers 2 to 8.
                              This will overwrite the first 512 bytes of
                              the submitted data.
+                    bit8-9= Only with System area type 0 = MBR
+                          @since 1.0.4
+                          Cylinder alignment mode eventually pads the image
+                          to make it end at a cylinder boundary.
+                          0 = auto (align if bit1)
+                          1 = always align to cylinder boundary
+                          2 = never align to cylinder boundary
 
     @return 1 success, 0 no data to get, <0 failure
 */
