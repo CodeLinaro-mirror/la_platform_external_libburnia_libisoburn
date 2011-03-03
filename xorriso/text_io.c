@@ -1295,6 +1295,13 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
+ ret= (xorriso->system_area_options & 0x300) >> 8;
+ is_default= (ret == 0);
+ sprintf(line,"-boot_image any partition_cyl_align=%s\n",
+         ret == 0 ? "auto" : ret == 1 ? "on" : "off");
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
  if((xorriso->system_area_disk_path[0] || !part_table_implicit) &&
     (xorriso->partition_offset == 0 || (xorriso->system_area_options & 2))) {
    is_default= ((xorriso->system_area_options & 3) == 0);

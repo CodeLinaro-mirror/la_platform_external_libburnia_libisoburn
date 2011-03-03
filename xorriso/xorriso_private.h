@@ -341,6 +341,12 @@ struct XorrisO { /* the global context of xorriso */
                                                   else: unspecified type 
                                                1= MIPS Big Endian Volume Header
                                                2= MIPS Little Endian Boot Block
+                                               3= SUN Disk Label for SUN SPARC
+                                         bit8-9= Only with System area type 0
+                                               Cylinder alignment mode
+                                               0 = auto (align if bit1)
+                                               1 = always align
+                                               2 = never align
                                        */
  int patch_system_area;               /* Bits as of system_area_options.
                                          to be applied to the loaded system
