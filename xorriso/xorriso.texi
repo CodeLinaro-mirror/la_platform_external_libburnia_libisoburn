@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Mar 02, 2011"
+@c man .TH XORRISO 1 "Mar 03, 2011"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2992,6 +2992,7 @@ absolute start as well as from the partition start.
 The offset value of an ISO image gets preserved when a new session is added.
 So the value defined here is only in effect if a new ISO image gets written.
 @*
+@cindex Cylinder size, _definiton
 @strong{partition_hd_cyl=}number gives the number of heads per cylinder for
 partition offset. 0 chooses a default value.
 @*
@@ -3001,6 +3002,17 @@ partition offset. 0 chooses a default value.
 If the product of partition_sec_hd and partition_hd_cyl is too small to
 describe the image size by at most 1024 cylinders, then appropriate values
 of partition_hd_cyl are chosen with partition_sec_hd 32 or 63.
+@*
+@cindex Cylinder alignment, _definiton
+@strong{partition_cyl_align=}mode controls image size alignment to an integer
+number of cylinders. It is prescribed by isohybrid specs and it seems to
+please program fdisk.
+@*
+Mode "auto" is default. Alignment by padding happens only with 
+"isolinux" "partition_table=on".
+@*
+Mode "on" causes alignment by padding with "partition_table=on" for any type.
+Mode "off" disables alignment for any type.
 @*
 @cindex MIPS boot file, activation
 @strong{mips_path=}iso_rr_path declares a data file in the image to be a
