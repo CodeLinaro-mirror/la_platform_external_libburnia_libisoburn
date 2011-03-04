@@ -5,6 +5,7 @@ SVN trunk (to become libisoburn-1.0.4.pl00.tar.gz)
 * Bug fix: -as mkisofs -C attempted to read volume header of blank media
 * Bug fix: isohybrid image size was not aligned to cylinder boundary
 * New -padding modes "included" and "appended"
+* New bootspec partition_cyl_align=, new -as mkisofs option -partition_cyl_align
 
 
 libisoburn-1.0.2.pl00.tar.gz  Mon Feb 23 2011
