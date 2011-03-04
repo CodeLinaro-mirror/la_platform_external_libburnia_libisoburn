@@ -2245,16 +2245,21 @@ filesystem and announced by an MBR partition table entry.
      is added.  So the value defined here is only in effect if a new
      ISO image gets written.
      *partition_hd_cyl=*number gives the number of heads per cylinder
-     for partition offset. 0 chooses a default value.
+     for partition offset. 0 chooses a default value. Maximum is 255.
      *partition_sec_hd=*number gives the number of sectors per head for
-     partition offset. 0 chooses a default value.
-     If the product of partition_sec_hd and partition_hd_cyl is too
-     small to describe the image size by at most 1024 cylinders, then
-     appropriate values of partition_hd_cyl are chosen with
-     partition_sec_hd 32 or 63.
+     partition offset. 0 chooses a default value. Maximum is 63.
+     The product partition_sec_hd * partition_hd_cyl * 512 is the
+     cylinder size.  It should be divisible by 2048 in order to allow
+     exact alignment.  If it is too small to describe the image size by
+     at most 1024 cylinders, then appropriate values of
+     partition_hd_cyl are chosen with partition_sec_hd 32 or 63. If the
+     image is larger than 8,422,686,720 bytes, then the cylinder size
+     constraints cannot be fulfilled.
      *partition_cyl_align=*mode controls image size alignment to an
      integer number of cylinders. It is prescribed by isohybrid specs
-     and it seems to please program fdisk.
+     and it seems to please program fdisk. Cylinder size must be
+     divisible by 2048.  Images larger than 8,323,596,288 bytes cannot
+     be aligned.
      Mode "auto" is default. Alignment by padding happens only with
      "isolinux" "partition_table=on".
      Mode "on" causes alignment by padding with "partition_table=on"
@@ -4060,7 +4065,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -alter_date   sets timestamps in ISO image: Manip.          (line 146)
 * -alter_date_r   sets timestamps in ISO image: Manip.        (line 166)
 * -append_partition   adds arbitrary file after image end: Bootable.
-                                                              (line 197)
+                                                              (line 202)
 * -application_id   sets application id: SetWrite.            (line 117)
 * -as   emulates mkisofs or cdrecord:    Emulation.           (line  13)
 * -assert_volid   rejects undesired images: Loading.          (line  84)
@@ -4263,7 +4268,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * ACL, show in ISO image, -getfacl:      Navigate.            (line  69)
 * ACL, show in ISO image, -getfacl_r:    Navigate.            (line  76)
 * Appendable media, _definition:         Media.               (line  38)
-* Appended Filesystem Image, -append_partition: Bootable.     (line 197)
+* Appended Filesystem Image, -append_partition: Bootable.     (line 202)
 * Backslash Interpretation, _definition: Processing.          (line  49)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 182)
 * Backup, enable features, -for_backup:  Loading.             (line 177)
@@ -4281,7 +4286,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Closed media, _definition:             Media.               (line  43)
 * Comment, #:                            Scripting.           (line 128)
 * Create, new ISO image, _definiton:     Methods.             (line   6)
-* Cylinder alignment, _definiton:        Bootable.            (line 166)
+* Cylinder alignment, _definiton:        Bootable.            (line 169)
 * Cylinder size, _definiton:             Bootable.            (line 158)
 * Delete, from ISO image, -rm:           Manip.               (line  21)
 * Delete, from ISO image, -rm_r:         Manip.               (line  28)
@@ -4376,7 +4381,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Media, erase, -blank:                  Writing.             (line  45)
 * Media, format, -format:                Writing.             (line  69)
 * Media, list formats, -list_formats:    Writing.             (line 107)
-* MIPS boot file, activation:            Bootable.            (line 173)
+* MIPS boot file, activation:            Bootable.            (line 178)
 * mkisofs, Emulation:                    Emulation.           (line  16)
 * Modifying, _definition:                Methods.             (line  27)
 * Multi-session media, _definition:      Media.               (line   7)
@@ -4455,8 +4460,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Session, mount command line, -mount_cmd: Inquiry.           (line  31)
 * Session, mount parameters, -mount_opts: Inquiry.            (line  47)
 * Session, select as input, -load:       Loading.             (line  11)
-* SUN Disk Label, production:            Bootable.            (line 184)
-* SUN SPARC boot images, activation:     Bootable.            (line 218)
+* SUN Disk Label, production:            Bootable.            (line 189)
+* SUN SPARC boot images, activation:     Bootable.            (line 223)
 * System area, _definiton:               Bootable.            (line 123)
 * Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 203)
 * Table-of-content, show, -toc:          Inquiry.             (line  18)
@@ -4518,38 +4523,38 @@ Node: Filter79052
 Node: Writing83401
 Node: SetWrite89690
 Node: Bootable103631
-Node: Jigdo116588
-Node: Charset120846
-Node: Exception123597
-Node: DialogCtl128112
-Node: Inquiry130699
-Node: Navigate135076
-Node: Verify143016
-Node: Restore151605
-Node: Emulation158261
-Node: Scripting167632
-Node: Frontend173194
-Node: Examples174489
-Node: ExDevices175658
-Node: ExCreate176292
-Node: ExDialog177566
-Node: ExGrowing178828
-Node: ExModifying179630
-Node: ExBootable180131
-Node: ExCharset180678
-Node: ExPseudo181506
-Node: ExCdrecord182400
-Node: ExMkisofs182715
-Node: ExGrowisofs183718
-Node: ExException184842
-Node: ExTime185296
-Node: ExIncBackup185755
-Node: ExRestore189676
-Node: ExRecovery190645
-Node: Files191211
-Node: Seealso192439
-Node: Legal192963
-Node: CommandIdx193885
-Node: ConceptIdx208192
+Node: Jigdo116943
+Node: Charset121201
+Node: Exception123952
+Node: DialogCtl128467
+Node: Inquiry131054
+Node: Navigate135431
+Node: Verify143371
+Node: Restore151960
+Node: Emulation158616
+Node: Scripting167987
+Node: Frontend173549
+Node: Examples174844
+Node: ExDevices176013
+Node: ExCreate176647
+Node: ExDialog177921
+Node: ExGrowing179183
+Node: ExModifying179985
+Node: ExBootable180486
+Node: ExCharset181033
+Node: ExPseudo181861
+Node: ExCdrecord182755
+Node: ExMkisofs183070
+Node: ExGrowisofs184073
+Node: ExException185197
+Node: ExTime185651
+Node: ExIncBackup186110
+Node: ExRestore190031
+Node: ExRecovery191000
+Node: Files191566
+Node: Seealso192794
+Node: Legal193318
+Node: CommandIdx194240
+Node: ConceptIdx208547
 
 End Tag Table
