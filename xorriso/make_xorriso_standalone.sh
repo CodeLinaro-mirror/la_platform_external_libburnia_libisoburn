@@ -189,10 +189,14 @@ copy_files \
  \
  xorriso/changelog.txt \
  xorriso/xorriso_eng.html \
+ xorriso/make_docs.sh \
  xorriso/xorriso.texi \
  xorriso/xorriso.info \
+ xorriso/xorrisofs.texi \
+ xorriso/xorrisofs.info \
  xorriso/make_xorriso_1.c \
  xorriso/xorriso.1 \
+ xorriso/xorrisofs.1 \
  xorriso/man_1_xorriso.html \
  "$lone_dir"/xorriso
 copy_files COPYRIGHT "$lone_dir"/xorriso
