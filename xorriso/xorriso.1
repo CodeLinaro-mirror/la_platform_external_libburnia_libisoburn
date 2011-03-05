@@ -2522,10 +2522,10 @@ The offset value of an ISO image gets preserved when a new session is added.
 So the value defined here is only in effect if a new ISO image gets written.
 .br
 \fBpartition_hd_cyl=\fRnumber gives the number of heads per cylinder for
-partition offset. 0 chooses a default value. Maximum is 255.
+the partition table. 0 chooses a default value. Maximum is 255.
 .br
 \fBpartition_sec_hd=\fRnumber gives the number of sectors per head for
-partition offset. 0 chooses a default value. Maximum is 63.
+the partition table. 0 chooses a default value. Maximum is 63.
 .br
 The product partition_sec_hd * partition_hd_cyl * 512 is the cylinder size.
 It should be divisible by 2048 in order to allow exact alignment.
@@ -3564,16 +3564,20 @@ file paths and pathspecs.
 A lot of options are not supported and lead to failure of the mkisofs
 emulation. Some are ignored, but better do not rely on this tolerance.
 .br
--graft-points is equivalent to -pathspecs on. Note that pathspecs without "="
-are interpreted differently than with xorriso option -add. Directories get
-merged with the root directory of the ISO image, other filetypes get mapped
-into that root directory.
+The supported options are documented in detail in xorrisofs.info
+and in man xorrisofs. The description here is focused on the effect
+of mkisofs emulation in the context of a xorriso run.
 .br
 Other than with the "cdrecord" personality there is no automatic -commit at
 the end of a "mkisofs" option list. Verbosity settings -v (= "UPDATE") and
 -quiet (= "SORRY") persist. The output file, eventually chosen with -o,
 persists until things happen like -commit, -rollback, -dev, or end of xorriso.
 -pacifier gets set to "mkisofs" if files are added to the image.
+.br
+-graft-points is equivalent to -pathspecs on. Note that pathspecs without "="
+are interpreted differently than with xorriso option -add. Directories get
+merged with the root directory of the ISO image, other filetypes get mapped
+into that root directory.
 .br
 If pathspecs are given and if no output file was chosen before or during the
 "mkisofs" option list, then standard output (-outdev "-") will get into effect.
@@ -3656,11 +3660,8 @@ The options of genisoimage Jigdo Template Extraction are recognized and
 performed via xorriso option -jigdo. See the "Alias:" names there for the
 meaning of the genisoimage options.
 .br
---no_rc as first argument prevents interpretation of
-startup files.  See section FILES below.
-.br
 
-Personalites "\fBxorrisofs\fR", "\fBgenisoimage\fR",
+Personalities "\fBxorrisofs\fR", "\fBgenisoimage\fR",
 and "\fBgenisofs\fR" are aliases for "mkisofs".
 .br
 If xorriso is started with one of the leafnames "xorrisofs", "genisofs",
@@ -3669,6 +3670,9 @@ If xorriso is started with one of the leafnames "xorrisofs", "genisofs",
 I.e. all arguments will be interpreted mkisofs style until "--"
 is encountered. 
 From then on, options are interpreted as xorriso options.
+.br
+--no_rc as first argument of such a program start
+prevents interpretation of startup files. See section FILES below.
 .br
 
 Personality "\fBcdrecord\fR" accepts the options listed with:
@@ -3712,6 +3716,9 @@ If xorriso is started with one of the leafnames "xorrecord", "cdrskin",
 to the command line arguments. I.e. all arguments will be interpreted cdrecord
 style until "--" is encountered and an eventual commit happens.
 From then on, options are interpreted as xorriso options.
+.br
+--no_rc as first argument of such a program start
+prevents interpretation of xorriso startup files. See section FILES below.
 .TP
 \fB\-read_mkisofsrc\fR
 Try one by one to open for reading:
@@ -4484,6 +4491,9 @@ The default setting of -check_media abort_file= is:
    /var/opt/xorriso/do_abort_check_media
 .br
 .SH SEE ALSO
+.TP
+For the mkisofs emulation of xorriso
+.BR xorrisofs(1) 
 .TP
 For mounting xorriso generated ISO 9660 images (-t iso9660)
 .BR mount(8)

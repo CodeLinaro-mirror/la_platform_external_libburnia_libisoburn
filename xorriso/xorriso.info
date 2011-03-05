@@ -2245,9 +2245,9 @@ filesystem and announced by an MBR partition table entry.
      is added.  So the value defined here is only in effect if a new
      ISO image gets written.
      *partition_hd_cyl=*number gives the number of heads per cylinder
-     for partition offset. 0 chooses a default value. Maximum is 255.
+     for the partition table. 0 chooses a default value. Maximum is 255.
      *partition_sec_hd=*number gives the number of sectors per head for
-     partition offset. 0 chooses a default value. Maximum is 63.
+     the partition table. 0 chooses a default value. Maximum is 63.
      The product partition_sec_hd * partition_hd_cyl * 512 is the
      cylinder size.  It should be divisible by 2048 in order to allow
      exact alignment.  If it is too small to describe the image size by
@@ -3177,16 +3177,19 @@ programs trigger comparable actions.
      -hide-joliet-list, file paths and pathspecs.  A lot of options are
      not supported and lead to failure of the mkisofs emulation. Some
      are ignored, but better do not rely on this tolerance.
-     -graft-points is equivalent to -pathspecs on. Note that pathspecs
-     without "=" are interpreted differently than with xorriso option
-     -add. Directories get merged with the root directory of the ISO
-     image, other filetypes get mapped into that root directory.
+     The supported options are documented in detail in xorrisofs.info
+     and in man xorrisofs. The description here is focused on the effect
+     of mkisofs emulation in the context of a xorriso run.
      Other than with the "cdrecord" personality there is no automatic
      -commit at the end of a "mkisofs" option list. Verbosity settings
      -v (= "UPDATE") and -quiet (= "SORRY") persist. The output file,
      eventually chosen with -o, persists until things happen like
      -commit, -rollback, -dev, or end of xorriso.  -pacifier gets set
      to "mkisofs" if files are added to the image.
+     -graft-points is equivalent to -pathspecs on. Note that pathspecs
+     without "=" are interpreted differently than with xorriso option
+     -add. Directories get merged with the root directory of the ISO
+     image, other filetypes get mapped into that root directory.
      If pathspecs are given and if no output file was chosen before or
      during the "mkisofs" option list, then standard output (-outdev
      "-") will get into effect.  If -o points to a regular file, then
@@ -3247,10 +3250,8 @@ programs trigger comparable actions.
      The options of genisoimage Jigdo Template Extraction are
      recognized and performed via xorriso option -jigdo. See the
      "Alias:" names there for the meaning of the genisoimage options.
-     --no_rc as first argument prevents interpretation of startup
-     files.  See section FILES below.
 
-     Personalites "*xorrisofs*", "*genisoimage*", and "*genisofs*" are
+     Personalities "*xorrisofs*", "*genisoimage*", and "*genisofs*" are
      aliases for "mkisofs".
      If xorriso is started with one of the leafnames "xorrisofs",
      "genisofs", "mkisofs", or "genisoimage", then it performs
@@ -3258,6 +3259,8 @@ programs trigger comparable actions.
      arguments.  I.e. all arguments will be interpreted mkisofs style
      until "--" is encountered.  From then on, options are interpreted
      as xorriso options.
+     --no_rc as first argument of such a program start prevents
+     interpretation of startup files. See section FILES below.
 
      Personality "*cdrecord*" accepts the options listed with:
      -as cdrecord -help --
@@ -3290,6 +3293,8 @@ programs trigger comparable actions.
      will be interpreted cdrecord style until "--" is encountered and
      an eventual commit happens.  From then on, options are interpreted
      as xorriso options.
+     --no_rc as first argument of such a program start prevents
+     interpretation of xorriso startup files. See section FILES below.
 
 -read_mkisofsrc
      Try one by one to open for reading:  ./.mkisofsrc , $MKISOFSRC ,
@@ -4000,6 +4005,9 @@ File: xorriso.info,  Node: Seealso,  Next: Legal,  Prev: Files,  Up: Top
 12 See also
 ***********
 
+For the mkisofs emulation of xorriso
+     xorrisofs(1)
+
 For mounting xorriso generated ISO 9660 images (-t iso9660)
      mount(8)
 
@@ -4187,7 +4195,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -out_charset   sets output character set: SetWrite.         (line 183)
 * -outdev   aquires a drive for output:  AqDrive.             (line  29)
 * -overwrite   enables overwriting in ISO: SetInsert.         (line 127)
-* -pacifier   controls pacifier text form: Emulation.         (line 153)
+* -pacifier   controls pacifier text form: Emulation.         (line 158)
 * -padding   sets amount or mode of image padding: SetWrite.  (line 266)
 * -page   set terminal geometry:         DialogCtl.           (line  19)
 * -paste_in   copies file into disk file: Restore.            (line 117)
@@ -4207,7 +4215,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -quoted_not_list   sets exclusions:    SetInsert.           (line  72)
 * -quoted_path_list   inserts paths from disk file: Insert.   (line  80)
 * -read_mkisofsrc   searches and reads .mkisofsrc file: Emulation.
-                                                              (line 141)
+                                                              (line 146)
 * -reassure   enables confirmation question: DialogCtl.       (line  32)
 * -report_about   controls verbosity:    Exception.           (line  55)
 * -return_with   controls exit value:    Exception.           (line  39)
@@ -4217,7 +4225,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -rollback   discards pending changes:  Writing.             (line   9)
 * -rollback_end   ends program without writing: Scripting.    (line 125)
 * -rom_toc_scan   searches for sessions: Loading.             (line 203)
-* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 163)
+* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 168)
 * -scsi_log   reports SCSI commands:     Scripting.           (line 113)
 * -session_log   logs written sessions:  Scripting.           (line 104)
 * -session_string   composes session info line: Inquiry.      (line  56)
@@ -4274,11 +4282,11 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Backslash Interpretation, _definition: Processing.          (line  49)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 182)
 * Backup, enable features, -for_backup:  Loading.             (line 177)
-* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 163)
+* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 168)
 * Blank media, _definition:              Media.               (line  29)
 * Blind growing, _definition:            Methods.             (line  40)
 * Bootability, control, -boot_image:     Bootable.            (line  26)
-* cdrecord, Emulation:                   Emulation.           (line 108)
+* cdrecord, Emulation:                   Emulation.           (line 111)
 * Character Set, _definition:            Charset.             (line   6)
 * Character Set, for input, -in_charset: Loading.             (line  92)
 * Character Set, for input/output, -charset: Charset.         (line  43)
@@ -4317,10 +4325,10 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, write and eject, -commit_eject: Writing.             (line  40)
 * El Torito, _definiton:                 Extras.              (line  19)
 * Emulation, -as:                        Emulation.           (line  13)
-* Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 141)
-* Emulation, cdrecord, -as:              Emulation.           (line 108)
+* Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 146)
+* Emulation, cdrecord, -as:              Emulation.           (line 111)
 * Emulation, mkisofs, -as:               Emulation.           (line  16)
-* Emulation, pacifier form, -pacifier:   Emulation.           (line 153)
+* Emulation, pacifier form, -pacifier:   Emulation.           (line 158)
 * Examples:                              Examples.            (line   6)
 * Filter, _definition:                   Filter.              (line   6)
 * Filter, apply to file tree, -set_filter_r: Filter.          (line  84)
@@ -4525,38 +4533,38 @@ Node: Filter79052
 Node: Writing83401
 Node: SetWrite89690
 Node: Bootable103631
-Node: Jigdo116943
-Node: Charset121201
-Node: Exception123952
-Node: DialogCtl128467
-Node: Inquiry131054
-Node: Navigate135431
-Node: Verify143371
-Node: Restore151960
-Node: Emulation158616
-Node: Scripting168091
-Node: Frontend173653
-Node: Examples174948
-Node: ExDevices176117
-Node: ExCreate176751
-Node: ExDialog178025
-Node: ExGrowing179287
-Node: ExModifying180089
-Node: ExBootable180590
-Node: ExCharset181137
-Node: ExPseudo181965
-Node: ExCdrecord182859
-Node: ExMkisofs183174
-Node: ExGrowisofs184177
-Node: ExException185301
-Node: ExTime185755
-Node: ExIncBackup186214
-Node: ExRestore190135
-Node: ExRecovery191104
-Node: Files191670
-Node: Seealso192898
-Node: Legal193422
-Node: CommandIdx194344
-Node: ConceptIdx208651
+Node: Jigdo116949
+Node: Charset121207
+Node: Exception123958
+Node: DialogCtl128473
+Node: Inquiry131060
+Node: Navigate135437
+Node: Verify143377
+Node: Restore151966
+Node: Emulation158622
+Node: Scripting168458
+Node: Frontend174020
+Node: Examples175315
+Node: ExDevices176484
+Node: ExCreate177118
+Node: ExDialog178392
+Node: ExGrowing179654
+Node: ExModifying180456
+Node: ExBootable180957
+Node: ExCharset181504
+Node: ExPseudo182332
+Node: ExCdrecord183226
+Node: ExMkisofs183541
+Node: ExGrowisofs184544
+Node: ExException185668
+Node: ExTime186122
+Node: ExIncBackup186581
+Node: ExRestore190502
+Node: ExRecovery191471
+Node: Files192037
+Node: Seealso193265
+Node: Legal193845
+Node: CommandIdx194767
+Node: ConceptIdx209074
 
 End Tag Table

@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Mar 04, 2011"
+@c man .TH XORRISO 1 "Mar 05, 2011"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2994,10 +2994,10 @@ So the value defined here is only in effect if a new ISO image gets written.
 @*
 @cindex Cylinder size, _definiton
 @strong{partition_hd_cyl=}number gives the number of heads per cylinder for
-partition offset. 0 chooses a default value. Maximum is 255.
+the partition table. 0 chooses a default value. Maximum is 255.
 @*
 @strong{partition_sec_hd=}number gives the number of sectors per head for
-partition offset. 0 chooses a default value. Maximum is 63.
+the partition table. 0 chooses a default value. Maximum is 63.
 @*
 The product partition_sec_hd * partition_hd_cyl * 512 is the cylinder size.
 It should be divisible by 2048 in order to allow exact alignment.
@@ -4221,16 +4221,20 @@ file paths and pathspecs.
 A lot of options are not supported and lead to failure of the mkisofs
 emulation. Some are ignored, but better do not rely on this tolerance.
 @*
--graft-points is equivalent to -pathspecs on. Note that pathspecs without "="
-are interpreted differently than with xorriso option -add. Directories get
-merged with the root directory of the ISO image, other filetypes get mapped
-into that root directory.
+The supported options are documented in detail in xorrisofs.info
+and in man xorrisofs. The description here is focused on the effect
+of mkisofs emulation in the context of a xorriso run.
 @*
 Other than with the "cdrecord" personality there is no automatic -commit at
 the end of a "mkisofs" option list. Verbosity settings -v (= "UPDATE") and
 -quiet (= "SORRY") persist. The output file, eventually chosen with -o,
 persists until things happen like -commit, -rollback, -dev, or end of xorriso.
 -pacifier gets set to "mkisofs" if files are added to the image.
+@*
+-graft-points is equivalent to -pathspecs on. Note that pathspecs without "="
+are interpreted differently than with xorriso option -add. Directories get
+merged with the root directory of the ISO image, other filetypes get mapped
+into that root directory.
 @*
 If pathspecs are given and if no output file was chosen before or during the
 "mkisofs" option list, then standard output (-outdev "-") will get into effect.
@@ -4313,12 +4317,9 @@ The options of genisoimage Jigdo Template Extraction are recognized and
 performed via xorriso option -jigdo. See the "Alias:" names there for the
 meaning of the genisoimage options.
 @*
-@minus{}@minus{}no_rc as first argument prevents interpretation of
-startup files.  See section FILES below.
-@*
 @sp 1
 
-Personalites "@strong{xorrisofs}", "@strong{genisoimage}",
+Personalities "@strong{xorrisofs}", "@strong{genisoimage}",
 and "@strong{genisofs}" are aliases for "mkisofs".
 @*
 If xorriso is started with one of the leafnames "xorrisofs", "genisofs",
@@ -4327,6 +4328,9 @@ If xorriso is started with one of the leafnames "xorrisofs", "genisofs",
 I.e. all arguments will be interpreted mkisofs style until "@minus{}@minus{}"
 is encountered. 
 From then on, options are interpreted as xorriso options.
+@*
+@minus{}@minus{}no_rc as first argument of such a program start
+prevents interpretation of startup files. See section FILES below.
 @*
 @sp 1
 
@@ -4373,6 +4377,9 @@ If xorriso is started with one of the leafnames "xorrecord", "cdrskin",
 to the command line arguments. I.e. all arguments will be interpreted cdrecord
 style until "@minus{}@minus{}" is encountered and an eventual commit happens.
 From then on, options are interpreted as xorriso options.
+@*
+@minus{}@minus{}no_rc as first argument of such a program start
+prevents interpretation of xorriso startup files. See section FILES below.
 @c man .TP
 @item -read_mkisofsrc
 @kindex -read_mkisofsrc   searches and reads .mkisofsrc file
@@ -5369,6 +5376,9 @@ The default setting of -check_media abort_file= is:
 @*
 @c man .SH SEE ALSO
 @c man .TP
+@c man For the mkisofs emulation of xorriso
+@c man .BR xorrisofs(1) 
+@c man .TP
 @c man For mounting xorriso generated ISO 9660 images (-t iso9660)
 @c man .BR mount(8)
 @c man .TP
@@ -5397,6 +5407,8 @@ The default setting of -check_media abort_file= is:
 @node Seealso, Legal, Files, Top 
 @chapter See also
 @table @asis
+@item For the mkisofs emulation of xorriso
+xorrisofs(1) 
 @item For mounting xorriso generated ISO 9660 images (-t iso9660)
 mount(8)
 @item Libreadline, a comfortable input line facility
