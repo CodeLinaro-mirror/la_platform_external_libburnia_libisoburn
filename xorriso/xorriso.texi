@@ -4313,6 +4313,9 @@ The options of genisoimage Jigdo Template Extraction are recognized and
 performed via xorriso option -jigdo. See the "Alias:" names there for the
 meaning of the genisoimage options.
 @*
+@minus{}@minus{}no_rc as first argument prevents interpretation of
+startup files.  See section FILES below.
+@*
 @sp 1
 
 Personalites "@strong{xorrisofs}", "@strong{genisoimage}",

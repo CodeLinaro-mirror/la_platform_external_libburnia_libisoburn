@@ -62,6 +62,7 @@ int Xorriso_cdrskin_help(struct XorrisO *xorriso, int flag)
 "\tstream_recording=on|number\ttry to get full speed on DVD-RAM, BD",
 "\tdvd_obs=default|32k|64k\t\tbytes per DVD/BD write operation",
 "\tstdio_sync=on|off|number\twhether to fsync output to \"stdio:\"",
+"\t--no_rc\t\tDo not execute xorriso startup files",
 "\t-help\t\tprint this text to stderr and exit emulation",
 "Actually this is the integrated ISO RockRidge filesystem manipulator xorriso",
 "lending its libburn capabilities to a very limited cdrecord emulation. Only",
@@ -259,6 +260,8 @@ no_volunteer:;
      do_multi= 1;
    } else if(strcmp(argv[i], "-nopad")==0) {
      xorriso->padding= 0;
+   } else if(strcmp(argv[i], "--no_rc")==0) {
+     /* already performed in Xorriso_prescan_args */;
    } else if(strcmp(argv[i], "-pad")==0) {
      xorriso->padding= 15*2048;
    } else if(strncmp(argv[i], "-padsize=", 9)==0 ||
@@ -535,6 +538,7 @@ int Xorriso_genisofs_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "--protective-msdos-label", "--boot-catalog-hide", "--no-emul-toc",
     "--emul-toc", "-disallow_dir_id_ext", "--old-empty",
     "--old-root-no-md5", "--old-root-devno", "--old-root-no-ino",
+    "--no_rc",
     ""
  };
  static char arg1_options[][41]= {
@@ -786,6 +790,7 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 "  --old-root-no-md5           Do not record and use MD5 with -old-root",
 "  --old-root-no-ino           Do not use disk inode numbers with -old-root",
 "  --old-root-devno            Use disk device numbers with -old-root",
+"  --no_rc                     Do not execute startup files",
 "  -v, -verbose                Verbose",
 "  -version                    Print the current version",
 "@End_of_helptexT@"
@@ -1545,6 +1550,9 @@ not_enough_args:;
 
    } else if(strcmp(argv[i], "-disallow_dir_id_ext")==0) {
      /* was already handled in first argument scan */;
+
+   } else if(strcmp(argv[i], "--no_rc")==0) {
+     /* was already handled in Xorriso_prescan_args */;
 
    } else if(argv[i][0]=='-' && argv[i][1]!=0) {
      ret= Xorriso_genisofs_count_args(xorriso, argc - i, argv + i, &count, 1);
