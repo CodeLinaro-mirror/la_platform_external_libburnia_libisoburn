@@ -678,7 +678,7 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 {
  static char helptext[][160]= {
 "Usage: xorriso -as mkisofs [options] file...",
-"Note: This is not mkisofs. See xorriso -help, xorriso -version, man xorriso",
+"Note: This is not mkisofs. See xorriso -help, xorriso -version, man xorrisofs",
 "Options:",
 "  -f, -follow-links           Follow symbolic links",
 "  -graft-points               Allow to use graft points for filenames",
