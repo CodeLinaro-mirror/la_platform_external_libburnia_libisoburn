@@ -586,6 +586,7 @@ int Xorriso_lst_destroy_all(struct Xorriso_lsT **lstring, int flag);
 int Xorriso_option_abort_on(struct XorrisO *xorriso, char *severity, int flag);
 
 /* Option -abstract_file */
+/* @since 0.6.0 */
 int Xorriso_option_abstract_file(struct XorrisO *xorriso, char *name,
                                  int flag);
 
@@ -612,6 +613,7 @@ int Xorriso_option_alter_date(struct XorrisO *xorriso,
                               int argc, char **argv, int *idx, int flag);
 
 /* Option -append_partition */
+/* @since 0.6.4 */
 int Xorriso_option_append_partition(struct XorrisO *xorriso, char *partno_text,
                                   char *type_text, char *image_path, int flag);
 
@@ -641,6 +643,7 @@ int Xorriso_option_backslash_codes(struct XorrisO *xorriso, char *mode,
 int Xorriso_option_ban_stdio_write(struct XorrisO *xorriso, int flag);
 
 /* Option -biblio_file */
+/* @since 0.6.0 */
 int Xorriso_option_biblio_file(struct XorrisO *xorriso, char *name, int flag);
 
 /* Option -blank and -format */
@@ -704,6 +707,7 @@ int Xorriso_option_chowni(struct XorrisO *xorriso, char *uid,
                           int argc, char **argv, int *idx, int flag);
 
 /* Option -clone */
+/* @since 1.0.2 */
 int Xorriso_option_clone(struct XorrisO *xorriso, char *origin, char *dest,
                          int flag);
 
@@ -739,10 +743,12 @@ int Xorriso_option_compare(struct XorrisO *xorriso, char *disk_path,
 int Xorriso_option_compliance(struct XorrisO *xorriso, char *mode, int flag);
 
 /* Option -copyright_file */
+/* @since 0.6.0 */
 int Xorriso_option_copyright_file(struct XorrisO *xorriso, char *name,
                                   int flag);
 
 /* Option -cp_clone */
+/* @since 1.0.2 */
 int Xorriso_option_cp_clone(struct XorrisO *xorriso, int argc, char **argv,
                             int *idx, int flag);
 
@@ -782,6 +788,7 @@ int Xorriso_option_disk_dev_ino(struct XorrisO *xorriso, char *mode, int flag);
 int Xorriso_option_disk_pattern(struct XorrisO *xorriso, char *mode, int flag);
 
 /* Option -displacement [-]offset */
+/* @since 0.6.6 */
 int Xorriso_option_displacement(struct XorrisO *xorriso, char *value,
                                 int flag);
 
@@ -868,6 +875,7 @@ int Xorriso_option_hardlinks(struct XorrisO *xorriso, char *mode, int flag);
 int Xorriso_option_help(struct XorrisO *xorriso, int flag);
 
 /* Option -hide */
+/* @since 0.6.0 */
 int Xorriso_option_hide(struct XorrisO *xorriso, char *hide_state,
                         int argc, char **argv, int *idx, int flag);
 
@@ -879,6 +887,7 @@ int Xorriso_option_iso_rr_pattern(struct XorrisO *xorriso, char *mode,
                                   int flag);
 
 /* Option -jigdo aspect argument */
+/* @since 0.6.4 */
 int Xorriso_option_jigdo(struct XorrisO *xorriso, char *aspect, char *arg,
                          int flag);
 
@@ -1031,6 +1040,7 @@ int Xorriso_option_pathspecs(struct XorrisO *xorriso, char *mode, int flag);
 int Xorriso_option_pkt_output(struct XorrisO *xorriso, char *mode, int flag);
 
 /* Option -preparer_id */
+/* @since 0.6.2 */
 int Xorriso_option_preparer_id(struct XorrisO *xorriso, char *name, int flag);
 
 /* Option -print */
@@ -1063,6 +1073,7 @@ int Xorriso_option_pwdi(struct XorrisO *xorriso, int flag);
 int Xorriso_option_pwdx(struct XorrisO *xorriso, int flag);
 
 /* Option -read_mkisofsrc */
+/* @since 0.6.0 */
 int Xorriso_option_read_mkisofsrc(struct XorrisO *xorriso, int flag);
 
 /* Option -reassure "on"|"tree"|"off" */
