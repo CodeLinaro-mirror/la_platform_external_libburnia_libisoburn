@@ -1803,14 +1803,16 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  is_default= ((xorriso->do_md5 & 31) == 0);
  sprintf(line, "-md5 ");
  if(xorriso->do_md5 & 1) {
-   if((xorriso->do_md5 & (8)) == (8)) {
-     strcat(line, "all\n");
+   if((xorriso->do_md5 & 8) == 8) {
+     strcat(line, "all");
    } else {
      strcat(line, "on");
      if(xorriso->do_md5 & 8)
        strcat(line, ":stability_check_on");
-     strcat(line, "\n");
    }
+   if(xorriso->do_md5 & 32) 
+     strcat(line, ":load_check_off");
+   strcat(line, "\n");
  } else
    strcat(line, "off\n");
  if(!(is_default && no_defaults))

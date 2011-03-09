@@ -150,6 +150,7 @@ struct XorrisO { /* the global context of xorriso */
                  bit2= write MD5 for each data file
                  bit3= make file content stability check by double reading
                  bit4= use recorded MD5 as proxy of ISO file
+                 bit5= with bit0: do not check tags of superblock,tree,session
                */
 
  int no_emul_toc; /* bit0= On overwriteables: 
