@@ -298,7 +298,7 @@ struct isoburn_read_opts {
     unsigned int noino:1;    /* Discard eventual PX inode numbers */
 
     /* ts A90810 */
-    unsigned int nomd5:1;    /* Do not read eventual MD5 array */
+    unsigned int nomd5:2;    /* Do not read eventual MD5 array */
 
     unsigned int preferjoliet:1; 
                 /*< When both Joliet and RR extensions are present, the RR
