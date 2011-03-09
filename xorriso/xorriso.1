@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Mar 04, 2011"
+.TH XORRISO 1 "Mar 09, 2011"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -771,7 +771,7 @@ Enable or disable processing of xattr attributes in user namespace.
 If enabled, then xorriso will handle xattr similar to ACL.
 See also options -getfattr, -setfattr and above paragraph about xattr.
 .TP
-\fB\-md5\fR "on"|"all"|"off"
+\fB\-md5\fR "on"|"all"|"off"|"load_check_off"
 Enable or disable processing of MD5 checksums for the overall session and for
 each single data file. If enabled then images get loaded only if eventual
 checksums tags of superblock and directory tree match properly. The MD5
@@ -791,6 +791,15 @@ session get a checksum tag each.
 Mode "all" will additionally check during image generation whether the checksum
 of a data file changed between the time when its reading began and the time
 when it ended. This implies reading every file twice.
+.br
+Mode "load_check_off" together with "on" or "all" will load recorded MD5 sums
+but not test the recorded checksum tags of superblock and directory tree.
+This is necessary if growisofs was used as burn program, because it does
+not overwrite the superblock checksum tag of the first session.
+Therefore load_check_off is in effect when xorriso -as mkisofs option -M
+is performed.
+.br
+The test can be re-enabled by mode "load_check_on".
 .br
 Checksums can be exploited via options -check_md5, -check_md5_r, via find
 actions get_md5, check_md5, and via -check_media.
@@ -4219,6 +4228,8 @@ $ xorriso -as mkisofs prepared_for_iso/tree1 | \\
 .br
 Follow-up sessions are written like this:
 .br
+$ dd if=/dev/sr0 count=1 >/dev/null 2>&1
+.br
 $ m=$(xorriso -as cdrecord dev=/dev/sr0 -msinfo)
 .br
 $ xorriso -as mkisofs -M /dev/sr0 -C $m prepared_for_iso/tree2 | \\
@@ -4226,8 +4237,13 @@ $ xorriso -as mkisofs -M /dev/sr0 -C $m prepared_for_iso/tree2 | \\
  xorriso -as cdrecord -v dev=/dev/sr0 -waiti -multi -eject -
 .br
 Always eject the drive tray between sessions. The old sessions
-get read via stdio:/dev/sr0 and thus are prone to device driver
-peculiarities.
+get read via /dev/sr0. Its device driver might not be aware
+of the changed content before it loads the media again.
+In this case the previous session would not be loaded and the
+new session would contain only the newly added files.
+.br
+For the same reason do not let xorriso -as cdrecord load the media,
+but rather do this manually or by a program that reads from /dev/sr0.
 .br
 This example works for multi-session media only.
 Add cdrskin option --grow_overwriteable_iso

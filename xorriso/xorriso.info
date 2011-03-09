@@ -728,7 +728,7 @@ activate them only after image loading.
      If enabled, then xorriso will handle xattr similar to ACL.  See
      also options -getfattr, -setfattr and above paragraph about xattr.
 
--md5 "on"|"all"|"off"
+-md5 "on"|"all"|"off"|"load_check_off"
      Enable or disable processing of MD5 checksums for the overall
      session and for each single data file. If enabled then images get
      loaded only if eventual checksums tags of superblock and directory
@@ -747,6 +747,13 @@ activate them only after image loading.
      the checksum of a data file changed between the time when its
      reading began and the time when it ended. This implies reading
      every file twice.
+     Mode "load_check_off" together with "on" or "all" will load
+     recorded MD5 sums but not test the recorded checksum tags of
+     superblock and directory tree.  This is necessary if growisofs was
+     used as burn program, because it does not overwrite the superblock
+     checksum tag of the first session.  Therefore load_check_off is in
+     effect when xorriso -as mkisofs option -M is performed.
+     The test can be re-enabled by mode "load_check_on".
      Checksums can be exploited via options -check_md5, -check_md5_r,
      via find actions get_md5, check_md5, and via -check_media.
 
@@ -3746,12 +3753,18 @@ xorriso -as cdrecord -v dev=/dev/sr0 blank=fast -multi -eject -
 
 Follow-up sessions are written like this:
 
+$ dd if=/dev/sr0 count=1 >/dev/null 2>&1
 $ m=$(xorriso -as cdrecord dev=/dev/sr0 -msinfo)
 $ xorriso -as mkisofs -M /dev/sr0 -C $m prepared_for_iso/tree2 | \
 xorriso -as cdrecord -v dev=/dev/sr0 -waiti -multi -eject -
 
 Always eject the drive tray between sessions. The old sessions get read
-via stdio:/dev/sr0 and thus are prone to device driver peculiarities.
+via /dev/sr0. Its device driver might not be aware of the changed
+content before it loads the media again.  In this case the previous
+session would not be loaded and the new session would contain only the
+newly added files.
+For the same reason do not let xorriso -as cdrecord load the media, but
+rather do this manually or by a program that reads from /dev/sr0.
 
 This example works for multi-session media only.  Add cdrskin option
 --grow_overwriteable_iso to all -as cdrecord runs in order to enable
@@ -4081,11 +4094,11 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -assert_volid   rejects undesired images: Loading.          (line  84)
 * -auto_charset   learns character set from image: Loading.   (line  99)
 * -backslash_codes   enables backslash conversion: Scripting. (line  45)
-* -ban_stdio_write   demands real drive: Loading.             (line 239)
+* -ban_stdio_write   demands real drive: Loading.             (line 246)
 * -biblio_file   sets biblio file name:  SetWrite.            (line 165)
 * -blank   erases media:                 Writing.             (line  45)
 * -boot_image   controls bootability:    Bootable.            (line  26)
-* -calm_drive   reduces drive activity:  Loading.             (line 228)
+* -calm_drive   reduces drive activity:  Loading.             (line 235)
 * -cd   sets working directory in ISO:   Navigate.            (line   7)
 * -cdx   sets working directory on disk: Navigate.            (line  16)
 * -charset   sets input/output character set: Charset.        (line  43)
@@ -4118,7 +4131,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -dev   aquires one drive for input and output: AqDrive.     (line  10)
 * -devices   gets list of drives:        Inquiry.             (line   7)
 * -dialog   enables dialog mode:         DialogCtl.           (line   7)
-* -disk_dev_ino   fast incremental backup: Loading.           (line 182)
+* -disk_dev_ino   fast incremental backup: Loading.           (line 189)
 * -disk_pattern   controls pattern expansion: Insert.         (line  31)
 * -displacement   compensate altered image start address: Loading.
                                                               (line  35)
@@ -4143,7 +4156,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -find   traverses and alters ISO tree: CmdFind.             (line   7)
 * -findx   traverses disk tree:          Navigate.            (line 105)
 * -follow   softlinks and mount points:  SetInsert.           (line  76)
-* -for_backup    -acl,-xattr,-hardlinks,-md5: Loading.        (line 177)
+* -for_backup    -acl,-xattr,-hardlinks,-md5: Loading.        (line 184)
 * -format   formats media:               Writing.             (line  69)
 * -fs   sets size of fifo:               SetWrite.            (line 253)
 * -getfacl   shows ACL in ISO image:     Navigate.            (line  69)
@@ -4224,7 +4237,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -rmdir   deletes ISO directory:        Manip.               (line  32)
 * -rollback   discards pending changes:  Writing.             (line   9)
 * -rollback_end   ends program without writing: Scripting.    (line 125)
-* -rom_toc_scan   searches for sessions: Loading.             (line 203)
+* -rom_toc_scan   searches for sessions: Loading.             (line 210)
 * -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 168)
 * -scsi_log   reports SCSI commands:     Scripting.           (line 113)
 * -session_log   logs written sessions:  Scripting.           (line 104)
@@ -4280,8 +4293,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Appendable media, _definition:         Media.               (line  38)
 * Appended Filesystem Image, -append_partition: Bootable.     (line 202)
 * Backslash Interpretation, _definition: Processing.          (line  49)
-* Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 182)
-* Backup, enable features, -for_backup:  Loading.             (line 177)
+* Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 189)
+* Backup, enable features, -for_backup:  Loading.             (line 184)
 * Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 168)
 * Blank media, _definition:              Media.               (line  29)
 * Blind growing, _definition:            Methods.             (line  40)
@@ -4313,14 +4326,14 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * disk_path, _definition:                Insert.              (line   6)
 * Drive, _definiton:                     Drives.              (line   6)
 * Drive, accessability, -drive_class:    Loading.             (line  54)
-* Drive, demand real MMC, -ban_stdio_write: Loading.          (line 239)
+* Drive, demand real MMC, -ban_stdio_write: Loading.          (line 246)
 * Drive, eject tray, -eject:             Writing.             (line  36)
 * Drive, for input and output, -dev:     AqDrive.             (line  10)
 * Drive, for input, -indev:              AqDrive.             (line  22)
 * Drive, for output, -outdev:            AqDrive.             (line  29)
 * Drive, get drive list, -devices:       Inquiry.             (line   7)
 * Drive, list supported media, -list_profiles: Writing.       (line 119)
-* Drive, reduce activity, -calm_drive:   Loading.             (line 228)
+* Drive, reduce activity, -calm_drive:   Loading.             (line 235)
 * Drive, report SCSI commands, -scsi_log: Scripting.          (line 113)
 * Drive, write and eject, -commit_eject: Writing.             (line  40)
 * El Torito, _definiton:                 Extras.              (line  19)
@@ -4473,7 +4486,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * SUN Disk Label, production:            Bootable.            (line 189)
 * SUN SPARC boot images, activation:     Bootable.            (line 223)
 * System area, _definiton:               Bootable.            (line 123)
-* Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 203)
+* Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 210)
 * Table-of-content, show, -toc:          Inquiry.             (line  18)
 * Timestamps, set in ISO image, -alter_date: Manip.           (line 146)
 * Timestamps, set in ISO image, -alter_date_r: Manip.         (line 166)
@@ -4525,46 +4538,46 @@ Node: Dialog21570
 Node: Options23227
 Node: AqDrive24835
 Node: Loading27741
-Node: Insert40885
-Node: SetInsert50504
-Node: Manip59071
-Node: CmdFind67752
-Node: Filter79052
-Node: Writing83401
-Node: SetWrite89690
-Node: Bootable103631
-Node: Jigdo116949
-Node: Charset121207
-Node: Exception123958
-Node: DialogCtl128473
-Node: Inquiry131060
-Node: Navigate135437
-Node: Verify143377
-Node: Restore151966
-Node: Emulation158622
-Node: Scripting168458
-Node: Frontend174020
-Node: Examples175315
-Node: ExDevices176484
-Node: ExCreate177118
-Node: ExDialog178392
-Node: ExGrowing179654
-Node: ExModifying180456
-Node: ExBootable180957
-Node: ExCharset181504
-Node: ExPseudo182332
-Node: ExCdrecord183226
-Node: ExMkisofs183541
-Node: ExGrowisofs184544
-Node: ExException185668
-Node: ExTime186122
-Node: ExIncBackup186581
-Node: ExRestore190502
-Node: ExRecovery191471
-Node: Files192037
-Node: Seealso193265
-Node: Legal193845
-Node: CommandIdx194767
-Node: ConceptIdx209074
+Node: Insert41367
+Node: SetInsert50986
+Node: Manip59553
+Node: CmdFind68234
+Node: Filter79534
+Node: Writing83883
+Node: SetWrite90172
+Node: Bootable104113
+Node: Jigdo117431
+Node: Charset121689
+Node: Exception124440
+Node: DialogCtl128955
+Node: Inquiry131542
+Node: Navigate135919
+Node: Verify143859
+Node: Restore152448
+Node: Emulation159104
+Node: Scripting168940
+Node: Frontend174502
+Node: Examples175797
+Node: ExDevices176966
+Node: ExCreate177600
+Node: ExDialog178874
+Node: ExGrowing180136
+Node: ExModifying180938
+Node: ExBootable181439
+Node: ExCharset181986
+Node: ExPseudo182814
+Node: ExCdrecord183708
+Node: ExMkisofs184023
+Node: ExGrowisofs185359
+Node: ExException186483
+Node: ExTime186937
+Node: ExIncBackup187396
+Node: ExRestore191317
+Node: ExRecovery192286
+Node: Files192852
+Node: Seealso194080
+Node: Legal194660
+Node: CommandIdx195582
+Node: ConceptIdx209889
 
 End Tag Table
