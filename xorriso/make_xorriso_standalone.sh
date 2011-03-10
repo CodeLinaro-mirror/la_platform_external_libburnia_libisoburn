@@ -198,6 +198,7 @@ copy_files \
  xorriso/xorriso.1 \
  xorriso/xorrisofs.1 \
  xorriso/man_1_xorriso.html \
+ xorriso/man_1_xorrisofs.html \
  "$lone_dir"/xorriso
 copy_files COPYRIGHT "$lone_dir"/xorriso
 
