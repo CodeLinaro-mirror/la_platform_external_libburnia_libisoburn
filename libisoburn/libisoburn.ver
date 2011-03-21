@@ -161,6 +161,7 @@ Xorriso_option_displacement;
 Xorriso_option_drive_class;
 Xorriso_option_dummy;
 Xorriso_option_dvd_obs;
+Xorriso_option_early_drive_test;
 Xorriso_option_eject;
 Xorriso_option_end;
 Xorriso_option_errfile_log;
