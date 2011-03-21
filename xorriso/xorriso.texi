@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Mar 09, 2011"
+@c man .TH XORRISO 1 "Mar 21, 2011"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1097,7 +1097,7 @@ Allow for writing only the usage of MMC optical drives. Disallow
 to write the result into files of nearly arbitrary type.
 Once set, this command cannot be revoked.
 @c man .TP
-@item -early_stdio_test "on"|"off"
+@item -early_stdio_test "on"|"appendable_wo"|"off"
 @kindex -early_stdio_test   classifies stdio drives
 @cindex Drive, classify stdio, -early_stdio_test
 If enabled by "on" then regular files and block devices get tested for
@@ -1108,6 +1108,9 @@ writing is desired.
 The test result is used for classifying the pseudo drives as overwriteable,
 read-only, write-only, or uselessly empty. This may lead to earlier detection
 of severe problems, and may avoid some less severe error events.
+@*
+Mode "appendable_wo" is like "on" with the additional property that
+non-empty write-only files are regarded as appendable rather than blank.
 @end table
 @c man .TP
 @c man .B Inserting files into ISO image:

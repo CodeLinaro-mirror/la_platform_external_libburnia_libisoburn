@@ -308,6 +308,8 @@ int Xorriso_option_early_stdio_test(struct XorrisO *xorriso, char *mode,
    xorriso->early_stdio_test= 2 | 4;
  else if(strcmp(mode, "off") == 0)
    xorriso->early_stdio_test= 0;
+ else if(strcmp(mode, "appendable_wo") == 0)
+   xorriso->early_stdio_test= 2 | 4 | 8;
  else {
    sprintf(xorriso->info_text, "-early_stdio_test: unknown mode '%s'", mode);
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
@@ -1431,7 +1433,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 Enable production of scdbackup tag with -md5 on",
 "  -ban_stdio_write",
 "                 Allow for writing only the usage of optical drives.",
-"  -early_stdio_test",
+"  -early_stdio_test \"on\"|\"appendable_wo\"|\"off\"",
 "                 Classify stdio drives by effective access permissions.",
 "  -blank \"fast\"|\"all\"|\"deformat\"|\"deformat_quickest\"",
 "                 Blank media resp. invalidate ISO image on media.",

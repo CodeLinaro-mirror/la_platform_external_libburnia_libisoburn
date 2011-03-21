@@ -824,7 +824,7 @@ activate them only after image loading.
      to write the result into files of nearly arbitrary type.  Once
      set, this command cannot be revoked.
 
--early_stdio_test "on"|"off"
+-early_stdio_test "on"|"appendable_wo"|"off"
      If enabled by "on" then regular files and block devices get tested
      for effective access permissions. This implies to try opening
      those files for writing, which otherwise will happen only later
@@ -833,6 +833,9 @@ activate them only after image loading.
      overwriteable, read-only, write-only, or uselessly empty. This may
      lead to earlier detection of severe problems, and may avoid some
      less severe error events.
+     Mode "appendable_wo" is like "on" with the additional property that
+     non-empty write-only files are regarded as appendable rather than
+     blank.
 
 
 File: xorriso.info,  Node: Insert,  Next: SetInsert,  Prev: Loading,  Up: Options
@@ -4549,46 +4552,46 @@ Node: Dialog21570
 Node: Options23227
 Node: AqDrive24835
 Node: Loading27741
-Node: Insert41888
-Node: SetInsert51507
-Node: Manip60074
-Node: CmdFind68755
-Node: Filter80055
-Node: Writing84404
-Node: SetWrite90693
-Node: Bootable104634
-Node: Jigdo117952
-Node: Charset122210
-Node: Exception124961
-Node: DialogCtl129472
-Node: Inquiry132059
-Node: Navigate136436
-Node: Verify144376
-Node: Restore152965
-Node: Emulation159621
-Node: Scripting169457
-Node: Frontend175019
-Node: Examples176314
-Node: ExDevices177483
-Node: ExCreate178117
-Node: ExDialog179391
-Node: ExGrowing180653
-Node: ExModifying181455
-Node: ExBootable181956
-Node: ExCharset182503
-Node: ExPseudo183331
-Node: ExCdrecord184225
-Node: ExMkisofs184540
-Node: ExGrowisofs185876
-Node: ExException187000
-Node: ExTime187454
-Node: ExIncBackup187913
-Node: ExRestore191834
-Node: ExRecovery192803
-Node: Files193369
-Node: Seealso194597
-Node: Legal195177
-Node: CommandIdx196099
-Node: ConceptIdx210479
+Node: Insert42060
+Node: SetInsert51679
+Node: Manip60246
+Node: CmdFind68927
+Node: Filter80227
+Node: Writing84576
+Node: SetWrite90865
+Node: Bootable104806
+Node: Jigdo118124
+Node: Charset122382
+Node: Exception125133
+Node: DialogCtl129644
+Node: Inquiry132231
+Node: Navigate136608
+Node: Verify144548
+Node: Restore153137
+Node: Emulation159793
+Node: Scripting169629
+Node: Frontend175191
+Node: Examples176486
+Node: ExDevices177655
+Node: ExCreate178289
+Node: ExDialog179563
+Node: ExGrowing180825
+Node: ExModifying181627
+Node: ExBootable182128
+Node: ExCharset182675
+Node: ExPseudo183503
+Node: ExCdrecord184397
+Node: ExMkisofs184712
+Node: ExGrowisofs186048
+Node: ExException187172
+Node: ExTime187626
+Node: ExIncBackup188085
+Node: ExRestore192006
+Node: ExRecovery192975
+Node: Files193541
+Node: Seealso194769
+Node: Legal195349
+Node: CommandIdx196271
+Node: ConceptIdx210651
 
 End Tag Table
