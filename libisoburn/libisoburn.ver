@@ -86,6 +86,7 @@ isoburn_ropt_set_input_charset;
 isoburn_set_msc1;
 isoburn_set_msgs_submit;
 isoburn_set_read_pacifier;
+isoburn_set_truncate;
 isoburn_sync_after_write;
 isoburn_toc_disc_free;
 isoburn_toc_disc_get_sectors;
