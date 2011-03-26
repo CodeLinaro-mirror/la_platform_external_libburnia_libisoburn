@@ -2072,8 +2072,7 @@ int Xorriso_get_relax_text(struct XorrisO *xorriso, char mode[1024],
    return(1);
  }
  strcpy(mode, "clear");
- if(xorriso->iso_level != 3)
-   sprintf(mode + strlen(mode), ":iso_9660_level=%d",  xorriso->iso_level);
+ sprintf(mode + strlen(mode), ":iso_9660_level=%d",  xorriso->iso_level);
  if(r & isoburn_igopt_allow_dir_id_ext)
    strcat(mode, ":allow_dir_id_ext");
  if(r & isoburn_igopt_omit_version_numbers)
