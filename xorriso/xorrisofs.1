@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISOFS 1 "Mar 09, 2011"
+.TH XORRISOFS 1 "Mar 26, 2011"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -539,9 +539,9 @@ with the ISO 9660 Rock Ridge tree.
 Alias of -J.
 .TP
 \fB\-joliet-long\fR
-Currently this option is insufficiently implemented.
-It should allow 103 characters in Joliet file names but
-yet only 64 are possible.
+Allow 103 characters in Joliet file names rather than 64 as is prescribed
+by the specification. Allow Joliet paths longer than the prescribed limit of
+240 characters.
 .TP
 .B Settings for file hiding:
 .TP

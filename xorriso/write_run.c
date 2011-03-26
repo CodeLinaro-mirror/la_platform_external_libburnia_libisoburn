@@ -1961,6 +1961,12 @@ int Xorriso_relax_compliance(struct XorrisO *xorriso, char *mode,
    } else if(l == 21 && strncmp(cpt, "joliet_long_paths_off", l) == 0) {
      xorriso->relax_compliance&= ~isoburn_igopt_joliet_longer_paths;
 
+   } else if((l == 17 && strncmp(cpt, "joliet_long_names", l) == 0) ||
+             (l == 20 && strncmp(cpt, "joliet_long_names_on", l) == 0)) {
+     xorriso->relax_compliance|= isoburn_igopt_joliet_long_names;
+   } else if(l == 21 && strncmp(cpt, "joliet_long_names_off", l) == 0) {
+     xorriso->relax_compliance&= ~isoburn_igopt_joliet_long_names;
+
    } else if((l == 10 && strncmp(cpt, "always_gmt", l) == 0) ||
              (l == 13 && strncmp(cpt, "always_gmt_on", l) == 0)) {
      xorriso->relax_compliance|= isoburn_igopt_always_gmt;
@@ -2095,6 +2101,8 @@ int Xorriso_get_relax_text(struct XorrisO *xorriso, char mode[1024],
    strcat(mode, ":full_ascii");
  if(r & isoburn_igopt_joliet_longer_paths)
    strcat(mode, ":joliet_long_paths");
+ if(r & isoburn_igopt_joliet_long_names)
+   strcat(mode, ":joliet_long_names");
  if(r & isoburn_igopt_always_gmt)
    strcat(mode, ":always_gmt");
  if(r & isoburn_igopt_dir_rec_mtime)

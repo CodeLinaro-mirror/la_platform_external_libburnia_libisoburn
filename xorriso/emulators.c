@@ -1238,7 +1238,8 @@ illegal_c:;
    } else if(strcmp(argv[i], "-J")==0 || strcmp(argv[i], "-joliet")==0) {
      xorriso->do_joliet= 1;
    } else if(strcmp(argv[i], "-joliet-long")==0) {
-     ret= Xorriso_option_compliance(xorriso, "joliet_long_paths", 0);
+     ret= Xorriso_option_compliance(xorriso,
+                                    "joliet_long_paths:joliet_long_names", 0);
      if(ret<=0)
        goto problem_handler_2;
    } else if(strcmp(argv[i], "-graft-points")==0) {

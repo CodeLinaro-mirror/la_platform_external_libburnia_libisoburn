@@ -549,9 +549,9 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
      Alias of -J.
 
 -joliet-long
-     Currently this option is insufficiently implemented.  It should
-     allow 103 characters in Joliet file names but yet only 64 are
-     possible.
+     Allow 103 characters in Joliet file names rather than 64 as is
+     prescribed by the specification. Allow Joliet paths longer than
+     the prescribed limit of 240 characters.
 
 
 File: xorrisofs.info,  Node: SetHide,  Next: ImageId,  Prev: SetExtras,  Up: Options
@@ -1785,25 +1785,25 @@ Node: SetInsert8731
 Node: SetProduct13133
 Node: SetCompl16840
 Node: SetExtras19159
-Node: SetHide21887
-Node: ImageId22895
-Node: Bootable26399
-Node: SystemArea30479
-Node: Charset36839
-Node: Jigdo37864
-Node: Miscellaneous42145
-Node: Examples43318
-Node: ExSimple43804
-Node: ExGraft44283
-Node: ExMkisofs45530
-Node: ExGrowisofs46781
-Node: ExIncBackup47953
-Node: ExIncBckAcc51002
-Node: ExBootable52677
-Node: Files54776
-Node: Seealso55846
-Node: Legal56361
-Node: CommandIdx57157
-Node: ConceptIdx68490
+Node: SetHide21918
+Node: ImageId22926
+Node: Bootable26430
+Node: SystemArea30510
+Node: Charset36870
+Node: Jigdo37895
+Node: Miscellaneous42176
+Node: Examples43349
+Node: ExSimple43835
+Node: ExGraft44314
+Node: ExMkisofs45561
+Node: ExGrowisofs46812
+Node: ExIncBackup47984
+Node: ExIncBckAcc51033
+Node: ExBootable52708
+Node: Files54807
+Node: Seealso55877
+Node: Legal56392
+Node: CommandIdx57188
+Node: ConceptIdx68521
 
 End Tag Table

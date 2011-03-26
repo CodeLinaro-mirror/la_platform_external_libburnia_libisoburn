@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Mar 21, 2011"
+@c man .TH XORRISO 1 "Mar 26, 2011"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2511,6 +2511,9 @@ fail deliberately.
 "untranslated_name_len="number enables untranslated_names with a smaller limit
 for the length of file names. 0 disables this feature, -1 chooses maximum
 length limit, numbers larger than 0 give the desired length limit.
+@*
+"joliet_long_names" allows Joliet leaf names up to 103 characters rather
+than 64.
 @*
 "joliet_long_paths" allows Joliet paths longer than 240 characters.
 @*

@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Mar 09, 2011"
+@c man .TH XORRISOFS 1 "Mar 26, 2011"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -780,9 +780,9 @@ Alias of -J.
 @item -joliet-long
 @kindex -joliet-long   allow longer Joliet names
 @cindex Joliet, allows longer names, -joliet-long
-Currently this option is insufficiently implemented.
-It should allow 103 characters in Joliet file names but
-yet only 64 are possible.
+Allow 103 characters in Joliet file names rather than 64 as is prescribed
+by the specification. Allow Joliet paths longer than the prescribed limit of
+240 characters.
 @end table
 @c man .TP
 @c man .B Settings for file hiding:
