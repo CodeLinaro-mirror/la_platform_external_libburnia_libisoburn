@@ -227,7 +227,7 @@ int Xorriso_tree_graft_node(struct XorrisO *xorriso, IsoImage *volume,
 ex:;
  if(ret<0) {
    Xorriso_process_msg_queues(xorriso,0);
-   if(ret == ISO_WRONG_ARG_VALUE)
+   if(ret == ISO_RR_NAME_TOO_LONG || ret == ISO_RR_NAME_RESERVED)
      namept= nominal_target;
    else
      namept= nominal_source;
