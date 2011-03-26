@@ -1,6 +1,10 @@
 SVN trunk (to become libisoburn-1.0.6.pl00.tar.gz)
 ===============================================================================
-- no novelties yet
+* New API call isoburn_set_truncate()
+* New relax option isoburn_igopt_joliet_long_names
+* New option -early_stdio_test
+* New -compliance option joliet_long_names
+* -as mkisofs option -joliet-long is now fully functional
 
 
 libisoburn-1.0.4.pl00.tar.gz  Thu Mar 10 2011
