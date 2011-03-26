@@ -783,6 +783,9 @@ Alias of -J.
 Allow 103 characters in Joliet file names rather than 64 as is prescribed
 by the specification. Allow Joliet paths longer than the prescribed limit of
 240 characters.
+@*
+Oversized names get truncated. Without this option, oversized paths get
+excluded from the Joliet tree.
 @end table
 @c man .TP
 @c man .B Settings for file hiding:

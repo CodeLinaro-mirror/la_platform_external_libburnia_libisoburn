@@ -552,6 +552,8 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
      Allow 103 characters in Joliet file names rather than 64 as is
      prescribed by the specification. Allow Joliet paths longer than
      the prescribed limit of 240 characters.
+     Oversized names get truncated. Without this option, oversized
+     paths get excluded from the Joliet tree.
 
 
 File: xorrisofs.info,  Node: SetHide,  Next: ImageId,  Prev: SetExtras,  Up: Options
@@ -1785,25 +1787,25 @@ Node: SetInsert8731
 Node: SetProduct13133
 Node: SetCompl16840
 Node: SetExtras19159
-Node: SetHide21918
-Node: ImageId22926
-Node: Bootable26430
-Node: SystemArea30510
-Node: Charset36870
-Node: Jigdo37895
-Node: Miscellaneous42176
-Node: Examples43349
-Node: ExSimple43835
-Node: ExGraft44314
-Node: ExMkisofs45561
-Node: ExGrowisofs46812
-Node: ExIncBackup47984
-Node: ExIncBckAcc51033
-Node: ExBootable52708
-Node: Files54807
-Node: Seealso55877
-Node: Legal56392
-Node: CommandIdx57188
-Node: ConceptIdx68521
+Node: SetHide22031
+Node: ImageId23039
+Node: Bootable26543
+Node: SystemArea30623
+Node: Charset36983
+Node: Jigdo38008
+Node: Miscellaneous42289
+Node: Examples43462
+Node: ExSimple43948
+Node: ExGraft44427
+Node: ExMkisofs45674
+Node: ExGrowisofs46925
+Node: ExIncBackup48097
+Node: ExIncBckAcc51146
+Node: ExBootable52821
+Node: Files54920
+Node: Seealso55990
+Node: Legal56505
+Node: CommandIdx57301
+Node: ConceptIdx68634
 
 End Tag Table
