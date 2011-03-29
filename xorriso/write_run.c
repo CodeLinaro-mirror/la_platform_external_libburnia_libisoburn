@@ -830,7 +830,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
 fprintf(stderr, "XORRISO_DEBUG: isoburn_igopt_set_tail_blocks(%d)\n",
         (int) padding);
 */
-   isoburn_igopt_set_tail_blocks(sopts, padding / 2048);
+   isoburn_igopt_set_tail_blocks(sopts, padding);
  }
 
  /* Make final abort check before starting expensive activities */
