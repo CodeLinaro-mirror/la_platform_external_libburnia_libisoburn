@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Mar 26, 2011"
+@c man .TH XORRISO 1 "Apr 03, 2011"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -4473,7 +4473,12 @@ files. See section FILES below.
 @item -options_from_file fileaddress
 @kindex -options_from_file   reads commands from file
 @cindex Process, read command file, -options_from_file
-Read quoted input from fileaddress and executes it like dialog lines.
+Read quoted input from fileaddress and execute it like dialog lines.
+Empty lines and lines which begin by # are ignored. Normally one line
+should hold one xorriso command and all its arguments. Nevertheless lines
+may be concatenated by a trailing backslash.
+@*
+See also section "Command processing", paragraph "Quoted input".
 @c man .TP
 @item -help
 @kindex -help   prints help text
@@ -5394,7 +5399,7 @@ to read and execute lines from the following files:
 @*
 @sp 1
 The files are read in the sequence given above, but none of them is required
-to exist.
+to exist. The line format is described with command -options_from_file.
 @*
 If mkisofs emulation was enabled by program name "xorrisofs", "mkisofs",
 "genisoimage", or "genisofs", then afterwards -read_mkisofsrc is performed,
