@@ -7,15 +7,15 @@ Steve McIntyre <steve@einval.com>
 George Danchev <danchev@spnet.net>
 
 GNU xorriso is a compilation of modules from libburnia-project.org :
-xorriso     Copyright (C) 2007-2010 Thomas Schmitt
-libisoburn  Copyright (C) 2007-2010 Vreixo Formoso, Thomas Schmitt
-libisofs    Copyright (C) 2007-2010 Vreixo Formoso, Mario Danic, Thomas Schmitt
+xorriso     Copyright (C) 2007-2011 Thomas Schmitt
+libisoburn  Copyright (C) 2007-2011 Vreixo Formoso, Thomas Schmitt
+libisofs    Copyright (C) 2007-2011 Vreixo Formoso, Mario Danic, Thomas Schmitt
 libburn     Copyright (C) 2002-2006 Derek Foreman, Ben Jansens
-                          2006-2010 Mario Danic, Thomas Schmitt
+                          2006-2011 Mario Danic, Thomas Schmitt
 Further included is :
 libjte      Copyright (C) 2000-2007 Free Software Foundation, Inc.
-                          2004-2010 Steve McIntyre
-                          2010-2010 George Danchev, Thomas Schmitt
+                          2004-2011 Steve McIntyre
+                          2010-2011 George Danchev, Thomas Schmitt
 
 Originally they all are licensed directly or indirectly as GPLv2+.
 GNU xorriso is licensed by the following statement:
