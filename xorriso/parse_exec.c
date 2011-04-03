@@ -468,7 +468,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "mark","md5","mount_opts","not_leaf","not_list","not_mgt",
     "options_from_file","osirrox","outdev","out_charset","overwrite",
     "pacifier","padding","path_list","pathspecs","pkt_output",
-    "preparer_id","print","prompt",
+    "preparer_id","print","print_info","print_mark","prompt",
     "prog","prog_help","publisher","quoted_not_list","quoted_path_list",
     "reassure","report_about","rom_toc_scan","scsi_log",
     "session_log","speed","split_size","status","status_history_max",
@@ -1156,6 +1156,14 @@ next_command:;
  } else if(strcmp(cmd,"print")==0) {
    (*idx)++;
    ret= Xorriso_option_print(xorriso, arg1, 0);
+
+ } else if(strcmp(cmd,"print_info")==0) {
+   (*idx)++;
+   ret= Xorriso_option_print(xorriso, arg1, 1);
+
+ } else if(strcmp(cmd,"print_mark")==0) {
+   (*idx)++;
+   ret= Xorriso_option_print(xorriso, arg1, 2);
 
  } else if(strcmp(cmd,"print_size")==0) {
    Xorriso_option_print_size(xorriso, 0);

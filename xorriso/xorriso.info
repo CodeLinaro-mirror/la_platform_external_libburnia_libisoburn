@@ -3431,7 +3431,15 @@ File: xorriso.info,  Node: Scripting,  Next: Frontend,  Prev: Emulation,  Up: Op
      GiB.
 
 -print  text
-     Print a text to result channel.
+     Print a text line to the result channel which is by default stdout.
+
+-print_info  text
+     Print a text line to the info channel which is by default stderr.
+
+-print_mark  text
+     Print a text line to the mark channel which is by default directed
+     to both, result and info channel. An empty text will cause no
+     output at all.
 
 -prompt text
      Show text at beginning of output line and wait for the user to hit
@@ -4098,7 +4106,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
  [index ]
 * Menu:
 
-* #   starts a comment line:             Scripting.           (line 132)
+* #   starts a comment line:             Scripting.           (line 140)
 * -abort_on   controls abort on error:   Exception.           (line  27)
 * -abstract_file   sets abstract file name: SetWrite.         (line 160)
 * -acl   controls handling of ACLs:      Loading.             (line 142)
@@ -4163,8 +4171,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -dvd_obs   set write block size:       SetWrite.            (line 238)
 * -early_stdio_test   classifies stdio drives: Loading.       (line 251)
 * -eject    ejects drive tray:           Writing.             (line  36)
-* -end   writes pending session and ends program: Scripting.  (line 126)
-* -errfile_log   logs problematic disk files: Scripting.      (line  88)
+* -end   writes pending session and ends program: Scripting.  (line 134)
+* -errfile_log   logs problematic disk files: Scripting.      (line  96)
 * -error_behavior   controls error workarounds: Exception.    (line  69)
 * -external_filter   registers data filter: Filter.           (line  20)
 * -external_filter   unregisters data filter: Filter.         (line  48)
@@ -4236,11 +4244,13 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -pathspecs   sets meaning of = with -add: SetInsert.        (line 118)
 * -pkt_output   consolidates text output: Frontend.           (line   7)
 * -preparer_id   sets preparer id:       SetWrite.            (line 173)
-* -print   prints text line:             Scripting.           (line  81)
+* -print   prints result text line:      Scripting.           (line  81)
+* -print_info   prints message text line: Scripting.          (line  84)
+* -print_mark   prints synchronizing text line: Scripting.    (line  87)
 * -print_size   predicts image size:     Inquiry.             (line  69)
 * -prog   sets program name:             Frontend.            (line  30)
 * -prog_help   prints help text:         Frontend.            (line  33)
-* -prompt   prompts for enter key:       Scripting.           (line  84)
+* -prompt   prompts for enter key:       Scripting.           (line  92)
 * -publisher   sets publisher id:        SetWrite.            (line 113)
 * -pvd_info   shows image id strings:    Inquiry.             (line  82)
 * -pwd   tells working directory in ISO: Navigate.            (line  20)
@@ -4256,11 +4266,11 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -rm_r   deletes trees from ISO image:  Manip.               (line  28)
 * -rmdir   deletes ISO directory:        Manip.               (line  32)
 * -rollback   discards pending changes:  Writing.             (line   9)
-* -rollback_end   ends program without writing: Scripting.    (line 129)
+* -rollback_end   ends program without writing: Scripting.    (line 137)
 * -rom_toc_scan   searches for sessions: Loading.             (line 210)
 * -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 168)
-* -scsi_log   reports SCSI commands:     Scripting.           (line 117)
-* -session_log   logs written sessions:  Scripting.           (line 108)
+* -scsi_log   reports SCSI commands:     Scripting.           (line 125)
+* -session_log   logs written sessions:  Scripting.           (line 116)
 * -session_string   composes session info line: Inquiry.      (line  56)
 * -set_filter   applies filter to file:  Filter.              (line  59)
 * -set_filter_r   applies filter to file tree: Filter.        (line  84)
@@ -4327,7 +4337,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Character set, learn from image, -auto_charset: Loading.    (line  99)
 * Character Set, of terminal, -local_charset: Charset.        (line  47)
 * Closed media, _definition:             Media.               (line  43)
-* Comment, #:                            Scripting.           (line 132)
+* Comment, #:                            Scripting.           (line 140)
 * Create, new ISO image, _definiton:     Methods.             (line   6)
 * Cylinder alignment, _definiton:        Bootable.            (line 169)
 * Cylinder size, _definiton:             Bootable.            (line 158)
@@ -4355,7 +4365,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, get drive list, -devices:       Inquiry.             (line   7)
 * Drive, list supported media, -list_profiles: Writing.       (line 119)
 * Drive, reduce activity, -calm_drive:   Loading.             (line 235)
-* Drive, report SCSI commands, -scsi_log: Scripting.          (line 117)
+* Drive, report SCSI commands, -scsi_log: Scripting.          (line 125)
 * Drive, write and eject, -commit_eject: Writing.             (line  40)
 * El Torito, _definiton:                 Extras.              (line  19)
 * Emulation, -as:                        Emulation.           (line  13)
@@ -4464,21 +4474,24 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Process, control exit value, -return_with: Exception.       (line  39)
 * Process, control verbosity, -report_about: Exception.       (line  55)
 * Process, disable startup files, -no_rc: Scripting.          (line   7)
-* Process, end program and write, -end:  Scripting.           (line 126)
-* Process, end program, no writing, -rollback_end: Scripting. (line 129)
+* Process, end program and write, -end:  Scripting.           (line 134)
+* Process, end program, no writing, -rollback_end: Scripting. (line 137)
 * Process, error workarounds, -error_behavior: Exception.     (line  69)
 * Process, log output channels to file, -logfile: Frontend.   (line  20)
 * Process, read command file, -options_from_file: Scripting.  (line  12)
 * Process, set synchronizing message, -mark: Frontend.        (line  25)
 * Program, backslash conversion, -backslash_codes: Scripting. (line  49)
 * Program, curb memory, -temp_mem_limit: Scripting.           (line  74)
-* Program, end and write, -end:          Scripting.           (line 126)
-* Program, end without writing, -rollback_end: Scripting.     (line 129)
+* Program, end and write, -end:          Scripting.           (line 134)
+* Program, end without writing, -rollback_end: Scripting.     (line 137)
 * Program, print help text, -help:       Scripting.           (line  20)
 * Program, print help text, -prog_help:  Frontend.            (line  33)
-* Program, print text line, -print:      Scripting.           (line  81)
+* Program, print message text line, -print_info: Scripting.   (line  84)
+* Program, print result text line, -print: Scripting.         (line  81)
+* Program, print synchronizing text line, -print_mark: Scripting.
+                                                              (line  87)
 * Program, print version, -version:      Scripting.           (line  23)
-* Program, prompt for enter key, -prompt: Scripting.          (line  84)
+* Program, prompt for enter key, -prompt: Scripting.          (line  92)
 * Program, replace --, -list_delimiter:  Scripting.           (line  42)
 * Program, set name, -prog:              Frontend.            (line  30)
 * Program, show current settings, -status: Scripting.         (line  29)
@@ -4500,7 +4513,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Session, altered start address, -displacement: Loading.     (line  35)
 * Session, info string, -session_string: Inquiry.             (line  56)
 * Session, issue mount command, -mount:  Restore.             (line 122)
-* Session, log when written, -session_log: Scripting.         (line 108)
+* Session, log when written, -session_log: Scripting.         (line 116)
 * Session, mount command line, -mount_cmd: Inquiry.           (line  31)
 * Session, mount parameters, -mount_opts: Inquiry.            (line  47)
 * Session, select as input, -load:       Loading.             (line  11)
@@ -4529,8 +4542,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Write, enable Joliet, -joliet:         SetWrite.            (line  10)
 * Write, fifo size, -fs:                 SetWrite.            (line 255)
 * Write, free space, -tell_media_space:  Inquiry.             (line  78)
-* Write, log problematic disk files, -errfile_log: Scripting. (line  88)
-* Write, log written sessions, -session_log: Scripting.       (line 108)
+* Write, log problematic disk files, -errfile_log: Scripting. (line  96)
+* Write, log written sessions, -session_log: Scripting.       (line 116)
 * Write, padding image, -padding:        SetWrite.            (line 268)
 * Write, pending ISO image, -commit:     Writing.             (line  13)
 * Write, predict image size, -print_size: Inquiry.            (line  69)
@@ -4577,28 +4590,28 @@ Node: Verify144640
 Node: Restore153229
 Node: Emulation159885
 Node: Scripting169721
-Node: Frontend175557
-Node: Examples176852
-Node: ExDevices178021
-Node: ExCreate178655
-Node: ExDialog179929
-Node: ExGrowing181191
-Node: ExModifying181993
-Node: ExBootable182494
-Node: ExCharset183041
-Node: ExPseudo183869
-Node: ExCdrecord184763
-Node: ExMkisofs185078
-Node: ExGrowisofs186414
-Node: ExException187538
-Node: ExTime187992
-Node: ExIncBackup188451
-Node: ExRestore192372
-Node: ExRecovery193341
-Node: Files193907
-Node: Seealso195197
-Node: Legal195777
-Node: CommandIdx196699
-Node: ConceptIdx211079
+Node: Frontend175861
+Node: Examples177156
+Node: ExDevices178325
+Node: ExCreate178959
+Node: ExDialog180233
+Node: ExGrowing181495
+Node: ExModifying182297
+Node: ExBootable182798
+Node: ExCharset183345
+Node: ExPseudo184173
+Node: ExCdrecord185067
+Node: ExMkisofs185382
+Node: ExGrowisofs186718
+Node: ExException187842
+Node: ExTime188296
+Node: ExIncBackup188755
+Node: ExRestore192676
+Node: ExRecovery193645
+Node: Files194211
+Node: Seealso195501
+Node: Legal196081
+Node: CommandIdx197003
+Node: ConceptIdx211529
 
 End Tag Table

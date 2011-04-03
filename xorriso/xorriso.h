@@ -1048,7 +1048,12 @@ int Xorriso_option_pkt_output(struct XorrisO *xorriso, char *mode, int flag);
 /* @since 0.6.2 */
 int Xorriso_option_preparer_id(struct XorrisO *xorriso, char *name, int flag);
 
-/* Option -print */
+/* Options -print, -print_info , -print_mark */
+/* @param flag bit0-1= output channel:
+                       0= result channel
+                       1= info channel @since 1.0.6
+                       2= mark channel @since 1.0.6
+*/
 int Xorriso_option_print(struct XorrisO *xorriso, char *text, int flag);
 
 /* Option -print_size

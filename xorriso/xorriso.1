@@ -3884,7 +3884,14 @@ restoring of hard links.
 Default is 16m = 16 MiB, minimum 64k = 64 kiB, maximum 1024m = 1 GiB.
 .TP
 \fB\-print\fR  text
-Print a text to result channel.
+Print a text line to the result channel which is by default stdout. 
+.TP
+\fB\-print_info\fR  text
+Print a text line to the info channel which is by default stderr.
+.TP
+\fB\-print_mark\fR  text
+Print a text line to the mark channel which is by default directed to both,
+result and info channel. An empty text will cause no output at all.
 .TP
 \fB\-prompt\fR text
 Show text at beginning of output line and
