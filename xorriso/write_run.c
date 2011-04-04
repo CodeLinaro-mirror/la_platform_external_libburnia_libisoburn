@@ -767,7 +767,10 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
    {ret= 0; goto ex;}
  isoburn_igopt_set_sort_files(sopts, 1);
  isoburn_igopt_set_over_mode(sopts, 0, 0, (mode_t) 0, (mode_t) 0);
- isoburn_igopt_set_over_ugid(sopts, 0, 0, (uid_t) 0, (gid_t) 0);
+ isoburn_igopt_set_over_ugid(sopts, 2 * !!xorriso->do_global_uid,
+                             2 * !!xorriso->do_global_gid,
+                             (uid_t) xorriso->global_uid,
+                             (gid_t) xorriso->global_gid);
  isoburn_igopt_set_out_charset(sopts, out_cs);
  isoburn_igopt_set_fifo_size(sopts, xorriso->fs * 2048);
  Ftimetxt(time(NULL), xorriso->scdbackup_tag_time, 8);
