@@ -233,6 +233,7 @@ EXTRA_DIST = \
 	doc/comments \
 	doc/doxygen.conf.in \
 	doc/partition_offset.wiki \
+	doc/startup_file.txt \
 	README \
 	AUTHORS \
 	CONTRIBUTORS \

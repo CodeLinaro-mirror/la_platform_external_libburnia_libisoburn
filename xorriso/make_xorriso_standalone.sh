@@ -208,7 +208,9 @@ copy_files xorriso/xorriso_buildstamp_none.h \
            "$lone_dir"/xorriso/xorriso_buildstamp_none.h
 
 create_dir "$lone_dir"/doc
-copy_files doc/partition_offset.wiki "$lone_dir"/doc
+copy_files doc/partition_offset.wiki \
+           doc/startup_file.txt \
+           "$lone_dir"/doc
 
 create_dir "$lone_dir"/test
 copy_files \
