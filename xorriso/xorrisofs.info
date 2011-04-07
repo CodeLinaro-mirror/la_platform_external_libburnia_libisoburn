@@ -95,13 +95,14 @@ Ridge gets ignored.)
 A program argument is handled as a *pathspec*, if it is not recognized
 as original mkisofs option or additional xorrisofs option.  A pathspec
 depicts an input file object by a disk_path.  If option -graft-points
-is not present, then this file object gets copied into the /-directory
-of the ISO image.
+is not present, then the behavior depends on the file type of
+disk_path. Directories get merged with the /-directory of the ISO
+image. Files of other types get copied into the /-directory.
 If -graft-points is present then each pathspec gets split at the first
 occurence of the =-character.  The part before the = is taken as
-*target*, the iso_rr_path for the file object in the ISO image. The
-part after the first = is taken as *source*, the disk_path of the input
-object.
+*target*, i.e. the iso_rr_path for the file object in the ISO image.
+The part after the first = is taken as *source*, i.e. the disk_path of
+the input object.
 It is possible to make =-characters part of the iso_rr_path by
 preceeding them with a \-character. The same must be done for
 \-characters which shall be part of the iso_rr_path.
@@ -110,6 +111,10 @@ If the source part of the pathspec leads to a directory, then all files
 underneath this directory get inserted into the image, too.  It is
 possible to exclude particular files from being inserted by help of
 option -m.
+In case that target already exists, the following rules apply:
+Directories and other files may overwrite existing non-directories.
+Directories get merged with existing directories.  Non-directories may
+not overwrite existing directories.
 
 
 File: xorrisofs.info,  Node: Xorriso,  Next: Options,  Prev: Insert,  Up: Top
@@ -1780,32 +1785,32 @@ Node: Top397
 Node: Overview1052
 Node: Standards1488
 Node: Insert3163
-Node: Xorriso4584
-Node: Options5720
-Node: Loading6437
-Node: SetInsert8731
-Node: SetProduct13133
-Node: SetCompl16840
-Node: SetExtras19159
-Node: SetHide22031
-Node: ImageId23039
-Node: Bootable26543
-Node: SystemArea30623
-Node: Charset36983
-Node: Jigdo38008
-Node: Miscellaneous42289
-Node: Examples43462
-Node: ExSimple43948
-Node: ExGraft44427
-Node: ExMkisofs45674
-Node: ExGrowisofs46925
-Node: ExIncBackup48097
-Node: ExIncBckAcc51146
-Node: ExBootable52821
-Node: Files54920
-Node: Seealso55990
-Node: Legal56505
-Node: CommandIdx57301
-Node: ConceptIdx68634
+Node: Xorriso4932
+Node: Options6068
+Node: Loading6785
+Node: SetInsert9079
+Node: SetProduct13481
+Node: SetCompl17188
+Node: SetExtras19507
+Node: SetHide22379
+Node: ImageId23387
+Node: Bootable26891
+Node: SystemArea30971
+Node: Charset37331
+Node: Jigdo38356
+Node: Miscellaneous42637
+Node: Examples43810
+Node: ExSimple44296
+Node: ExGraft44775
+Node: ExMkisofs46022
+Node: ExGrowisofs47273
+Node: ExIncBackup48445
+Node: ExIncBckAcc51494
+Node: ExBootable53169
+Node: Files55268
+Node: Seealso56338
+Node: Legal56853
+Node: CommandIdx57649
+Node: ConceptIdx68982
 
 End Tag Table
