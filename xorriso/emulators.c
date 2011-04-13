@@ -1132,12 +1132,13 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
    } else if(strcmp(argpt, "--no-emul-toc")==0) {
      with_emul_toc= 0;
      xorriso->no_emul_toc|= 1;
-   } else
+   } else {
      was_other_option= 1;
      hargv[0]= argpt;
      ret= Xorriso_genisofs_count_args(xorriso, argc - i, hargv, &count, 0);
      if(ret > 0)
        i+= count; /* skip eventual arguments of known option */
+   }
  continue; /* regular bottom of loop */
 problem_handler_1:;
    was_failure= 1;
