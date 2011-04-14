@@ -1,7 +1,10 @@
-SVN trunk (to become libisoburn-1.0.8.pl00.tar.gz)
+SVN trunk (to become libisoburn-1.1.0.pl00.tar.gz)
 ===============================================================================
 - no novelties yet
 
+libisoburn-1.0.8.pl00.tar.gz  Thu Apr 14 2011
+===============================================================================
+* Bug fix: mkisofs emulation could ignore options (regression in 0.1.6)
 
 libisoburn-1.0.6.pl00.tar.gz  Sat Apr 9 2011
 ===============================================================================
