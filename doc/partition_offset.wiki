@@ -25,6 +25,16 @@ and [http://cdimage.debian.org/cdimage/weekly-builds/ weekly] builds make
 use of this feature with their bootable ISO images for i386 and amd64. E.g. 
 [http://cdimage.debian.org/cdimage/daily-builds/daily/current/i386/iso-cd/debian-testing-i386-businesscard.iso debian-testing-i386-businesscard.iso].
 
+According to a
+[http://syslinux.zytor.com/archives/2011-March/016201.html thread of march 2011]
+on Syslinux mailing list this enabled booting of a Kontron CG2100 server
+from USB stick, which otherwise failed.
+
+Regrettably the feature seems to prevent mounting of ISO 9660 images on
+Apple "Snow Leopard" systems.
+At least this is the outcome of a
+[http://lists.debian.org/debian-cd/2011/04/msg00029.html debian-cd thread of april 2011].
+
 --------------------------------------------------------------------------
 
 Example:
@@ -149,7 +159,7 @@ about 50 kB.
 Unpadded ISO images are safe except for burning on CD in TAO mode.
 In this case problems may occur with reading the last few data blocks.
 So when burning onto CD make sure to require SAO mode and/or to
-require padding by 300 KiB.
+require padding by 300 kB.
 Burning on DVD or BD needs no such caution. Neither does copying
 on USB stick or hard disk.
 
@@ -158,8 +168,8 @@ This can be silenced by adding option
 {{{
  -partition_cyl_align on
 }}}
-at the cost of image padding up to the next full MiB.
-E.g. by 402 KiB to 2 MiB.
+at the cost of image padding up to the next full MB.
+E.g. by 402 kB to 2 MB.
 
 --------------------------------------------------------------------------
 

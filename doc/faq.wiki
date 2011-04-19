@@ -22,6 +22,8 @@ Imaging:
 
  [#partition_offset  What is partition offset feature all about?]
 
+ [#partition_offset_apple  Partition offset bad on Apple ?]
+
 Development:
 
  [#api_specs  Where are the APIs of libburnia libraries described ?]
@@ -129,6 +131,18 @@ gets mountable via both devices and reserves 32 kB for boot manager software
 where it eventually can manipulate and augment the MBR.
 (See [http://libburnia-project.org/wiki/PartitionOffset Partition Offset Wiki]
 for examples.)
+
+There are reports of machines which will not boot from USB stick if
+partition offset is 0.
+
+===== Partition offset bad on Apple ? ===== #partition_offset_apple
+
+Apple's "Snow Leopard" operating system refuses to mount Debian CD images
+with non-zero partition offset.
+
+The issue is still under investigation. But for now one has to choose
+between mountability on Apple "Snow Leopard" or bootability from USB stick
+on Kontron CG2100 "carrier grade server".
 
 ----------------------------------------------------------------------------
 '''Developing'''
