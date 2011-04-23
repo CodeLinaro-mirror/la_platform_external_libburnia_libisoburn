@@ -471,7 +471,8 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "preparer_id","print","print_info","print_mark","prompt",
     "prog","prog_help","publisher","quoted_not_list","quoted_path_list",
     "reassure","report_about","rom_toc_scan","scsi_log",
-    "session_log","speed","split_size","status","status_history_max",
+    "session_log","signal_handling",
+    "speed","split_size","status","status_history_max",
     "stdio_sync","stream_recording","system_id","temp_mem_limit",
     "uid","unregister_filter","use_readline","volid","volset_id",
     "xattr","zisofs",
@@ -1295,6 +1296,10 @@ next_command:;
    ret= Xorriso_option_set_filter(xorriso, "", argc, argv, idx,
                                   (strcmp(cmd,"show_stream_r")==0) | 2 | 4);
 
+ } else if(strcmp(cmd,"signal_handling")==0) {
+   (*idx)++;
+   ret= Xorriso_option_signal_handling(xorriso, arg1, 0);
+
  } else if(strcmp(cmd,"speed")==0) {
    (*idx)++;
    ret= Xorriso_option_speed(xorriso, arg1, 0);
@@ -1546,6 +1551,7 @@ int Xorriso_prescan_args(struct XorrisO *xorriso, int argc, char **argv,
 {
  int i, ret, was_dashed, num2, arg_count;
  int was_report_about= 0, was_abort_on= 0, was_return_with= 0;
+ int was_signal_handling= 0, was_scsi_log= 0;
  char *cmd, *original_cmd, cmd_data[5*SfileadrL], *arg1, *arg2;
  char mem_list_delimiter[81];
 
@@ -1644,7 +1650,15 @@ protect_stdout:;
 
    } else if(strcmp(cmd, "scsi_log") == 0 && was_dashed == 1) {
      i++;
-     Xorriso_option_scsi_log(xorriso, arg1, 0);
+     if(!was_scsi_log)
+        Xorriso_option_scsi_log(xorriso, arg1, 0);
+     was_scsi_log= 1;
+
+   } else if(strcmp(cmd, "signal_handling") == 0 && was_dashed == 1) {
+     i++;
+     if(!was_signal_handling)
+       Xorriso_option_signal_handling(xorriso, arg1, 1); /* no install */
+     was_signal_handling= 1;
 
    } else {
      ret= Xorriso_count_args(xorriso, argc-i, argv+i, &arg_count, 1);

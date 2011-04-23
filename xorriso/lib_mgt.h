@@ -50,11 +50,6 @@
 int Xorriso_abort(struct XorrisO *xorriso, int flag);
 
 
-
-/* @param flag bit0= asynchronous handling (else catch thread, wait, and exit)
-*/
-int Xorriso_set_signal_handling(struct XorrisO *xorriso, int flag);
-
 /* @param flag bit0= suppress messages below UPDATE
                bit1= suppress messages below FAILURE
 */

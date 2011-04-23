@@ -570,5 +570,10 @@ int Xorriso_clone_under(struct XorrisO *xorriso, char *origin, char *dest,
 int Xorriso_mark_update_merge(struct XorrisO *xorriso, char *path,
                               void *node, int flag);
 
+/* @param flag bit0= asynchronous handling (else catch thread, wait, and exit)
+*/
+int Xorriso_set_signal_handling(struct XorrisO *xorriso, int flag);
+
+
 #endif /* Xorrisoburn_includeD */
 

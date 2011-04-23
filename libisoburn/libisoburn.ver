@@ -239,6 +239,7 @@ Xorriso_option_setfacl_listi;
 Xorriso_option_setfattri;
 Xorriso_option_setfattr_listi;
 Xorriso_option_set_filter;
+Xorriso_option_signal_handling;
 Xorriso_option_speed;
 Xorriso_option_split_size;
 Xorriso_option_status;

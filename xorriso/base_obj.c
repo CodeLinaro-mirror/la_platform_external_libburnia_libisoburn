@@ -624,7 +624,7 @@ int Xorriso_new_hln_array(struct XorrisO *xorriso, off_t mem_limit, int flag)
 
 int Xorriso__preset_signal_behavior(int behavior, int flag)
 {
- if(behavior < 0 || behavior > 1)
+ if(behavior < 0 || behavior > 3)
    return(0);
  Xorriso_signal_behavioR= behavior;
  return(1);

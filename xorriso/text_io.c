@@ -1082,7 +1082,7 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
               -options_from_file:${resume_state_file}_pos
 */
 {
- int is_default, no_defaults, i, ret, adr_mode, do_single;
+ int is_default, no_defaults, i, ret, adr_mode, do_single, behavior;
  int show_indev= 1, show_outdev= 1, show_dev= 0;
  int part_table_implicit= 0;
  char *line, sfe[5 * SfileadrL + 80], mode[80], *form, *treatment;
@@ -1198,6 +1198,19 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
    is_default= (ret == 2);
    strcat(line, "\n");
  }
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
+ behavior= Xorriso__get_signal_behavior(0);
+ is_default= (behavior == 1);
+ treatment= "on";
+ if(behavior == 0)
+   treatment= "off";
+ else if(behavior == 2)
+   treatment= "sig_dfl";
+ else if(behavior == 3)
+   treatment= "sig_ign";
+ sprintf(line,"-signal_handling %s\n", treatment);
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 

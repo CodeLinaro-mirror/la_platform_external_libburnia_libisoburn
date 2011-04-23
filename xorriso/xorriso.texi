@@ -44,7 +44,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Apr 03, 2011"
+@c man .TH XORRISO 1 "Apr 22, 2011"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -3381,6 +3381,38 @@ Info messages which belong to no event get attributed severity "NOTE".
 A special property of this option is that the first -report_about setting
 among the start arguments is in effect already when the first operations
 of xorriso begin. Only "-report_about" with dash "-" is recognized that way.
+@c man .TP
+@item -signal_handling mode
+@kindex -signal_handling   controls handling of system signals
+@cindex Control, signal handling, -signal_handling
+Control the installation of a signal handler which shall react on external
+signals (e.g. from program "kill" or from keys Ctrl+C) or on signals
+caused by severe program errors.
+@*
+Mode "on" is the default. It uses the signal handler of libburn which produces
+ugly messages but puts much effort in releasing eventually used optical drives
+before xorriso ends.
+@*
+Mode "off" as first -signal_handling among the start arguments prevents all
+own signal precautions of xorriso. Eventually inherited signal handler settings
+stay as they are.
+@*
+It works like "sig_dfl" if given after other signal handling was already
+established at program start.
+@*
+Mode "sig_dfl" uses the system provided default handling of signals, which is
+normally a sudden abort of the program. To prevent stuck drives, the
+libburn handler is used during burning, blanking, and formatting on MMC drives.
+@*
+Mode "sig_ign" tries to ignore as many signal types as possible. This imposes
+the risk that xorriso refuses to end until externally kill -9 if performed.
+kill -9 then imposes the risk that the drive is left in unusable state and
+needs poweroff to be reset. So during burning, blanking, and formatting
+wait for at least their normal run time before killing externally.
+@*
+A special property of this option is that the first -signal_handling setting
+among the start arguments is in effect already when the first operations
+of xorriso begin. Only "-signal_handling" with dash "-" is recognized that way.
 @c man .TP
 @item -error_behavior occasion behavior
 @kindex -error_behavior   controls error workarounds
