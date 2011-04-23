@@ -1,6 +1,7 @@
 SVN trunk (to become libisoburn-1.1.0.pl00.tar.gz)
 ===============================================================================
-- no novelties yet
+* New option -signal_handling
+
 
 libisoburn-1.0.8.pl00.tar.gz  Thu Apr 14 2011
 ===============================================================================
