@@ -406,7 +406,11 @@ cannot_lstat:;
 
    /* does a node exist with this name ? */
    node= NULL;
-   ret= Xorriso_node_from_path(xorriso, volume, img_path, &node, 1);
+   if(dir != NULL) {
+     ret= iso_dir_get_node(dir, img_name, &node);
+   } else {
+     ret= Xorriso_node_from_path(xorriso, volume, img_path, &node, 1);
+   }
    if(ret>0) {
      target_is_dir= LIBISO_ISDIR(node);
      target_is_split= 0;
