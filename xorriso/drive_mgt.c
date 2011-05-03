@@ -2277,6 +2277,8 @@ ex:;
    Spotlist_destroy(spotlist, 0);
  if(caps!=NULL)
    burn_disc_free_multi_caps(&caps);
+ if(isoburn_disc != NULL)
+   isoburn_toc_disc_free(isoburn_disc);
  return(ret);
 }
 
