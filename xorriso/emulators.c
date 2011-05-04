@@ -144,11 +144,11 @@ static char blank_help[][80]= {
 "@End_of_helptexT@"
 };
 
+ mem_do_close= xorriso->do_close;
  Xorriso_alloc_meM(track_source, char, SfileadrL);
  Xorriso_alloc_meM(dev_adr, char, SfileadrL);
 
  strcpy(mem_report_about_text, xorriso->report_about_text);
- mem_do_close= xorriso->do_close;
 
  track_source[0]= 0;
  dev_adr[0]= 0;

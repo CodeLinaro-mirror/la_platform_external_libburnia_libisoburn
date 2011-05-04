@@ -172,7 +172,7 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, int flag)
  size_t value_length;
  char *value= NULL;
  double num;
- char volid[33], *adr_data, *adr_pt;
+ char volid[33], *adr_data= NULL, *adr_pt;
 
  Xorriso_alloc_meM(libburn_adr, char, SfileadrL);
  Xorriso_alloc_meM(adr_data, char, 163);
