@@ -660,10 +660,10 @@ int Xorriso_option_find(struct XorrisO *xorriso, int argc, char **argv,
  mode_t mode_or= 0, mode_and= ~1;
  double mem_lut= 0.0;
 
+ end_idx= Xorriso_end_idx(xorriso, argc, argv, *idx, 1);
  Xorriso_alloc_meM(path, char, SfileadrL);
  Xorriso_alloc_meM(other_path_start, char, SfileadrL);
 
- end_idx= Xorriso_end_idx(xorriso, argc, argv, *idx, 1);
  start_path= ".";
  if(end_idx > *idx && start_path[0]!=0)
    start_path= argv[*idx];
