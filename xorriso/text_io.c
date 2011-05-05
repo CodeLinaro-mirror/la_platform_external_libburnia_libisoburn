@@ -864,7 +864,7 @@ int Xorriso_process_errfile(struct XorrisO *xorriso,
      sprintf(xorriso->info_text, "ERRFILE_MARK=%s  %s\n",
              msg_text, Ftimetxt(time(0), ttx, 1));
    else
-     sprintf(xorriso->info_text, "ERRFILE=%s", msg_text);
+     sprintf(xorriso->info_text, "ERRFILE=%s\n", msg_text);
    Xorriso_info(xorriso, 0);
    return(1);
  }
