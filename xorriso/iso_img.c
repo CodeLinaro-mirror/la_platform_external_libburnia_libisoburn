@@ -673,6 +673,8 @@ ex:
    free(boots);
  if(bootnodes != NULL)
    free(bootnodes);
+ if(image != NULL)
+   iso_image_unref(image);
  Xorriso_free_meM(path);
  return(ret);
 }
