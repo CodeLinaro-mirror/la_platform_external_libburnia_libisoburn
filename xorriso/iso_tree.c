@@ -1465,7 +1465,7 @@ int Xorriso_ls_filev(struct XorrisO *xorriso, char *wd,
    if(link_target[0] && (flag&5)==1) {
      Text_shellsafe(filev[i], xorriso->result_line, 1),
      strcat(xorriso->result_line, " -> ");
-     Text_shellsafe(link_target, xorriso->result_line, 1);
+     Text_shellsafe(link_target, xorriso->result_line, 1 | 2);
    } else {
      Text_shellsafe(filev[i], xorriso->result_line, 1);
    }
@@ -1575,7 +1575,7 @@ cannot_create_iter:;
    if(link_target[0] && (flag&1)) {
      Text_shellsafe(npt, xorriso->result_line, 1); 
      strcat(xorriso->result_line, " -> ");
-     Text_shellsafe(link_target, xorriso->result_line, 1);
+     Text_shellsafe(link_target, xorriso->result_line, 1 | 2);
    } else {
      Text_shellsafe(npt, xorriso->result_line, 1);
    }

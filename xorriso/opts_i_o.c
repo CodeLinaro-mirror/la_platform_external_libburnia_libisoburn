@@ -823,7 +823,7 @@ int Xorriso_option_mvi(struct XorrisO *xorriso, int argc, char **argv,
    sprintf(xorriso->info_text, "Renamed in ISO image: ");
    Text_shellsafe(eff_origin, xorriso->info_text, 1);
    strcat(xorriso->info_text, " to ");
-   Text_shellsafe(eff_dest, xorriso->info_text, 1);
+   Text_shellsafe(eff_dest, xorriso->info_text, 1 | 2);
    strcat(xorriso->info_text, "\n");
    Xorriso_info(xorriso, 0);
 
