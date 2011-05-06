@@ -132,7 +132,7 @@ ex:;
 int Xorriso_convert_uidstring(struct XorrisO *xorriso, char *uid_string,
                               uid_t *uid, int flag)
 {
- double num;
+ double num= 0.0;
  char text[80];
  struct passwd *pwd;
 
@@ -156,7 +156,7 @@ int Xorriso_convert_uidstring(struct XorrisO *xorriso, char *uid_string,
 int Xorriso_convert_gidstring(struct XorrisO *xorriso, char *gid_string,
                               gid_t *gid, int flag)
 {
- double num;
+ double num= 0.0;
  char text[80];
  struct group *grp;
 
