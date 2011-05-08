@@ -705,7 +705,7 @@ int Xorriso_show_boot_info(struct XorrisO *xorriso, int flag)
  unsigned int mbr_lba= 0;
  off_t lb0_count;
  char *respt, *path;
- unsigned char lb0[2048];
+ unsigned char *lb0= NULL;
  struct burn_drive_info *dinfo;
  struct burn_drive *drive;
  IsoImage *image= NULL;
@@ -714,6 +714,8 @@ int Xorriso_show_boot_info(struct XorrisO *xorriso, int flag)
  IsoBoot *bootcat_node;
 
  Xorriso_alloc_meM(path, char, SfileadrL);
+ Xorriso_alloc_meM(lb0, unsigned char, 2048);
+
  respt= xorriso->result_line;
 
  if(xorriso->boot_count > 0) {
@@ -837,6 +839,7 @@ ex:;
  if(image != NULL)
    iso_image_unref(image); /* release obtained reference */
  Xorriso_free_meM(path);
+ Xorriso_free_meM(lb0);
  return(ret);
 } 
 

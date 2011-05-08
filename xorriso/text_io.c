@@ -1111,13 +1111,14 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  int part_table_implicit= 0;
  char *line, *sfe= NULL, mode[80], *form, *treatment;
  char *in_pt, *out_pt, *nl_charset, *local_charset, *mode_pt;
- char *dev_filter= NULL, xorriso_id[129];
+ char *dev_filter= NULL, *xorriso_id= NULL;
  static char channel_prefixes[4][4]= {".","R","I","M"};
  static char load_names[][20]= {"auto", "session", "track", "lba", "volid"};
  static int max_load_mode= 4;
  struct Xorriso_lsT *paths, *leafs, *s, *plst, *vlst;
 
  Xorriso_alloc_meM(sfe, char, 5 * SfileadrL + 80);
+ Xorriso_alloc_meM(xorriso_id, char, 129);
 
  no_defaults= flag&1;
  line= xorriso->result_line;
@@ -1974,6 +1975,7 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  ret= 1;
 ex:;
  Xorriso_free_meM(sfe);
+ Xorriso_free_meM(xorriso_id);
  return(ret);
 }
 
