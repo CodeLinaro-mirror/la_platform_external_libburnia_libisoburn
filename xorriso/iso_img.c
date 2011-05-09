@@ -770,7 +770,7 @@ no_boot:;
        has_isolinux_mbr= 0;
      mbr_lba= lb0[432] | (lb0[433] << 8) | (lb0[434] << 16) | (lb0[435] << 24);
      mbr_lba/= 4;
-     if(mbr_lba != xorriso->loaded_boot_bin_lba)
+     if(mbr_lba != (unsigned int) xorriso->loaded_boot_bin_lba)
        has_isolinux_mbr= 0;
      if(has_isolinux_mbr) {
        for(i= 0; i < 426; i++)

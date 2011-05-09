@@ -377,7 +377,7 @@ int Xorriso_set_filter(struct XorrisO *xorriso, void *in_node,
    filter_ret = iso_file_add_zisofs_filter(file, 1 | (internal_filter & 2));
    if(filter_ret < 0) {
      Xorriso_process_msg_queues(xorriso,0);
-     if(!(internal_filter == 2 && filter_ret == ISO_ZISOFS_WRONG_INPUT))
+     if(!(internal_filter == 2 && filter_ret == (int) ISO_ZISOFS_WRONG_INPUT))
        Xorriso_report_iso_error(xorriso, "", filter_ret,
                     "Error when setting filter to ISO node", 0, "FAILURE", 1);
    }
@@ -600,13 +600,13 @@ int Xorriso_status_extf(struct XorrisO *xorriso, char *filter, FILE *fp,
    
    strcpy(xorriso->result_line, "-external_filter ");
    Text_shellsafe(extf->cmd->name, line, 1);
-   if(strlen(line) > maxl)
+   if((int) strlen(line) > maxl)
  continue;
    strcat(line, " ");
    if(extf->cmd->suffix[0]) {
      strcat(line, "suffix=");
      Text_shellsafe(extf->cmd->suffix, line, 1);
-     if(strlen(line) > maxl)
+     if((int) strlen(line) > maxl)
  continue;
      strcat(line, ":");
    }
@@ -619,15 +619,15 @@ int Xorriso_status_extf(struct XorrisO *xorriso, char *filter, FILE *fp,
    if(extf->cmd->behavior & 4)
      strcat(line, "if_block_reduction:");
    sprintf(line + strlen(line), "used=%.f ", (double) extf->cmd->refcount);
-   if(strlen(line) > maxl)
+   if((int) strlen(line) > maxl)
  continue;
    Text_shellsafe(extf->cmd->path, line, 1);
-   if(strlen(line) > maxl)
+   if((int) strlen(line) > maxl)
  continue;
    for(i= 1; i < extf->cmd->argc; i++) {
      strcat(line, " ");
      Text_shellsafe(extf->cmd->argv[i], line, 1);
-     if(strlen(line) > maxl)
+     if((int) strlen(line) > maxl)
    break;
    }
    if(i < extf->cmd->argc)

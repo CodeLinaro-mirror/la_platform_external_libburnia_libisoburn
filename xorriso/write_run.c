@@ -833,7 +833,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
    /* Padding to be done by libisofs, not by libburn.
    */
    padding= xorriso->padding / 2048;
-   if(xorriso->padding > padding * 2048)
+   if((uint32_t) xorriso->padding > padding * 2048)
      padding++;
 /*
 fprintf(stderr, "XORRISO_DEBUG: isoburn_igopt_set_tail_blocks(%d)\n",

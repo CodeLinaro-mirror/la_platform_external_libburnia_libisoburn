@@ -783,7 +783,7 @@ int Xorriso_getfattr(struct XorrisO *xorriso, void *in_node, char *path,
        ret= -1; goto ex;
      }
    }
-   for(i= 0; i < num_attrs; i++) {
+   for(i= 0; i < (int) num_attrs; i++) {
      if(strlen(names[i]) + value_lengths[i] >= SfileadrL) {
        sprintf(xorriso->result_line, "# oversized: name %d , value %d bytes\n",
                (int) strlen(names[i]), (int) value_lengths[i]);
@@ -948,7 +948,7 @@ int Xorriso_get_attrs(struct XorrisO *xorriso, void *in_node, char *path,
    if(!(flag & 8)) {
      /* Filter away any non-userspace xattr */;
      widx= 0;
-     for(i= 0; i < *num_attrs; i++) {
+     for(i= 0; i < (int) *num_attrs; i++) {
        if(strncmp((*names)[i], "user.", 5) != 0) {
          free((*names)[i]);
          (*names)[i]= NULL;

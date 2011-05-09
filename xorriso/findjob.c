@@ -95,7 +95,7 @@ int Exprnode_new(struct ExprnodE **fnode, struct FindjoB *job,
  *fnode= n= TSOB_FELD(struct ExprnodE,1);
  if(n == NULL)
    return(-1);
- for(i= 0; i < sizeof(n->origin); i++)
+ for(i= 0; i < (int) sizeof(n->origin); i++)
    n->origin[i]= 0;
  strncpy(n->origin, origin, sizeof(n->origin) - 1);
  n->up= up;

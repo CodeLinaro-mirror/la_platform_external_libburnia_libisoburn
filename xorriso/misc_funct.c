@@ -212,7 +212,7 @@ int Decode_date_input_format(struct tm *erg, char *text, int flag)
 
  current_time= time(0);
  now= localtime(&current_time);
- for(i=0;i<sizeof(struct tm);i++)
+ for(i= 0; i < (int) sizeof(struct tm); i++)
    ((char *) erg)[i]= ((char *) now)[i];
 
  l= strlen(text);
@@ -890,7 +890,7 @@ int Sregex_resolve_var(char *form, char *vars[][2], int num_vars,
    /* look for start mark */
    spt= strstr(rpt, start);
    if(spt == NULL) {
-     if((wpt - result) + strlen(rpt) >= result_size)
+     if((wpt - result) + (int) strlen(rpt) >= result_size)
        return(0);
      strcpy(wpt, rpt);
      wpt+= strlen(wpt);
@@ -948,7 +948,7 @@ int Sregex_resolve_var(char *form, char *vars[][2], int num_vars,
    if(i < num_vars) {
      /* substitute found variable */
      l_v= strlen(vars[i][0]);
-     if((wpt - result) + strlen(vars[i][1]) >= result_size)
+     if((wpt - result) + (int) strlen(vars[i][1]) >= result_size)
        return(0);
      strcpy(wpt, vars[i][1]);
      rpt= npt + strlen(vars[i][0]) + l_e;

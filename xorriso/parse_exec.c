@@ -390,7 +390,7 @@ int Xorriso_decode_load_adr(struct XorrisO *xorriso, char *cmd,
 int Xorriso_check_name_len(struct XorrisO *xorriso, char *name, int size,
                            char *cmd, int flag)
 {
- if(strlen(name) >= size) {
+ if((int) strlen(name) >= size) {
    sprintf(xorriso->info_text,
            "Name too long with option %s (%d > %d)", cmd,
            (int) strlen(name), size - 1);
@@ -411,7 +411,7 @@ int Xorriso_normalize_command(struct XorrisO *xorriso, char *original_cmd,
  int was_dashed= 0;
  char *dash_pt;
 
- if(strlen(original_cmd)>= sizeof_cmd_data) {
+ if((int) strlen(original_cmd) >= sizeof_cmd_data) {
    if(argno>=0)
      sprintf(xorriso->info_text, "Oversized argument #%d (length %d)\n",
              argno, (int) strlen(original_cmd));

@@ -167,10 +167,10 @@ int Xorriso__get_di(IsoNode *node, dev_t *dev, ino_t *ino, int flag)
    goto ex;
  }
  vpt= (unsigned char *) value;
- for(i= 1; i <= vpt[0] && i < value_length; i++)
+ for(i= 1; i <= vpt[0] && i < (int) value_length; i++)
    *dev= ((*dev) << 8) | vpt[i];
  i_end= i + vpt[i] + 1;
- for(i++; i < i_end && i < value_length; i++)
+ for(i++; i < i_end && i < (int) value_length; i++)
    *ino= ((*ino) << 8) | vpt[i];
  free(value);
  ret= 1;
