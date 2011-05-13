@@ -31,6 +31,8 @@
 @c   @@ , @{, @} will get stripped of their first @.
 @c   Other lines which begin by "@" will be discarded.
 @c   In lines not stemming from "@c man", "\" becomes "\\"
+@c   "-" which are not preceded by an uneven number of "\" will get
+@c   prepended one "\".
 @c
 @c
 @c man .\"                                      Hey, EMACS: -*- nroff -*-
@@ -44,7 +46,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Apr 22, 2011"
+@c man .TH XORRISO 1 "May 13, 2011"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
