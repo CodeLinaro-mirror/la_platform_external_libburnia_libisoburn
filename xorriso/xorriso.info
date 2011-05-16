@@ -15,8 +15,8 @@ images with Rock Ridge extensions.
 
 File: xorriso.info,  Node: Top,  Next: Overview,  Up: (dir)
 
-GNU xorriso
-***********
+GNU xorriso 1.0.9
+*****************
 
 xorriso - creates, loads, manipulates and writes ISO 9660 filesystem
 images with Rock Ridge extensions.
@@ -4596,57 +4596,57 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 
 Tag Table:
 Node: Top420
-Node: Overview1324
-Node: Model3213
-Node: Media6099
-Node: Methods8761
-Node: Drives11319
-Node: Extras14627
-Node: Processing18116
-Node: Dialog21616
-Node: Options23279
-Node: AqDrive24887
-Node: Loading27795
-Node: Insert42130
-Node: SetInsert51749
-Node: Manip60322
-Node: CmdFind69007
-Node: Filter80309
-Node: Writing84666
-Node: SetWrite90964
-Node: Bootable105009
-Node: Jigdo118329
-Node: Charset122593
-Node: Exception125352
-Node: DialogCtl131492
-Node: Inquiry134079
-Node: Navigate138462
-Node: Verify146402
-Node: Restore154997
-Node: Emulation161657
-Node: Scripting171523
-Node: Frontend177671
-Node: Examples178970
-Node: ExDevices180141
-Node: ExCreate180779
-Node: ExDialog182053
-Node: ExGrowing183315
-Node: ExModifying184117
-Node: ExBootable184618
-Node: ExCharset185167
-Node: ExPseudo185995
-Node: ExCdrecord186893
-Node: ExMkisofs187208
-Node: ExGrowisofs188546
-Node: ExException189680
-Node: ExTime190134
-Node: ExIncBackup190593
-Node: ExRestore194517
-Node: ExRecovery195486
-Node: Files196052
-Node: Seealso197350
-Node: Legal197934
-Node: CommandIdx198861
-Node: ConceptIdx213529
+Node: Overview1336
+Node: Model3225
+Node: Media6111
+Node: Methods8773
+Node: Drives11331
+Node: Extras14639
+Node: Processing18128
+Node: Dialog21628
+Node: Options23291
+Node: AqDrive24899
+Node: Loading27807
+Node: Insert42142
+Node: SetInsert51761
+Node: Manip60334
+Node: CmdFind69019
+Node: Filter80321
+Node: Writing84678
+Node: SetWrite90976
+Node: Bootable105021
+Node: Jigdo118341
+Node: Charset122605
+Node: Exception125364
+Node: DialogCtl131504
+Node: Inquiry134091
+Node: Navigate138474
+Node: Verify146414
+Node: Restore155009
+Node: Emulation161669
+Node: Scripting171535
+Node: Frontend177683
+Node: Examples178982
+Node: ExDevices180153
+Node: ExCreate180791
+Node: ExDialog182065
+Node: ExGrowing183327
+Node: ExModifying184129
+Node: ExBootable184630
+Node: ExCharset185179
+Node: ExPseudo186007
+Node: ExCdrecord186905
+Node: ExMkisofs187220
+Node: ExGrowisofs188558
+Node: ExException189692
+Node: ExTime190146
+Node: ExIncBackup190605
+Node: ExRestore194529
+Node: ExRecovery195498
+Node: Files196064
+Node: Seealso197362
+Node: Legal197946
+Node: CommandIdx198873
+Node: ConceptIdx213541
 
 End Tag Table

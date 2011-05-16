@@ -14,8 +14,8 @@ END-INFO-DIR-ENTRY
 
 File: xorrisofs.info,  Node: Top,  Next: Overview,  Up: (dir)
 
-xorrisofs
-*********
+xorrisofs 1.0.9
+***************
 
 xorrisofs -  Emulation of ISO 9660 program mkisofs by program xorriso
 
@@ -103,9 +103,9 @@ occurence of the =-character.  The part before the = is taken as
 *target*, i.e. the iso_rr_path for the file object in the ISO image.
 The part after the first = is taken as *source*, i.e. the disk_path of
 the input object.
-It is possible to make =-characters part of the iso_rr_path by
-preceeding them with a \-character. The same must be done for
-\-characters which shall be part of the iso_rr_path.
+It is possible to make =-characters part of the iso_rr_path by preceding
+them with a \-character. The same must be done for \-characters which
+shall be part of the iso_rr_path.
 
 If the source part of the pathspec leads to a directory, then all files
 underneath this directory get inserted into the image, too.  It is
@@ -1782,35 +1782,35 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 
 Tag Table:
 Node: Top397
-Node: Overview1052
-Node: Standards1488
-Node: Insert3163
-Node: Xorriso4932
-Node: Options6068
-Node: Loading6785
-Node: SetInsert9079
-Node: SetProduct13481
-Node: SetCompl17188
-Node: SetExtras19507
-Node: SetHide22379
-Node: ImageId23387
-Node: Bootable26891
-Node: SystemArea30971
-Node: Charset37331
-Node: Jigdo38356
-Node: Miscellaneous42637
-Node: Examples43810
-Node: ExSimple44296
-Node: ExGraft44775
-Node: ExMkisofs46022
-Node: ExGrowisofs47273
-Node: ExIncBackup48445
-Node: ExIncBckAcc51494
-Node: ExBootable53169
-Node: Files55268
-Node: Seealso56338
-Node: Legal56853
-Node: CommandIdx57649
-Node: ConceptIdx68982
+Node: Overview1064
+Node: Standards1500
+Node: Insert3175
+Node: Xorriso4943
+Node: Options6079
+Node: Loading6796
+Node: SetInsert9090
+Node: SetProduct13492
+Node: SetCompl17199
+Node: SetExtras19518
+Node: SetHide22390
+Node: ImageId23398
+Node: Bootable26902
+Node: SystemArea30982
+Node: Charset37342
+Node: Jigdo38367
+Node: Miscellaneous42648
+Node: Examples43821
+Node: ExSimple44307
+Node: ExGraft44786
+Node: ExMkisofs46033
+Node: ExGrowisofs47284
+Node: ExIncBackup48456
+Node: ExIncBckAcc51505
+Node: ExBootable53180
+Node: Files55279
+Node: Seealso56349
+Node: Legal56864
+Node: CommandIdx57660
+Node: ConceptIdx68993
 
 End Tag Table
