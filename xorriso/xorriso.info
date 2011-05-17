@@ -35,6 +35,7 @@ images with Rock Ridge extensions.
 * Examples::            Examples
 * Files::               Files
 * Seealso::             See also
+* Bugreport::           Reporting bugs
 * Legal::               Author, Copyright, Credits
 * CommandIdx::          Alphabetic Command List
 * ConceptIdx::          Alphabetic List of Concepts and Objects
@@ -4072,7 +4073,7 @@ The default setting of -check_media abort_file= is:
 
 /var/opt/xorriso/do_abort_check_media
 
-File: xorriso.info,  Node: Seealso,  Next: Legal,  Prev: Files,  Up: Top
+File: xorriso.info,  Node: Seealso,  Next: Bugreport,  Prev: Files,  Up: Top
 
 12 See also
 ***********
@@ -4099,18 +4100,35 @@ MD5 checksums
      md5sum(1)
 
 
-File: xorriso.info,  Node: Legal,  Next: CommandIdx,  Prev: Seealso,  Up: Top
+File: xorriso.info,  Node: Bugreport,  Next: Legal,  Prev: Seealso,  Up: Top
 
-13 Author, Copyright, Credits
+13 Reporting bugs
+*****************
+
+To report bugs or to suggest enhancements for `xorriso', please send
+electronic mail to the public lists <bug-xorriso@gnu.org> or
+<libburn-hackers@pykix.org>. If more privacy is desired, mail to
+<scdbackup@gmx.net>.
+
+Please describe what you expect `xorriso' to do, the program arguments
+resp. commands by which you tried to achieve it, the messages of
+`xorriso', and the undesirable outcome of your program run.
+
+Expect to get asked more questions before solutions can be proposed.
+
+
+File: xorriso.info,  Node: Legal,  Next: CommandIdx,  Prev: Bugreport,  Up: Top
+
+14 Author, Copyright, Credits
 *****************************
 
-13.1 Author
+14.1 Author
 ===========
 
 Thomas Schmitt <scdbackup@gmx.net>
 for libburnia-project.org
 
-13.2 Copyright
+14.2 Copyright
 ==============
 
 Copyright (c) 2007 - 2011 Thomas Schmitt
@@ -4119,7 +4137,7 @@ modified in sync with the technical properties of `xorriso'.  If you
 make use of the license to derive modified versions of `xorriso' then
 you are entitled to modify this text under that same license.
 
-13.3 Credits
+14.3 Credits
 ============
 
 `xorriso' is in part based on work by Vreixo Formoso who provides
@@ -4132,7 +4150,7 @@ years.
 
 File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 
-14 Alphabetic Command List
+15 Alphabetic Command List
 **************************
 
  [index ]
@@ -4341,7 +4359,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 
 File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 
-15 Alphabetic List of Concepts and Objects
+16 Alphabetic List of Concepts and Objects
 ******************************************
 
  [index ]
@@ -4363,6 +4381,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Blank media, _definition:              Media.               (line  29)
 * Blind growing, _definition:            Methods.             (line  40)
 * Bootability, control, -boot_image:     Bootable.            (line  26)
+* Bugs, reporting:                       Bugreport.           (line   6)
 * cdrecord, Emulation:                   Emulation.           (line 111)
 * Character Set, _definition:            Charset.             (line   6)
 * Character Set, for input, -in_charset: Loading.             (line  92)
@@ -4504,6 +4523,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Pattern expansion, for ISO paths, -iso_rr_pattern: Manip.   (line  10)
 * Permissions, in ISO image, -chmod:     Manip.               (line  58)
 * Permissions, in ISO image, -chmod_r:   Manip.               (line  70)
+* Problems, reporting:                   Bugreport.           (line   6)
 * Process, consolidate text output, -pkt_output: Frontend.    (line   7)
 * Process, control abort on error, -abort_on: Exception.      (line  27)
 * Process, control exit value, -return_with: Exception.       (line  39)
@@ -4596,57 +4616,58 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 
 Tag Table:
 Node: Top420
-Node: Overview1336
-Node: Model3225
-Node: Media6111
-Node: Methods8773
-Node: Drives11331
-Node: Extras14639
-Node: Processing18128
-Node: Dialog21628
-Node: Options23291
-Node: AqDrive24899
-Node: Loading27807
-Node: Insert42143
-Node: SetInsert51762
-Node: Manip60336
-Node: CmdFind69021
-Node: Filter80324
-Node: Writing84681
-Node: SetWrite90979
-Node: Bootable105025
-Node: Jigdo118345
-Node: Charset122609
-Node: Exception125368
-Node: DialogCtl131508
-Node: Inquiry134095
-Node: Navigate138478
-Node: Verify146418
-Node: Restore155013
-Node: Emulation161673
-Node: Scripting171546
-Node: Frontend177696
-Node: Examples178995
-Node: ExDevices180166
-Node: ExCreate180804
-Node: ExDialog182078
-Node: ExGrowing183340
-Node: ExModifying184142
-Node: ExBootable184643
-Node: ExCharset185192
-Node: ExPseudo186020
-Node: ExCdrecord186918
-Node: ExMkisofs187233
-Node: ExGrowisofs188571
-Node: ExException189706
-Node: ExTime190160
-Node: ExIncBackup190619
-Node: ExRestore194543
-Node: ExRecovery195512
-Node: Files196078
-Node: Seealso197376
-Node: Legal197960
-Node: CommandIdx198888
-Node: ConceptIdx213556
+Node: Overview1375
+Node: Model3264
+Node: Media6150
+Node: Methods8812
+Node: Drives11370
+Node: Extras14678
+Node: Processing18167
+Node: Dialog21667
+Node: Options23330
+Node: AqDrive24938
+Node: Loading27846
+Node: Insert42182
+Node: SetInsert51801
+Node: Manip60375
+Node: CmdFind69060
+Node: Filter80363
+Node: Writing84720
+Node: SetWrite91018
+Node: Bootable105064
+Node: Jigdo118384
+Node: Charset122648
+Node: Exception125407
+Node: DialogCtl131547
+Node: Inquiry134134
+Node: Navigate138517
+Node: Verify146457
+Node: Restore155052
+Node: Emulation161712
+Node: Scripting171585
+Node: Frontend177735
+Node: Examples179034
+Node: ExDevices180205
+Node: ExCreate180843
+Node: ExDialog182117
+Node: ExGrowing183379
+Node: ExModifying184181
+Node: ExBootable184682
+Node: ExCharset185231
+Node: ExPseudo186059
+Node: ExCdrecord186957
+Node: ExMkisofs187272
+Node: ExGrowisofs188610
+Node: ExException189745
+Node: ExTime190199
+Node: ExIncBackup190658
+Node: ExRestore194582
+Node: ExRecovery195551
+Node: Files196117
+Node: Seealso197415
+Node: Bugreport198003
+Node: Legal198604
+Node: CommandIdx199534
+Node: ConceptIdx214202
 
 End Tag Table
