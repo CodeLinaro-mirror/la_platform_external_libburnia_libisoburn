@@ -1657,9 +1657,13 @@ protect_stdout:;
      was_return_with= 1;
 
    } else if(strcmp(cmd,"as")==0 && was_dashed == 1) {
-     if(strcmp(arg1, "mkisofs")==0 || strcmp(arg1, "genisoimage")==0 ||
-        strcmp(arg1, "genisofs")==0 || strcmp(arg1, "xorrisofs")==0)
-       goto protect_stdout;
+     ret= Xorriso_count_args(xorriso, argc - i, argv + i, &arg_count, 1);
+     if(ret == 1)
+       i+= arg_count;
+     if(was_dashed == 1)
+       if(strcmp(arg1, "mkisofs")==0 || strcmp(arg1, "genisoimage")==0 ||
+          strcmp(arg1, "genisofs")==0 || strcmp(arg1, "xorrisofs")==0)
+         goto protect_stdout;
 
    } else if(strcmp(cmd, "list_delimiter") == 0) {
      /* Needed for interpreting other args. Gets reset after prescan. */
