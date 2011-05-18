@@ -5556,10 +5556,9 @@ md5sum(1)
 @chapter Reporting bugs
 @cindex Bugs, reporting
 @cindex Problems, reporting
-To report bugs or to suggest enhancements for @command{xorriso}, please
-send electronic mail to the public lists @email{bug-xorriso@@gnu.org}
-or @email{libburn-hackers@@pykix.org}. If more privacy is desired, mail
-to @email{scdbackup@@gmx.net}.
+To report bugs, request help, or suggest enhancements for @command{xorriso},
+please send electronic mail to the public list @email{bug-xorriso@@gnu.org}.
+If more privacy is desired, mail to @email{scdbackup@@gmx.net}.
 @*
 @sp 1
 Please describe what you expect @command{xorriso} to do,

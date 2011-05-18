@@ -1443,10 +1443,9 @@ File: xorrisofs.info,  Node: Bugreport,  Next: Legal,  Prev: Seealso,  Up: Top
 9 Reporting bugs
 ****************
 
-To report bugs or to suggest enhancements for `xorriso', please send
-electronic mail to the public lists <bug-xorriso@gnu.org> or
-<libburn-hackers@pykix.org>. If more privacy is desired, mail to
-<scdbackup@gmx.net>.
+To report bugs, request help, or suggest enhancements for `xorriso',
+please send electronic mail to the public list <bug-xorriso@gnu.org>.
+If more privacy is desired, mail to <scdbackup@gmx.net>.
 
 Please describe what you expect `xorriso' to do, the program arguments
 resp. commands by which you tried to achieve it, the messages of
@@ -1830,8 +1829,8 @@ Node: ExBootable53242
 Node: Files55343
 Node: Seealso56417
 Node: Bugreport56936
-Node: Legal57537
-Node: CommandIdx58345
-Node: ConceptIdx69678
+Node: Legal57517
+Node: CommandIdx58325
+Node: ConceptIdx69658
 
 End Tag Table
