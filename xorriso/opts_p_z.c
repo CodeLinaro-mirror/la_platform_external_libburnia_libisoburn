@@ -769,8 +769,8 @@ int Xorriso_option_setfacl_listi(struct XorrisO *xorriso, char *path, int flag)
 
    /* Register ACL entry */
    l= strlen(line);
-   if(wpt + l + 2 - buf > buf_size) {
-     if(buf_size + buf_add > xorriso->temp_mem_limit) {
+   if(wpt + l + 2 - buf > (int) buf_size) {
+     if((int) (buf_size + buf_add) > xorriso->temp_mem_limit) {
        Sfile_scale((double) xorriso->temp_mem_limit, limit_text,5,1e4,1);
        sprintf(xorriso->info_text,
       "-setfacl_list: List entry for a single file exceeds -temp_mem_limit %s",
@@ -1015,7 +1015,7 @@ int Xorriso_option_setfattr_listi(struct XorrisO *xorriso, char *path,
      ret= 1; goto ex;
    }
    mem_used+= strlen(line) + 1;
-   if(mem_used > xorriso->temp_mem_limit) {
+   if(mem_used > (size_t) xorriso->temp_mem_limit) {
      Sfile_scale((double) xorriso->temp_mem_limit, limit_text,5,1e4,1);
      sprintf(xorriso->info_text,
      "-setfattr_list: List entry for a single file exceeds -temp_mem_limit %s",
