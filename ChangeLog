@@ -3,6 +3,7 @@ SVN trunk (to become libisoburn-1.1.0.pl00.tar.gz)
 * Bug fix: -mount_opts shared worked only with -osirrox o_excl_off
 * Bug fix: xorriso command -add_plainly "any" did not add all files to the image
 * New option -signal_handling
+* Bug fix: The attempt to blank already blank DVD-RW was not gracefully blocked
 
 
 libisoburn-1.0.8.pl00.tar.gz  Thu Apr 14 2011
