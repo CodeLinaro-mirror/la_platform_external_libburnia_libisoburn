@@ -834,7 +834,7 @@ no_boot:;
 ex:;
  if(boots != NULL)
    free(boots);
- if(bootnodes != NULL);
+ if(bootnodes != NULL)
    free(bootnodes);
  if(image != NULL)
    iso_image_unref(image); /* release obtained reference */
