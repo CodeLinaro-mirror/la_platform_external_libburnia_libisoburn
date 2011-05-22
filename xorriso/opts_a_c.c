@@ -102,14 +102,14 @@ int Xorriso_option_add(struct XorrisO *xorriso, int argc, char **argv,
  char *target= NULL, *source= NULL, *ept, *eff_path= NULL;
  char **optv= NULL, *rpt, *wpt;
 
- Xorriso_alloc_meM(target, char, SfileadrL);
- Xorriso_alloc_meM(source, char, SfileadrL);
- Xorriso_alloc_meM(eff_path, char, SfileadrL);
-
  ret= Xorriso_opt_args(xorriso, "-add", argc, argv, *idx, &end_idx,
                        &optc, &optv, ((!!xorriso->allow_graft_points)<<2)|2);
  if(ret<=0)
    goto ex;
+
+ Xorriso_alloc_meM(target, char, SfileadrL);
+ Xorriso_alloc_meM(source, char, SfileadrL);
+ Xorriso_alloc_meM(eff_path, char, SfileadrL);
 
  if(!(flag&2))
    Xorriso_pacifier_reset(xorriso, 0);

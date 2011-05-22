@@ -791,8 +791,10 @@ int Findjob_set_name_expr(struct FindjoB *o, char *name_expr, int flag)
    {ret= -1; goto ex;};
  }
  Xorriso__bourne_to_reg(name_expr, regexpr, 0);
- if(regcomp(name_re, regexpr, 0) != 0)
+ if(regcomp(name_re, regexpr, 0) != 0) {
+   free((char *) name_re);
    {ret= 0; goto ex;};
+ }
  t->arg2= name_re;
  ret= 1;
 ex:;

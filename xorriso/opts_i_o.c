@@ -469,11 +469,6 @@ int Xorriso_option_map_l(struct XorrisO *xorriso, int argc, char **argv,
  t_wd= xorriso->wdi;
  Xorriso_pacifier_reset(xorriso, 0);
  mode= (flag>>8) & 15;
- Xorriso_alloc_meM(source_prefix, char, SfileadrL);
- Xorriso_alloc_meM(target_prefix, char, SfileadrL);
- Xorriso_alloc_meM(eff_source, char, SfileadrL);
- Xorriso_alloc_meM(eff_target, char, SfileadrL);
-
 
  if(mode==1)
    cmd= "-compare_l";
@@ -495,6 +490,12 @@ int Xorriso_option_map_l(struct XorrisO *xorriso, int argc, char **argv,
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 1);
    ret= 0; goto ex;
  }
+
+ Xorriso_alloc_meM(source_prefix, char, SfileadrL);
+ Xorriso_alloc_meM(target_prefix, char, SfileadrL);
+ Xorriso_alloc_meM(eff_source, char, SfileadrL);
+ Xorriso_alloc_meM(eff_target, char, SfileadrL);
+
  ret= Xorriso_normalize_img_path(xorriso, s_wd, argv[*idx],
                                  source_prefix, ns_flag | 64);
  if(ret<=0)
