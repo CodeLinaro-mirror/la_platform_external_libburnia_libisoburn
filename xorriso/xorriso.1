@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.0.9, May 16, 2011"
+.TH XORRISO 1 "Version 1.0.9, May 29, 2011"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1978,7 +1978,10 @@ overwriteable ISO images. "all" might work more thoroughly and need more time.
 .br
 "deformat_quickest" is a faster way to deformat or blank DVD\-RW
 but produces media which are only suitable for a single session.
-\fBxorriso\fR will write onto them only if option \-close is set to "on".
+Some drives announce this state by not offering feature 21h,
+but some drives offer it anyway.
+If feature 21h is missing, then \fBxorriso\fR
+will refuse to write on DVD\-RW if not option \-close is set to "on".
 .br
 The progress reports issued by some drives while blanking are
 quite unrealistic. Do not conclude success or failure from the
