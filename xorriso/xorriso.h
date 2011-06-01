@@ -724,6 +724,11 @@ int Xorriso_option_clone(struct XorrisO *xorriso, char *origin, char *dest,
 /* Option -close "on"|"off" */
 int Xorriso_option_close(struct XorrisO *xorriso, char *mode, int flag);
 
+/* Option -close_damaged */
+/* @since 1.1.0 */
+int Xorriso_option_close_damaged(struct XorrisO *xorriso, char *mode,
+                                 int flag);
+
 /* Option -close_filter_list */
 int Xorriso_option_close_filter_list(struct XorrisO *xorriso, int flag);
 

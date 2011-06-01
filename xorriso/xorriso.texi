@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.0.9, May 29, 2011"
+@c man .TH XORRISO 1 "Version 1.0.9, Jun 01, 2011"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2458,6 +2458,24 @@ MMC format codes are manifold. Most important are:
 "31h" for BD-RE without reserve space, "32h" for BD-R.
 @*
 Smaller format size with DVD-RAM, BD-RE, or BD-R means more reserve space.
+@c man .TP
+@item -close_damaged "as_needed"|"force"
+@kindex -close_damaged   closes damaged track and session
+@cindex Damaged track and session, close, -close_damaged
+Try to close the upcomming track and session if the drive reported the media
+as damaged. This may apply to CD-R, CD-RW, DVD-R, DVD-RW, DVD+R, DVD+R DL,
+or BD-R media. It is indicated by warning messages when the drive gets
+aquired, and by a remark "but next track is damaged" with the line
+"Media status :" of command -toc.
+@*
+The setting of option -close determines whether the media stays appendable.
+@*
+Mode "as_needed" gracefully refuses on media which are not reported as
+damaged. Mode "force" attempts the close operation even with media which
+appear undamaged.
+@*
+No image changes are allowed to be pending before this command is performed.
+After closing was attempted, both drives are given up.
 @c man .TP
 @item -list_profiles "in"|"out"|"all"
 @kindex -list_profiles   lists supported media

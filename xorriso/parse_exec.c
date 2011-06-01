@@ -458,7 +458,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "abort_on","acl","add_plainly","application_id","auto_charset",
     "abstract_file",
     "backslash_codes","blank","biblio_file",
-    "calm_drive","cd","cdi","cdx","charset","close",
+    "calm_drive","cd","cdi","cdx","charset","close","close_damaged",
     "commit_eject","compliance","copyright_file",
     "dev","dialog","disk_dev_ino","disk_pattern","displacement",
     "dummy","dvd_obs","early_stdio_test", "eject",
@@ -765,6 +765,10 @@ next_command:;
  } else if(strcmp(cmd,"close")==0) {
    (*idx)++;
    ret= Xorriso_option_close(xorriso, arg1, 0);
+
+ } else if(strcmp(cmd,"close_damaged")==0) {
+   (*idx)++;
+   ret= Xorriso_option_close_damaged(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"close_filter_list")==0) {
    ret= Xorriso_option_close_filter_list(xorriso, 0);

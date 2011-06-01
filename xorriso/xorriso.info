@@ -1828,6 +1828,20 @@ File: xorriso.info,  Node: Writing,  Next: SetWrite,  Prev: Filter,  Up: Options
      Smaller format size with DVD-RAM, BD-RE, or BD-R means more
      reserve space.
 
+-close_damaged "as_needed"|"force"
+     Try to close the upcomming track and session if the drive reported
+     the media as damaged. This may apply to CD-R, CD-RW, DVD-R,
+     DVD-RW, DVD+R, DVD+R DL, or BD-R media. It is indicated by warning
+     messages when the drive gets aquired, and by a remark "but next
+     track is damaged" with the line "Media status :" of command -toc.
+     The setting of option -close determines whether the media stays
+     appendable.
+     Mode "as_needed" gracefully refuses on media which are not
+     reported as damaged. Mode "force" attempts the close operation
+     even with media which appear undamaged.
+     No image changes are allowed to be pending before this command is
+     performed.  After closing was attempted, both drives are given up.
+
 -list_profiles "in"|"out"|"all"
      Put out a list of media types supported by -indev, resp. -outdev,
      resp. both.  The currently recognized type is marked by text
@@ -4192,6 +4206,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -chown_r   sets ownership in ISO image: Manip.              (line  47)
 * -clone   copies ISO directory tree:    Insert.              (line 171)
 * -close   controls media closing:       SetWrite.            (line 262)
+* -close_damaged   closes damaged track and session: Writing. (line 122)
 * -close_filter_list   bans filter registration: Filter.      (line  52)
 * -commit   writes pending ISO image:    Writing.             (line  13)
 * -commit_eject    writes and ejects:    Writing.             (line  40)
@@ -4255,7 +4270,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -joliet   enables production of Joliet tree: SetWrite.      (line  10)
 * -list_delimiter   replaces '--':       Scripting.           (line  42)
 * -list_formats   lists available formats: Writing.           (line 110)
-* -list_profiles   lists supported media: Writing.            (line 122)
+* -list_profiles   lists supported media: Writing.            (line 136)
 * -load   addresses a particular session as input: Loading.   (line  11)
 * -local_charset   sets terminal character set: Charset.      (line  47)
 * -logfile   logs output channels to file: Frontend.          (line  20)
@@ -4396,6 +4411,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Create, new ISO image, _definiton:     Methods.             (line   6)
 * Cylinder alignment, _definiton:        Bootable.            (line 169)
 * Cylinder size, _definiton:             Bootable.            (line 158)
+* Damaged track and session, close, -close_damaged: Writing.  (line 122)
 * Delete, from ISO image, -rm:           Manip.               (line  21)
 * Delete, from ISO image, -rm_r:         Manip.               (line  28)
 * Delete, ISO directory, -rmdir:         Manip.               (line  32)
@@ -4418,7 +4434,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, for input, -indev:              AqDrive.             (line  22)
 * Drive, for output, -outdev:            AqDrive.             (line  29)
 * Drive, get drive list, -devices:       Inquiry.             (line   7)
-* Drive, list supported media, -list_profiles: Writing.       (line 122)
+* Drive, list supported media, -list_profiles: Writing.       (line 136)
 * Drive, reduce activity, -calm_drive:   Loading.             (line 235)
 * Drive, report SCSI commands, -scsi_log: Scripting.          (line 125)
 * Drive, write and eject, -commit_eject: Writing.             (line  40)
@@ -4634,41 +4650,41 @@ Node: Manip60375
 Node: CmdFind69060
 Node: Filter80363
 Node: Writing84720
-Node: SetWrite91164
-Node: Bootable105210
-Node: Jigdo118530
-Node: Charset122794
-Node: Exception125553
-Node: DialogCtl131693
-Node: Inquiry134280
-Node: Navigate138663
-Node: Verify146603
-Node: Restore155198
-Node: Emulation161858
-Node: Scripting171731
-Node: Frontend177881
-Node: Examples179180
-Node: ExDevices180351
-Node: ExCreate180989
-Node: ExDialog182263
-Node: ExGrowing183525
-Node: ExModifying184327
-Node: ExBootable184828
-Node: ExCharset185377
-Node: ExPseudo186205
-Node: ExCdrecord187103
-Node: ExMkisofs187418
-Node: ExGrowisofs188756
-Node: ExException189891
-Node: ExTime190345
-Node: ExIncBackup190804
-Node: ExRestore194728
-Node: ExRecovery195697
-Node: Files196263
-Node: Seealso197561
-Node: Bugreport198149
-Node: Legal198730
-Node: CommandIdx199660
-Node: ConceptIdx214328
+Node: SetWrite91955
+Node: Bootable106001
+Node: Jigdo119321
+Node: Charset123585
+Node: Exception126344
+Node: DialogCtl132484
+Node: Inquiry135071
+Node: Navigate139454
+Node: Verify147394
+Node: Restore155989
+Node: Emulation162649
+Node: Scripting172522
+Node: Frontend178672
+Node: Examples179971
+Node: ExDevices181142
+Node: ExCreate181780
+Node: ExDialog183054
+Node: ExGrowing184316
+Node: ExModifying185118
+Node: ExBootable185619
+Node: ExCharset186168
+Node: ExPseudo186996
+Node: ExCdrecord187894
+Node: ExMkisofs188209
+Node: ExGrowisofs189547
+Node: ExException190682
+Node: ExTime191136
+Node: ExIncBackup191595
+Node: ExRestore195519
+Node: ExRecovery196488
+Node: Files197054
+Node: Seealso198352
+Node: Bugreport198940
+Node: Legal199521
+Node: CommandIdx200451
+Node: ConceptIdx215192
 
 End Tag Table

@@ -574,6 +574,9 @@ int Xorriso_mark_update_merge(struct XorrisO *xorriso, char *path,
 */
 int Xorriso_set_signal_handling(struct XorrisO *xorriso, int flag);
 
+/* @param flag bit0=force burn_disc_close_damaged()
+*/
+int Xorriso_close_damaged(struct XorrisO *xorriso, int flag);
 
 #endif /* Xorrisoburn_includeD */
 

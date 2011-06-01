@@ -143,6 +143,7 @@ Xorriso_option_chmodi;
 Xorriso_option_chowni;
 Xorriso_option_clone;
 Xorriso_option_close;
+Xorriso_option_close_damaged;
 Xorriso_option_close_filter_list;
 Xorriso_option_commit;
 Xorriso_option_commit_eject;
