@@ -92,7 +92,7 @@ int Xorriso_check_multi(struct XorrisO *xorriso, struct burn_drive *drive,
                  "Possibly it was blanked by -blank \"deformat_quickest\"");
          Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "HINT", 0);
          sprintf(xorriso->info_text,
-          "After writing a session with -closed \"on\", apply -blank \"all\"");
+          "After writing a session with -close \"on\", apply -blank \"all\"");
          Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "HINT", 0);
        }
        return(0);
