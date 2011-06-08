@@ -9,6 +9,7 @@ pkgconfigdir=$(LIBBURNIA_PKGCONFDIR)
 libincludedir=
 
 lib_LTLIBRARIES =
+ACLOCAL_AMFLAGS = -I ./
 
 ## ========================================================================= ##
 
