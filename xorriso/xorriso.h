@@ -231,7 +231,7 @@ int Xorriso_destroy(struct XorrisO **xorriso, int flag);
 /* --------------------- Command Interpreters ------------------- */
 
 
-/* This special interpreter is eventually called between Xorriso_new() and
+/* This special interpreter may be called between Xorriso_new() and
    Xorriso_startup_libraries(). It interprets certain commands which shall
    get into effect before the libraries get initialized:
      -abort_on , -report_about , -return_with , -list_delimiter ,
@@ -273,7 +273,7 @@ int Xorriso_prescan_args(struct XorrisO *xorriso, int argc, char **argv,
 int Xorriso_read_rc(struct XorrisO *xorriso, int flag);
 
 
-/* Check whether program arguments shall be backslash decoded and eventually
+/* Check whether program arguments shall be backslash decoded. If so, then
    replace *argv by a new argument vector. The old one will not be freed
    by this call. If it is dynamic memory then you need to keep a copy of
    the pointer and free it yourself after this call.
@@ -333,7 +333,8 @@ int Xorriso_interpreter(struct XorrisO *xorriso,
 int Xorriso_execute_option(struct XorrisO *xorriso, char *line, int flag);
 
 
-/* Enter xorriso command line dialog mode, eventually using libreadline.
+/* Enter xorriso command line dialog mode, using libreadline if configured
+   at build time and not disabled at run time.
    This call returns immediately if not option -dialog "on" was performed
    before.
    @param xorriso The context object in which to perform the commands.
@@ -848,7 +849,7 @@ int Xorriso_option_external_filter(struct XorrisO *xorriso,
 /* Options -extract , -extract_single */
 /* @param flag bit0=do not report the restored item
                bit1=do not reset pacifier, no final pacifier message
-               bit5= -extract_single: eventually do not insert directory tree
+               bit5= -extract_single: do not insert directory tree
 */
 int Xorriso_option_extract(struct XorrisO *xorriso, char *disk_path,
                        char *iso_path, int flag);

@@ -163,7 +163,7 @@ your desired drive, then consider to kill it.
 If you cannot get rid of the automounter that easily, try whether it helps
 to always load the drive tray manually before starting a write run of
 xorriso. Wait until the drive light is off.
-Better try to unmount an eventually mounted media before a write run.
+Better try to unmount a mounted media before a write run.
 
 
 Besides true optical drives, libisoburn can also address disk files as input or

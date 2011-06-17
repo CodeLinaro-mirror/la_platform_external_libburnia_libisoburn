@@ -289,10 +289,10 @@ File: xorrisofs.info,  Node: SetInsert,  Next: SetProduct,  Prev: Loading,  Up: 
      effective target and source addresses of given pathspecs get
      compared whether the target already exists in the ISO image and is
      still identical to the source on disk. Metadata in the ISO image
-     will eventually get adjusted.  New files and files with changed
-     content will get newly added.  Target files which do not exist in
-     any of the according pathspec sources will get removed from the
-     ISO directory tree.
+     will get adjusted, if they differ from those on disk.  New files
+     and files with changed content will get newly added.  Target files
+     which do not exist in any of the according pathspec sources will
+     get removed from the ISO directory tree.
      If the effective setting of -root differs from the iso_rr_path
      given with -old-root, then the files underneath the -old-root
      directory get cloned underneath the -root directory. Cloning
@@ -320,10 +320,10 @@ File: xorrisofs.info,  Node: SetInsert,  Next: SetProduct,  Prev: Loading,  Up: 
      size saving.
 
 --old-root-no-md5
-     Disable recording and eventual use of MD5 checksums for data file
-     content.  If neither checksums and nor disk inode numbers are
-     recorded, then option -old-root will have to read ISO image file
-     content when comparing it with disk file content.
+     Disable recording and use of MD5 checksums for data file content.
+     If neither checksums and nor disk inode numbers are recorded, then
+     option -old-root will have to read ISO image file content when
+     comparing it with disk file content.
 
 
 File: xorrisofs.info,  Node: SetProduct,  Next: SetCompl,  Prev: SetInsert,  Up: Options
@@ -524,8 +524,8 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
 --md5
      Enable recording of MD5 checksums for the overall ISO image and
      for each single data file in the image. xorriso can check the
-     content of an ISO image with these sums and eventually raise alert
-     on mismatch.  See man xorriso, options -check_media, check_md5_r.
+     content of an ISO image with these sums and raise alert on
+     mismatch.  See man xorriso, options -check_media, check_md5_r.
      xorriso can print recorded MD5 checksums. E.g. by:
      -find / -exec get_md5
 
@@ -571,8 +571,8 @@ File: xorrisofs.info,  Node: SetHide,  Next: ImageId,  Prev: SetExtras,  Up: Opt
 -hide disk_path_pattern
      Make files invisible in the directory tree of ISO 9660 and Rock
      Ridge, if their disk_path matches the given shell parser pattern.
-     The eventual data content of such hidden files will be included in
-     the resulting image, even if they do not show up in any directory.
+     The data content of such hidden files will be included in the
+     resulting image, even if they do not show up in any directory.
      But you will need own means to find nameless data in the image.
      This command does not apply to the boot catalog.
 
@@ -736,9 +736,9 @@ Sytem Area.
      --efi-boot rather than -e.
 
 --efi-boot iso_rr_path
-     Perform eventual necessary -eltorito-alt-boot, option -e with the
-     given iso_rr_path, and again -eltorito-alt-boot. This gesture is
-     used for achieving EFI-bootability of the GRUB2 rescue CD.
+     Perform -eltorito-alt-boot, option -e with the given iso_rr_path,
+     and again -eltorito-alt-boot. This gesture is used for achieving
+     EFI-bootability of the GRUB2 rescue CD.
 
 -boot-load-size number
      Set the number of 512-byte blocks for boot images which emulate a
@@ -882,15 +882,14 @@ not combinable and also not combinable with MBR.
      Declare a data file in the image to be a MIPS Big Endian boot file
      and cause production of a MIPS Big Endian Volume Header. This is
      mutually exclusive with production of other boot blocks like MBR.
-     It will overwrite the first 512 bytes of any data eventually
-     provided by -G.  Up to 15 boot files can be declared by multiple
-     -mips-boot options.
+     It will overwrite the first 512 bytes of any data provided by -G.
+     Up to 15 boot files can be declared by multiple -mips-boot options.
 
 -mipsel-boot iso_rr_path
      Declare a data file in the image to be the MIPS Little Endian boot
      file. This is mutually exclusive with other boot blocks.  It will
-     overwrite the first 512 bytes of any data eventually provided by
-     -G.  Only a single boot file can be declared by -mipsel-boot.
+     overwrite the first 512 bytes of any data provided by -G.  Only a
+     single boot file can be declared by -mipsel-boot.
 
 -B disk_path[,disk_path ...]
      Cause one or more data files on disk to be written after the end
@@ -965,11 +964,11 @@ blanks, symbolic file address
 The file address in an .md5 line has to bear the same basename as the
 disk_path of the file which it shall match. The directory path of the
 file address is decisive for To=From mapping, not for file recognition.
-After eventual To=From mapping, the file address gets written into the
-.jigdo file. Jigdo restore tools will convert these addresses into
-really reachable data source addresses from which they can read.
-If the list of jigdo parameters is not empty, then eventual padding
-will be counted as part of the ISO image.
+After To=From mapping, the file address gets written into the .jigdo
+file. Jigdo restore tools will convert these addresses into really
+reachable data source addresses from which they can read.
+If the list of jigdo parameters is not empty, then padding will be
+counted as part of the ISO image.
 
 -jigdo-jigdo disk_path
      Set the disk_path for the .jigdo file with the checksums and
@@ -1042,7 +1041,7 @@ File: xorrisofs.info,  Node: Miscellaneous,  Next: ExSimple,  Prev: Jigdo,  Up: 
 
 --no_rc
      Only if used as first argument this option prevents reading and
-     interpretation of eventual startup files. See section FILES below.
+     interpretation of startup files. See section FILES below.
 
 -help
      List supported options to stderr. Original mkisofs options bear
@@ -1363,8 +1362,8 @@ $ xorrisofs -o output.iso \
 Become superuser and copy the image to the unpartitioned base device
 file of the USB stick. On GNU/Linux this is e.g. /dev/sdb, not
 /dev/sdb1.
-CAUTION: This will overwrite any eventual partitioning on the USB stick
-and make remaining data unaccessible.
+CAUTION: This will overwrite any partitioning on the USB stick and make
+remaining data unaccessible.
 So first make sure you got the correct address of the intended device.
 E.g. by reading 100 MiB data from it and watching it blinking:
 
@@ -1526,7 +1525,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line  86)
 * -appid   set Application Id:           ImageId.             (line  46)
 * -b   El Torito PC-BIOS boot image:     Bootable.            (line  32)
-* -B   SUN SPARC boot images:            SystemArea.          (line 117)
+* -B   SUN SPARC boot images:            SystemArea.          (line 116)
 * -biblio   set Biblio File path:        ImageId.             (line  72)
 * -boot-info-table   Patch El Torito boot image: Bootable.    (line  80)
 * -boot-load-size   El Torito boot image load size: Bootable. (line  63)
@@ -1592,7 +1591,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line  64)
 * -md5-list   set path of readable .md5: Jigdo.               (line  73)
 * -mips-boot   MIPS Big Endian boot image: SystemArea.        (line 103)
-* -mipsel-boot   MIPS Little Endian boot image: SystemArea.   (line 111)
+* -mipsel-boot   MIPS Little Endian boot image: SystemArea.   (line 110)
 * -N   omit version number in ISO file names: SetCompl.       (line  67)
 * -no-emul-boot   El Torito boot image emulation: Bootable.   (line  72)
 * -no-pad   do not add zeros to ISO tree: SetProduct.         (line  76)
@@ -1629,8 +1628,8 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line  21)
 * -rock   Rock Ridge (is always enabled): SetExtras.          (line  12)
 * -root   redirect ISO root directory:   SetInsert.           (line  64)
-* -sparc-boot   SUN SPARC boot images:   SystemArea.          (line 129)
-* -sparc-label   SUN Disk Label text:    SystemArea.          (line 132)
+* -sparc-boot   SUN SPARC boot images:   SystemArea.          (line 128)
+* -sparc-label   SUN Disk Label text:    SystemArea.          (line 131)
 * -sysid   set System Id:                ImageId.             (line  49)
 * -transparent-compression   enable recognition of zisofs files: SetInsert.
                                                               (line  61)
@@ -1674,10 +1673,10 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
                                                               (line  80)
 * Bootability, control, --efi-boot:      Bootable.            (line  58)
 * Bootability, control, -b, -eltorito-boot: Bootable.         (line  32)
-* Bootability, control, -B, -sparc-boot: SystemArea.          (line 117)
+* Bootability, control, -B, -sparc-boot: SystemArea.          (line 116)
 * Bootability, control, -e:              Bootable.            (line  50)
 * Bootability, control, -mips-boot:      SystemArea.          (line 103)
-* Bootability, control, -mipsel-boot:    SystemArea.          (line 111)
+* Bootability, control, -mipsel-boot:    SystemArea.          (line 110)
 * Bootability, fill System Area e.g. by MBR, -G, --embedded-boot, -generic-boot: SystemArea.
                                                               (line  17)
 * Bootability, install ISOLINUX isohybrid MBR, -isohybrid-mbr: SystemArea.
@@ -1687,7 +1686,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
                                                               (line  72)
 * Bootability, patch System Area partition table, --protective-msdos-label: SystemArea.
                                                               (line  41)
-* Bootability, SUN Disk Label text, -sparc-label: SystemArea. (line 132)
+* Bootability, SUN Disk Label text, -sparc-label: SystemArea. (line 131)
 * Bugs, reporting:                       Bugreport.           (line   6)
 * Character Set, for disk file names, -input-charset: Charset.
                                                               (line  17)
@@ -1808,29 +1807,29 @@ Node: Xorriso4990
 Node: Options6129
 Node: Loading6846
 Node: SetInsert9140
-Node: SetProduct13542
-Node: SetCompl17249
-Node: SetExtras19568
-Node: SetHide22442
-Node: ImageId23450
-Node: Bootable26954
-Node: SystemArea31038
-Node: Charset37400
-Node: Jigdo38425
-Node: Miscellaneous42710
-Node: Examples43883
-Node: ExSimple44369
-Node: ExGraft44848
-Node: ExMkisofs46095
-Node: ExGrowisofs47346
-Node: ExIncBackup48518
-Node: ExIncBckAcc51567
-Node: ExBootable53242
-Node: Files55343
-Node: Seealso56417
-Node: Bugreport56936
-Node: Legal57517
-Node: CommandIdx58325
-Node: ConceptIdx69658
+Node: SetProduct13556
+Node: SetCompl17263
+Node: SetExtras19582
+Node: SetHide22445
+Node: ImageId23444
+Node: Bootable26948
+Node: SystemArea31013
+Node: Charset37347
+Node: Jigdo38372
+Node: Miscellaneous42639
+Node: Examples43803
+Node: ExSimple44289
+Node: ExGraft44768
+Node: ExMkisofs46015
+Node: ExGrowisofs47266
+Node: ExIncBackup48438
+Node: ExIncBckAcc51487
+Node: ExBootable53162
+Node: Files55254
+Node: Seealso56328
+Node: Bugreport56847
+Node: Legal57428
+Node: CommandIdx58236
+Node: ConceptIdx69569
 
 End Tag Table

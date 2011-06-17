@@ -78,13 +78,13 @@ but rather not with CD, DVD-R, DVD+R, BD-R.
 <H3>Optional supporting software:</H2>
 <DL>
 <DT>libreadline and libreadline-dev</DT>
-<DD>eventually make dialog more convenient.</DD>
+<DD>make dialog more convenient.</DD>
 <DT>libacl and libacl-devel</DT>
-<DD>eventually allow on GNU/Linux to get and set ACLs.</DD>
+<DD>allow on GNU/Linux to get and set ACLs.</DD>
 <DT>zlib and zlib-devel</DT>
-<DD>eventually allow zisofs, gzip compression, and Jigdo file production.</DD>
+<DD>allow zisofs, gzip compression, and Jigdo file production.</DD>
 <DT>libbz2 and libbz2-devel</DT>
-<DD>eventually allow bzip2 compression of Jigdo template files.</DD>
+<DD>allow bzip2 compression of Jigdo template files.</DD>
 </DL>
 </P>
 
@@ -185,7 +185,7 @@ may accept pathspecs of form target=source as known from program mkisofs.</DT>
 <DD>$<KBD>&nbsp;xorriso -indev /dev/sr0 -du / -- -toc 2>&amp;1 | less</KBD></DD>
 
 <DT>Make re-usable media writable again, delete any ISO 9660 image,
-eventually prepare yet unused BD-RE:</DT>
+prepare yet unused BD-RE:</DT>
 <DD>$<KBD>&nbsp;xorriso -outdev /dev/sr0 -blank as_needed -eject all</KBD></DD>
 
 <DT>
@@ -261,7 +261,7 @@ Important: -indev and -outdev have to be different drives.
 arguments have to be given in one single line. Backslash may be used to mark
 a line as incomplete so it gets continued by the next input line.
 <BR>
-Command -end stops the program run. It will write eventually pending changes
+Command -end stops the program run. It will write pending changes
 to media, if that has not already been done by a previous -commit.</DT>
 <DD>$<KBD>&nbsp;xorriso -dialog on</KBD></DD>
 <DD><KBD>enter option and arguments :</KBD></DD>
@@ -455,7 +455,7 @@ This can bring effective read performance near to the raw media reading speed.
 (detached GPG signature for verification by
 <KBD>gpg --verify xorriso-1.0.8.tar.gz.sig xorriso-1.0.8.tar.gz</KBD>
 <BR>
-after eventual <KBD>gpg --keyserver keys.gnupg.net --recv-keys ABC0A854</KBD>).
+after <KBD>gpg --keyserver keys.gnupg.net --recv-keys ABC0A854</KBD>).
 </DD>
 <DD>
 Also on <A HREF="http://www.gnu.org/prep/ftp.html">
@@ -585,6 +585,9 @@ xorriso command -add_plainly "any" did not add all files to the image
 <LI>
 The attempt to blank already blanked DVD-RW was not gracefully blocked
 </LI>
+<LI>
+-as mkisofs -isohybrid-mbr without -no-pad was not cylinder aligned
+</LI>
 <!-- 
 <LI>- none yet -</LI>
  -->
@@ -593,6 +596,7 @@ The attempt to blank already blanked DVD-RW was not gracefully blocked
 <DD>Enhancements towards stable version 1.0.8:
 <UL>
 <LI>New option -signal_handling</LI>
+<LI>New option -close_damaged</LI>
 <!-- 
 <LI>- none yet -</LI>
  -->

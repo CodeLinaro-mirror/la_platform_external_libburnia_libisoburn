@@ -128,7 +128,7 @@ address 16*2048 and to let start partition 1 at this address. The second
 superblock leads to a second directory tree which takes into account the
 address difference between partition 1 and the base device. So the image
 gets mountable via both devices and reserves 32 kB for boot manager software
-where it eventually can manipulate and augment the MBR.
+where it may manipulate and augment the MBR.
 (See [http://libburnia-project.org/wiki/PartitionOffset Partition Offset Wiki]
 for examples.)
 

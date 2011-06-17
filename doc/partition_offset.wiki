@@ -10,7 +10,7 @@ via the partition device file. E.g. on GNU/Linux: /dev/sdb and /dev/sdb1.
 This is achieved by two distinct sets of meta-data which refer to the same
 file content.
 
-The dual-mount feature supports Rock Ridge and eventually Joliet too.
+The dual-mount feature supports Rock Ridge and Joliet too.
 It is capable of multi-session.
 
 Currently only offset 32 kB seems to make sense. Smaller offsets are prohibited
@@ -176,8 +176,8 @@ E.g. by 402 kB to 2 MB.
 Open questions:
 
 - Shall the partition of an isohybrid image be marked bootable ?
-Currently xorriso keeps the 0x80 mark of an eventually imported MBR
-resp. the 0x80 mark which xorriso eventually sets by its own MBR
+Currently xorriso keeps the 0x80 mark of an imported MBR
+resp. the 0x80 mark which xorriso sets by its own MBR
 preparations.
   - If not to be marked bootable:
     What equipment would the partition need to justify having the mark ?
