@@ -8,6 +8,14 @@ TEST: isojigdo
 FILE: libisoburn/releng/releng_build_isojigdo
 WHO:  george, thomas
 
+TEST: iso_content_inspection
+FILE: libisoburn/releng/NOT_READY_YET (compare input data with image contents, might be tricky)
+WHO:  george, thomas
+
+TEST: valgrind
+FILE:
+WHO:  george, thomas
+
 TEST: static_check
 FILE: http://people.debian.org/~danchev/xorriso/sclogs/
 WHO:  george, thomas
