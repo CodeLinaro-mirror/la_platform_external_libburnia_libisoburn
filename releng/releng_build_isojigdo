@@ -130,6 +130,13 @@ if [ ${CLEAN} -eq 1 ]; then
 else
  printf "left: %s\n" ${RES}
 fi
+
+# last hints
+printf "$0: Checks remained to be done:\n"
+printf "    * resulting ISO image ${IMG} boots USB stick and/or Optical media.\n"
+printf "    * appended FAT partition is mountable.\n"
+printf "    * fdisk -lu ${IMG}\n"
+
 }
 
 #
