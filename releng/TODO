@@ -1,0 +1,6 @@
+releng_build_isojigdo:
+ * figure out how to store logs and serach for interesting
+   keywords spewed up by the script or apps it calls.
+
+iso_content_inspection:
+ * to be designed & written.
