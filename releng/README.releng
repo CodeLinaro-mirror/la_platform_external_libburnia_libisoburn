@@ -1,26 +1,27 @@
-TEST: Compilation
+Release Engineering Che[at|ck] List
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TEST: compile
 FILE: libburn/releng/releng_build_os
-WHO:  george, thomas
-
-TEST: Static check
-FILE: http://people.debian.org/~danchev/xorriso/sclogs/
-WHO:  george, thomas
-
-TEST: Build logs (for various hardware architectures and kernels: linux, kfreebsd, hurd)
-FILE: http://buildd.debian.org
-WHO:  george, thomas
-
-TEST: Dialog mode, large trees
-      this requires some specific knowledge of how the tool works (see comments in the 
-      source), to interpret the results and compare them with the previous runs. 
-      The aim is to catch speed performace regressions, prove correctness of results,
-      etc when working on various input data trees, like very large BD-sized ones.
-FILE: http://anonscm.debian.org/gitweb/?p=users/danchev/medistimator.git;a=summary
-FILE: http://people.debian.org/~danchev/medistimator/log/
 WHO:  george, thomas
 
 TEST: isojigdo
 FILE: libisoburn/releng/releng_build_isojigdo
+WHO:  george, thomas
+
+TEST: static_check
+FILE: http://people.debian.org/~danchev/xorriso/sclogs/
+WHO:  george, thomas
+
+TEST: buildd_logs
+FILE: http://buildd.debian.org (others are also welcome)
+FILE: (err/warn from prev. builds for several h/w architectures and kernels: linux, kfreebsd, hurd)
+WHO:  george, thomas
+
+TEST: medistimator (dialog mode, size estimation, processing large trees)
+      requires some specific knowledge of how the tool works, to interpret
+      the results and compare them previous runs (see comments in the source).
+FILE: http://anonscm.debian.org/gitweb/?p=users/danchev/medistimator.git;a=summary
+FILE: http://people.debian.org/~danchev/medistimator/log/
 WHO:  george, thomas
 
 TEST: gprof
