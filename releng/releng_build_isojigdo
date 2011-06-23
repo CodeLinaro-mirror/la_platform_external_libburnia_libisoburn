@@ -132,7 +132,7 @@ jigit-mkimage \
    -m Debian=${DIR} \
    -o ${IMG}.new
 
-# diff'em
+# diff'em TODO: trap the exit code of diff and let the Universe explode
 diff ${IMG}.iso ${IMG}.new
 
 # sort out the cruft
