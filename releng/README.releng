@@ -19,9 +19,9 @@ FILE: http://anonscm.debian.org/gitweb/?p=users/danchev/medistimator.git;a=summa
 FILE: http://people.debian.org/~danchev/medistimator/log/
 WHO:  george, thomas
 
-TEST: jigdo
-FILE: libisoburn/releng/releng_build_jigdo
-WHO:  george
+TEST: isojigdo
+FILE: libisoburn/releng/releng_build_isojigdo
+WHO:  george, thomas
 
 TEST: gprof
 FILE: CFLAGS=-pg ./configure && make
