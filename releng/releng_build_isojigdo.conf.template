@@ -1,0 +1,7 @@
+# *** Set your paths
+# *** Expected location is $HOME/releng_build_isojigdo.conf
+XOR=/path/to/xorriso
+DIR=/path/to/input_dir
+IMG=/path/to/out_image
+ISOLINUX_BIN=/path/to/isolinux.bin
+BOOT_CAT=/path/to/boot.cat
