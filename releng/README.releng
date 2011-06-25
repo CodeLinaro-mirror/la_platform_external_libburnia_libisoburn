@@ -1,22 +1,22 @@
 Release Engineering Che[at|ck] List
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-TEST: compile
+TEST: releng_build_os
 FILE: libburn/releng/releng_build_os
 WHO:  george, thomas
 
-TEST: isojigdo
+TEST: releng_build_isojigdo
 FILE: libisoburn/releng/releng_build_isojigdo
 WHO:  george, thomas
 
-TEST: iso_content_inspection
-FILE: libisoburn/releng/NOT_READY_YET (compare input data with image contents, might be tricky)
+TEST: releng_check_isocontent
+FILE: libisoburn/releng/releng_check_isocontent
 WHO:  george, thomas
 
 TEST: valgrind
 FILE:
 WHO:  george, thomas
 
-TEST: static_check
+TEST: cppcheck
 FILE: http://people.debian.org/~danchev/xorriso/sclogs/
 WHO:  george, thomas
 

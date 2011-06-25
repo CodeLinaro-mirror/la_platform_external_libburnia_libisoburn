@@ -5,5 +5,5 @@
  + figure out how to store logs and search for interesting
    err/warn keywords spewed up by the script or apps it calls.
 
-* iso_content_inspection:
+* releng_check_isocontent: compare input data against the ISO image content, might be tricky
  + to be designed & written.

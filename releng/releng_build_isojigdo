@@ -180,6 +180,8 @@ printf " * appended FAT partition is mountable.\n"
 printf " * xorriso -indev ${IMG}.iso -pvd_info\n"
 printf " * fdisk -lu ${IMG}.iso\n"
 
+exit 0
+
 }
 
 #
