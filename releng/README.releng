@@ -15,6 +15,7 @@ http://www.gnu.org/software/xorriso/
  + file name starts with releng_
  + mandatory options -rc [-clean]
  + well documented configuration file test.conf{.template}
+ + throw FAIL string to stdout if any failure is detected
  + exit code 0 on success, non-zero on failure
 
 * TESTS LIST

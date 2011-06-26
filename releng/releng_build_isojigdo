@@ -160,7 +160,7 @@ case ${DIFF_RET} in
       echo -e "$0: diff ${IMG}.iso ${IMG}.new matched.\n"
      ;;
      *)
-      echo -e "$0: ATTN: diff returned code: $DIFF_RET\n"
+      echo -e "$0: FAIL: diff returned code: $DIFF_RET\n"
      ;;
 esac
 
