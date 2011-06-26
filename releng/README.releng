@@ -12,6 +12,7 @@ Release Engineering Che[at|ck] List
  + Read the configuration files and set up accordingly
 
 * DELIVERING A NEW TEST SCRIPT
+ + start a new test over the top of template_new_releng
  + file name starts with releng_
  + mandatory options -rc [-clean]
  + well documented configuration file test.conf{.template}
