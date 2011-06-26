@@ -4,15 +4,16 @@ Release Engineering Che[at|ck] List
 * SOFTWARE TO TEST
 
 Use latest libraries code base from svn and bzr
-(see README for aditional anf autodetected library dependencies)
+(see README for aditional and autodetected library dependencies)
 
-Alternatively latest all-in-one development tarball from:
+Alternatively, use latest all-in-one development tarball from:
 http://www.gnu.org/software/xorriso/
 
 
 * SETUP THE TEST ENVIRONMENT
 
-TODO:
+ + Copy all FILE.conf.template to $HOME/FILE.conf
+ + Read the configuration files and set up accordingly
 
 
 * TESTS LIST
