@@ -1,5 +1,22 @@
 Release Engineering Che[at|ck] List
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* SOFTWARE TO TEST
+
+Use latest libraries code base from svn and bzr
+(see README for aditional anf autodetected library dependencies)
+
+Alternatively latest all-in-one development tarball from:
+http://www.gnu.org/software/xorriso/
+
+
+* SETUP THE TEST ENVIRONMENT
+
+TODO:
+
+
+* TESTS LIST
+
 TEST: releng_build_os
 FILE: libburn/releng/releng_build_os
 WHO:  george, thomas
