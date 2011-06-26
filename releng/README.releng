@@ -12,6 +12,7 @@ http://www.gnu.org/software/xorriso/
  + Read the configuration files and set up accordingly
 
 * DELIVERING A NEW TEST SCRIPT
+ + file name starts with releng_
  + mandatory options -rc [-clean]
  + well documented configuration file test.conf{.template}
  + exit code 0 on success, non-zero on failure
