@@ -4,6 +4,8 @@ set -e
 
 printf "NOT COMPLETED YET\n"
 
+exit 100
+
 # Thomas:
 # xorriso provides built-in means for comparison: 
 #  -compare_r disk_path iso_rr_path
