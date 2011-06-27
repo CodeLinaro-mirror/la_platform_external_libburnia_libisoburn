@@ -15,7 +15,8 @@ Release Engineering Che[at|ck] List
  + start a new test over the top of template_new_releng
  + file name starts with releng_
  + any generated data to be stored in ./$0.result directory
- + mandatory options -rc [-clean]
+ + test data generation options -rc [-keep]
+ + test data removal options -cleanup
  + well documented configuration file test.conf{.template}
  + throw FAIL string to stdout if any failure is detected
  + exit code 0 on success, non-zero on failure
