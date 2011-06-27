@@ -21,7 +21,7 @@ for s in `ls | grep ^releng_ | grep -v ${SELF} | sort`; do
    T1=`date '+%s'`
    set +e
    # -rc -clean are shared options amongst the all releng scripts
-   ./${s} -rc -clean 1>>${CLOG1} 2>>${CLOG2}
+   ./${s} -rc 1>>${CLOG1} 2>>${CLOG2}
    RET=$?
    T2=`date '+%s'`
    let TS="${T2}-${T1}"
