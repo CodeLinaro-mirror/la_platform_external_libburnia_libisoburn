@@ -14,6 +14,7 @@ Release Engineering Che[at|ck] List
 * DELIVERING A NEW TEST SCRIPT
  + start a new test over the top of template_new_releng
  + file name starts with releng_
+ + any generated data to be stored in ./$0.result directory
  + mandatory options -rc [-clean]
  + well documented configuration file test.conf{.template}
  + throw FAIL string to stdout if any failure is detected
