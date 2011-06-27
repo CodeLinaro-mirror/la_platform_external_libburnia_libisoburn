@@ -22,6 +22,10 @@ Release Engineering Che[at|ck] List
  + exit code 0 on success, non-zero on failure
  + use different exit codes for any failure (10, 20, ... 100)
 
+* RUNNING TESTS
+ + All tests have to be run from the releng/ directory, within
+   libisoburn source tree.
+
 * TESTS LIST
 
  TEST: releng_build_os
