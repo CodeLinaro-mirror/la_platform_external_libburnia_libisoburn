@@ -17,7 +17,7 @@ elif [ "${1}" == "-rc" ]; then
 else
 cat << HLP
 
-runs executables from CWD starting with releng_*.
+${SELF} runs executables from CWD starting with releng_*.
 stdout/stderr output stored in ${GEN_DATA_DIR}/log.*
 
  ${SELF} -rc [-keep]
