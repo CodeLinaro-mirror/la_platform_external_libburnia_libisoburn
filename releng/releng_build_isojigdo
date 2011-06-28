@@ -11,7 +11,7 @@ IMG=""
 # optional config items
 ISOLINUX_BIN=""
 BOOT_CAT=""
-CONFFILE=$HOME/releng_build_isojigdo.conf
+CONFFILE=$HOME/.libburnia-releng/releng_build_isojigdo.conf
 KEEP=0
 GEN_DATA_DIR=${SELF}.result
 RES=""
