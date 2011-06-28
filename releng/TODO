@@ -22,3 +22,6 @@
           These orders may be program arguments or configuration variables.
   -> see releng/test_hardlinks for an implementation example
 
+* Interpreter to read options from config files and sets the variables
+* Config files to be stored in $HOME/.libburnia-releng/
+* Generated data in ./tmp/$scriptname.result
