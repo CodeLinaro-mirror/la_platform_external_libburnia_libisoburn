@@ -3,15 +3,18 @@
 set -e
 
 START_DIR_DONT_CHANGE=`pwd`
-
+SELF=$(basename "$0")
 # required config items
-# XOR=""
+# RELENG_XORRISO=""
 
 # optional config items
 
 # config file
-CONFFILE=$HOME/TODO.conf
+CONFFILE=${HOME}/.libburnia-releng/${SELF}.conf
 KEEP=0
+
+printf "\n$0: FAIL: SCRIPT NOT COMPLETED YET\n"
+exit 31
 
 #####################################################################
 print_help() {
