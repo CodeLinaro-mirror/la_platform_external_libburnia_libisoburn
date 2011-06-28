@@ -12,8 +12,8 @@ RELENG_IMG=""
 RELENG_ISOLINUX_BIN=""
 RELENG_BOOT_CAT=""
 CONFFILE=$HOME/.libburnia-releng/releng_build_isojigdo.conf
-KEEP=0
 GEN_DATA_DIR=releng_generated_data/${SELF}
+KEEP=0
 RES=""
 
 print_help() {
