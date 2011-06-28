@@ -34,17 +34,17 @@ config_by_var() {
   test -n "$RELENG_XORRISO" && xorriso="$RELENG_XORRISO" && RELENG_XORRISO=
 
   test -n "$IMG" && image_file="$IMG" && IMG=
-  test -n "$RELENG_TMPIMAGE" && image_file="$RELENG_TMPIMAGE" \
-                             && RELENG_TMPIMAGE=
+  test -n "$RELENG_WORKIMAGE" && image_file="$RELENG_WORKIMAGE" \
+                              && RELENG_WORKIMAGE=
 
   # This is not $DIR, which would exist before and after the test,
   # but a temporary directory which may not exist before.
-  test -n "$RELENG_TMPDIR" && on_disk="$RELENG_TMPDIR" && RELENG_TMPDIR=
+  test -n "$RELENG_WORKDIR" && on_disk="$RELENG_WORKDIR" && RELENG_WORKDIR=
 
   test -n "$RELENG_ISODIR" && in_iso="$RELENG_ISODIR" && RELENG_ISODIR=
 
-  test -n "$RELENG_TMPCOPYDIR" && copy_on_disk="$RELENG_TMPCOPYDIR" \
-                               && RELENG_TMPCOPYDIR=
+  test -n "$RELENG_WORKCOPYDIR" && copy_on_disk="$RELENG_WORKCOPYDIR" \
+                                && RELENG_WORKCOPYDIR=
 
 }
 
