@@ -14,7 +14,8 @@ Release Engineering Che[at|ck] List
 * DELIVERING A NEW TEST SCRIPT
  + start a new test script over the top of template_new_releng
  + all filenames start with releng_ prefix
- + any generated data to be stored in ./tmp/scriptname directory
+ + self generated data are to be stored in
+   ./releng_generated_data/scriptname/ directory
  + test data generation options -rc [-keep]
  + test data removal options -cleanup
  + well documented configuration file $script.conf.template

@@ -13,7 +13,7 @@ ISOLINUX_BIN=""
 BOOT_CAT=""
 CONFFILE=$HOME/.libburnia-releng/releng_build_isojigdo.conf
 KEEP=0
-GEN_DATA_DIR=${SELF}.result
+GEN_DATA_DIR=releng_generated_data/${SELF}
 RES=""
 
 print_help() {
