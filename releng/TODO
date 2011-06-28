@@ -24,4 +24,4 @@
 
 * Interpreter to read options from config files and sets the variables
 * Config files to be stored in $HOME/.libburnia-releng/
-* Generated data in ./tmp/$scriptname.result
+* Generated data in ./tmp/$scriptname directory
