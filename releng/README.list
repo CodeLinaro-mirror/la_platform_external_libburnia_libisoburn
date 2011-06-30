@@ -1,22 +1,13 @@
 Release Engineering Che[at|ck] List
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- TEST: releng_build_os
- FILE: libburn/releng/releng_build_os
+Automated tests
+~~~~~~~~~~~~~~~
+ TEST: Tests starting with releng_* are now runnable by run_all_releng
+ FILE: libisoburn/releng/releng_*
  WHO:  george, thomas
 
- TEST: releng_build_isojigdo
- FILE: libisoburn/releng/releng_build_isojigdo
- WHO:  george, thomas
-
- TEST: releng_check_hardlinks
- FILE: libisoburn/releng/releng_check_hardlinks
- WHO:  george, thomas
-
- TEST: releng_check_isocontent
- FILE: libisoburn/releng/releng_check_isocontent
- WHO:  george, thomas
-
+Non-automated tests
+~~~~~~~~~~~~~~~~~~
  TEST: valgrind
  FILE:
  WHO:  george, thomas
