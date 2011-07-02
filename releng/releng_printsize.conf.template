@@ -1,6 +1,6 @@
 # *** Set your paths, see below
-# *** Expected location is $HOME/.libburnia-releng/releng_print_size.conf
-# *** Then a run of 'releng_print_size -rc' will pick it up
+# *** Expected location is $HOME/.libburnia-releng/releng_printsize.conf
+# *** Then a run of 'releng_printsize -rc' will pick it up
 
 # xorriso executable to be tested
 RELENG_XORRISO=/path/to/xorriso
