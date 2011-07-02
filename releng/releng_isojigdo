@@ -11,7 +11,7 @@ RELENG_IMG=""
 # optional config items
 RELENG_ISOLINUX_BIN=""
 RELENG_BOOT_CAT=""
-CONFFILE=$HOME/.libburnia-releng/releng_build_isojigdo.conf
+CONFFILE=$HOME/.libburnia-releng/${SELF}.conf
 GEN_DATA_DIR=releng_generated_data/${SELF}
 KEEP=0
 RES=""
