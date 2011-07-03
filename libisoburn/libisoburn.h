@@ -242,7 +242,7 @@ void isoburn_version(int *major, int *minor, int *micro);
 */
 #define isoburn_libisofs_req_major  1
 #define isoburn_libisofs_req_minor  1
-#define isoburn_libisofs_req_micro  0 
+#define isoburn_libisofs_req_micro  1 
 
 /** The minimum version of libburn to be used with this version of libisoburn
     at compile time.
@@ -620,7 +620,8 @@ void isoburn_toc_session_get_leadout_entry(struct isoburn_toc_session *s,
     @since 0.1.6
     @param s The session handle
     @param num returns the number of tracks in the array
-    @return the address of the array of track handles
+    @return the address of the array of track handles,
+            NULL if no tracks are registered with session s
 */
 struct isoburn_toc_track **isoburn_toc_session_get_tracks(
                                       struct isoburn_toc_session *s, int *num);
