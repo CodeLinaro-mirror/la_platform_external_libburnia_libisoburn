@@ -506,7 +506,6 @@ ex:;
 int Xorriso_lst_new_binary(struct Xorriso_lsT **lstring, char *data,
                            int data_len, struct Xorriso_lsT *link, int flag)
 {
- int ret;
  struct Xorriso_lsT *s;
 
  s= TSOB_FELD(struct Xorriso_lsT,1);
@@ -519,10 +518,10 @@ int Xorriso_lst_new_binary(struct Xorriso_lsT **lstring, char *data,
    s->text= data;
  } else {
    if(data_len<=0)
-     {ret= -1; goto failed;}
+     goto failed;
    s->text= Smem_malloC(data_len);
    if(s->text==NULL)
-     {ret= -1; goto failed;}
+     goto failed;
    if(!(flag&2))
      memcpy(s->text,data,data_len);
  }
