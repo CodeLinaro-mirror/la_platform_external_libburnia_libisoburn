@@ -3,4 +3,4 @@
 # *** Then a run of 'releng_isojigdo -rc' will pick it up
 
 # xorriso executable to be tested
-RELENG_XORRISO=/usr/bin/xorriso
+RELENG_XORRISO=/path/to/xorriso
