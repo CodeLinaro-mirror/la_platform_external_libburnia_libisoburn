@@ -35,7 +35,7 @@ Usage:
  ${SELF} -rc [-keep]
 
 # without using a config file
- ${SELF} /path/to/xorriso [-keep]
+ ${SELF} /absolute/or/relative/path/to/xorriso [-keep]
 
 # cleanup test generated data directory and exit
  ${SELF} -cleanup
