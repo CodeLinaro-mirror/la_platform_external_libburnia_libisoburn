@@ -180,7 +180,7 @@ JIGDO_MAP="Debian=${JIGDO_MAP_RHV}"
 # create jigdo MD5 list in base64 format
 JIGDO_GEN_MD5=${GEN_DATA_DIR}/${RELENG_IMG}.md5
 if which jigdo-gen-md5-list >/dev/null 2>&1; then
- printf "${SELF}: Creating MD5 list in hex format in ${JIGDO_GEN_MD5}\n"
+ printf "${SELF}: Creating MD5 list in hex format in ${JIGDO_GEN_MD5}..."
  jigdo-gen-md5-list ${RELENG_DIR} > ${JIGDO_GEN_MD5}
  printf "Done.\n"
 else
@@ -239,9 +239,9 @@ if [ ${KEEP} -eq 0 ]; then
  # directory before removing whatever self-generated stuff
  cd "${START_DIR_DONT_CHANGE}" || exit 15
  rm -rf ${GEN_DATA_DIR}
- printf "${SELF}: removed %s\n" ${GEN_DATA_DIR}
+ printf "${SELF}: Removed %s\n" ${GEN_DATA_DIR}
 else
- printf "${SELF}: leaving %s\n" ${GEN_DATA_DIR}
+ printf "${SELF}: Leaving %s\n" ${GEN_DATA_DIR}
 fi
 
 # last hints
