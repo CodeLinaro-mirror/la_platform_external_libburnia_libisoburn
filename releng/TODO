@@ -5,9 +5,6 @@
   Figure out how to efficiently search for interesting
   err/warn keywords spewed up by the script or apps it calls.
 
-* releng_isojigdo:
- Finish boot options
-
 * Interpreter to read options from config files and sets the variables
 
 * Merge 'merge_into_isocontent' into 'releng_isocontent' (former hardlinks)
