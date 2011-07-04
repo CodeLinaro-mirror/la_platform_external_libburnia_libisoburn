@@ -449,7 +449,8 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
  static char arg0_commands[][40]= {
     "ban_stdio_write","close_filter_list","commit","devices","end",
     "for_backup", "help",
-    "list_formats","no_rc","print_size","pvd_info","pwd","pwdi","pwdx",
+    "list_formats","list_speeds",
+    "no_rc","print_size","pvd_info","pwd","pwdi","pwdx",
     "read_mkisofsrc","rollback","rollback_end",
     "tell_media_space","toc","version",
     ""
@@ -616,7 +617,7 @@ next_command:;
    sprintf(xorriso->info_text, "Command:  %s", argv[*idx]);
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
    for(i= 1; i <= arg_count && *idx + i < argc; i++) {
-     sprintf(xorriso->info_text, "Argument: %s", argv[*idx + i]);
+     sprintf(xorriso->info_text, "Argument:    %s", argv[*idx + i]);
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
    }
    if(*idx + arg_count >= argc) {
@@ -1024,6 +1025,9 @@ next_command:;
  } else if(strcmp(cmd,"list_profiles")==0) {
    (*idx)++;
    ret= Xorriso_option_list_profiles(xorriso, arg1, 0);
+
+ } else if(strcmp(cmd,"list_speeds")==0) {
+   ret= Xorriso_option_list_speeds(xorriso, 0);
 
  } else if(strcmp(cmd,"load")==0) {
    (*idx)+= 2;

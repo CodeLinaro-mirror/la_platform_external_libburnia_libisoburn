@@ -125,6 +125,16 @@ int Xorriso_option_list_formats(struct XorrisO *xorriso, int flag)
 }
 
 
+/* Option -list_speeds */
+int Xorriso_option_list_speeds(struct XorrisO *xorriso, int flag)
+{
+ int ret;
+
+ ret= Xorriso_list_speeds(xorriso, 0);
+ return(ret);
+}
+
+
 /* Option -list_profiles */
 int Xorriso_option_list_profiles(struct XorrisO *xorriso, char *which,
                                  int flag)

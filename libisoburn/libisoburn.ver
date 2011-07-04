@@ -188,6 +188,7 @@ Xorriso_option_joliet;
 Xorriso_option_list_delimiter;
 Xorriso_option_list_formats;
 Xorriso_option_list_profiles;
+Xorriso_option_list_speeds;
 Xorriso_option_load;
 Xorriso_option_logfile;
 Xorriso_option_lsi;

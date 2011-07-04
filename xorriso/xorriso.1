@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.1.1, Jun 18, 2011"
+.TH XORRISO 1 "Version 1.1.1, Jul 03, 2011"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -2056,6 +2056,18 @@ MMC format codes are manifold. Most important are:
 .br
 Smaller format size with DVD\-RAM, BD\-RE, or BD\-R means more reserve space.
 .TP
+\fB\-list_speeds\fR
+Put out a list of speed values as reported by the output drive for
+the loaded media. At the end of the list, "Write speed L" and "Write speed H"
+are the best guesses for lower and upper speed limit.
+.br
+"Write speed l" and "Write speed h" may appear only with CD
+and eventually override the list of other speed offers.
+.br
+It is not mandatory to use speed values out of the listed range.
+The drive is supposed to choose a safe speed that is as near to the desired
+speed as possible.
+.TP
 \fB\-close_damaged\fR "as_needed"|"force"
 Try to close the upcomming track and session if the drive reported the media
 as damaged. This may apply to CD\-R, CD\-RW, DVD\-R, DVD\-RW, DVD+R, DVD+R DL,
@@ -3172,6 +3184,8 @@ This resembles shell command ls \-d.
 \fB\-lsl\fR iso_rr_pattern [***]
 Like \-ls but also list some of the file attributes. 
 The output format resembles shell command ls \-ln.
+.br
+File type 'e' indicates the El Torito boot catalog.
 .br
 If the file has non\-trivial ACL, then a '+' is appended to the permission info.
 If the file is hidden, then 'I' for "iso_rr", 'J' for "joliet", resp. 'H' for

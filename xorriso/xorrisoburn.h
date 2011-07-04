@@ -92,6 +92,10 @@ int Xorriso_format_media(struct XorrisO *xorriso, off_t size, int flag);
 */
 int Xorriso_list_formats(struct XorrisO *xorriso, int flag);
 
+/* @return <=0 error, 1 success
+*/ 
+int Xorriso_list_speeds(struct XorrisO *xorriso, int flag);
+
 /* @param flag bit1= obtain outdrive, else indrive
    @return <=0 error, 1 success
 */

@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.1.1, Jun 18, 2011"
+@c man .TH XORRISO 1 "Version 1.1.1, Jul 03, 2011"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2466,6 +2466,20 @@ MMC format codes are manifold. Most important are:
 @*
 Smaller format size with DVD-RAM, BD-RE, or BD-R means more reserve space.
 @c man .TP
+@item -list_speeds
+@kindex -list_speeds   lists available write speeds
+@cindex Media, list write speeds, -list_speeds
+Put out a list of speed values as reported by the output drive for
+the loaded media. At the end of the list, "Write speed L" and "Write speed H"
+are the best guesses for lower and upper speed limit.
+@*
+"Write speed l" and "Write speed h" may appear only with CD
+and eventually override the list of other speed offers.
+@*
+It is not mandatory to use speed values out of the listed range.
+The drive is supposed to choose a safe speed that is as near to the desired
+speed as possible.
+@c man .TP
 @item -close_damaged "as_needed"|"force"
 @kindex -close_damaged   closes damaged track and session
 @cindex Damaged track and session, close, -close_damaged
@@ -3747,6 +3761,8 @@ This resembles shell command ls -d.
 @cindex Navigate, list ISO files, -lsl
 Like -ls but also list some of the file attributes. 
 The output format resembles shell command ls -ln.
+@*
+File type 'e' indicates the El Torito boot catalog.
 @*
 If the file has non-trivial ACL, then a '+' is appended to the permission info.
 If the file is hidden, then 'I' for "iso_rr", 'J' for "joliet", resp. 'H' for
