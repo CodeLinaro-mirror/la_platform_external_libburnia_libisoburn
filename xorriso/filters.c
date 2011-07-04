@@ -270,7 +270,6 @@ int Xorriso_set_filter(struct XorrisO *xorriso, void *in_node,
  IsoExternalFilterCommand *cmd = NULL;
  char *old_name= NULL, *new_name= NULL, *suffix= "";
  IsoStream *stream;
- int is_renamed= 0;
 
  Xorriso_alloc_meM(new_name, char, SfileadrL);
  new_name[0]= 0;
@@ -337,7 +336,6 @@ int Xorriso_set_filter(struct XorrisO *xorriso, void *in_node,
                                (flag & 1) | (strip_suffix ? 2 : 0));
    if(ret <= 0 || ret == 2)
      goto ex;
-   is_renamed= 1;
  }
 
  if(strip_filter) {
