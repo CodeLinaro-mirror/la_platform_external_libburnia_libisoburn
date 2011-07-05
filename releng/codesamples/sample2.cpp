@@ -9,7 +9,7 @@
 
 using namespace burn;
 
-#include <libisoburn/libisoburn.h>
+#include "libisoburn/libisoburn.h"
 
 int main()
 {
