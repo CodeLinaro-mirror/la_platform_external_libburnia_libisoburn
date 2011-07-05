@@ -6,7 +6,10 @@
 #include <inttypes.h>
 #include <libburn/libburn.h>
 #include <libisofs/libisofs.h>
-// #include <libisoburn/libisoburn.h>
+
+using namespace burn;
+
+#include <libisoburn/libisoburn.h>
 
 int main()
 {
