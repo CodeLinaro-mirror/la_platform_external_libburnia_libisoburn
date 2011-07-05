@@ -1,11 +1,10 @@
-#include <iostream>
-#include <inttypes.h>
-
 #if __WORDSIZE == 32
 #define _LARGEFILE_SOURCE 1
 #define _FILE_OFFSET_BITS 64
 #endif
 
+#include <iostream>
+#include <inttypes.h>
 #include "xorriso/xorriso.h"
 
 using namespace std;
