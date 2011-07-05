@@ -7,7 +7,8 @@
 #include <libburn/libburn.h>
 #include <libisofs/libisofs.h>
 
-using namespace burn;
+// using namespace burn;
+// (this was needed to before rev.4062 of libisoburn)
 
 #include "libisoburn/libisoburn.h"
 
