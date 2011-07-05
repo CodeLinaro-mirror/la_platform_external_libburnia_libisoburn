@@ -78,7 +78,10 @@ fi
       # List of boring keywords:
       #   'UPDATE' A pacifier message during long running operations.
       # List of interesting keywords:
-      LIST_KWD="(NEVER|ABORT|FATAL|FAILURE|MISHAP|SORRY|WARNING|HINT|NOTE|DEBUG|ALL)"
+        # thrown by xorriso and underlying libraries
+      LIST_KWD="(NEVER|ABORT|FATAL|FAILURE|MISHAP|SORRY|WARNING|HINT|NOTE|DEBUG|ALL"
+        # thrown by others
+      LIST_KWD+="|FAIL)"
 
       if [ -f "${CLOG}" ]; then
           set +e
