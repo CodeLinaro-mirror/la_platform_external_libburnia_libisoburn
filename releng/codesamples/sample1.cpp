@@ -6,7 +6,7 @@
 #define _FILE_OFFSET_BITS 64
 #endif
 
-#include "libisoburn/xorriso.h"
+#include "xorriso/xorriso.h"
 
 using namespace std;
 
