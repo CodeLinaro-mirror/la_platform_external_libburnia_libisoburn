@@ -80,7 +80,7 @@ fi
 # if test -f "${SAMPLE_CODE_DIR}"/*.cpp; then
  for SMPL in `ls "${SAMPLE_CODE_DIR}"/*.cpp`; do
    CMD_CPL="${CC} -I../ -L ../libisoburn/.libs/ -lisoburn -o ${SMPL}.obj ${SMPL}"
-   printf "\n${SELF}: ${CMD_CPL}\n"
+   printf "${SELF}: ${CMD_CPL}\n"
    set +e
    ${CMD_CPL}
    RET_CPL="$?"
