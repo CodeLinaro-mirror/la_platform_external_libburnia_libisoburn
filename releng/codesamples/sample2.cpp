@@ -1,18 +1,36 @@
+// Just to ensure we are C++-clean. This should not spit too much noise
+
 #if __WORDSIZE == 32
 #define _LARGEFILE_SOURCE 1
 #define _FILE_OFFSET_BITS 64
 #endif
 
+#include <iostream>
 #include <inttypes.h>
 #include <libburn/libburn.h>
 #include <libisofs/libisofs.h>
-
 // using namespace burn;
 // (this was needed to before rev.4062 of libisoburn)
+#include <libisoburn/libisoburn.h>
 
-#include "libisoburn/libisoburn.h"
+int main() {
+/*
+   int major=-1, minor=-1, micro=-1;
+   isoburn_version(&major, &minor, &micro);
+   if (major<0 || minor<0 || micro<0)
+     return -1;
+   std::cout 
+          << " major:" << major
+          << " minor:" << minor
+          << " micro:" << micro
+   ;
+*/
+   std::cout 
+          << " major:" << isoburn_libisofs_req_major // major
+          << " minor:" << isoburn_libisofs_req_minor // minor
+          << " micro:" << isoburn_libisofs_req_micro // micro
+   ;
+   //     << std::endl;
 
-int main()
-{
    return 0;
 }
