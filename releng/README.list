@@ -4,6 +4,7 @@ Automated tests
 ~~~~~~~~~~~~~~~
  TEST: Tests starting with releng_* are now runnable by run_all_releng
  FILE: libisoburn/releng/releng_*
+ FILE: http://people.debian.org/~danchev/libburnia/logs/releng/
  WHO:  george, thomas
 
 Non-automated tests
@@ -13,7 +14,7 @@ Non-automated tests
  WHO:  george, thomas
 
  TEST: cppcheck
- FILE: http://people.debian.org/~danchev/xorriso/sclogs/
+ FILE: http://people.debian.org/~danchev/libburnia/logs/cppcheck/
  WHO:  george, thomas
 
  TEST: buildd_logs
@@ -25,7 +26,7 @@ Non-automated tests
        requires some specific knowledge of how the tool works, to interpret
        the results and compare them previous runs (see comments in the source).
  FILE: http://anonscm.debian.org/gitweb/?p=users/danchev/medistimator.git;a=summary
- FILE: http://people.debian.org/~danchev/medistimator/log/
+ FILE: http://people.debian.org/~danchev/libburnia/logs/medistimator/
  WHO:  george, thomas
 
  TEST: gprof
