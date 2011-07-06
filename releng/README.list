@@ -2,24 +2,13 @@ Release Engineering Che[at|ck] List
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Automated tests
 ~~~~~~~~~~~~~~~
- TEST: Tests starting with releng_* are now runnable by run_all_releng
+ TEST: Tests starting with releng_* are runnable by run_all_releng
  FILE: libisoburn/releng/releng_*
  FILE: http://people.debian.org/~danchev/libburnia/logs/releng/
  WHO:  george, thomas
 
-Non-automated tests
-~~~~~~~~~~~~~~~~~~
- TEST: valgrind
- FILE:
- WHO:  george, thomas
-
  TEST: cppcheck
  FILE: http://people.debian.org/~danchev/libburnia/logs/cppcheck/
- WHO:  george, thomas
-
- TEST: buildd_logs
- FILE: http://buildd.debian.org (others are also welcome)
- FILE: (err/warn from prev. builds for several h/w architectures and kernels: linux, kfreebsd, hurd)
  WHO:  george, thomas
 
  TEST: medistimator (dialog mode, size estimation, processing large trees)
@@ -27,6 +16,17 @@ Non-automated tests
        the results and compare them previous runs (see comments in the source).
  FILE: http://anonscm.debian.org/gitweb/?p=users/danchev/medistimator.git;a=summary
  FILE: http://people.debian.org/~danchev/libburnia/logs/medistimator/
+ WHO:  george, thomas
+
+Non-automated tests
+~~~~~~~~~~~~~~~~~~~
+ TEST: valgrind
+ FILE:
+ WHO:  george, thomas
+
+ TEST: buildd_logs
+ FILE: http://buildd.debian.org (others are also welcome)
+ FILE: (err/warn from prev. builds for several h/w architectures and kernels: linux, kfreebsd, hurd)
  WHO:  george, thomas
 
  TEST: gprof
