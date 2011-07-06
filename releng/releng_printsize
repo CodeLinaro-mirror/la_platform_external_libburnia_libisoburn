@@ -98,7 +98,7 @@ if ! "${RELENG_XORRISO}" -version | grep libjte >/dev/null 2>&1; then
 fi
 
 ################################################
-printf "${SELF}: Generating sample tree\n"
+printf "${SELF}: Generating sample tree..."
 for ((i1=0; i1 < ${UPPER}/4; i1++))
 do
   for ((i2=0; i2 < ${UPPER}/2; i2++))
@@ -110,20 +110,21 @@ do
     done
   done
 done
+printf "done.\n"
 
 # Disk cache might play dirty games, so re-run these several times?
 if [ -x ${RELENG_XORRISO} ]; then
-  printf "${RELENG_XORRISO}\n"
+  printf "\n${SELF}: Running ${RELENG_XORRISO} -as mkisofs -quiet -print-size ${GEN_DATA_DIR}\n"
   time ${RELENG_XORRISO} -as mkisofs -quiet -print-size ${GEN_DATA_DIR}
 fi
 
 if [ -x ${RELENG_GENISOIMAGE} ]; then
-  printf "${RELENG_GENISOIMAGE}\n"
+  printf "\n${SELF}: Running ${RELENG_GENISOIMAGE} -quiet -print-size ${GEN_DATA_DIR}\n"
   time ${RELENG_GENISOIMAGE}         -quiet -print-size ${GEN_DATA_DIR}
 fi
 
 if [ -x ${RELENG_MKISOFS} ]; then
-  printf "${RELENG_MKISOFS}\n" 
+  printf "\n${SELF}: Running ${RELENG_MKISOFS} -quiet -print-size ${GEN_DATA_DIR}\n"
   time ${RELENG_MKISOFS}             -quiet -print-size ${GEN_DATA_DIR}
 fi
 
