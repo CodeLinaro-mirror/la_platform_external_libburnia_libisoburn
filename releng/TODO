@@ -3,6 +3,9 @@
 
 * Write a common configuration facility.
 
+* Also support 'run_all_releng /path/to/xorriso [-keep]'
+  i.e. without the need to install config files in place.
+
 * Merge 'merge_into_isocontent' into 'releng_isocontent' (former hardlinks)
   Extend it to use some more demanding directory tree.
   MD5s should be checked. ACLs and xattr (if we are on Linux).
