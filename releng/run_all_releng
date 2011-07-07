@@ -82,7 +82,7 @@ fi
         # thrown by xorriso and underlying libraries
       LIST_KWD="(NEVER|ABORT|FATAL|FAILURE|MISHAP|SORRY|WARNING|HINT|NOTE|DEBUG|ALL"
         # thrown by others
-      LIST_KWD+="|FAIL)"
+      LIST_KWD+="|FAIL|ERROR|WRONG)"
 
       if [ -f "${CLOG}" ]; then
           set +e
