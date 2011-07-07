@@ -1,6 +1,8 @@
 SVN trunk (to become libisoburn-1.1.2.tar.gz)
 ===============================================================================
+* Bug fix: Since 1.0.6: Unreadable image produced by: xorrisofs ... >image.iso
 * Bug fix: -update_r scheduled non-existing files for hardlink update
+* Enabled extraction of the boot catalog file to disk filesystem
 * New option -list_speeds
 
 
