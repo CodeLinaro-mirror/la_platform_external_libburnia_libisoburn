@@ -1,5 +1,7 @@
 * Invent an interpreter to read options from config files and sets the variables
   or use confget ( http://devel.ringlet.net/textproc/confget/ )
+  OR BETTER YET TRY TO DROP the entire concept of config files and
+  rely solely on cmdline options.
 
 * Write a common configuration facility.
 
