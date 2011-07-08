@@ -5,6 +5,8 @@
 
 * Write a common configuration facility.
 
+* Expose ldd and --version of tested binary just once.
+
 * Also support 'run_all_releng /path/to/xorriso [-keep]'
   i.e. without the need to install config files in place.
 
