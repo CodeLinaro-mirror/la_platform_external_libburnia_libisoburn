@@ -27,6 +27,7 @@ cleanup() {
    # directory before removing whatever self-generated stuff
    if [ -d "${GEN_DATA_DIR}" ]; then
        cd "${START_DIR_DONT_CHANGE}" || exit 2
+       chmod +w -R ${GEN_DATA_DIR}
        rm -rf ${GEN_DATA_DIR}
        printf "${SELF}: Removed (self-generated) %s\n" ${GEN_DATA_DIR}
    else
