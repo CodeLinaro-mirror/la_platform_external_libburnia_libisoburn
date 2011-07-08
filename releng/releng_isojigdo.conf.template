@@ -1,6 +1,0 @@
-# *** Set your paths, see below
-# *** Expected location is $HOME/.libburnia-releng/releng_isojigdo.conf
-# *** Then a run of 'releng_isojigdo -rc' will pick it up
-
-# xorriso executable to be tested
-RELENG_XORRISO=/path/to/xorriso
