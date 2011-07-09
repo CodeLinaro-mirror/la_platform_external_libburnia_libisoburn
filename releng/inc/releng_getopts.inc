@@ -69,7 +69,9 @@ cleanup() {
        printf "${SELF}: ${GEN_DATA_DIR} does not exist. Nothing to clean.\n"
    fi
  else
+   boldify
    printf "${SELF}: Leaving (self-generated) %s\n" ${GEN_DATA_DIR}
+   unboldify
  fi 
 }
 
