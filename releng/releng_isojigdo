@@ -42,13 +42,7 @@ printf "\n\tIN_isolinux=${RELENG_ISOLINUX_BIN}\n\tOUT_bootcat=${RELENG_BOOT_CAT}
 RES="${RELENG_IMG}.iso ${RELENG_IMG}.new ${RELENG_IMG}.md5 ${RELENG_IMG}.jigdo ${RELENG_IMG}.template"
 
 # xorriso version details, incl. underlying libraries
-"${RELENG_XORRISO}" -version
-if ! "${RELENG_XORRISO}" -version | grep libjte >/dev/null 2>&1; then
- printf "\n${SELF}: JTE not supported with this xorriso build. Install jigit >=1.18 and rebuild."
- printf "\n${SELF}: http://www.einval.com/~steve/software/JTE/\n"
- cleanup
- exit 3
-fi
+# "${RELENG_XORRISO}" -version
 
 # check whether the binary support JTE
 set +e
@@ -60,7 +54,10 @@ case ${RETCODE_VER_JTE} in
        printf "\n${SELF}: Found JTE support with ${RELENG_XORRISO} : ${RETSTR_VER_JTE}"
        ;;
      *)
-       printf "\n${SELF}: FAIL: Not found JTE support in ${RELENG_XORRISO}. Quit.\n"
+       printf "\n${SELF}: FAIL: Not found JTE support in ${RELENG_XORRISO}. Quit."
+       printf "\n${SELF}: JTE not supported with this xorriso build. Install jigit >=1.18 and rebuild."
+       printf "\n${SELF}: http://www.einval.com/~steve/software/JTE/\n"
+       cleanup
        exit 4
        ;;
 esac
