@@ -1,10 +1,10 @@
 Release Engineering
 ~~~~~~~~~~~~~~~~~~~
 * SOFTWARE TO TEST
- Use latest libburnia libraries code base from svn and bzr
- (see README for aditional and autodetected library dependencies)
- Alternatively, use latest all-in-one development tarball from:
- http://www.gnu.org/software/xorriso/
+ + Use latest libburnia libraries code base from svn and bzr
+   (see top-level README for aditional library dependencies)
+ + Alternatively, use latest all-in-one development tarball from:
+   http://www.gnu.org/software/xorriso/
 
 * SETUP THE TEST ENVIRONMENT AND RUN THE TEST SUITE
  + All tests have to be run from the releng/ directory, within
@@ -16,8 +16,8 @@ Release Engineering
 
 * DELIVERING A NEW TEST SCRIPT
  + Start a new test script over the top of template_new_releng
- + All filenames start with releng_ prefix
- + Self generated data are to be stored in
+ + Each completed script starts with releng_ prefix
+ + Each script' self-generated data are to be stored in
    ./releng_generated_data/scriptname/ directory
  + Keep the newly added script options in sync with other scripts
  + Throw FAIL string to stdout if any failure is detected
