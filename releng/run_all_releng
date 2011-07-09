@@ -59,6 +59,7 @@ fi
   if [ -x ${s} -a ! -d ${s} ]; then
     # tee(1) does trailing \n, which is unwanted in that case
     printf  "\n${SELF}: Running ./${s} ${PASSED_OPTIONS}..."
+    echo -e "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~" >> ${CLOG}
     echo -e "\n${SELF}: Running ./${s} ${PASSED_OPTIONS}..." >> ${CLOG}
     echo -e "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~" >> ${CLOG}
     T1=`date '+%s'`
