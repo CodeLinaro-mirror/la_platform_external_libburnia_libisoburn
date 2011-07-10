@@ -1,6 +1,4 @@
 
-* Expose xorriso --version of tested binary just once.
-
 * Merge 'merge_into_isocontent' into 'releng_isocontent' (former hardlinks)
   Extend it to use some more demanding directory tree.
   MD5s should be checked. ACLs and xattr (if we are on Linux).
@@ -9,8 +7,6 @@
 * Also check as many as possible trivial operations like:
   xorriso --devices
   xorriso -indev file.iso -pvd_info
-
-* We could mark all own stderr messages by a prefix like "===". 
 
 * Burning tests ideas/thoughts by Thomas:
   > There will have to be a warning and user input before we load
