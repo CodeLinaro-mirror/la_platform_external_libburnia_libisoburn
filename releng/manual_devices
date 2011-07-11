@@ -35,6 +35,7 @@ get_devices() {
        ;;
        *)
           echo -e "\n${SELF}: Multiple drives found. NOT FINISHED YET."
+	  exit 2
        ;;
   esac
 }
