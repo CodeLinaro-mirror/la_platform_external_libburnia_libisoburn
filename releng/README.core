@@ -11,6 +11,7 @@ Release Engineering
    libisoburn source tree. There is a 'master' script called
    run_all_releng, which runs all scripts prefixed with releng_*.
  + Any releng_* script can be run on its own, regardless.
+ + Any manual_* script is to be run on its own, i.e. by hand.
  + All scripts support -h, -help, --help and
    print usage help when run without options.
 

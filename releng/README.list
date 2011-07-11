@@ -2,7 +2,7 @@ Release Engineering Che[at|ck] List
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Automated tests
 ~~~~~~~~~~~~~~~
- TEST: Tests starting with releng_* are runnable by run_all_releng
+ TEST: All automated tests (releng_*) are runnable by ./run_all_releng
  FILE: libisoburn/releng/releng_*
  FILE: http://people.debian.org/~danchev/libburnia/logs/releng/
  WHO:  george, thomas
