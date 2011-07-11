@@ -1,6 +1,9 @@
 #!/bin/bash
 
-# ts 2011.06.27
+# Copyright 2011 Thomas Schmitt <scdbackup@gmx.net>
+# Copyright 2011 George Danchev <danchev@spnet.net>
+# Licensed under GNU GPL version 2, ../COPYING
+
 # Test the correct handling of hardlinks by xorriso options
 # -update_r , -hardlinks perform_update , and -extract
 

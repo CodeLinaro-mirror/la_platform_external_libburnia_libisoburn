@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# Copyright 2011 George Danchev <danchev@spnet.net>
+# Licensed under GNU GPL version 2, ../COPYING
+
 set -e
 
 # It is not a good idea to include inc/releng_getopts.inc with the
