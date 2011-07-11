@@ -1,5 +1,9 @@
 // Just to ensure we are C++-clean. This should not spit too much noise
 
+/* Copyright 2011 George Danchev <danchev@spnet.net>
+ * Licensed under GNU GPL version 2
+ */
+
 #if __WORDSIZE == 32
 #define _LARGEFILE_SOURCE 1
 #define _FILE_OFFSET_BITS 64

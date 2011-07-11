@@ -1,3 +1,6 @@
+# Copyright 2011 George Danchev <danchev@spnet.net>
+# Licensed under GNU GPL version 2
+
 SELF=$(basename $0)
 RELENG_XORRISO=0
 KEEP=0
