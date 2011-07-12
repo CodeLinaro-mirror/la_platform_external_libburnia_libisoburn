@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.1.3, Jul 08, 2011"
+@c man .TH XORRISO 1 "Version 1.1.3, Jul 12, 2011"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2469,16 +2469,20 @@ Smaller format size with DVD-RAM, BD-RE, or BD-R means more reserve space.
 @item -list_speeds
 @kindex -list_speeds   lists available write speeds
 @cindex Media, list write speeds, -list_speeds
-Put out a list of speed values as reported by the output drive for
-the loaded media. At the end of the list, "Write speed L" and "Write speed H"
-are the best guesses for lower and upper speed limit.
-@*
-"Write speed l" and "Write speed h" may appear only with CD
-and eventually override the list of other speed offers.
+Put out a list of speed values as reported by the output drive with
+the loaded media. This does not necessarily mean that the media is writable
+or that these speeds are actually achievable. Especially the
+lists reported with empty drive or with ROM media obviously advertise
+speeds for other media.
 @*
 It is not mandatory to use speed values out of the listed range.
 The drive is supposed to choose a safe speed that is as near to the desired
 speed as possible.
+@*
+At the end of the list, "Write speed L" and "Write speed H"
+are the best guesses for lower and upper speed limit.
+"Write speed l" and "Write speed h" may appear only with CD
+and eventually override the list of other speed offers.
 @c man .TP
 @item -close_damaged "as_needed"|"force"
 @kindex -close_damaged   closes damaged track and session
