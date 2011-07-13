@@ -17,7 +17,7 @@ RELENG_XORRISO=
 CLEANUP_LOG=0
 
 #############################################
-while getopts “x:k:c:f:h” OPT
+while getopts "x:k:c:f:h" OPT
 do
   case $OPT in
        x)
