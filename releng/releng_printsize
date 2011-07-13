@@ -5,8 +5,13 @@
 
 set -e
 
+not_in_releng_exit() {
+  printf "\nPlease execute the tests from releng directory.\n\n"
+  exit 1
+}
+
 # Include common bits
-. inc/releng_getopts.inc
+. inc/releng_getopts.inc || not_in_releng_exit
 
 # Each releng_ test should decide whether or not it needs
 # a xorriso binary to test, since some do compilations only.

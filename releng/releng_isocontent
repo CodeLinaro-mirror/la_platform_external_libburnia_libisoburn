@@ -7,7 +7,12 @@
 # Test the correct handling of hardlinks by xorriso options
 # -update_r , -hardlinks perform_update , and -extract
 
-. inc/releng_getopts.inc
+not_in_releng_exit() {
+  printf "\nPlease execute the tests from releng directory.\n\n"
+  exit 1
+}
+
+. inc/releng_getopts.inc || not_in_releng_exit
 
 if [ ! -x $RELENG_XORRISO ]; then
  print_help
