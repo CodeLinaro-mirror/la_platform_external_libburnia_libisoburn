@@ -10,6 +10,7 @@ print_specific_help() {
   # Print own help text
   echo "Test specific options:"
   echo "       --dev path  Suppress dialog and use path as drive address."
+  echo "This test insists in getting a path to xorriso by option -x."
   echo
 }
 
@@ -144,6 +145,14 @@ get_devices() {
 echo -e "\n${SELF}: Running: $RELENG_XORRISO -devices..."
 devices=$("$RELENG_XORRISO" -report_about WARNING -devices | grep "\-dev")
 RET="$?"
+if test "$SIMULATE_FAILURE" = 1
+then
+     echo "===" >&2
+     echo "=== SIMULATING FAILURE BY OVERRIDING EXIT VALUE OF XORRISO" >&2
+     echo "===" >&2
+     echo "FAIL : ${SELF} : Simulated failure caused by option -f"
+     RET=1
+fi
 case ${RET} in
      0)
       get_devices "$devices" "$dev"
