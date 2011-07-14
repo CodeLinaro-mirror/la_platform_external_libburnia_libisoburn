@@ -156,6 +156,14 @@ fi
 case ${RET} in
      0)
       get_devices "$devices" "$dev"
+      RET="$?"
+      if test "$RET" = 0
+      then
+           dummy=dummy
+      else
+           echo "FAIL : ${SELF} : Device scan or single drive listing failed"
+           exit "$RET"
+      fi
      ;;
      *)
       boldify
