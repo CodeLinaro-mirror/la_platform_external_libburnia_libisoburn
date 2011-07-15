@@ -5,14 +5,9 @@
   All file types as of stat(2) should be tested.
 
 * Also check as many as possible trivial operations like:
-  xorriso --devices
   xorriso -indev file.iso -pvd_info
 
-* Burning tests ideas/thoughts by Thomas:
-  There will have to be a warning and user input before we load
-  the drive tray. -dev, -indev, -oudev do this loading which can
-  cause finger injury, psychical trauma, and chuting computers.
-
+* Burning tests - maybe a new manual_birning test?
   Further if we want to have a burn test (with MD5 and checkreading)
   then we will need configuration means to enable this. By default
   it should not risk to burn one-time media which sit in the drive
