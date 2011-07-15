@@ -44,6 +44,12 @@ do
   fi
 done
 #############################################
+if test "$next_is" = x
+then
+       echo >&2
+       echo "Option -x expects an argument (the path to the xorriso program)" >&2
+       exit 31
+fi
 
 if [ ! "${1}" ]; then
 cat << HLP
