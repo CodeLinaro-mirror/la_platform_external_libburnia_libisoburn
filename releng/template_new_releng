@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Copyright 2011 George Danchev <danchev@spnet.net>
-# Licensed under GNU GPL version 2
+# Licensed under GNU GPL version 2 or later
 
 not_in_releng_exit() {
   printf "\nPlease execute the tests from releng directory.\n\n"
