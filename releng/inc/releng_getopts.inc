@@ -19,8 +19,8 @@ Usage: $SELF -x path/to/xorriso [-k] [-f] [-c] [-h]
                                               [-- ...test specific options...]
 General options:
        -x  absolute or relative path to xorriso binary to be run.
-       -k  keep selfgenerated data.
-       -c  cleanup selfgenerated data kept from previous run and exit.
+       -k  keep self-generated data.
+       -c  cleanup self-generated data kept from previous run and exit.
        -f  simulate failure.
        --  end of general options, begin of test specific options.
 EOF
