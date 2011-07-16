@@ -122,8 +122,7 @@ next_is=
 for i in "$@"
 do
   if test "$next_is" = "ignore"
-  then
-       dummy=dummy
+  then :
   elif test "$next_is" = "x"
   then
        RELENG_XORRISO="$i"
