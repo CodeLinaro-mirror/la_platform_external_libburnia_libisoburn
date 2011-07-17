@@ -79,8 +79,8 @@ done
 #############################################
 if test "$next_is" = x
 then
-       echo >&2
-       echo "Option -x expects an argument (the path to the xorriso program)" >&2
+       echo
+       echo "Option -x expects an argument (the path to the xorriso program)"
        exit 31
 fi
 
