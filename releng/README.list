@@ -1,36 +1,32 @@
 Release Engineering Che[at|ck] List
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Automated tests
+(Semi)automated tests
 ~~~~~~~~~~~~~~~
- TEST: All automated tests (releng_*) are runnable by ./run_all_releng
- FILE: libisoburn/releng/releng_*
+ TEST: releng_* tests are runnable by ./run_all_releng
  FILE: http://people.debian.org/~danchev/libburnia/logs/releng/
- WHO:  george, thomas
+ 
+ TEST: manual_* tests are to be run individually
+ FILE:
 
  TEST: cppcheck
  FILE: http://people.debian.org/~danchev/libburnia/logs/cppcheck/
- WHO:  george, thomas
 
  TEST: medistimator (dialog mode, size estimation, processing large trees)
        requires some specific knowledge of how the tool works, to interpret
        the results and compare them previous runs (see comments in the source).
  FILE: http://anonscm.debian.org/gitweb/?p=users/danchev/medistimator.git;a=summary
  FILE: http://people.debian.org/~danchev/libburnia/logs/medistimator/
- WHO:  george, thomas
 
 Non-automated tests
 ~~~~~~~~~~~~~~~~~~~
  TEST: valgrind
  FILE:
- WHO:  george, thomas
 
  TEST: buildd_logs
  FILE: http://buildd.debian.org (others are also welcome)
  FILE: (err/warn from prev. builds for several h/w architectures and kernels: linux, kfreebsd, hurd)
- WHO:  george, thomas
 
  TEST: gprof
  FILE: CFLAGS=-pg ./configure && make
  FILE: run resulting executable; gmon.out to be created in current cirectory
  FILE: gprof path/to/xorriso gmon.out  > gprof.out
- WHO:  george, thomas
