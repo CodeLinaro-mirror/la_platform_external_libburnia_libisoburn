@@ -13,6 +13,15 @@ not_in_releng_exit() {
 
 . inc/releng_getopts.inc || not_in_releng_exit
 
+#print_specific_help() {
+# # NONE YET
+#}
+
+if test "$SPECIFIC_HELP" = 1; then
+#  print_specific_help
+  exit 0
+fi
+
 if [ ! -x $RELENG_XORRISO ]; then
  print_help
  printf "\n${SELF}: -x  absolute or relative path to binary to be run.\n\n"
