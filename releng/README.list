@@ -2,7 +2,7 @@ Release Engineering Che[at|ck] List
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 (Semi)automated tests
 ~~~~~~~~~~~~~~~
- TEST: releng_* tests are runnable by ./run_all_releng
+ TEST: auto_* tests are runnable by ./run_all_auto
  FILE: http://people.debian.org/~danchev/libburnia/logs/releng/
  
  TEST: manual_* tests are to be run individually
