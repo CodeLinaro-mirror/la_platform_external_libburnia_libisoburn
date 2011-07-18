@@ -7,7 +7,7 @@
 * Also check as many as possible trivial operations like:
   xorriso -indev file.iso -pvd_info
 
-* Burning tests - maybe a new manual_birning test?
+* Burning tests - maybe a new 'manual_burning' test?
   Further if we want to have a burn test (with MD5 and checkreading)
   then we will need configuration means to enable this. By default
   it should not risk to burn one-time media which sit in the drive
