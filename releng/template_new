@@ -21,12 +21,10 @@ print_specific_help() {
 . inc/releng_getopts.inc || not_in_releng_exit
 
 #
-printf "\n$0: FAIL: === TEPLATE === RENAME ME TO [auto|manual]_<title>\n"
 if test "$SPECIFIC_HELP" = 1; then
  print_specific_help
  exit 0
 fi
-
 
 # Each test should decide whether or not it needs
 # a xorriso binary to test, since some do compilations only.
