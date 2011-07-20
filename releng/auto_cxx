@@ -12,12 +12,18 @@ not_in_releng_exit() {
 
 . inc/releng_getopts.inc || not_in_releng_exit
 
-#print_specific_help() {
-# # NONE YET
-#}
+print_specific_help() {
+cat << HLP
+Specific options:
+       none yet.
+Overview:
+ Tests both xorriso/xorriso.h and libisoburn/libisoburn.h
+ APIs for C++ cleanness.
+HLP
+}
 
 if test "$SPECIFIC_HELP" = 1; then
-#  print_specific_help
+  print_specific_help
   exit 0
 fi
 
