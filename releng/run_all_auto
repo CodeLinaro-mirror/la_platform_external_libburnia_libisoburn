@@ -182,26 +182,26 @@ fi
       echo -e "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~" | tee -a ${CLOG}
       # severity classes of libdax_msgs.h in libburn and libisofs
       # List of boring keywords:
-      #   'UPDATE' A pacifier message during long running operations.
+      #   'UPDATE|NOTE|DEBUG|ALL' - not considered interesting for lazy log inspection.
       # List of interesting keywords:
         # thrown by xorriso and underlying libraries
-      LIST_KWD="(NEVER|ABORT|FATAL|FAILURE|MISHAP|SORRY|WARNING|HINT|NOTE|DEBUG|ALL"
+      LIST_KWD="(NEVER|ABORT|FATAL|FAILURE|MISHAP|SORRY|WARNING|HINT"
         # thrown by others
       LIST_KWD+="|FAIL|ERROR|WRONG)"
 
       if [ -f "${CLOG}" ]; then
           set +e
 	  # lines, perl regex, leading tabs
-          grep -n -P "${LIST_KWD}" "${CLOG}" | tee -a ${CLOG}
+          grep -n -P "${LIST_KWD}" "${CLOG}"
 	  RET_GREP="$?"
           case ${RET_GREP} in
               0) # found
                  ;;
               1) # not found
-		 echo -e "\n${SELF}: Log file looks clear.\n" | tee -a ${CLOG}
+		 echo -e "${SELF}: Log file looks clear." # | tee -a ${CLOG}
                  ;;
 	      *) #
-                 echo -e "\n${SELF}: grep returned EXIT CODE: ${RET_GREP}.\n" | tee -a ${CLOG}
+                 echo -e "${SELF}: grep returned EXIT CODE: ${RET_GREP}." # | tee -a ${CLOG}
 		 ;;
           esac
 	  set -e
