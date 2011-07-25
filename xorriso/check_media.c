@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2010 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2011 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -805,8 +805,10 @@ int Xorriso_check_media_setup_job(struct XorrisO *xorriso,
    } else if(strncmp(argv[i], "what=", 5) == 0) {
      if(strcmp(argv[i]+5, "tracks") == 0)
        job->mode= 0;
-     else if(strcmp(argv[i]+5, "disc")== 0)
+     else if(strcmp(argv[i]+5, "image")== 0)
        job->mode= 1;
+     else if(strcmp(argv[i]+5, "disc")== 0)
+       job->mode= 2;
      else {
 unknown_value:;
        sprintf(xorriso->info_text,

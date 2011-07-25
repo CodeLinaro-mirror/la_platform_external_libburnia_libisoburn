@@ -1832,15 +1832,18 @@ File: xorriso.info,  Node: Writing,  Next: SetWrite,  Prev: Filter,  Up: Options
      reserve space.
 
 -list_speeds
-     Put out a list of speed values as reported by the output drive for
-     the loaded media. At the end of the list, "Write speed L" and
-     "Write speed H" are the best guesses for lower and upper speed
-     limit.
-     "Write speed l" and "Write speed h" may appear only with CD and
-     eventually override the list of other speed offers.
+     Put out a list of speed values as reported by the output drive with
+     the loaded media. This does not necessarily mean that the media is
+     writable or that these speeds are actually achievable. Especially
+     the lists reported with empty drive or with ROM media obviously
+     advertise speeds for other media.
      It is not mandatory to use speed values out of the listed range.
      The drive is supposed to choose a safe speed that is as near to
      the desired speed as possible.
+     At the end of the list, "Write speed L" and "Write speed H" are
+     the best guesses for lower and upper speed limit.  "Write speed l"
+     and "Write speed h" may appear only with CD and eventually
+     override the list of other speed offers.
 
 -close_damaged "as_needed"|"force"
      Try to close the upcomming track and session if the drive reported
@@ -3008,6 +3011,9 @@ transmission errors.
     what="disc"
           scans the payload range of a media without respecting track
           gaps.
+    what="image"
+          similar to "disc", but restricts scanning to the range of the
+          ISO 9660 image, if present.
     min_lba=limit
           omits all blocks with addresses lower than limit.
     max_lba=limit
@@ -4201,8 +4207,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -cd   sets working directory in ISO:   Navigate.            (line   7)
 * -cdx   sets working directory on disk: Navigate.            (line  16)
 * -charset   sets input/output character set: Charset.        (line  43)
-* -check_md5   verifies file checksum:   Verify.              (line 144)
-* -check_md5_r   verifies file tree checksums: Verify.        (line 160)
+* -check_md5   verifies file checksum:   Verify.              (line 147)
+* -check_md5_r   verifies file tree checksums: Verify.        (line 163)
 * -check_media   reads media block by block: Verify.          (line  21)
 * -check_media_defaults   sets -check_media options: Verify.  (line  40)
 * -chgrp   sets group in ISO image:      Manip.               (line  50)
@@ -4213,7 +4219,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -chown_r   sets ownership in ISO image: Manip.              (line  47)
 * -clone   copies ISO directory tree:    Insert.              (line 171)
 * -close   controls media closing:       SetWrite.            (line 262)
-* -close_damaged   closes damaged track and session: Writing. (line 133)
+* -close_damaged   closes damaged track and session: Writing. (line 136)
 * -close_filter_list   bans filter registration: Filter.      (line  52)
 * -commit   writes pending ISO image:    Writing.             (line  13)
 * -commit_eject    writes and ejects:    Writing.             (line  40)
@@ -4277,7 +4283,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -joliet   enables production of Joliet tree: SetWrite.      (line  10)
 * -list_delimiter   replaces '--':       Scripting.           (line  42)
 * -list_formats   lists available formats: Writing.           (line 110)
-* -list_profiles   lists supported media: Writing.            (line 147)
+* -list_profiles   lists supported media: Writing.            (line 150)
 * -list_speeds   lists available write speeds: Writing.       (line 122)
 * -load   addresses a particular session as input: Loading.   (line  11)
 * -local_charset   sets terminal character set: Charset.      (line  47)
@@ -4419,7 +4425,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Create, new ISO image, _definiton:     Methods.             (line   6)
 * Cylinder alignment, _definiton:        Bootable.            (line 167)
 * Cylinder size, _definiton:             Bootable.            (line 156)
-* Damaged track and session, close, -close_damaged: Writing.  (line 133)
+* Damaged track and session, close, -close_damaged: Writing.  (line 136)
 * Delete, from ISO image, -rm:           Manip.               (line  21)
 * Delete, from ISO image, -rm_r:         Manip.               (line  28)
 * Delete, ISO directory, -rmdir:         Manip.               (line  32)
@@ -4442,7 +4448,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, for input, -indev:              AqDrive.             (line  24)
 * Drive, for output, -outdev:            AqDrive.             (line  31)
 * Drive, get drive list, -devices:       Inquiry.             (line   7)
-* Drive, list supported media, -list_profiles: Writing.       (line 147)
+* Drive, list supported media, -list_profiles: Writing.       (line 150)
 * Drive, reduce activity, -calm_drive:   Loading.             (line 235)
 * Drive, report SCSI commands, -scsi_log: Scripting.          (line 125)
 * Drive, write and eject, -commit_eject: Writing.             (line  40)
@@ -4611,8 +4617,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Verify, compare ISO and disk file, -compare: Navigate.      (line 140)
 * Verify, compare ISO and disk tree, -compare_r: Navigate.    (line 153)
 * Verify, compare ISO and disk, -compare_l: Navigate.         (line 158)
-* Verify, file checksum, -check_md5:     Verify.              (line 144)
-* Verify, file tree checksums, -check_md5_r: Verify.          (line 160)
+* Verify, file checksum, -check_md5:     Verify.              (line 147)
+* Verify, file tree checksums, -check_md5_r: Verify.          (line 163)
 * Verify, preset -check_media, -check_media_defaults: Verify. (line  40)
 * Write, block size, -dvd_obs:           SetWrite.            (line 238)
 * Write, bootability, -boot_image:       Bootable.            (line  26)
@@ -4659,41 +4665,41 @@ Node: Manip60454
 Node: CmdFind69181
 Node: Filter80443
 Node: Writing84781
-Node: SetWrite92544
-Node: Bootable106590
-Node: Jigdo119808
-Node: Charset124054
-Node: Exception126813
-Node: DialogCtl132926
-Node: Inquiry135513
-Node: Navigate139841
-Node: Verify147809
-Node: Restore156347
-Node: Emulation163007
-Node: Scripting172810
-Node: Frontend178938
-Node: Examples180237
-Node: ExDevices181408
-Node: ExCreate182046
-Node: ExDialog183320
-Node: ExGrowing184582
-Node: ExModifying185384
-Node: ExBootable185885
-Node: ExCharset186434
-Node: ExPseudo187254
-Node: ExCdrecord188152
-Node: ExMkisofs188467
-Node: ExGrowisofs189805
-Node: ExException190940
-Node: ExTime191394
-Node: ExIncBackup191853
-Node: ExRestore195777
-Node: ExRecovery196735
-Node: Files197303
-Node: Seealso198601
-Node: Bugreport199189
-Node: Legal199770
-Node: CommandIdx200700
-Node: ConceptIdx215514
+Node: SetWrite92774
+Node: Bootable106820
+Node: Jigdo120038
+Node: Charset124284
+Node: Exception127043
+Node: DialogCtl133156
+Node: Inquiry135743
+Node: Navigate140071
+Node: Verify148039
+Node: Restore156704
+Node: Emulation163364
+Node: Scripting173167
+Node: Frontend179295
+Node: Examples180594
+Node: ExDevices181765
+Node: ExCreate182403
+Node: ExDialog183677
+Node: ExGrowing184939
+Node: ExModifying185741
+Node: ExBootable186242
+Node: ExCharset186791
+Node: ExPseudo187611
+Node: ExCdrecord188509
+Node: ExMkisofs188824
+Node: ExGrowisofs190162
+Node: ExException191297
+Node: ExTime191751
+Node: ExIncBackup192210
+Node: ExRestore196134
+Node: ExRecovery197092
+Node: Files197660
+Node: Seealso198958
+Node: Bugreport199546
+Node: Legal200127
+Node: CommandIdx201057
+Node: ConceptIdx215871
 
 End Tag Table

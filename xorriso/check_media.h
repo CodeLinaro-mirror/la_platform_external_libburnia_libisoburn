@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2010 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2011 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -102,7 +102,7 @@ struct CheckmediajoB {
                      */ 
  int mode;           /* 0= track by track
                         1= single sweep over libisoburn media capacity
-                        >>> 2= single sweep over libburn media capacity
+                        2= single sweep over libburn media capacity
                      */
  time_t start_time;  
  int time_limit;     /* Number of seconds after which to abort */
