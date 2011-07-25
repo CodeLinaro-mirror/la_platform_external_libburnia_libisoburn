@@ -1103,6 +1103,12 @@ int Xorriso_toc(struct XorrisO *xorriso, int flag)
        Xorriso_toc_line(xorriso, flag & 8);
    }
  }
+ if(profile_no == 0x41 && num_sessions >= 300) { 
+   sprintf(xorriso->info_text,
+           "Sequential BD-R media now contains %d sessions. It is likely to soon fail writing.",
+           num_sessions);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
+ }
 
  if (disc!=NULL)
    isoburn_toc_disc_free(disc);
