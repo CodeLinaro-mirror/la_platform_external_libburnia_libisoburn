@@ -1157,6 +1157,9 @@ return:
  ret= Xorriso_afile_fopen(xorriso, adr, "rb", &fp, 0);
  if(ret <= 0)
    return(0);
+ sprintf(xorriso->info_text, "Command file:  ");
+ Text_shellsafe(adr, xorriso->info_text, 1);
+ Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
  while(1) {
    ret= Xorriso_read_lines(xorriso, fp, &linecount, &linec, &linev, 1 | 8);
    if(ret <= 0)
@@ -1211,6 +1214,9 @@ ex:;
    strcat(xorriso->info_text, "\n");
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 1);
  }
+ sprintf(xorriso->info_text, "Command file end:  ");
+ Text_shellsafe(adr, xorriso->info_text, 1);
+ Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
  if(ret!=1)
    return(ret);
  return(!was_failure);

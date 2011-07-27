@@ -308,7 +308,7 @@ int Dirseq_new(struct DirseQ **o, char *adr, int flag)
  m->buffer_rpt= 0;
  m->next= NULL;
  if(Sfile_str(m->adr, adr, 0)<=0)
-   {ret= 0; goto failed;}
+   {ret= -1; goto failed;}
  m->buffer= TSOB_FELD(char *,Dirseq_buffer_sizE);
  if(m->buffer==NULL)
    {ret= -1; goto failed;}
