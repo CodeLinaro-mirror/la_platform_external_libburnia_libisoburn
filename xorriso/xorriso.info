@@ -2697,8 +2697,8 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Opti
      boot.  The udev daemon is supposed to create links which always
      point to the same drive, regardless of its system address.  The
      command -device_links shows the addresses of such links if they
-     begin by "/dev/dvd" or "/dev/cd".  Precedence is: "cdrw", "dvdrw",
-     "cdrom", "dvd", "cd".
+     begin by "/dev/dvd" or "/dev/cd".  Precedence is: "dvdrw", "cdrw",
+     "dvd", "cdrom", "cd".
 
 -toc
      Show media specific table of content. This is the media session

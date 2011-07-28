@@ -1128,7 +1128,7 @@ int Xorriso_lookup_device_link(struct XorrisO *xorriso, char *dev_adr,
  struct stat link_stbuf;
  char *adr= NULL, *namept, *sys_adr= NULL;
  int ret, name_rank, found_rank= 0x7fffffff;
- static char ranks[][8] = {"cdrw", "dvdrw", "cdrom", "dvd", "cd", ""};
+ static char ranks[][8] = {"dvdrw", "cdrw", "dvd", "cdrom", "cd", ""};
  
  adr= calloc(SfileadrL + 5, 1);
  sys_adr= calloc(BURN_DRIVE_ADR_LEN, 1);
