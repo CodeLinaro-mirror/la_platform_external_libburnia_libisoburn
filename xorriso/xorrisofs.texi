@@ -633,6 +633,7 @@ This all violates ISO 9660 specs.
 @item -untranslated-filenames
 @kindex -untranslated-filenames   very relaxed filename rules
 Alias of -U.
+@c man .TP
 @item -untranslated_name_len number
 @kindex -untranslated_name_len   untranslated file names 
 @cindex ISO file names, untranslated, -untranslated_name_len
