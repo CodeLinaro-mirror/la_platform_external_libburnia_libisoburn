@@ -997,7 +997,7 @@ int Sregex_match(char *pattern, char *text, int flag)
  ret= regexec(&re, text, 1, match, 0);
  regfree(&re);
  if(ret != 0)
-   goto ex;
+   {ret= 0; goto ex;}
  ret= 1;
 ex:;
  if(re_text != NULL)
