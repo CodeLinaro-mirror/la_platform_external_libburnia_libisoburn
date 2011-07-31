@@ -784,6 +784,7 @@ int isoburn_disc_track_lba_nwa(struct burn_drive *d,
 {
  int ret;
  struct isoburn *o;
+ enum burn_disc_status s;
 
 #ifdef Hardcoded_cd_rW
  /* <<< A70929 : hardcoded CD-RW with fabricated -msinfo */
@@ -802,6 +803,10 @@ int isoburn_disc_track_lba_nwa(struct burn_drive *d,
    return(1);
  }
  if(burn_drive_get_drive_role(d) != 1)
+   return(1);
+
+ s= isoburn_disc_get_status(d);
+ if(s == BURN_DISC_BLANK) /* We do not believe in anything but nwa = lba = 0 */
    return(1);
  return(burn_disc_track_lba_nwa(d, opts, trackno, lba, nwa));
 }
