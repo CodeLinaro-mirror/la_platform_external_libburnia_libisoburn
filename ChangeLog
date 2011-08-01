@@ -1,5 +1,7 @@
 SVN trunk (to become libisoburn-1.1.4.tar.gz)
 ===============================================================================
+* Bug fix: xorriso native mode on some drives wrote unreadble ISO images to CD
+* Bug fix: -assert_volid did not work. Regression since version 1.1.0.
 * New option -device_links
 
 
