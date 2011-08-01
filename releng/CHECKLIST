@@ -1,12 +1,12 @@
-Release Engineering Che[at|ck] List
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-(Semi)automated tests
-~~~~~~~~~~~~~~~
- TEST: auto_* tests are runnable by ./run_all_auto
+Release Engineering Check List
+==============================
+
+Automated and semi-automated tests
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ TEST: all auto_* tests are to be run by ./run_all_auto
  FILE: http://people.debian.org/~danchev/libburnia/logs/releng/
- 
- TEST: manual_* tests are to be run individually
- FILE:
+
+ TEST: all manual_* tests are to be run individually and manually.
 
  TEST: cppcheck
  FILE: http://people.debian.org/~danchev/libburnia/logs/cppcheck/
