@@ -1,11 +1,16 @@
-SVN trunk (to become libisoburn-1.1.4.tar.gz)
+SVN trunk (to become libisoburn-1.1.6.tar.gz)
+===============================================================================
+- no novelties yet
+
+
+libisoburn-1.1.4.tar.gz  Mon Aug 8 2011
 ===============================================================================
 * Bug fix: xorriso native mode on some drives wrote unreadble ISO images to CD
 * Bug fix: -assert_volid did not work. Regression since version 1.1.0.
+* Bug fix: -acl or -xattr worked with -extract only on Linux and FreeBSD
 * New option -device_links
 
-
-libisoburn-1.1.2.tar.gz  Fri Jun 8 2011
+libisoburn-1.1.2.tar.gz  Fri Jul 8 2011
 ===============================================================================
 * Bug fix: Since 1.0.6: Unreadable image produced by: xorrisofs ... >image.iso
 * Bug fix: -update_r scheduled non-existing files for hardlink update
