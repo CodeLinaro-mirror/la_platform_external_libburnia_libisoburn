@@ -1,5 +1,5 @@
 
-# check whether we are in releng and eventually create dir
+# check whether we are in releng and create dir
 mkdir_ret=29
 if test -d releng_generated_data
 then
