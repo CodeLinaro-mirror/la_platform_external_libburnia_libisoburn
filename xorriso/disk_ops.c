@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2010 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2011 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -1413,7 +1413,7 @@ int Xorriso_restore_sorted(struct XorrisO *xorriso, int count,
                           (off_t) 0, (off_t) 0, hflag);
      if(ret <= 0) {
        (*problem_count)++;
-       hret= Xorriso_eval_problem_status(xorriso, ret, 0);
+       hret= Xorriso_eval_problem_status(xorriso, ret, 1 | 2);
        if(hret < 0)
          goto ex;
      }
@@ -1436,7 +1436,7 @@ int Xorriso_restore_sorted(struct XorrisO *xorriso, int count,
                           (off_t) 0, (off_t) 0, (2 << 7) | (flag & 32));
      if(ret <= 0) {
        (*problem_count)++;
-       hret= Xorriso_eval_problem_status(xorriso, ret, 0);
+       hret= Xorriso_eval_problem_status(xorriso, ret, 1 | 2);
        if(hret < 0)
          goto ex;
      }
@@ -1456,8 +1456,8 @@ int Xorriso_restore_sorted(struct XorrisO *xorriso, int count,
                           (off_t) 0, (off_t) 0, flag & 32);
      if(ret <= 0) {
        (*problem_count)++;
-       hret= Xorriso_eval_problem_status(xorriso, ret, 0);
-       if(ret < 0)
+       hret= Xorriso_eval_problem_status(xorriso, ret, 1 | 2);
+       if(hret < 0)
          goto ex;
      }
    }
