@@ -1,6 +1,8 @@
 SVN trunk (to become libisoburn-1.1.6.tar.gz)
 ===============================================================================
-- no novelties yet
+* Bug fix: -extract_single extracted directory content
+* Bug fix: -extract was not immediately aborted if -abort_on was triggered
+* Bug fix: xorriso did not write to files in filesystems with >= 4 TB free space
 
 
 libisoburn-1.1.4.tar.gz  Mon Aug 8 2011
