@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.1.5, Aug 8, 2011"
+.TH XORRISO 1 "Version 1.1.5, Aug 18, 2011"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -3923,6 +3923,29 @@ Print helptext.
 .TP
 \fB\-version\fR
 Print program name and version, component versions, license.
+.TP
+\fB\-list_extras\fR code
+Tell whether certain extra features were enabled at compile time.
+Code "all" lists all features and a headline.
+Other codes pick a single feature.
+Code "codes" lists them. They share names with related commands
+(see also there):
+.br
+"acl" tells whether xorriso has an adapter for local filesystems ACLs.
+.br
+"xattr" tells whether xorriso has an adapter for local filesystems EA.
+.br
+"jigdo" tells whether production of Jigdo files is possible.
+.br
+"zisofs" tells whether zisofs and built\-in gzip filters are enabled.
+.br
+"external_filter" tells whether external filter processes are allowed
+and whether they are allowed if real user id and effective user id differ.
+.br
+"dvd_obs" tells whether 64 kB output to DVD media is default.
+.br
+"use_readline" tells whether readline may be enabled in dialog mode.
+.br
 .TP
 \fB\-history\fR textline
 Copy textline into libreadline history.

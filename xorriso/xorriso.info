@@ -3447,6 +3447,24 @@ File: xorriso.info,  Node: Scripting,  Next: Frontend,  Prev: Emulation,  Up: Op
 -version
      Print program name and version, component versions, license.
 
+-list_extras code
+     Tell whether certain extra features were enabled at compile time.
+     Code "all" lists all features and a headline.  Other codes pick a
+     single feature.  Code "codes" lists them. They share names with
+     related commands (see also there):
+     "acl" tells whether xorriso has an adapter for local filesystems
+     ACLs.
+     "xattr" tells whether xorriso has an adapter for local filesystems
+     EA.
+     "jigdo" tells whether production of Jigdo files is possible.
+     "zisofs" tells whether zisofs and built-in gzip filters are
+     enabled.
+     "external_filter" tells whether external filter processes are
+     allowed and whether they are allowed if real user id and effective
+     user id differ.
+     "dvd_obs" tells whether 64 kB output to DVD media is default.
+     "use_readline" tells whether readline may be enabled in dialog
+     mode.
 -history textline
      Copy textline into libreadline history.
 
@@ -4194,7 +4212,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
  [index ]
 * Menu:
 
-* #   starts a comment line:             Scripting.           (line 140)
+* #   starts a comment line:             Scripting.           (line 158)
 * -abort_on   controls abort on error:   Exception.           (line  27)
 * -abstract_file   sets abstract file name: SetWrite.         (line 160)
 * -acl   controls handling of ACLs:      Loading.             (line 142)
@@ -4208,7 +4226,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -as   emulates mkisofs or cdrecord:    Emulation.           (line  13)
 * -assert_volid   rejects undesired images: Loading.          (line  83)
 * -auto_charset   learns character set from image: Loading.   (line  97)
-* -backslash_codes   enables backslash conversion: Scripting. (line  49)
+* -backslash_codes   enables backslash conversion: Scripting. (line  67)
 * -ban_stdio_write   demands real drive: Loading.             (line 246)
 * -biblio_file   sets biblio file name:  SetWrite.            (line 167)
 * -blank   erases media:                 Writing.             (line  45)
@@ -4261,8 +4279,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -dvd_obs   set write block size:       SetWrite.            (line 238)
 * -early_stdio_test   classifies stdio drives: Loading.       (line 251)
 * -eject    ejects drive tray:           Writing.             (line  36)
-* -end   writes pending session and ends program: Scripting.  (line 134)
-* -errfile_log   logs problematic disk files: Scripting.      (line  96)
+* -end   writes pending session and ends program: Scripting.  (line 152)
+* -errfile_log   logs problematic disk files: Scripting.      (line 114)
 * -error_behavior   controls error workarounds: Exception.    (line  96)
 * -external_filter   registers data filter: Filter.           (line  20)
 * -external_filter   unregisters data filter: Filter.         (line  48)
@@ -4286,13 +4304,15 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -hardlinks   controls handling of hard links: Loading.      (line 109)
 * -help   prints help text:              Scripting.           (line  20)
 * -hide   excludes file names from directory trees: Manip.    (line 171)
-* -history   brings text into readline history: Scripting.    (line  26)
+* -history   brings text into readline history: Scripting.    (line  44)
 * -in_charset   sets input character set: Loading.            (line  91)
 * -indev   aquires a drive for input:    AqDrive.             (line  24)
 * -iso_rr_pattern   controls pattern expansion: Manip.        (line  10)
 * -jigdo   clears JTE or or adds parameter to JTE: Jigdo.     (line  33)
 * -joliet   enables production of Joliet tree: SetWrite.      (line  10)
-* -list_delimiter   replaces '--':       Scripting.           (line  42)
+* -list_delimiter   replaces '--':       Scripting.           (line  60)
+* -list_extras   lists compile time extra features: Scripting.
+                                                              (line  26)
 * -list_formats   lists available formats: Writing.           (line 110)
 * -list_profiles   lists supported media: Writing.            (line 150)
 * -list_speeds   lists available write speeds: Writing.       (line 122)
@@ -4335,13 +4355,13 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -pathspecs   sets meaning of = with -add: SetInsert.        (line 118)
 * -pkt_output   consolidates text output: Frontend.           (line   7)
 * -preparer_id   sets preparer id:       SetWrite.            (line 173)
-* -print   prints result text line:      Scripting.           (line  81)
-* -print_info   prints message text line: Scripting.          (line  84)
-* -print_mark   prints synchronizing text line: Scripting.    (line  87)
+* -print   prints result text line:      Scripting.           (line  99)
+* -print_info   prints message text line: Scripting.          (line 102)
+* -print_mark   prints synchronizing text line: Scripting.    (line 105)
 * -print_size   predicts image size:     Inquiry.             (line  79)
 * -prog   sets program name:             Frontend.            (line  30)
 * -prog_help   prints help text:         Frontend.            (line  33)
-* -prompt   prompts for enter key:       Scripting.           (line  92)
+* -prompt   prompts for enter key:       Scripting.           (line 110)
 * -publisher   sets publisher id:        SetWrite.            (line 113)
 * -pvd_info   shows image id strings:    Inquiry.             (line  92)
 * -pwd   tells working directory in ISO: Navigate.            (line  20)
@@ -4357,11 +4377,11 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -rm_r   deletes trees from ISO image:  Manip.               (line  28)
 * -rmdir   deletes ISO directory:        Manip.               (line  32)
 * -rollback   discards pending changes:  Writing.             (line   9)
-* -rollback_end   ends program without writing: Scripting.    (line 137)
+* -rollback_end   ends program without writing: Scripting.    (line 155)
 * -rom_toc_scan   searches for sessions: Loading.             (line 210)
 * -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 168)
-* -scsi_log   reports SCSI commands:     Scripting.           (line 125)
-* -session_log   logs written sessions:  Scripting.           (line 116)
+* -scsi_log   reports SCSI commands:     Scripting.           (line 143)
+* -session_log   logs written sessions:  Scripting.           (line 134)
 * -session_string   composes session info line: Inquiry.      (line  66)
 * -set_filter   applies filter to file:  Filter.              (line  60)
 * -set_filter_r   applies filter to file tree: Filter.        (line  85)
@@ -4377,13 +4397,13 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
                                                               (line  69)
 * -speed   set write speed:              SetWrite.            (line 211)
 * -split_size   enables large file splitting: SetInsert.      (line 140)
-* -status   shows current settings:      Scripting.           (line  29)
-* -status_history_max   curbs -status history: Scripting.     (line  38)
+* -status   shows current settings:      Scripting.           (line  47)
+* -status_history_max   curbs -status history: Scripting.     (line  56)
 * -stdio_sync   controls stdio buffer:   SetWrite.            (line 245)
 * -stream_recording   controls defect management: SetWrite.   (line 226)
 * -system_id   sets system id:           SetWrite.            (line 128)
 * -tell_media_space   reports free space: Inquiry.            (line  88)
-* -temp_mem_limit   curbs memory consumption: Scripting.      (line  74)
+* -temp_mem_limit   curbs memory consumption: Scripting.      (line  92)
 * -toc   shows list of sessions:         Inquiry.             (line  28)
 * -uid   sets global ownership:          SetWrite.            (line 191)
 * -update   inserts path if different:   Insert.              (line  99)
@@ -4431,7 +4451,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Character set, learn from image, -auto_charset: Loading.    (line  97)
 * Character Set, of terminal, -local_charset: Charset.        (line  47)
 * Closed media, _definition:             Media.               (line  43)
-* Comment, #:                            Scripting.           (line 140)
+* Comment, #:                            Scripting.           (line 158)
 * Control, signal handling, -signal_handling: Exception.      (line  69)
 * Create, new ISO image, _definiton:     Methods.             (line   6)
 * Cylinder alignment, _definiton:        Bootable.            (line 167)
@@ -4440,7 +4460,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Delete, from ISO image, -rm:           Manip.               (line  21)
 * Delete, from ISO image, -rm_r:         Manip.               (line  28)
 * Delete, ISO directory, -rmdir:         Manip.               (line  32)
-* Dialog, bring text into history, -history: Scripting.       (line  26)
+* Dialog, bring text into history, -history: Scripting.       (line  44)
 * Dialog, confirmation question, -reassure: DialogCtl.        (line  32)
 * Dialog, enable dialog mode, -dialog:   DialogCtl.           (line   7)
 * Dialog, line editing, -use_readline:   DialogCtl.           (line  28)
@@ -4462,7 +4482,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, get drive list, -devices:       Inquiry.             (line   7)
 * Drive, list supported media, -list_profiles: Writing.       (line 150)
 * Drive, reduce activity, -calm_drive:   Loading.             (line 235)
-* Drive, report SCSI commands, -scsi_log: Scripting.          (line 125)
+* Drive, report SCSI commands, -scsi_log: Scripting.          (line 143)
 * Drive, write and eject, -commit_eject: Writing.             (line  40)
 * El Torito, _definiton:                 Extras.              (line  19)
 * Emulation, -as:                        Emulation.           (line  13)
@@ -4573,28 +4593,29 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Process, control exit value, -return_with: Exception.       (line  39)
 * Process, control verbosity, -report_about: Exception.       (line  55)
 * Process, disable startup files, -no_rc: Scripting.          (line   7)
-* Process, end program and write, -end:  Scripting.           (line 134)
-* Process, end program, no writing, -rollback_end: Scripting. (line 137)
+* Process, end program and write, -end:  Scripting.           (line 152)
+* Process, end program, no writing, -rollback_end: Scripting. (line 155)
 * Process, error workarounds, -error_behavior: Exception.     (line  96)
 * Process, log output channels to file, -logfile: Frontend.   (line  20)
 * Process, read command file, -options_from_file: Scripting.  (line  12)
 * Process, set synchronizing message, -mark: Frontend.        (line  25)
-* Program, backslash conversion, -backslash_codes: Scripting. (line  49)
-* Program, curb memory, -temp_mem_limit: Scripting.           (line  74)
-* Program, end and write, -end:          Scripting.           (line 134)
-* Program, end without writing, -rollback_end: Scripting.     (line 137)
+* Program, backslash conversion, -backslash_codes: Scripting. (line  67)
+* Program, curb memory, -temp_mem_limit: Scripting.           (line  92)
+* Program, end and write, -end:          Scripting.           (line 152)
+* Program, end without writing, -rollback_end: Scripting.     (line 155)
+* Program, list extra features, -list_extras: Scripting.      (line  26)
 * Program, print help text, -help:       Scripting.           (line  20)
 * Program, print help text, -prog_help:  Frontend.            (line  33)
-* Program, print message text line, -print_info: Scripting.   (line  84)
-* Program, print result text line, -print: Scripting.         (line  81)
+* Program, print message text line, -print_info: Scripting.   (line 102)
+* Program, print result text line, -print: Scripting.         (line  99)
 * Program, print synchronizing text line, -print_mark: Scripting.
-                                                              (line  87)
+                                                              (line 105)
 * Program, print version, -version:      Scripting.           (line  23)
-* Program, prompt for enter key, -prompt: Scripting.          (line  92)
-* Program, replace --, -list_delimiter:  Scripting.           (line  42)
+* Program, prompt for enter key, -prompt: Scripting.          (line 110)
+* Program, replace --, -list_delimiter:  Scripting.           (line  60)
 * Program, set name, -prog:              Frontend.            (line  30)
-* Program, show current settings, -status: Scripting.         (line  29)
-* Program, status history, -status_history_max: Scripting.    (line  38)
+* Program, show current settings, -status: Scripting.         (line  47)
+* Program, status history, -status_history_max: Scripting.    (line  56)
 * Quoted input, _definiton:              Processing.          (line  42)
 * Recovery, retrieve blocks, -check_media: Verify.            (line  21)
 * Rename, in ISO image, -mv:             Manip.               (line  35)
@@ -4612,7 +4633,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Session, altered start address, -displacement: Loading.     (line  35)
 * Session, info string, -session_string: Inquiry.             (line  66)
 * Session, issue mount command, -mount:  Restore.             (line 122)
-* Session, log when written, -session_log: Scripting.         (line 116)
+* Session, log when written, -session_log: Scripting.         (line 134)
 * Session, mount command line, -mount_cmd: Inquiry.           (line  41)
 * Session, mount parameters, -mount_opts: Inquiry.            (line  57)
 * Session, select as input, -load:       Loading.             (line  11)
@@ -4641,8 +4662,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Write, enable Joliet, -joliet:         SetWrite.            (line  10)
 * Write, fifo size, -fs:                 SetWrite.            (line 255)
 * Write, free space, -tell_media_space:  Inquiry.             (line  88)
-* Write, log problematic disk files, -errfile_log: Scripting. (line  96)
-* Write, log written sessions, -session_log: Scripting.       (line 116)
+* Write, log problematic disk files, -errfile_log: Scripting. (line 114)
+* Write, log written sessions, -session_log: Scripting.       (line 134)
 * Write, padding image, -padding:        SetWrite.            (line 268)
 * Write, pending ISO image, -commit:     Writing.             (line  13)
 * Write, predict image size, -print_size: Inquiry.            (line  79)
@@ -4689,29 +4710,29 @@ Node: Verify148560
 Node: Restore157225
 Node: Emulation163885
 Node: Scripting173688
-Node: Frontend179816
-Node: Examples181115
-Node: ExDevices182286
-Node: ExCreate182945
-Node: ExDialog184219
-Node: ExGrowing185481
-Node: ExModifying186283
-Node: ExBootable186784
-Node: ExCharset187333
-Node: ExPseudo188153
-Node: ExCdrecord189051
-Node: ExMkisofs189366
-Node: ExGrowisofs190704
-Node: ExException191839
-Node: ExTime192293
-Node: ExIncBackup192752
-Node: ExRestore196676
-Node: ExRecovery197634
-Node: Files198202
-Node: Seealso199500
-Node: Bugreport200088
-Node: Legal200669
-Node: CommandIdx201599
-Node: ConceptIdx216486
+Node: Frontend180698
+Node: Examples181997
+Node: ExDevices183168
+Node: ExCreate183827
+Node: ExDialog185101
+Node: ExGrowing186363
+Node: ExModifying187165
+Node: ExBootable187666
+Node: ExCharset188215
+Node: ExPseudo189035
+Node: ExCdrecord189933
+Node: ExMkisofs190248
+Node: ExGrowisofs191586
+Node: ExException192721
+Node: ExTime193175
+Node: ExIncBackup193634
+Node: ExRestore197558
+Node: ExRecovery198516
+Node: Files199084
+Node: Seealso200382
+Node: Bugreport200970
+Node: Legal201551
+Node: CommandIdx202481
+Node: ConceptIdx217504
 
 End Tag Table

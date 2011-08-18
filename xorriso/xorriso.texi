@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.1.5, Aug 8, 2011"
+@c man .TH XORRISO 1 "Version 1.1.5, Aug 18, 2011"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -4619,6 +4619,31 @@ Print helptext.
 @kindex -version   prints help text
 @cindex Program, print version, -version
 Print program name and version, component versions, license.
+@c man .TP
+@item -list_extras code
+@kindex -list_extras   lists compile time extra features
+@cindex Program, list extra features, -list_extras
+Tell whether certain extra features were enabled at compile time.
+Code "all" lists all features and a headline.
+Other codes pick a single feature.
+Code "codes" lists them. They share names with related commands
+(see also there):
+@*
+"acl" tells whether xorriso has an adapter for local filesystems ACLs.
+@*
+"xattr" tells whether xorriso has an adapter for local filesystems EA.
+@*
+"jigdo" tells whether production of Jigdo files is possible.
+@*
+"zisofs" tells whether zisofs and built-in gzip filters are enabled.
+@*
+"external_filter" tells whether external filter processes are allowed
+and whether they are allowed if real user id and effective user id differ.
+@*
+"dvd_obs" tells whether 64 kB output to DVD media is default.
+@*
+"use_readline" tells whether readline may be enabled in dialog mode.
+@*
 @c man .TP
 @item -history textline
 @kindex -history   brings text into readline history

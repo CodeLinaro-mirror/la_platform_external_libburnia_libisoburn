@@ -584,5 +584,7 @@ int Xorriso_set_signal_handling(struct XorrisO *xorriso, int flag);
 */
 int Xorriso_close_damaged(struct XorrisO *xorriso, int flag);
 
+int Xorriso_list_extras(struct XorrisO *xorriso, char *mode, int flag);
+
 #endif /* Xorrisoburn_includeD */
 

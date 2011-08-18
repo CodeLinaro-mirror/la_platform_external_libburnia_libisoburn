@@ -115,6 +115,16 @@ int Xorriso_option_list_delimiter(struct XorrisO *xorriso, char *text,
 }
 
 
+/* Option -list_extras */
+int Xorriso_option_list_extras(struct XorrisO *xorriso, char *mode, int flag)
+{
+ int ret;
+
+ ret= Xorriso_list_extras(xorriso, mode, 0);
+ return(ret);
+}
+
+
 /* Option -list_formats */
 int Xorriso_option_list_formats(struct XorrisO *xorriso, int flag)
 {
