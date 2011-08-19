@@ -4,9 +4,17 @@ set -e
 
 . releng_getopts.inc
 
-printf "\nRELENG_XORRISO   =${RELENG_XORRISO}"
-printf "\nCLEANUP          =${CLEANUP}"
-printf "\nSIMULATE_FAILURE =${SIMULATE_FAILURE}"
+boldify
+printf "\ntesting boldify and unboldify..."
+unboldify
+
+printf "\nSELF                  =${SELF}"
+printf "\nRELENG_XORRISO        =${RELENG_XORRISO}"
+printf "\nSIMULATE_FAILURE      =${SIMULATE_FAILURE}"
+printf "\nCLEANUP               =${CLEANUP}"
+printf "\nSPECIFIC_HELP         =${SPECIFIC_HELP}"
+printf "\nSTART_DIR_DONT_CHANGE =${START_DIR_DONT_CHANGE}"
+printf "\nGEN_DATA_DIR          =${GEN_DATA_DIR}"
 printf "\n"
 
 exit 0
