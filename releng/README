@@ -91,17 +91,6 @@ particular manually executable test scripts.
 Currently there are the following tests which should have the attention of
 the user or require sysadmin considerations before they are run:
 
-./manual_isojigdo -x ../xorriso/xorriso
-  Exercises the production of a bootable Debian GNU/Linux image and its Jigdo
-  files. This test downloads a Debian daily image for i386 of about 70 MB,
-  extracts its content and composes a new image.
-  Thus it needs about 250 MB of disk space in releng/releng_generated_data .
-  This test will only work with GNU xorriso or if libjte was installed already
-  when libisofs was built. libjte is part of package jigit, version >= 1.18,
-  available at:
-    http://www.einval.com/~steve/software/JTE/
-  For building it you will need gmake (which is default "make" on GNU/Linux).
-
 ./manual_devices -x ../xorriso/xorriso [-- [--dev device_file_to_use]
                                         [--priv_cmd 'command [arg [arg ...]]']]
   Exercises listing of all accessible optical drives and the examination of
@@ -129,6 +118,18 @@ the user or require sysadmin considerations before they are run:
   then this command and arguments are used to laynch the xorriso runs.
   Command and arguments must be single words and be submitted alltogether
   as one single argument. On Solaris use: --priv_cmd pfexec
+
+./manual_isojigdo -x ../xorriso/xorriso
+  Exercises the production of a bootable Debian GNU/Linux image and its Jigdo
+  files. This test downloads a Debian daily image for i386 of about 70 MB,
+  extracts its content and composes a new image. Thus it needs about 250 MB
+  of disk space in releng/releng_generated_data .
+  This test will only work with GNU xorriso or if libjte was installed already
+  when libisofs was built. Further it needs the script jigdo-gen-md5-list
+  and the program jigit-mkimage. All three are part of package jigit,
+  version >= 1.18, available at:
+    http://www.einval.com/~steve/software/JTE/
+  Currently jigit builds only in GNU environments.
 
 
 Any auto_* script can be run on its own. Some of them demand option -x.
@@ -160,7 +161,7 @@ The text output of the automatic tests is recorded in file
 
 Script ./run_all_auto will detect failure of perticular tests and report
 lines from the log file which contain problem indicating key words:
-  NEVER|ABORT|FATAL|FAILURE|MISHAP|SORRY|WARNING|HINT|FAIL|ERROR|WRONG
+  NEVER,ABORT,FATAL,FAILURE,MISHAP,SORRY,WARNING,HINT,FAIL,ERROR,WRONG
 
 If the program messages in log.run_all_auto do not explain the failure,
 please contact mailing list libburn-hackers@pykix.org .
@@ -275,19 +276,4 @@ Specific options shall only be interpreted by tests which get run manually.
 If you plan to introduce a specific option, look at the description of
 existing tests whether one of them would match your needs. In that case,
 please re-use the name of that existing option.
-
-
-=============================================================================
-TODO:
-
-
-* ??? Delete debian-testing-i386-businesscard.iso with ./run_all_auto -c
-
-* ??? Have a script ./run_all_manual
-
-* derive a GNU xorriso test suite from libisoburn test suite
-
-* auto_ tests should know whether they work underneath run_all_auto
-  or whether they run standalone
-
 
