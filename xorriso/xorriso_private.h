@@ -429,6 +429,10 @@ struct XorrisO { /* the global context of xorriso */
                                 tree traversal. Better read performance,
                                 no directory mtime restore, needs do_auto_chmod
                            */
+ int do_strict_acl;       /* bit0= do not tolerate inappropriate presence or
+                                   absence of directory "default" ACL
+                          */
+
  int mount_opts_flag; /* bit0= "shared" = not "exclusive"
                                Try to emit non-exclusive mount command.
                                Do not give up drives.

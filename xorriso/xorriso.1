@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.1.5, Aug 18, 2011"
+.TH XORRISO 1 "Version 1.1.5, Aug 23, 2011"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -423,8 +423,11 @@ Files with ACL show as group permissions the setting of entry "mask::" if
 that entry exists. Nevertheless the non\-listed group members get handled
 according to entry "group::". When removing ACL from a file,
 \fBxorriso\fR brings "group::" into effect.
+.br
+Recording and restoring of ACLs from and to local files works currently
+only on GNU/Linux and FreeBSD.
 .PP
-\fBxattr\fR (aka EA)
+\fBxattr\fR (aka EA, or extattr)
 are pairs of name and value which can be attached to file objects. AAIP is
 able to represent them and \fBxorriso\fR allows to record and restore
 pairs which
@@ -437,6 +440,9 @@ xattr processing happens only if it is enabled by option
 As with ACL, currently only \fBxorriso\fR is able to retrieve xattr
 from AAIP enhanced images, to restore them to xattr capable file systems,
 or to print them. 
+.br
+Recording and restoring of xattr from and to local files works currently
+only on GNU/Linux and FreeBSD, where they are known as extattr. 
 .SS
 .B Command processing:
 .br
@@ -3597,6 +3603,10 @@ Option "o_excl_off" allows on GNU/Linux to access such drives. Drives which
 get acquired while "o_excl_off" will refuse to get blanked, formatted, 
 written, or ejected. But be aware that even harmless inquiries can spoil
 ongoing burns of CD\-R[W] and DVD\-R[W].
+.br
+Option "strict_acl_off" is default. It tolerates on FreeBSD the presence of
+directory "default" ACLs in the ISO image. With "strict_acl_on" these
+GNU/Linux ACLs cause on FreeBSD a FAILURE event during restore with \-acl "on".
 .TP
 \fB\-extract\fR iso_rr_path disk_path
 Copy the file objects at and underneath iso_rr_path to their corresponding
@@ -4703,6 +4713,11 @@ ACL and xattr
 .TP
 MD5 checksums
 .BR md5sum(1)
+.TP
+On FreeBSD the commands for xattr and MD5 differ
+.BR getextattr(8),
+.BR setextattr(8),
+.BR md5(1)
 .SH BUGS
 To report bugs, request help, or suggest enhancements for \fBxorriso\fR,
 please send electronic mail to the public list <bug\-xorriso@gnu.org>.

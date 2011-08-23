@@ -270,6 +270,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->do_concat_split= 1;
  m->do_auto_chmod= 0;
  m->do_restore_sort_lba= 0;
+ m->do_strict_acl= 0;
  m->dialog= 0;
  m->bsl_interpretation= 0;
  m->search_mode= 0;

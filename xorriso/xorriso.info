@@ -369,17 +369,21 @@ Files with ACL show as group permissions the setting of entry "mask::"
 if that entry exists. Nevertheless the non-listed group members get
 handled according to entry "group::". When removing ACL from a file,
 `xorriso' brings "group::" into effect.
+Recording and restoring of ACLs from and to local files works currently
+only on GNU/Linux and FreeBSD.
 
-   *xattr* (aka EA) are pairs of name and value which can be attached
-to file objects. AAIP is able to represent them and `xorriso' allows to
-record and restore pairs which have names out of the user namespace.
-I.e. those which begin with "user.", like "user.x" or "user.whatever".
-Name has to be a 0 terminated string.  Value may be any array of bytes
-which does not exceed the size of 4095 bytes.  xattr processing happens
-only if it is enabled by option *-xattr*.
+   *xattr* (aka EA, or extattr) are pairs of name and value which can
+be attached to file objects. AAIP is able to represent them and
+`xorriso' allows to record and restore pairs which have names out of
+the user namespace. I.e. those which begin with "user.", like "user.x"
+or "user.whatever". Name has to be a 0 terminated string.  Value may be
+any array of bytes which does not exceed the size of 4095 bytes.  xattr
+processing happens only if it is enabled by option *-xattr*.
 As with ACL, currently only `xorriso' is able to retrieve xattr from
 AAIP enhanced images, to restore them to xattr capable file systems, or
 to print them.
+Recording and restoring of xattr from and to local files works currently
+only on GNU/Linux and FreeBSD, where they are known as extattr.
 
 
 File: xorriso.info,  Node: Processing,  Next: Dialog,  Prev: Extras,  Up: Top
@@ -3169,6 +3173,10 @@ The directory permissions on disk have to allow rwx.
      Drives which get acquired while "o_excl_off" will refuse to get
      blanked, formatted, written, or ejected. But be aware that even
      harmless inquiries can spoil ongoing burns of CD-R[W] and DVD-R[W].
+     Option "strict_acl_off" is default. It tolerates on FreeBSD the
+     presence of directory "default" ACLs in the ISO image. With
+     "strict_acl_on" these GNU/Linux ACLs cause on FreeBSD a FAILURE
+     event during restore with -acl "on".
 
 -extract iso_rr_path disk_path
      Copy the file objects at and underneath iso_rr_path to their
@@ -4156,6 +4164,9 @@ ACL and xattr
 MD5 checksums
      md5sum(1)
 
+On FreeBSD some commands differ:
+     getextattr(8), setextattr(8), md5(1)
+
 
 File: xorriso.info,  Node: Bugreport,  Next: Legal,  Prev: Seealso,  Up: Top
 
@@ -4257,10 +4268,10 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -compliance   controls standard compliance: SetWrite.       (line  14)
 * -copyright_file   sets copyright file name: SetWrite.       (line 154)
 * -cp_clone   copies ISO directory tree: Insert.              (line 183)
-* -cp_rx   copies file trees to disk:    Restore.             (line 104)
-* -cpax   copies files to disk:          Restore.             (line 100)
+* -cp_rx   copies file trees to disk:    Restore.             (line 108)
+* -cpax   copies files to disk:          Restore.             (line 104)
 * -cpr   inserts like with cp -r:        Insert.              (line 152)
-* -cpx   copies files to disk:           Restore.             (line  88)
+* -cpx   copies files to disk:           Restore.             (line  92)
 * -cut_out   inserts piece of data file: Insert.              (line 126)
 * -dev   aquires one drive for input and output: AqDrive.     (line  12)
 * -device_links   gets list of drives:   Inquiry.             (line  18)
@@ -4284,10 +4295,10 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -error_behavior   controls error workarounds: Exception.    (line  96)
 * -external_filter   registers data filter: Filter.           (line  20)
 * -external_filter   unregisters data filter: Filter.         (line  48)
-* -extract   copies file tree to disk:   Restore.             (line  56)
-* -extract_cut   copies file piece to disk: Restore.          (line  77)
-* -extract_l   copies files to disk:     Restore.             (line  72)
-* -extract_single   copies file to disk: Restore.             (line  68)
+* -extract   copies file tree to disk:   Restore.             (line  60)
+* -extract_cut   copies file piece to disk: Restore.          (line  81)
+* -extract_l   copies files to disk:     Restore.             (line  76)
+* -extract_single   copies file to disk: Restore.             (line  72)
 * -file_size_limit   limits data file size: SetInsert.        (line   7)
 * -find   traverses and alters ISO tree: CmdFind.             (line   7)
 * -findx   traverses disk tree:          Navigate.            (line 106)
@@ -4333,7 +4344,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -mark   sets synchronizing message:    Frontend.            (line  25)
 * -md5   controls handling of MD5 sums:  Loading.             (line 155)
 * -mkdir   creates ISO directory:        Insert.              (line 166)
-* -mount   issues mount command for ISO session: Restore.     (line 122)
+* -mount   issues mount command for ISO session: Restore.     (line 126)
 * -mount_cmd   composes mount command line: Inquiry.          (line  41)
 * -mount_cmd   controls mount command:   Inquiry.             (line  57)
 * -mv   renames file in ISO image:       Manip.               (line  35)
@@ -4350,7 +4361,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -pacifier   controls pacifier text form: Emulation.         (line 158)
 * -padding   sets amount or mode of image padding: SetWrite.  (line 268)
 * -page   set terminal geometry:         DialogCtl.           (line  19)
-* -paste_in   copies file into disk file: Restore.            (line 117)
+* -paste_in   copies file into disk file: Restore.            (line 121)
 * -path_list   inserts paths from disk file: Insert.          (line  75)
 * -pathspecs   sets meaning of = with -add: SetInsert.        (line 118)
 * -pkt_output   consolidates text output: Frontend.           (line   7)
@@ -4484,6 +4495,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, reduce activity, -calm_drive:   Loading.             (line 235)
 * Drive, report SCSI commands, -scsi_log: Scripting.          (line 143)
 * Drive, write and eject, -commit_eject: Writing.             (line  40)
+* EA, _definiton:                        Extras.              (line  54)
 * El Torito, _definiton:                 Extras.              (line  19)
 * Emulation, -as:                        Emulation.           (line  13)
 * Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 146)
@@ -4491,6 +4503,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Emulation, mkisofs, -as:               Emulation.           (line  16)
 * Emulation, pacifier form, -pacifier:   Emulation.           (line 158)
 * Examples:                              Examples.            (line   6)
+* extattr, _definiton:                   Extras.              (line  54)
 * Filter, _definition:                   Filter.              (line   6)
 * Filter, apply to file tree, -set_filter_r: Filter.          (line  85)
 * Filter, apply to file, -set_filter:    Filter.              (line  60)
@@ -4619,20 +4632,20 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Quoted input, _definiton:              Processing.          (line  42)
 * Recovery, retrieve blocks, -check_media: Verify.            (line  21)
 * Rename, in ISO image, -mv:             Manip.               (line  35)
-* Restore, copy file into disk file, -paste_in: Restore.      (line 117)
-* Restore, copy file piece to disk, -extract_cut: Restore.    (line  77)
-* Restore, copy file to disk, -extract_single: Restore.       (line  68)
-* Restore, copy file tree to disk, -extract: Restore.         (line  56)
-* Restore, copy file trees to disk, -cp_rx: Restore.          (line 104)
-* Restore, copy files to disk, -cpax:    Restore.             (line 100)
-* Restore, copy files to disk, -cpx:     Restore.             (line  88)
-* Restore, copy files to disk, -extract_l: Restore.           (line  72)
+* Restore, copy file into disk file, -paste_in: Restore.      (line 121)
+* Restore, copy file piece to disk, -extract_cut: Restore.    (line  81)
+* Restore, copy file to disk, -extract_single: Restore.       (line  72)
+* Restore, copy file tree to disk, -extract: Restore.         (line  60)
+* Restore, copy file trees to disk, -cp_rx: Restore.          (line 108)
+* Restore, copy files to disk, -cpax:    Restore.             (line 104)
+* Restore, copy files to disk, -cpx:     Restore.             (line  92)
+* Restore, copy files to disk, -extract_l: Restore.           (line  76)
 * Restore, enable ISO-to-disk, -osirrox: Restore.             (line  18)
 * Rock Ridge, _definiton:                Extras.              (line   6)
 * Session, _definition:                  Model.               (line   6)
 * Session, altered start address, -displacement: Loading.     (line  35)
 * Session, info string, -session_string: Inquiry.             (line  66)
-* Session, issue mount command, -mount:  Restore.             (line 122)
+* Session, issue mount command, -mount:  Restore.             (line 126)
 * Session, log when written, -session_log: Scripting.         (line 134)
 * Session, mount command line, -mount_cmd: Inquiry.           (line  41)
 * Session, mount parameters, -mount_opts: Inquiry.            (line  57)
@@ -4669,7 +4682,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Write, predict image size, -print_size: Inquiry.            (line  79)
 * Write, set speed, -speed:              SetWrite.            (line 211)
 * Write, simulation, -dummy:             SetWrite.            (line 251)
-* xattr, _definiton:                     Extras.              (line  52)
+* xattr, _definiton:                     Extras.              (line  54)
 * xattr, control handling, -xattr:       Loading.             (line 150)
 * xattr, set in ISO image, -setfattr:    Manip.               (line 111)
 * xattr, set in ISO image, -setfattr_list: Manip.             (line 127)
@@ -4687,52 +4700,52 @@ Node: Media6148
 Node: Methods8814
 Node: Drives11363
 Node: Extras14676
-Node: Processing18141
-Node: Dialog21611
-Node: Options23274
-Node: AqDrive24882
-Node: Loading27919
-Node: Insert42186
-Node: SetInsert51891
-Node: Manip60459
-Node: CmdFind69186
-Node: Filter80448
-Node: Writing84786
-Node: SetWrite92779
-Node: Bootable106825
-Node: Jigdo120043
-Node: Charset124289
-Node: Exception127048
-Node: DialogCtl133161
-Node: Inquiry135748
-Node: Navigate140592
-Node: Verify148560
-Node: Restore157225
-Node: Emulation163885
-Node: Scripting173688
-Node: Frontend180698
-Node: Examples181997
-Node: ExDevices183168
-Node: ExCreate183827
-Node: ExDialog185101
-Node: ExGrowing186363
-Node: ExModifying187165
-Node: ExBootable187666
-Node: ExCharset188215
-Node: ExPseudo189035
-Node: ExCdrecord189933
-Node: ExMkisofs190248
-Node: ExGrowisofs191586
-Node: ExException192721
-Node: ExTime193175
-Node: ExIncBackup193634
-Node: ExRestore197558
-Node: ExRecovery198516
-Node: Files199084
-Node: Seealso200382
-Node: Bugreport200970
-Node: Legal201551
-Node: CommandIdx202481
-Node: ConceptIdx217504
+Node: Processing18393
+Node: Dialog21863
+Node: Options23526
+Node: AqDrive25134
+Node: Loading28171
+Node: Insert42438
+Node: SetInsert52143
+Node: Manip60711
+Node: CmdFind69438
+Node: Filter80700
+Node: Writing85038
+Node: SetWrite93031
+Node: Bootable107077
+Node: Jigdo120295
+Node: Charset124541
+Node: Exception127300
+Node: DialogCtl133413
+Node: Inquiry136000
+Node: Navigate140844
+Node: Verify148812
+Node: Restore157477
+Node: Emulation164382
+Node: Scripting174185
+Node: Frontend181195
+Node: Examples182494
+Node: ExDevices183665
+Node: ExCreate184324
+Node: ExDialog185598
+Node: ExGrowing186860
+Node: ExModifying187662
+Node: ExBootable188163
+Node: ExCharset188712
+Node: ExPseudo189532
+Node: ExCdrecord190430
+Node: ExMkisofs190745
+Node: ExGrowisofs192083
+Node: ExException193218
+Node: ExTime193672
+Node: ExIncBackup194131
+Node: ExRestore198055
+Node: ExRecovery199013
+Node: Files199581
+Node: Seealso200879
+Node: Bugreport201543
+Node: Legal202124
+Node: CommandIdx203054
+Node: ConceptIdx218077
 
 End Tag Table
