@@ -2020,6 +2020,9 @@ int Xorriso_setfacl(struct XorrisO *xorriso, void *in_node, char *path,
  }
  ret= iso_node_set_acl_text(node, access_text, default_text, 0);
  if(ret <= 0) {
+   Xorriso_report_iso_error(xorriso, "", ret,
+                            "Error when setting ACL to image node",
+                            0, "FAILURE", 1);
    if(path != NULL && path[0] != 0) {
      strcpy(xorriso->info_text, "Error with setting ACL of ");
      Text_shellsafe(path, xorriso->info_text, 1);
