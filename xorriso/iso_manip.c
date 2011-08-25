@@ -2543,6 +2543,9 @@ int Xorriso_findi_action(struct XorrisO *xorriso, struct FindjoB *job,
    }
  } else if(action == 43) { /* clear_merge */
    ret= Xorriso_mark_update_merge(xorriso, show_path, node, 2 | 4);
+ } else if(action == 44) { /* list_extattr */
+   ret= Xorriso_list_extattr(xorriso, (void *) node, show_path, show_path,
+                             target, 0);
  } else { /* includes : 15 in_iso */
    Text_shellsafe(show_path, xorriso->result_line, 0);
    strcat(xorriso->result_line, "\n");

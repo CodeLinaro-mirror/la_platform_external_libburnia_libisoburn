@@ -158,6 +158,7 @@ struct FindjoB {
    41= update_merge disk_equiv
    42= rm_merge
    43= clear_merge
+   44= list_extattr
  */
  int action;
  int prune;
