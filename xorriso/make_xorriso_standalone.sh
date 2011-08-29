@@ -241,8 +241,12 @@ cat version.h.in >> "$lone_dir"/version.h.in
 create_dir "$lone_dir"/libjte
 goto_dir   "$current_dir"/jte-develop
 copy_files *.[ch] "$lone_dir"/libjte
-copy_files bin/jigdo-gen-md5-list doc/jigdo-gen-md5-list.1 "$lone_dir"/libjte
 copy_files COPYRIGHT "$lone_dir"/libjte
+#
+# Now using libisoburn/releng/jigdo-gen-md5-list because in jigit it is
+# restricted to Linux and FreeBSD.
+goto_dir   "$current_dir"/libisoburn-develop/releng
+copy_files jigdo-gen-md5-list jigdo-gen-md5-list.1 "$lone_dir"/libjte
 
 
 # libburn
