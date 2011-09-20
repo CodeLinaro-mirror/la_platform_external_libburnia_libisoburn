@@ -6,7 +6,11 @@ SVN trunk (to become libisoburn-1.1.6.tar.gz)
 * Bug fix: libisofs: ACL entries of groups and of user id 0 were not properly
            recorded and cannot be restored
 * Bug fix: libisofs: No ACLs were recorded on FreeBSD
+* Enabled recording and restoring of extattr on FreeBSD.
 * New option -list_extras
+* New -osirrox option strict_acl
+* New -find and -findx action list_extattr
+* Worked around a collision with Linux udev which lets device links vanish
 
 
 libisoburn-1.1.4.tar.gz  Mon Aug 8 2011
