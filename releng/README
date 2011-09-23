@@ -209,7 +209,7 @@ not done as long as such a line remains.
 
 Your test must not start if no file
    ./inc/releng_getopts.inc
-exists, i.e. if the current working direcoty is not ./releng.
+exists, i.e. if the current working directory is not ./releng.
 If your test creates own files on disk, then it must do this underneath
 directory ./releng_generated_data/$test_name (resp. $GEN_DATA_DIR, see below).
 
@@ -249,7 +249,7 @@ to the general options of the test suite:
   SPECIFIC_HELP     0=normal operation, 1=print help text of script and exit 0
                     Default 0. Setable to 1 by option -h
 
-The code piece inc/releng_getopts.inc defines the follwoing functions
+The code piece inc/releng_getopts.inc defines the following functions
 for use by the single tests:
 
   print_help        Prints the help text for general options.

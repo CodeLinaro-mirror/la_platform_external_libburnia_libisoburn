@@ -247,6 +247,22 @@ EXTRA_DIST = \
 	xorriso/xorriso_buildstamp_none.h \
 	xorriso/README_gnu_xorriso \
 	xorriso/make_docs.sh \
+	releng/README \
+	releng/auto_cxx \
+	releng/auto_isocontent \
+	releng/auto_printsize \
+	releng/change_shell_to_use \
+	releng/codesamples/api_3lib.cpp \
+	releng/codesamples/api_xorriso.cpp \
+	releng/inc/releng_getopts.inc \
+	releng/jigdo-gen-md5-list \
+	releng/jigdo-gen-md5-list.1 \
+	releng/manual_burn \
+	releng/manual_devices \
+	releng/manual_isojigdo \
+	releng/releng_generated_data \
+	releng/run_all_auto \
+	releng/template_new \
 	$(man_MANS)
 
 
