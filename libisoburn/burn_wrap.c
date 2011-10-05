@@ -525,6 +525,7 @@ ex:
                 bit5= ignore ACL from external filesystems
                 bit6= ignore POSIX Extended Attributes from external filesystems
                 bit7= pretend -ROM profile and scan for table of content
+                bit8= re-assess (*drive_infos)[0] rather than aquiring adr
 */
 int isoburn_drive_aquire(struct burn_drive_info *drive_infos[],
                          char *adr, int flag)
@@ -543,7 +544,10 @@ int isoburn_drive_aquire(struct burn_drive_info *drive_infos[],
  if(conv_ret<=0)
    strcpy(libburn_drive_adr, adr);
 
- ret= burn_drive_scan_and_grab(drive_infos, libburn_drive_adr, flag&1);
+ if(flag & 256)
+   ret= burn_drive_re_assess((*drive_infos)[0].drive, 0);
+ else
+   ret= burn_drive_scan_and_grab(drive_infos, libburn_drive_adr, flag&1);
  if(ret<=0)
    goto ex;
  drive_grabbed= 1;
