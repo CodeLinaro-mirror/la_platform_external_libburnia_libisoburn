@@ -1277,7 +1277,7 @@ int Xorriso_show_devices(struct XorrisO *xorriso, int flag)
    usleep(100000);
  }
  Xorriso_process_msg_queues(xorriso,0);
- if(drive_count <= 0) {
+ if(drive_count == 0) {
 
    /* >>> was a drive_list created at all ? */
    /* >>> must it be freed ? */
