@@ -1991,6 +1991,8 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "              Print a text to mark channel.",
 "  -prompt text",
 "              Wait for Enter key resp. for a line of input at stdin.",
+"  -sleep number",
+"              Do nothing during the given number of seconds.",
 "  -errfile_log mode path|channel",
 "              Log disk paths of files involved in problem events.",
 "  -session_log path",

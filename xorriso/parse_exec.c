@@ -473,7 +473,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "preparer_id","print","print_info","print_mark","prompt",
     "prog","prog_help","publisher","quoted_not_list","quoted_path_list",
     "reassure","report_about","rom_toc_scan","scsi_log",
-    "session_log","signal_handling",
+    "session_log","signal_handling","sleep",
     "speed","split_size","status","status_history_max",
     "stdio_sync","stream_recording","system_id","temp_mem_limit",
     "uid","unregister_filter","use_readline","volid","volset_id",
@@ -1338,6 +1338,10 @@ next_command:;
  } else if(strcmp(cmd,"signal_handling")==0) {
    (*idx)++;
    ret= Xorriso_option_signal_handling(xorriso, arg1, 0);
+
+ } else if(strcmp(cmd,"sleep")==0) {
+   (*idx)++;
+   ret= Xorriso_option_sleep(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"speed")==0) {
    (*idx)++;
