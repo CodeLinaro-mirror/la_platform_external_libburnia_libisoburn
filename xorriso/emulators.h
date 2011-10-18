@@ -18,6 +18,9 @@ int Xorriso_cdrskin(struct XorrisO *xorriso, char *whom, int argc, char **argv,
 
 int Xorriso_cdrskin_help(struct XorrisO *xorriso, int flag);
 
+int Xorriso_cdrskin_uses_stdout(struct XorrisO *xorriso, int argc, char **argv,
+                                int flag);
+
 int Xorriso_as_cdrskin(struct XorrisO *xorriso, int argc, char **argv,
                       int *idx, int flag);
 

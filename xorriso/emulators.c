@@ -29,6 +29,22 @@
 #include "xorrisoburn.h"
 
 
+int Xorriso_cdrskin_uses_stdout(struct XorrisO *xorriso, int argc, char **argv,
+                                int flag)
+{
+ int i;
+
+ for(i= 0; i < argc; i++) {
+   if(strcmp(argv[i], "dev=-") == 0 ||
+      strcmp(argv[i], "dev=stdio:/dev/fd/1") == 0 ||
+      strcmp(argv[i], "-dev=-") == 0 ||
+      strcmp(argv[i], "-dev=stdio:/dev/fd/1") == 0)
+     return(1);
+ }
+ return(0);
+}
+
+
 int Xorriso_cdrskin_help(struct XorrisO *xorriso, int flag)
 {
  static char helptext[][80]= {
