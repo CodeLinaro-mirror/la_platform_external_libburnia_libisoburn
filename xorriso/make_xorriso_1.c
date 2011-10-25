@@ -473,13 +473,16 @@ usage:;
    exit(2);
  }
  for(i= 1; i < argc; i++) {
-   if(strcmp(argv[i], "-filter") == 0)
+   if(strcmp(argv[i], "-filter") == 0) {
      as_filter= 1;
-   else if(strcmp(argv[i], "-auto") == 0)
+   } else if(strcmp(argv[i], "-auto") == 0) {
      as_filter= 0;
-   else if(strcmp(argv[i], "-xorrisofs") == 0) {
+   } else if(strcmp(argv[i], "-xorrisofs") == 0) {
      strcpy(name_in, "xorriso/xorrisofs.texi");
      strcpy(name_out, "xorriso/xorrisofs.1");
+   } else if(strcmp(argv[i], "-xorrecord") == 0) {
+     strcpy(name_in, "xorriso/xorrecord.texi");
+     strcpy(name_out, "xorriso/xorrecord.1");
    } else {
      fprintf(stderr, "%s : unknown option %s\n", argv[0], argv[i]);
      goto usage;

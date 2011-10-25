@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.1.7, Oct 13, 2011"
+@c man .TH XORRISO 1 "Version 1.1.7, Oct 24, 2011"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -5627,6 +5627,9 @@ The default setting of -check_media abort_file= is:
 @c man For the mkisofs emulation of xorriso
 @c man .BR xorrisofs(1) 
 @c man .TP
+@c man For the cdrecord emulation of xorriso
+@c man .BR xorrecord(1)
+@c man .TP 
 @c man For mounting xorriso generated ISO 9660 images (-t iso9660)
 @c man .BR mount(8)
 @c man .TP
@@ -5662,6 +5665,8 @@ The default setting of -check_media abort_file= is:
 @table @asis
 @item For the mkisofs emulation of @command{xorriso}
 xorrisofs(1) 
+@item For the cdrecord emulation of @command{xorriso}
+xorrecord(1) 
 @item For mounting @command{xorriso} generated ISO 9660 images (-t iso9660)
 mount(8)
 @item Libreadline, a comfortable input line facility

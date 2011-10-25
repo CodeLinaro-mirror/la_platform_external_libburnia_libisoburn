@@ -1420,8 +1420,11 @@ File: xorrisofs.info,  Node: Seealso,  Next: Bugreport,  Prev: Files,  Up: Top
 8 See also
 **********
 
-For generic xorriso command mode
+For generic `xorriso' command mode
      xorriso(1)
+
+For the cdrecord emulation of `xorriso'
+     xorrecord(1)
 
 For mounting xorriso generated ISO 9660 images (-t iso9660)
      mount(8)
@@ -1832,9 +1835,9 @@ Node: ExIncBckAcc51601
 Node: ExBootable53276
 Node: Files55368
 Node: Seealso56442
-Node: Bugreport57037
-Node: Legal57618
-Node: CommandIdx58426
-Node: ConceptIdx69759
+Node: Bugreport57098
+Node: Legal57679
+Node: CommandIdx58487
+Node: ConceptIdx69820
 
 End Tag Table

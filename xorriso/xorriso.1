@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.1.7, Oct 13, 2011"
+.TH XORRISO 1 "Version 1.1.7, Oct 24, 2011"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -4070,8 +4070,7 @@ resp. to send a line via stdin.
 .TP
 \fB\-sleep\fR seconds
 Wait for the given number of seconds before perfoming the next command.
-The sleep time is given by a decimal number. E.g. "15" or "0.5".
-Expect coarse granularity in the range of about 1/100 seconds.
+Expect coarse granularity no better than 1/100 seconds.
 .TP
 \fB\-errfile_log\fR mode path|channel
 .br
@@ -4717,6 +4716,9 @@ The default setting of \-check_media abort_file= is:
 For the mkisofs emulation of xorriso
 .BR xorrisofs(1) 
 .TP
+For the cdrecord emulation of xorriso
+.BR xorrecord(1)
+.TP 
 For mounting xorriso generated ISO 9660 images (-t iso9660)
 .BR mount(8)
 .TP

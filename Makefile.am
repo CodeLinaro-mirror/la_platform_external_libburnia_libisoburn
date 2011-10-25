@@ -222,11 +222,13 @@ nodist_pkgconfig_DATA = \
 
 man_MANS = \
 	xorriso/xorriso.1 \
-	xorriso/xorrisofs.1
+	xorriso/xorrisofs.1 \
+	xorriso/xorrecord.1
 
 info_TEXINFOS = \
 	xorriso/xorriso.texi \
-	xorriso/xorrisofs.texi
+	xorriso/xorrisofs.texi \
+	xorriso/xorrecord.texi
 
 EXTRA_DIST = \
 	libisoburn-1.pc.in \

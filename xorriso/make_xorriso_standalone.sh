@@ -194,11 +194,15 @@ copy_files \
  xorriso/xorriso.info \
  xorriso/xorrisofs.texi \
  xorriso/xorrisofs.info \
+ xorriso/xorrecord.texi \
+ xorriso/xorrecord.info \
  xorriso/make_xorriso_1.c \
  xorriso/xorriso.1 \
  xorriso/xorrisofs.1 \
+ xorriso/xorrecord.1 \
  xorriso/man_1_xorriso.html \
  xorriso/man_1_xorrisofs.html \
+ xorriso/man_1_xorrecord.html \
  "$lone_dir"/xorriso
 copy_files COPYRIGHT "$lone_dir"/xorriso
 
