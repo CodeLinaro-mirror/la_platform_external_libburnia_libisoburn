@@ -106,8 +106,8 @@ the entry points of each session. The mount programs recognize block
 devices which represent CD media and will by default mount the image in
 the last session.
 This session usually contains an updated directory tree for the whole
-media which governs the data contents in all recorded sessions.  So in
-the view of the mount program all sessions of a particular media
+medium which governs the data contents in all recorded sessions.  So in
+the view of the mount program all sessions of a particular medium
 together form a single filesystem image.
 Adding a session to an existing ISO image is in this text referred as
 *growing*.
@@ -123,7 +123,7 @@ Blind Growing below.
 
    `xorriso' adopts the concept of multi-session by loading an image
 directory tree if present, by allowing to manipulate it by several
-actions, and by writing the new image to the target media.  The first
+actions, and by writing the new image to the target medium.  The first
 session of a `xorriso' run begins by the definition of the input drive
 with the ISO image or by the definition of an output drive.  The
 session ends by command -commit which triggers writing. A -commit is
@@ -206,7 +206,7 @@ valid ISO 9660 image when the first time an output drive is defined.
 This is achieved by option -dev on blank media or by option -outdev on
 media in any state.
 The new empty image can be populated with directories and files.
-Before it can be written, the media in the output drive must get into
+Before it can be written, the medium in the output drive must get into
 blank state if it was not blank already.
 
    If there is a input drive with a valid ISO image, then this image
@@ -214,12 +214,12 @@ gets loaded as foundation for manipulations and extension. The
 constellation of input and output drive determines which write method
 will be used.  They have quite different capabilities and constraints.
 
-   The method of *growing* adds new data to the existing media. These
-data comprise of new file content and they override the existing ISO
-9660 + Rock Ridge directory tree. It is possible to hide files from
-previous sessions but they still exist on media and with many types of
-optical media it is quite easy to recover them by mounting older
-sessions.
+   The method of *growing* adds new data to the existing data on the
+medium. These data comprise of new file content and they override the
+existing ISO 9660 + Rock Ridge directory tree. It is possible to hide
+files from previous sessions but they still exist on the medium and
+with many types of optical media it is quite easy to recover them by
+mounting older sessions.
 Growing is achieved by option -dev.
 
    The write method of *modifying* produces compact filesystem images
@@ -230,7 +230,7 @@ deformat_quickest, DVD-R DL, named pipes, character devices, sockets.
 On the other hand modified sessions cannot be written to appendable
 media but to blank media only.
 So for this method one needs either two optical drives or has to work
-with filesystem objects as source and/or target media.
+with filesystem objects as source and/or target medium.
 Modifying takes place if input drive and output drive are not the same
 and if option -grow_blindly is set to its default "off".  This is
 achieved by options -indev and -outdev.
@@ -807,13 +807,13 @@ activate them only after image loading.
      session of multi-session DVD or BD. If on such a system `xorriso'
      has no own MMC capabilities then it may still find that session
      from a scanned table of content. Setting "force" handles any media
-     like a ROM media with setting "on".
+     like a ROM medium with setting "on".
      On the other hand the emulation of session history on
      overwriteable media can hamper reading of partly damaged media.
      Setting "off:emul_off" disables the elsewise trustworthy
      table-of-content scan for those media.
      To be in effect, the -rom_toc_scan setting has to be made before
-     the -*dev command which aquires drive and media.
+     the -*dev command which aquires drive and medium.
 
 -calm_drive "in"|"out"|"all"|"revoke"|"on"|"off"
      Reduce drive noise until it is actually used again. Some drives
@@ -972,7 +972,7 @@ filesystem.
 -cut_out disk_path byte_offset byte_count iso_rr_path
      Map a byte interval of a regular disk file into a regular file in
      the ISO image.  This may be necessary if the disk file is larger
-     than a single media, or if it exceeds the traditional limit of 2
+     than a single medium, or if it exceeds the traditional limit of 2
      GiB - 1 for old operating systems, or the limit of 4 GiB - 1 for
      newer ones. Only the newest Linux kernels seem to read properly
      files >= 4 GiB - 1.
@@ -1228,10 +1228,10 @@ whether they stem from the loaded image or were newly inserted.
 
 -rm iso_rr_path [***]
      Delete the given files from the ISO image.
-     Note: This does not free any space on the -indev media, even if
-     the deletion is committed to that same media.
+     Note: This does not free any space on the -indev medium, even if
+     the deletion is committed to that same medium.
      The image size will shrink if the image is written to a different
-     media in modification mode.
+     medium in modification mode.
 
 -rm_r iso_rr_path [***]
      Delete the given files or directory trees from the ISO image.  See
@@ -1753,7 +1753,7 @@ File: xorriso.info,  Node: Writing,  Next: SetWrite,  Prev: Filter,  Up: Options
      To suppress a final write, execute -rollback_end.
      Writing can last quite a while. It is not unnormal with several
      types of media that there is no progress visible for the first few
-     minutes or that the drive gnaws on the media for a few minutes
+     minutes or that the drive gnaws on the medium for a few minutes
      after all data have been transmitted.  `xorriso' and the drives
      are in a client-server relationship.  The drives have much freedom
      about what to do with the media.  Some combinations of drives and
@@ -1764,7 +1764,7 @@ File: xorriso.info,  Node: Writing,  Next: SetWrite,  Prev: Filter,  Up: Options
      ALSO.
 
 -eject "in"|"out"|"all"
-     Eject the media in -indev, resp. -outdev, resp. both drives.
+     Eject the medium in -indev, resp. -outdev, resp. both drives.
      Note: It is not possible yet to effectively eject disk files.
 
 -commit_eject "in"|"out"|"all"|"none"
@@ -1824,7 +1824,7 @@ File: xorriso.info,  Node: Writing,  Next: SetWrite,  Prev: Filter,  Up: Options
      The formatting action has no effect on media if -dummy is
      activated.
      Formatting is normally needed only once during the lifetime of a
-     media, if ever. But it is a reason for re-formatting if:
+     medium, if ever. But it is a reason for re-formatting if:
      DVD-RW was deformatted by -blank,
      DVD+RW has read failures (re-format before next write),
      DVD-RAM or BD-RE shall change their amount of defect reserve.
@@ -1839,9 +1839,9 @@ File: xorriso.info,  Node: Writing,  Next: SetWrite,  Prev: Filter,  Up: Options
 
 -list_formats
      Put out a list of format descriptors as reported by the output
-     drive for the current media. The list gives the index number after
-     "Format idx", a MMC format code, the announced size in blocks
-     (like "2236704s") and the same size in MiB.
+     drive for the current medium. The list gives the index number
+     after "Format idx", a MMC format code, the announced size in
+     blocks (like "2236704s") and the same size in MiB.
      MMC format codes are manifold. Most important are: "00h" general
      formatting, "01h" increases reserve space for DVD-RAM, "26h" for
      DVD+RW, "30h" for BD-RE with reserve space, "31h" for BD-RE
@@ -1851,10 +1851,10 @@ File: xorriso.info,  Node: Writing,  Next: SetWrite,  Prev: Filter,  Up: Options
 
 -list_speeds
      Put out a list of speed values as reported by the output drive with
-     the loaded media. This does not necessarily mean that the media is
-     writable or that these speeds are actually achievable. Especially
-     the lists reported with empty drive or with ROM media obviously
-     advertise speeds for other media.
+     the loaded medium. This does not necessarily mean that the medium
+     is writable or that these speeds are actually achievable.
+     Especially the lists reported with empty drive or with ROM media
+     obviously advertise speeds for other media.
      It is not mandatory to use speed values out of the listed range.
      The drive is supposed to choose a safe speed that is as near to
      the desired speed as possible.
@@ -1865,11 +1865,11 @@ File: xorriso.info,  Node: Writing,  Next: SetWrite,  Prev: Filter,  Up: Options
 
 -close_damaged "as_needed"|"force"
      Try to close the upcomming track and session if the drive reported
-     the media as damaged. This may apply to CD-R, CD-RW, DVD-R,
+     the medium as damaged. This may apply to CD-R, CD-RW, DVD-R,
      DVD-RW, DVD+R, DVD+R DL, or BD-R media. It is indicated by warning
      messages when the drive gets aquired, and by a remark "but next
      track is damaged" with the line "Media status :" of command -toc.
-     The setting of option -close determines whether the media stays
+     The setting of option -close determines whether the medium stays
      appendable.
      Mode "as_needed" gracefully refuses on media which are not
      reported as damaged. Mode "force" attempts the close operation
@@ -1978,7 +1978,7 @@ will be written according to the setting of option -acl.
      "IMAGE_23"
      Joliet allows 16 UCS-2 characters. Like: "Windows name"
      Be aware that the volume id might get used automatically as name
-     of the mount point when the media is inserted into a playful
+     of the mount point when the medium is inserted into a playful
      computer system.
      If an ISO image gets loaded while the volume ID is set to default
      "ISOIMAGE" or to "", then the volume ID of the loaded image will
@@ -2101,7 +2101,7 @@ will be written according to the setting of option -acl.
      Example speeds:
      706k = 706kB/s = 4c = 4xCD
      5540k = 5540kB/s = 4d = 4xDVD
-     If there is no hint about the speed unit attached, then the media
+     If there is no hint about the speed unit attached, then the medium
      in the -outdev will decide. Default unit is CD = 176.4k.
      MMC drives usually activate their own idea of speed and take the
      speed value given by the burn program only as upper limit for
@@ -2111,7 +2111,7 @@ will be written according to the setting of option -acl.
      Setting "on" tries to circumvent the management of defects on
      DVD-RAM, BD-RE, or BD-R. Defect management keeps partly damaged
      media usable. But it reduces write speed to half nominal speed
-     even if the media is in perfect shape.  For the case of flawless
+     even if the medium is in perfect shape.  For the case of flawless
      media, one may use -stream_recording "on" to get full speed.
      "full" tries full speed with all write operations, whereas "on"
      does this only above byte address 32s. One may give a number of at
@@ -2144,8 +2144,8 @@ will be written according to the setting of option -acl.
      kiB).
 
 -close "on"|"off"
-     If "on" then mark the written media as not appendable any more (if
-     possible at all with the given type of target media).
+     If "on" then mark the written medium as not appendable any more
+     (if possible at all with the given type of target media).
      This is the contrary of cdrecord, wodim, cdrskin option -multi,
      and is one aspect of growisofs option -dvd-compat.
 
@@ -2252,10 +2252,10 @@ filesystem and announced by an MBR partition table entry.
      boot time.
      *efi_path=* depicts a boot image file that is ready for EFI
      booting.  Its load_size is determined automatically, no boot info
-     table gets written, no boot media gets emulated, platform_id is
+     table gets written, no boot medium gets emulated, platform_id is
      0xef.
      *emul_type=* can be one of "no_emulation", "hard_disk", "diskette".
-     It controls the boot media emulation code of a boot image.  The
+     It controls the boot medium emulation code of a boot image.  The
      default "no_emulation" is suitable for ISOLINUX, GRUB, FreeBSD
      cdboot.
      *load_size=* is a value which depends on the boot image.  Default
@@ -2719,8 +2719,8 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Opti
      "dvd", "cdrom", "cd".
 
 -toc
-     Show media specific table of content. This is the media session
-     history, not the ISO image directory tree.
+     Show media specific table of content. This is the session history
+     of the medium, not the ISO image directory tree.
      In case of overwriteable media holding a valid ISO image, it may
      happen that only a single session gets shown. But if the first
      session on the overwriteable media was written by `xorriso' then a
@@ -2754,7 +2754,8 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Opti
      drive with command -mount.  On GNU/Linux it adds mount option
      "loop" which may allow to mount several sessions of the same block
      device at the same time. One should not write to a mounted optical
-     media, of course. Take care to umount all sessions before ejecting.
+     medium, of course. Take care to umount all sessions before
+     ejecting.
 
 -session_string drive entity id format
      Print to the result channel a text which gets composed according to
@@ -2779,7 +2780,7 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Opti
      image size.
 
 -tell_media_space
-     Print available space on output media and the free space after
+     Print available space on the output medium and the free space after
      subtracting already foreseeable consumption by next -commit.
 
 -pvd_info
@@ -2985,9 +2986,9 @@ by the drives and based on extra data on the media. If a drive returns
 data then one can quite trust that they are valid. But at some degree
 of read problems the correction will fail and the drive is supposed to
 indicate error.
-`xorriso' can scan the media for readable data blocks, classify them
+`xorriso' can scan a medium for readable data blocks, classify them
 according to their read speed, save them to a file, and keep track of
-successfuly saved blocks for further tries on the same media.
+successfuly saved blocks for further tries on the same medium.
 By option -md5 checksums may get recorded with data files and whole
 sessions. These checksums are reachable only via indev and a loaded
 image.  They work independently of the media type and can detect
@@ -3043,7 +3044,7 @@ transmission errors.
           does not read any media but loads the file given by option
           sector_map= and processes this virtual outcome.
     what="disc"
-          scans the payload range of a media without respecting track
+          scans the payload range of a medium without respecting track
           gaps.
     what="image"
           similar to "disc", but restricts scanning to the range of the
@@ -3085,7 +3086,7 @@ transmission errors.
           tries to read the file given by disk_path as sector bitmap
           and to store such a map file after the scan run.  The bitmap
           tells which blocks have been read successfully in previous
-          runs.  It allows to do several scans on the same media, even
+          runs.  It allows to do several scans on the same medium, even
           with intermediate eject, in order to collect readable blocks
           whenever the drive is lucky enough to produce them. The
           stored file contains a human readable TOC of tracks and their
@@ -3392,8 +3393,8 @@ said programs trigger comparable actions.
      It ignores most other options of cdrecord and cdrskin but refuses
      on -audio, -scanbus, and on blanking modes unknown to `xorriso'.
      The scope is only a single data track per session to be written to
-     blank, overwriteable, or appendable media. The media gets closed if
-     closing is applicable and not option -multi is present.
+     blank, overwriteable, or appendable media. The medium gets closed
+     if closing is applicable and not option -multi is present.
      If an input drive was aquired, then it is given up.  This is only
      allowed if no image changes are pending.
      dev= must be given as `xorriso' device address. Addresses like
@@ -3443,7 +3444,7 @@ said programs trigger comparable actions.
      Set the parameter "name" for a scdbackup checksum record.  It will
      be appended in an scdbackup checksum tag to the -md5 session tag if
      the image starts at LBA 0. This is the case if it gets written as
-     first session onto a sequential media, or piped into a program,
+     first session onto a sequential medium, or piped into a program,
      named pipe or character device.
      If list_path is not empty then the record will also be appended to
      the data file given by this path.
@@ -3660,21 +3661,21 @@ File: xorriso.info,  Node: Examples,  Next: Files,  Prev: Options,  Up: Top
 * Menu:
 
 * ExDevices::    As superuser learn about available drives
-* ExCreate::     Blank media and compose a new ISO image as batch run
+* ExCreate::     Blank medium and compose a new ISO image as batch run
 * ExDialog::     A dialog session doing about the same
-* ExGrowing::    Manipulate an existing ISO image on the same media
-* ExModifying::  Copy modified ISO image from one media to another
-* ExBootable::   Bring a prepared ISOLINUX tree onto media and make it bootable
+* ExGrowing::    Manipulate an existing ISO image on the same medium
+* ExModifying::  Copy modified ISO image from one medium to another
+* ExBootable::   Bring a prepared ISOLINUX tree onto medium and make it bootable
 * ExCharset::    Change existing file name tree from ISO-8859-1 to UTF-8
 * ExPseudo::     Operate on storage facilities other than optical drives
-* ExCdrecord::   Burn an existing ISO image file to media
+* ExCdrecord::   Burn an existing ISO image file to medium
 * ExMkisofs::    Perform multi-session runs as of cdrtools traditions
 * ExGrowisofs::  Let `xorriso' work underneath growisofs
 * ExException::  Adjust thresholds for verbosity, exit value and program abort
 * ExTime::       Examples of input timestrings
 * ExIncBackup::  Incremental backup of a few directory trees
 * ExRestore::    Restore directory trees from a particular ISO session to disk
-* ExRecovery::   Try to retrieve blocks from a damaged media
+* ExRecovery::   Try to retrieve blocks from a damaged medium
 
 
 File: xorriso.info,  Node: ExDevices,  Next: ExCreate,  Prev: Frontend,  Up: Examples
@@ -3695,14 +3696,14 @@ $ xorriso -device_links
 
 File: xorriso.info,  Node: ExCreate,  Next: ExDialog,  Prev: ExDevices,  Up: Examples
 
-10.2 Blank media and compose a new ISO image as batch run
-=========================================================
+10.2 Blank medium and compose a new ISO image as batch run
+==========================================================
 
-Aquire drive /dev/sr2, make media ready for writing a new image, fill
+Aquire drive /dev/sr2, make medium ready for writing a new image, fill
 the image with the files from hard disk directories /home/me/sounds and
 /home/me/pictures.
 Because no -dialog "on" is given, the program will then end by writing
-the session to media.
+the session to the medium.
 
 $ xorriso -outdev /dev/sr2 \
 -blank as_needed \
@@ -3743,7 +3744,7 @@ characters.
 The drive is acquired by option -dev rather than -outdev in order to see
 the message about its current content. By option -blank this content is
 made ready for being overwritten and the loaded ISO image is made empty.
-In order to be able to eject the media, the session needs to be
+In order to be able to eject the medium, the session needs to be
 committed explicitly.
 
 $ xorriso -dialog on -page 20 80 -disk_pattern on
@@ -3775,14 +3776,15 @@ $ xorriso -dialog on -page 20 80 -disk_pattern on
 
 File: xorriso.info,  Node: ExGrowing,  Next: ExModifying,  Prev: ExDialog,  Up: Examples
 
-10.4 Manipulate an existing ISO image on the same media
-=======================================================
+10.4 Manipulate an existing ISO image on the same medium
+========================================================
 
 Load image from drive.  Remove (i.e. hide) directory /sounds and its
 subordinates.  Rename directory /pictures/confidential to
 /pictures/restricted.  Change access permissions of directory
 /pictures/restricted.  Add new directory trees /sounds and /movies.
-Burn to the same media, check whether the tree can be loaded, and eject.
+Burn to the same medium, check whether the tree can be loaded, and
+eject.
 
 $ xorriso -dev /dev/sr2 \
 -rm_r /sounds -- \
@@ -3798,8 +3800,8 @@ $ xorriso -dev /dev/sr2 \
 
 File: xorriso.info,  Node: ExModifying,  Next: ExBootable,  Prev: ExGrowing,  Up: Examples
 
-10.5 Copy modified ISO image from one media to another
-======================================================
+10.5 Copy modified ISO image from one medium to another
+=======================================================
 
 Load image from input drive. Do the same manipulations as in the
 previous example. Aquire output drive and blank it. Burn the modified
@@ -3814,12 +3816,12 @@ $ xorriso -indev /dev/sr2 \
 
 File: xorriso.info,  Node: ExBootable,  Next: ExCharset,  Prev: ExModifying,  Up: Examples
 
-10.6 Bring a prepared ISOLINUX tree onto media and make it bootable
-===================================================================
+10.6 Bring a prepared ISOLINUX tree onto medium and make it bootable
+====================================================================
 
 The user has already created a suitable file tree on disk and copied the
 ISOLINUX files into subdirectory ./boot/isolinux of that tree.  Now
-`xorriso' can burn an El Torito bootable media:
+`xorriso' can burn an El Torito bootable medium:
 
 $ xorriso -outdev /dev/sr0 -blank as_needed \
 -map /home/me/ISOLINUX_prepared_tree / \
@@ -3879,8 +3881,8 @@ $ xorriso -outdev - \
 
 File: xorriso.info,  Node: ExCdrecord,  Next: ExMkisofs,  Prev: ExPseudo,  Up: Examples
 
-10.9 Burn an existing ISO image file to media
-=============================================
+10.9 Burn an existing ISO image file to medium
+==============================================
 
 Actually this works with any kind of data, not only ISO images:
 
@@ -3908,10 +3910,10 @@ xorriso -as cdrecord -v dev=/dev/sr0 -waiti -multi -eject -
 
 Always eject the drive tray between sessions. The old sessions get read
 via /dev/sr0. Its device driver might not be aware of the changed
-content before it loads the media again.  In this case the previous
+content before it loads the medium again.  In this case the previous
 session would not be loaded and the new session would contain only the
 newly added files.
-For the same reason do not let `xorriso' -as cdrecord load the media,
+For the same reason do not let `xorriso' -as cdrecord load the medium,
 but rather do this manually or by a program that reads from /dev/sr0.
 
 This example works for multi-session media only.  Add cdrskin option
@@ -4018,10 +4020,10 @@ $ xorriso \
 -update_r /home/thomas/personal_mail /personal_mail \
 -commit -toc -check_md5 FAILURE -- -eject all
 
-To be used several times on the same media, whenever an update of the
-two disk trees to the media is desired. Begin with blank media and start
-a new blank media when the run fails due to lack of remaining space on
-the old one.
+To be used several times on the same medium, whenever an update of the
+two disk trees to the medium is desired. Begin with a blank medium and
+update it until he run fails gracefully due to lack of remaining space
+on the old one.
 This makes sense if the full backup leaves substantial remaining
 capacity on media and if the expected changes are much smaller than the
 full backup.  To apply zisofs compression to those data files which get
@@ -4064,15 +4066,16 @@ The cloned tree will have a name like /2011_02_12_155700.
 Sessions on multi-session media are separated by several MB of unused
 blocks.  So with small sessions the payload capacity can become
 substantially lower than the overall media capacity. If the remaining
-space on media does not suffice for the next gap, the drive is supposed
-to close the media automatically.
+space on a medium does not suffice for the next gap, the drive is
+supposed to close the medium automatically.
 
 *Better do not use your youngest backup for -update_r*.  Have at least
 two media which you use alternatingly. So only older backups get
 endangered by the new write operation, while the newest backup is
-stored safely on a different media.  Always have a blank media ready to
-perform a full backup in case the update attempt fails due to
-insufficient remaining capacity.
+stored safely on a different medium.
+Always have a blank medium ready to perform a full backup in case the
+update attempt fails due to insufficient remaining capacity. This
+failure will not spoil the old medium, of course.
 
 
 File: xorriso.info,  Node: ExRestore,  Next: ExRecovery,  Prev: ExIncBackup,  Up: Examples
@@ -4080,9 +4083,9 @@ File: xorriso.info,  Node: ExRestore,  Next: ExRecovery,  Prev: ExIncBackup,  Up
 10.15 Restore directory trees from a particular ISO session to disk
 ===================================================================
 
-This is an alternative to mounting the media and using normal file
+This is an alternative to mounting the medium and using normal file
 operations.
-First check which backup sessions are on the media:
+First check which backup sessions are on the medium:
 
 $ xorriso -outdev /dev/sr0 -toc
 
@@ -4106,8 +4109,8 @@ altered image being discarded.
 
 File: xorriso.info,  Node: ExRecovery,  Prev: ExRestore,  Up: Examples
 
-10.16 Try to retrieve blocks from a damaged media
-=================================================
+10.16 Try to retrieve blocks from a damaged medium
+==================================================
 
 
 $ xorriso -abort_on NEVER -indev /dev/sr0 \
@@ -4396,12 +4399,12 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -print   prints result text line:      Scripting.           (line  99)
 * -print_info   prints message text line: Scripting.          (line 102)
 * -print_mark   prints synchronizing text line: Scripting.    (line 105)
-* -print_size   predicts image size:     Inquiry.             (line  79)
+* -print_size   predicts image size:     Inquiry.             (line  80)
 * -prog   sets program name:             Frontend.            (line  30)
 * -prog_help   prints help text:         Frontend.            (line  33)
 * -prompt   prompts for enter key:       Scripting.           (line 110)
 * -publisher   sets publisher id:        SetWrite.            (line 113)
-* -pvd_info   shows image id strings:    Inquiry.             (line  92)
+* -pvd_info   shows image id strings:    Inquiry.             (line  93)
 * -pwd   tells working directory in ISO: Navigate.            (line  20)
 * -pwdx   tells working directory on disk: Navigate.          (line  23)
 * -quoted_not_list   sets exclusions:    SetInsert.           (line  72)
@@ -4420,7 +4423,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 168)
 * -scsi_log   reports SCSI commands:     Scripting.           (line 147)
 * -session_log   logs written sessions:  Scripting.           (line 138)
-* -session_string   composes session info line: Inquiry.      (line  66)
+* -session_string   composes session info line: Inquiry.      (line  67)
 * -set_filter   applies filter to file:  Filter.              (line  60)
 * -set_filter_r   applies filter to file tree: Filter.        (line  85)
 * -setfacl   sets ACL in ISO image:      Manip.               (line  73)
@@ -4441,7 +4444,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -stdio_sync   controls stdio buffer:   SetWrite.            (line 245)
 * -stream_recording   controls defect management: SetWrite.   (line 226)
 * -system_id   sets system id:           SetWrite.            (line 128)
-* -tell_media_space   reports free space: Inquiry.            (line  88)
+* -tell_media_space   reports free space: Inquiry.            (line  89)
 * -temp_mem_limit   curbs memory consumption: Scripting.      (line  92)
 * -toc   shows list of sessions:         Inquiry.             (line  28)
 * -uid   sets global ownership:          SetWrite.            (line 191)
@@ -4560,7 +4563,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Image, set volume id, -volid:          SetWrite.            (line  89)
 * Image, set volume set id, -volset_id:  SetWrite.            (line 108)
 * Image, set volume timestamp, -volume_date: SetWrite.        (line 135)
-* Image, show id strings, -pvd_info:     Inquiry.             (line  92)
+* Image, show id strings, -pvd_info:     Inquiry.             (line  93)
 * Insert, enable overwriting, -overwrite: SetInsert.          (line 127)
 * Insert, file exclusion absolute, -not_paths: SetInsert.     (line  55)
 * Insert, file exclusion from file, -not_list: SetInsert.     (line  67)
@@ -4673,7 +4676,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Rock Ridge, _definiton:                Extras.              (line   6)
 * Session, _definition:                  Model.               (line   6)
 * Session, altered start address, -displacement: Loading.     (line  35)
-* Session, info string, -session_string: Inquiry.             (line  66)
+* Session, info string, -session_string: Inquiry.             (line  67)
 * Session, issue mount command, -mount:  Restore.             (line 126)
 * Session, log when written, -session_log: Scripting.         (line 138)
 * Session, mount command line, -mount_cmd: Inquiry.           (line  41)
@@ -4703,12 +4706,12 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Write, defect management, -stream_recording: SetWrite.      (line 226)
 * Write, enable Joliet, -joliet:         SetWrite.            (line  10)
 * Write, fifo size, -fs:                 SetWrite.            (line 255)
-* Write, free space, -tell_media_space:  Inquiry.             (line  88)
+* Write, free space, -tell_media_space:  Inquiry.             (line  89)
 * Write, log problematic disk files, -errfile_log: Scripting. (line 118)
 * Write, log written sessions, -session_log: Scripting.       (line 138)
 * Write, padding image, -padding:        SetWrite.            (line 268)
 * Write, pending ISO image, -commit:     Writing.             (line  13)
-* Write, predict image size, -print_size: Inquiry.            (line  79)
+* Write, predict image size, -print_size: Inquiry.            (line  80)
 * Write, set speed, -speed:              SetWrite.            (line 211)
 * Write, simulation, -dummy:             SetWrite.            (line 251)
 * xattr, _definiton:                     Extras.              (line  54)
@@ -4725,56 +4728,56 @@ Tag Table:
 Node: Top420
 Node: Overview1375
 Node: Model3264
-Node: Media6148
-Node: Methods8814
-Node: Drives11363
-Node: Extras14676
-Node: Processing18393
-Node: Dialog21863
-Node: Options23526
-Node: AqDrive25134
-Node: Loading28171
-Node: Insert42438
-Node: SetInsert52143
-Node: Manip60711
-Node: CmdFind69438
-Node: Filter81543
-Node: Writing85881
-Node: SetWrite93874
-Node: Bootable107920
-Node: Jigdo121138
-Node: Charset125384
-Node: Exception128143
-Node: DialogCtl134256
-Node: Inquiry136843
-Node: Navigate141687
-Node: Verify149945
-Node: Restore158610
-Node: Emulation165515
-Node: Scripting175318
-Node: Frontend182483
-Node: Examples183782
-Node: ExDevices184953
-Node: ExCreate185612
-Node: ExDialog186886
-Node: ExGrowing188148
-Node: ExModifying188950
-Node: ExBootable189451
-Node: ExCharset190000
-Node: ExPseudo190820
-Node: ExCdrecord191718
-Node: ExMkisofs192033
-Node: ExGrowisofs193371
-Node: ExException194506
-Node: ExTime194960
-Node: ExIncBackup195419
-Node: ExRestore199343
-Node: ExRecovery200301
-Node: Files200869
-Node: Seealso202167
-Node: Bugreport202890
-Node: Legal203471
-Node: CommandIdx204401
-Node: ConceptIdx219497
+Node: Media6151
+Node: Methods8817
+Node: Drives11386
+Node: Extras14699
+Node: Processing18416
+Node: Dialog21886
+Node: Options23549
+Node: AqDrive25157
+Node: Loading28194
+Node: Insert42463
+Node: SetInsert52169
+Node: Manip60737
+Node: CmdFind69467
+Node: Filter81572
+Node: Writing85910
+Node: SetWrite93911
+Node: Bootable107961
+Node: Jigdo121181
+Node: Charset125427
+Node: Exception128186
+Node: DialogCtl134299
+Node: Inquiry136886
+Node: Navigate141749
+Node: Verify150007
+Node: Restore158674
+Node: Emulation165579
+Node: Scripting175384
+Node: Frontend182549
+Node: Examples183848
+Node: ExDevices185025
+Node: ExCreate185684
+Node: ExDialog186966
+Node: ExGrowing188229
+Node: ExModifying189034
+Node: ExBootable189537
+Node: ExCharset190089
+Node: ExPseudo190909
+Node: ExCdrecord191807
+Node: ExMkisofs192124
+Node: ExGrowisofs193464
+Node: ExException194599
+Node: ExTime195053
+Node: ExIncBackup195512
+Node: ExRestore199498
+Node: ExRecovery200458
+Node: Files201028
+Node: Seealso202326
+Node: Bugreport203049
+Node: Legal203630
+Node: CommandIdx204560
+Node: ConceptIdx219656
 
 End Tag Table
