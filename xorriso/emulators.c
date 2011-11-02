@@ -154,7 +154,7 @@ static char blank_help[][80]= {
 "\tdisk\t\tblank the entire disk",
 "\tfast\t\tminimally blank the entire disk",
 "\tminimal\t\tminimally blank the entire disk",
-"\tas_needed\tblank or format media to make it ready for (re-)use",
+"\tas_needed\tblank or format medium to make it ready for (re-)use",
 "\tdeformat\t\tblank a formatted DVD-RW",
 "\tdeformat_quickest\tminimally blank a formatted DVD-RW to DAO only",
 "\tformat_overwrite\tformat a DVD-RW to \"Restricted Overwrite\"",

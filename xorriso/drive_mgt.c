@@ -628,7 +628,7 @@ int Xorriso_give_up_drive(struct XorrisO *xorriso, int flag)
      do_eject= !!(flag&4);
      if((flag & 4) && !xorriso->indev_is_exclusive) {
        sprintf(xorriso->info_text,
-               "Will not eject media in non-exclusively aquired input drive.");
+              "Will not eject medium in non-exclusively aquired input drive.");
        Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
        do_eject= 0;
      }
@@ -660,7 +660,7 @@ int Xorriso_give_up_drive(struct XorrisO *xorriso, int flag)
    do_eject= !!(flag&4);
    if((flag & 4) && !xorriso->outdev_is_exclusive) {
      sprintf(xorriso->info_text,
-             "Will not eject media in non-exclusively aquired drive.");
+             "Will not eject medium in non-exclusively aquired drive.");
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
      do_eject= 0;
    }
@@ -1246,7 +1246,7 @@ int Xorriso_toc(struct XorrisO *xorriso, int flag)
  }
  if(profile_no == 0x41 && num_sessions >= 300) { 
    sprintf(xorriso->info_text,
-           "Sequential BD-R media now contains %d sessions. It is likely to soon fail writing.",
+           "Sequential BD-R medi/m now contains %d sessions. It is likely to soon fail writing.",
            num_sessions);
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
  }
@@ -1906,7 +1906,7 @@ int Xorriso_msinfo(struct XorrisO *xorriso, int *msc1, int *msc2, int flag)
    Xorriso_process_msg_queues(xorriso,0);
    if(!(flag & 4)) {
      sprintf(xorriso->info_text,
-             "%s media is not appendable. Cannot obtain -msinfo.",
+             "%s medium is not appendable. Cannot obtain -msinfo.",
              (flag&2) ? "Output" : "Input");
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    }
@@ -2486,7 +2486,7 @@ int Xorriso_check_media(struct XorrisO *xorriso, struct SpotlisT **spotlist,
  if(ret<=0)
    goto ex;
  
- /* >>> determine media type dependent blocking factor:
+ /* >>> determine medium type dependent blocking factor:
         32 kB for CD (with 2kB retry) and DVD, 64 kB for BD
         eventually adjust read_chunk
  */;
@@ -2627,7 +2627,7 @@ int Xorriso_check_media(struct XorrisO *xorriso, struct SpotlisT **spotlist,
      goto ex;
  } else if(mode == 2) {
 libburn_whole_disc:;
-   /* single sweep over libburn media capacity */
+   /* single sweep over libburn medium capacity */
    ret= burn_get_read_capacity(drive, &blocks, 0);
    if(ret <= 0) {
      Xorriso_process_msg_queues(xorriso,0);
