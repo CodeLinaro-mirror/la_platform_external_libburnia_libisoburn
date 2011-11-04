@@ -1,7 +1,9 @@
 SVN trunk (to become libisoburn-1.1.8.tar.gz)
 ===============================================================================
+* Bug fix: libburn misinterpreted mode page 2A if block descriptors are present
 * New option -sleep
 * Info document and man page for xorrecord
+
 
 libisoburn-1.1.6.tar.gz  Tue Sep 27 2011
 ===============================================================================
