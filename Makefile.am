@@ -236,6 +236,7 @@ EXTRA_DIST = \
 	doc/comments \
 	doc/doxygen.conf.in \
 	doc/partition_offset.wiki \
+	doc/qemu_xorriso.wiki \
 	doc/startup_file.txt \
 	README \
 	AUTHORS \
