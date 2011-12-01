@@ -1900,6 +1900,9 @@ int Xorriso_burn_track(struct XorrisO *xorriso, off_t write_start_address,
  if(ret<=0) 
    goto ex;
 
+ sprintf(xorriso->info_text, "Beginning to write data track.\n");
+ Xorriso_info(xorriso,0);
+
  /* Important: do not return until burn_is_aborting() was checked */
  signal_mode= 1;
  ret= burn_drive_get_drive_role(drive);
