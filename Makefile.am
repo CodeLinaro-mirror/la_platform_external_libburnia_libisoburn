@@ -237,6 +237,7 @@ info_TEXINFOS = \
 	xorriso/xorrecord.texi
 
 EXTRA_DIST = \
+	bootstrap \
 	libisoburn-1.pc.in \
 	version.h.in \
 	doc/comments \
