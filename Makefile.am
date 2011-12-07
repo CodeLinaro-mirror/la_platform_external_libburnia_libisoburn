@@ -72,8 +72,7 @@ libisoburn_libisoburn_la_SOURCES = \
 	xorriso/filters.h \
 	xorriso/filters.c \
 	xorriso/xorriso_timestamp.h \
-	xorriso/xorriso_buildstamp.h \
-	version.h
+	xorriso/xorriso_buildstamp.h
 
 libisoburn_libisoburn_la_LIBADD = \
 	-lisofs \

@@ -222,9 +222,7 @@ xorriso_xorriso_SOURCES = \
 	libburn/util.c \
 	libburn/util.h \
 	libburn/write.c \
-	libburn/write.h \
-	\
-	version.h
+	libburn/write.h
 
 # Disabled because unneeded and of unclear ancestry
 #	libburn/crc.c 
