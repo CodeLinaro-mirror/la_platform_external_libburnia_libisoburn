@@ -1,8 +1,11 @@
-Release Engineering Check List
-==============================
+------------------------------------------------------------------------------
+                         http:libburnia-project.org
+------------------------------------------------------------------------------
+
+                         Release Engineering Check List
 
 Automated and semi-automated tests
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
  TEST: all auto_* tests are to be run by ./run_all_auto
  FILE: http://people.debian.org/~danchev/libburnia/logs/releng/
 
@@ -11,19 +14,21 @@ Automated and semi-automated tests
  TEST: cppcheck
  FILE: http://people.debian.org/~danchev/libburnia/logs/cppcheck/
 
- TEST: medistimator (dialog mode, size estimation, processing large trees)
-       requires some specific knowledge of how the tool works, to interpret
-       the results and compare them previous runs (see comments in the source).
+ TEST: medistimator - checks the dialog mode of xorriso, size estimation
+       facility, and its ability of processing large trees. Running this
+       requires some specific knowledge of how the tool works, in order to
+       interpret the results and compare them with these from any previous
+       runs. The source is heavily commented.
  FILE: http://anonscm.debian.org/gitweb/?p=users/danchev/medistimator.git;a=summary
  FILE: http://people.debian.org/~danchev/libburnia/logs/medistimator/
 
 Non-automated tests
-~~~~~~~~~~~~~~~~~~~
+
  TEST: valgrind
  FILE:
 
  TEST: buildd_logs
- FILE: http://buildd.debian.org (others are also welcome)
+ FILE: http://buildd.debian.org
  FILE: (err/warn from prev. builds for several h/w architectures and kernels: linux, kfreebsd, hurd)
 
  TEST: gprof
