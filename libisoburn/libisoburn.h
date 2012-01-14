@@ -2,7 +2,7 @@
 /*
   Lower level API definition of libisoburn.
 
-  Copyright 2007-2011 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
+  Copyright 2007-2012 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
                   and Thomas Schmitt <scdbackup@gmx.net>
   Provided under GPL version 2 or later.
 */
@@ -242,7 +242,7 @@ void isoburn_version(int *major, int *minor, int *micro);
 */
 #define isoburn_libisofs_req_major  1
 #define isoburn_libisofs_req_minor  1
-#define isoburn_libisofs_req_micro  6 
+#define isoburn_libisofs_req_micro  7 
 
 /** The minimum version of libburn to be used with this version of libisoburn
     at compile time.
@@ -250,7 +250,7 @@ void isoburn_version(int *major, int *minor, int *micro);
 */
 #define isoburn_libburn_req_major  1
 #define isoburn_libburn_req_minor  1
-#define isoburn_libburn_req_micro  8
+#define isoburn_libburn_req_micro  9
 
 /** The minimum compile time requirements of libisoburn towards libjte are
     the same as of a suitable libisofs towards libjte.
@@ -1155,6 +1155,12 @@ int isoburn_igopt_get_extensions(struct isoburn_imgen_opts *o, int *ext);
                  Allow for Joliet leaf names up to 103 characters rather than
                  up to 64.
                  @since 1.0.6
+          bit16= joliet_rec_mtime
+                 Like dir_rec_mtime, but for the Joliet tree.
+                 @since 1.2.0
+          bit17= iso1999_rec_mtime
+                 Like dir_rec_mtime, but for the ISO 9660:1999 tree.
+                 @since 1.2.0
     @return 1 success, <=0 failure
 */
 #define isoburn_igopt_omit_version_numbers       1
@@ -1173,6 +1179,8 @@ int isoburn_igopt_get_extensions(struct isoburn_imgen_opts *o, int *ext);
 #define isoburn_igopt_no_j_force_dots         8192
 #define isoburn_igopt_allow_dir_id_ext       16384
 #define isoburn_igopt_joliet_long_names      32768
+#define isoburn_igopt_joliet_rec_mtime      0x8000
+#define isoburn_igopt_iso1999_rec_mtime    0x10000
 int isoburn_igopt_set_relaxed(struct isoburn_imgen_opts *o, int relax);
 int isoburn_igopt_get_relaxed(struct isoburn_imgen_opts *o, int *relax);
 
