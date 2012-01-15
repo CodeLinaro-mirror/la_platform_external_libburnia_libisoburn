@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.1.9, Jan 14, 2012"
+.TH XORRISO 1 "Version 1.1.9, Jan 15, 2012"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -2187,7 +2187,8 @@ than 64.
 "rec_mtime" records with non\-RockRidge directory entries the disk file's
 mtime and not the creation time of the image. This applies to the ECMA\-119
 tree (plain ISO 9660), to Joliet, and to ISO 9660:1999. "rec_time" is
-automatically enabled by \-as mkisofs emulation, when a pathspec is encountered.
+default. If disabled, it gets automatically re\-enabled by \-as mkisofs emulation
+when a pathspec is encountered.
 .br
 "new_rr" uses Rock Ridge version 1.12 (suitable for GNU/Linux but not for older
 FreeBSD or for Solaris). This implies "aaip_susp_1_10_off" which may be changed
