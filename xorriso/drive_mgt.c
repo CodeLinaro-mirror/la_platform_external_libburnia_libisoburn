@@ -2011,7 +2011,7 @@ int Xorriso_check_md5_range(struct XorrisO *xorriso, off_t start_lba,
    xorriso->pacifier_count+= data_count; 
    xorriso->pacifier_byte_count+= data_count;
    Xorriso_pacifier_callback(xorriso, "content bytes read",
-                             xorriso->pacifier_count, 0, "", 0);
+                             xorriso->pacifier_count, 0, "", 8);
  }
  iso_md5_end(&ctx, data_md5);
  ret= 1;
