@@ -1311,7 +1311,7 @@ int Xorriso_make_md5(struct XorrisO *xorriso, void *in_node, char *path,
  xorriso->pacifier_count+= size;
  xorriso->pacifier_byte_count+= size;
  Xorriso_pacifier_callback(xorriso, "content bytes read",
-                           xorriso->pacifier_count, 0, "", 0);
+                           xorriso->pacifier_count, 0, "", 8);
  Xorriso_process_msg_queues(xorriso, 0);
  if(ret < 0) {
    Xorriso_report_iso_error(xorriso, "", ret,
