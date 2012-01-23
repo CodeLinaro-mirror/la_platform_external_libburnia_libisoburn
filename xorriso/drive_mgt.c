@@ -2419,8 +2419,8 @@ failed_to_write:;
      xorriso->pacifier_count+= to_read;
      if(post_read_time - xorriso->last_update_time >=
         xorriso->pacifier_interval)
-       Xorriso_pacifier_callback(xorriso, "sectors examined",
-                      xorriso->pacifier_count, xorriso->pacifier_total, "", 0);
+       Xorriso_pacifier_callback(xorriso, "blocks read",
+                 xorriso->pacifier_count, xorriso->pacifier_total, "", 8 | 16);
    }
  }
  if(prev_quality >= 0) {
@@ -2647,8 +2647,9 @@ libburn_whole_disc:;
      goto ex;
  }
 
- Xorriso_pacifier_callback(xorriso, "sectors examined",
-                      xorriso->pacifier_count, xorriso->pacifier_total, "", 1);
+ Xorriso_pacifier_callback(xorriso, "blocks read",
+                      xorriso->pacifier_count, xorriso->pacifier_total, "",
+                      1 | 8 | 16 | 32);
  ret= 1;
 ex:;
 

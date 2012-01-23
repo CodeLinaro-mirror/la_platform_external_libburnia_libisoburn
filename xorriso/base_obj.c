@@ -343,6 +343,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->pacifier_style= 0;
  m->pacifier_interval= 1.0;
  m->pacifier_count= 0;
+ m->pacifier_prev_count= 0;
  m->pacifier_total= 0;
  m->pacifier_byte_count= 0;
  m->pacifier_fifo= NULL;

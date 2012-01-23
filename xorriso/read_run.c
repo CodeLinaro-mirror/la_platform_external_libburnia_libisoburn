@@ -1863,8 +1863,8 @@ int Xorriso_extract_cut(struct XorrisO *xorriso,
    goto ex;
 
  if(mem_lut != xorriso->last_update_time)
-   Xorriso_pacifier_callback(xorriso, "sectors examined",
-                             xorriso->pacifier_count, 0, "", 1);
+   Xorriso_pacifier_callback(xorriso, "blocks read",
+                             xorriso->pacifier_count, 0, "", 1 | 8 | 16 | 32);
  ret= 1;
 ex:;
  Xorriso_free_meM(eff_img_path);
