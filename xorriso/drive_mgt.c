@@ -2115,6 +2115,8 @@ int Xorriso_check_interval(struct XorrisO *xorriso, struct SpotlisT *spotlist,
  char *comparison= "", *sev_text= "DEBUG", *tag_type_name= "";
 
  Xorriso_alloc_meM(data, char, 64*1024);
+ if(read_chunk > 32)
+   read_chunk= 32;
 
  ret= Xorriso_get_drive_handles(xorriso, &dinfo, &drive,
                                 "on attempt to check media readability",
