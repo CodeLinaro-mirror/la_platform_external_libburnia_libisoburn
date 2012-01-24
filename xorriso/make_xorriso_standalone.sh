@@ -96,6 +96,7 @@ copy_files \
  CONTRIBUTORS \
  COPYRIGHT \
  COPYING \
+ ChangeLog \
  INSTALL \
  acinclude.m4 \
  aclocal.m4 \
