@@ -1,9 +1,12 @@
 SVN trunk (to become libisoburn-1.2.0.tar.gz or higher)
 ===============================================================================
+* Bug fix: mkisofs emulation did not record mtime in ECMA-119 directories
+* Bug fix: Program abort while drive tray is loading led to endless loop
 * Bug fix: Solaris adapter mishandled write commands which failed on first try
 * Bug fix: libisoburn.ver had a duplicate function entry
 * New relaxations isoburn_igopt_joliet_rec_mtime,
   isoburn_igopt_iso1999_rec_mtime
+* Made -compliance "rec_mtime" default for xorriso
 
 
 libisoburn-1.1.8.tar.gz  Mon Nov 21 2011
