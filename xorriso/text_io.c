@@ -2060,7 +2060,8 @@ int Xorriso_pacifier_callback(struct XorrisO *xorriso, char *what_done,
      if(since > 0)
        speed= count / since;
    } else if(count >= xorriso->pacifier_prev_count) {
-     speed= (count - xorriso->pacifier_prev_count) / (interval_time);
+     if(interval_time > 0)
+       speed= (count - xorriso->pacifier_prev_count) / interval_time;
    }
  }
  if(speed >= 0.0) {
