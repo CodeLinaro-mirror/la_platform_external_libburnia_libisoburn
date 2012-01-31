@@ -392,7 +392,8 @@ File: xorriso.info,  Node: Processing,  Next: Dialog,  Prev: Extras,  Up: Top
 ********************
 
 Commands are either actions which happen immediately or settings which
-influence following actions. So their sequence does matter.
+influence following actions. So their sequence does matter, unless they
+are given as program arguments and option *-x* is among them.
 Commands consist of a command word, followed by zero or more parameter
 words. If the list of parameter words is of variable length (indicated
 by "[...]" or "[***]") then it has to be terminated by either the *list
@@ -499,6 +500,7 @@ inner dashes are interpreted as underscores.
 
 * Menu:
 
+* ArgSort::             Execution order of program arguments
 * AqDrive::             Aquiring source and target drive
 * Loading::             Influencing the behavior of image loading
 * Insert::              Inserting files into ISO image
@@ -522,9 +524,39 @@ inner dashes are interpreted as underscores.
 * Frontend::            Support for frontend programs via stdin and stdout
 
 
-File: xorriso.info,  Node: AqDrive,  Next: Loading,  Prev: Options,  Up: Options
+File: xorriso.info,  Node: ArgSort,  Next: AqDrive,  Prev: Options,  Up: Options
 
-9.1 Aquiring source and target drive
+9.1 Execution order of program arguments
+========================================
+
+By default the program arguments of a xorriso run are interpreted as a
+sequence of commands which get performed exactly in the given order.
+This requires the user to write commands for desired settings before the
+commands which shall be influenced by those settings.
+Many other programs allow to hand over options as program arguments in
+an arbitrary sequence and perform settings and actions in a sequence of
+their own discretion. xorriso provides an option to enable such a
+behavior at the cost of losing freedom of expression.
+
+-x
+     Enable automatic sorting of program arguments to a sequence that
+     most likely makes some sense. This command may be given at any
+     position among the commands which are handed over as program
+     arguments.
+     It works only if it is given as program argument. I.e. not in
+     startup files. not with -options_from_file, not in dialog mode.
+
+-list_arg_sorting
+     List all xorriso commands in the order which applies if option -x
+     is in effect.
+     This list may also be helpful without -x, for a user who ponders
+     over the sequence in which to put commands. Deviations from the
+     sorting order may well make sense, though.
+
+
+File: xorriso.info,  Node: AqDrive,  Next: Loading,  Prev: ArgSort,  Up: Options
+
+9.2 Aquiring source and target drive
 ====================================
 
 The effect of aquiring a drive may depend on several options in the
@@ -584,7 +616,7 @@ commands which aquire the drive.
 
 File: xorriso.info,  Node: Loading,  Next: Insert,  Prev: AqDrive,  Up: Options
 
-9.2 Influencing the behavior of image loading
+9.3 Influencing the behavior of image loading
 =============================================
 
 The following options should normally be performed before loading an
@@ -847,7 +879,7 @@ activate them only after image loading.
 
 File: xorriso.info,  Node: Insert,  Next: SetInsert,  Prev: Loading,  Up: Options
 
-9.3 Inserting files into ISO image
+9.4 Inserting files into ISO image
 ==================================
 
 The following commands expect file addresses of two kinds: *disk_path*
@@ -1040,7 +1072,7 @@ filesystem.
 
 File: xorriso.info,  Node: SetInsert,  Next: Manip,  Prev: Insert,  Up: Options
 
-9.4 Settings for file insertion
+9.5 Settings for file insertion
 ===============================
 
 -file_size_limit value [value [...]] --
@@ -1209,7 +1241,7 @@ File: xorriso.info,  Node: SetInsert,  Next: Manip,  Prev: Insert,  Up: Options
 
 File: xorriso.info,  Node: Manip,  Next: CmdFind,  Prev: SetInsert,  Up: Options
 
-9.5 File manipulations
+9.6 File manipulations
 ======================
 
 The following commands manipulate files in the ISO image, regardless
@@ -1394,7 +1426,7 @@ whether they stem from the loaded image or were newly inserted.
 
 File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Options
 
-9.6 Tree traversal command -find
+9.7 Tree traversal command -find
 ================================
 
 -find iso_rr_path [test [op] [test ...]] [-exec action [params]] --
@@ -1643,7 +1675,7 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Options
 
 File: xorriso.info,  Node: Filter,  Next: Writing,  Prev: CmdFind,  Up: Options
 
-9.7 Filters for data file content
+9.8 Filters for data file content
 =================================
 
 *Filters* may be installed between data files in the ISO image and their
@@ -1731,7 +1763,7 @@ there are many small files.
 
 File: xorriso.info,  Node: Writing,  Next: SetWrite,  Prev: Filter,  Up: Options
 
-9.8 Writing the result, drive control
+9.9 Writing the result, drive control
 =====================================
 
 (see also paragraph about settings below)
@@ -1885,8 +1917,8 @@ File: xorriso.info,  Node: Writing,  Next: SetWrite,  Prev: Filter,  Up: Options
 
 File: xorriso.info,  Node: SetWrite,  Next: Bootable,  Prev: Writing,  Up: Options
 
-9.9 Settings for result writing
-===============================
+9.10 Settings for result writing
+================================
 
 Rock Ridge info will be generated by the program unconditionally.  ACLs
 will be written according to the setting of option -acl.
@@ -2170,7 +2202,7 @@ will be written according to the setting of option -acl.
 
 File: xorriso.info,  Node: Bootable,  Next: Jigdo,  Prev: SetWrite,  Up: Options
 
-9.10 Bootable ISO images
+9.11 Bootable ISO images
 ========================
 
 Contrary to published specifications many BIOSes will load an El Torito
@@ -2397,7 +2429,7 @@ filesystem and announced by an MBR partition table entry.
 
 File: xorriso.info,  Node: Jigdo,  Next: Charset,  Prev: Bootable,  Up: Options
 
-9.11 Jigdo Template Extraction
+9.12 Jigdo Template Extraction
 ==============================
 
 From man genisoimage: "Jigdo is a tool to help in the distribution of
@@ -2476,7 +2508,7 @@ emulation, and padding will be counted as part of the ISO image.
 
 File: xorriso.info,  Node: Charset,  Next: Exception,  Prev: Jigdo,  Up: Options
 
-9.12 Character sets
+9.13 Character sets
 ===================
 
 File names are strings of non-zero bytes with 8 bit each. Unfortunately
@@ -2528,7 +2560,7 @@ display on your terminal.
 
 File: xorriso.info,  Node: Exception,  Next: DialogCtl,  Prev: Charset,  Up: Options
 
-9.13 Exception processing
+9.14 Exception processing
 =========================
 
 Since the tasks of `xorriso' are manifold and prone to external
@@ -2643,7 +2675,7 @@ failed unexpectedly.
 
 File: xorriso.info,  Node: DialogCtl,  Next: Inquiry,  Prev: Exception,  Up: Options
 
-9.14 Dialog mode control
+9.15 Dialog mode control
 ========================
 
 -dialog "on"|"off"|"single_line"
@@ -2698,7 +2730,7 @@ File: xorriso.info,  Node: DialogCtl,  Next: Inquiry,  Prev: Exception,  Up: Opt
 
 File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Options
 
-9.15 Drive and media related inquiry actions
+9.16 Drive and media related inquiry actions
 ============================================
 
 -devices
@@ -2796,7 +2828,7 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Opti
 
 File: xorriso.info,  Node: Navigate,  Next: Verify,  Prev: Inquiry,  Up: Options
 
-9.16 Navigation in ISO image and disk filesystem
+9.17 Navigation in ISO image and disk filesystem
 ================================================
 
 -cd iso_rr_path
@@ -2981,7 +3013,7 @@ File: xorriso.info,  Node: Navigate,  Next: Verify,  Prev: Inquiry,  Up: Options
 
 File: xorriso.info,  Node: Verify,  Next: Restore,  Prev: Navigate,  Up: Options
 
-9.17 Evaluation of readability and recovery
+9.18 Evaluation of readability and recovery
 ===========================================
 
 It is not uncommon that optical media produce read errors. The reasons
@@ -3147,7 +3179,7 @@ transmission errors.
 
 File: xorriso.info,  Node: Restore,  Next: Emulation,  Prev: Verify,  Up: Options
 
-9.18 osirrox ISO-to-disk restore options
+9.19 osirrox ISO-to-disk restore options
 ========================================
 
 Normally `xorriso' only writes to disk files which were given as stdio:
@@ -3280,7 +3312,7 @@ The directory permissions on disk have to allow rwx.
 
 File: xorriso.info,  Node: Emulation,  Next: Scripting,  Prev: Restore,  Up: Options
 
-9.19 Command compatibility emulations (cdrtools)
+9.20 Command compatibility emulations (cdrtools)
 ================================================
 
 Writing of ISO 9660 on CD is traditionally done by program mkisofs as
@@ -3458,7 +3490,7 @@ said programs trigger comparable actions.
 
 File: xorriso.info,  Node: Scripting,  Next: Frontend,  Prev: Emulation,  Up: Options
 
-9.20 Scripting, dialog and program control features
+9.21 Scripting, dialog and program control features
 ===================================================
 
 -no_rc
@@ -3624,7 +3656,7 @@ File: xorriso.info,  Node: Scripting,  Next: Frontend,  Prev: Emulation,  Up: Op
 
 File: xorriso.info,  Node: Frontend,  Next: ExDevices,  Prev: Scripting,  Up: Options
 
-9.21 Support for frontend programs via stdin and stdout
+9.22 Support for frontend programs via stdin and stdout
 =======================================================
 
 -pkt_output "on"|"off"
@@ -4355,6 +4387,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -iso_rr_pattern   controls pattern expansion: Manip.        (line  10)
 * -jigdo   clears JTE or or adds parameter to JTE: Jigdo.     (line  33)
 * -joliet   enables production of Joliet tree: SetWrite.      (line  10)
+* -list_arg_sorting   prints sorting order of -x: ArgSort.    (line  24)
 * -list_delimiter   replaces '--':       Scripting.           (line  60)
 * -list_extras   lists compile time extra features: Scripting.
                                                               (line  26)
@@ -4460,6 +4493,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -volid   sets volume id:               SetWrite.            (line  93)
 * -volset_id   sets volume set id:       SetWrite.            (line 112)
 * -volume_date   sets volume timestamp:  SetWrite.            (line 139)
+* -x   enables automatic execution order of options: ArgSort. (line  16)
 * -xattr   controls handling of xattr (EA): Loading.          (line 150)
 * -zisofs   controls zisofs production:  SetWrite.            (line 203)
 
@@ -4481,7 +4515,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * ACL, show in ISO image, -getfacl_r:    Navigate.            (line  77)
 * Appendable media, _definition:         Media.               (line  38)
 * Appended Filesystem Image, -append_partition: Bootable.     (line 199)
-* Backslash Interpretation, _definition: Processing.          (line  48)
+* Automatic execution order, of options, -x: ArgSort.         (line  16)
+* Backslash Interpretation, _definition: Processing.          (line  49)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 189)
 * Backup, enable features, -for_backup:  Loading.             (line 184)
 * Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 168)
@@ -4593,7 +4628,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * iso_rr_path, _definition:              Insert.              (line   7)
 * Jigdo Template Extraction, -jigdo:     Jigdo.               (line  33)
 * Jigdo Template Extraction, _definition: Jigdo.              (line   6)
-* List delimiter, _definiton:            Processing.          (line   8)
+* List delimiter, _definiton:            Processing.          (line   9)
 * MBR, _definiton:                       Extras.              (line  26)
 * MBR, set, -boot_image system_area=:    Bootable.            (line 121)
 * MD5, control handling, -md5:           Loading.             (line 155)
@@ -4630,7 +4665,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Partition offset, _definiton:          Bootable.            (line 146)
 * Partition table, _definiton:           Bootable.            (line 128)
 * Pathspec, _definition:                 SetInsert.           (line 120)
-* Pattern expansion, _definition:        Processing.          (line  22)
+* Pattern expansion, _definition:        Processing.          (line  23)
 * Pattern expansion, for disk paths, -disk_pattern: Insert.   (line  31)
 * Pattern expansion, for ISO paths, -iso_rr_pattern: Manip.   (line  10)
 * Permissions, in ISO image, -chmod:     Manip.               (line  58)
@@ -4665,7 +4700,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Program, show current settings, -status: Scripting.         (line  47)
 * Program, status history, -status_history_max: Scripting.    (line  56)
 * Program, wait a time span, -sleep:     Scripting.           (line 114)
-* Quoted input, _definiton:              Processing.          (line  42)
+* Quoted input, _definiton:              Processing.          (line  43)
 * Recovery, retrieve blocks, -check_media: Verify.            (line  21)
 * Rename, in ISO image, -mv:             Manip.               (line  35)
 * Restore, copy file into disk file, -paste_in: Restore.      (line 121)
@@ -4686,6 +4721,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Session, mount command line, -mount_cmd: Inquiry.           (line  41)
 * Session, mount parameters, -mount_opts: Inquiry.            (line  57)
 * Session, select as input, -load:       Loading.             (line  11)
+* Sorting order, for -x, -list_arg_sorting: ArgSort.          (line  24)
 * SUN Disk Label, production:            Bootable.            (line 187)
 * SUN SPARC boot images, activation:     Bootable.            (line 220)
 * System area, _definiton:               Bootable.            (line 121)
@@ -4737,51 +4773,52 @@ Node: Methods8817
 Node: Drives11386
 Node: Extras14699
 Node: Processing18416
-Node: Dialog21886
-Node: Options23549
-Node: AqDrive25157
-Node: Loading28194
-Node: Insert42463
-Node: SetInsert52169
-Node: Manip60737
-Node: CmdFind69467
-Node: Filter81572
-Node: Writing85910
-Node: SetWrite93911
-Node: Bootable108214
-Node: Jigdo121434
-Node: Charset125680
-Node: Exception128439
-Node: DialogCtl134552
-Node: Inquiry137139
-Node: Navigate142002
-Node: Verify150260
-Node: Restore158927
-Node: Emulation165832
-Node: Scripting175637
-Node: Frontend182802
-Node: Examples184101
-Node: ExDevices185278
-Node: ExCreate185937
-Node: ExDialog187219
-Node: ExGrowing188482
-Node: ExModifying189287
-Node: ExBootable189790
-Node: ExCharset190342
-Node: ExPseudo191162
-Node: ExCdrecord192060
-Node: ExMkisofs192377
-Node: ExGrowisofs193717
-Node: ExException194852
-Node: ExTime195306
-Node: ExIncBackup195765
-Node: ExRestore199751
-Node: ExRecovery200711
-Node: Files201281
-Node: Seealso202579
-Node: Bugreport203302
-Node: Legal203883
-Node: CommandIdx204813
-Node: ConceptIdx219909
+Node: Dialog21960
+Node: Options23623
+Node: ArgSort25292
+Node: AqDrive26646
+Node: Loading29683
+Node: Insert43952
+Node: SetInsert53658
+Node: Manip62226
+Node: CmdFind70956
+Node: Filter83061
+Node: Writing87399
+Node: SetWrite95400
+Node: Bootable109705
+Node: Jigdo122925
+Node: Charset127171
+Node: Exception129930
+Node: DialogCtl136043
+Node: Inquiry138630
+Node: Navigate143493
+Node: Verify151751
+Node: Restore160418
+Node: Emulation167323
+Node: Scripting177128
+Node: Frontend184293
+Node: Examples185592
+Node: ExDevices186769
+Node: ExCreate187428
+Node: ExDialog188710
+Node: ExGrowing189973
+Node: ExModifying190778
+Node: ExBootable191281
+Node: ExCharset191833
+Node: ExPseudo192653
+Node: ExCdrecord193551
+Node: ExMkisofs193868
+Node: ExGrowisofs195208
+Node: ExException196343
+Node: ExTime196797
+Node: ExIncBackup197256
+Node: ExRestore201242
+Node: ExRecovery202202
+Node: Files202772
+Node: Seealso204070
+Node: Bugreport204793
+Node: Legal205374
+Node: CommandIdx206304
+Node: ConceptIdx221546
 
 End Tag Table
