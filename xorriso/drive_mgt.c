@@ -2424,7 +2424,8 @@ failed_to_write:;
      if(post_read_time - xorriso->last_update_time >=
         xorriso->pacifier_interval)
        Xorriso_pacifier_callback(xorriso, "blocks read",
-                 xorriso->pacifier_count, xorriso->pacifier_total, "", 8 | 16);
+                 xorriso->pacifier_count, xorriso->pacifier_total, "",
+                 8 | 16 | (128 * (job->use_dev == 1)));
    }
  }
  if(prev_quality >= 0) {
