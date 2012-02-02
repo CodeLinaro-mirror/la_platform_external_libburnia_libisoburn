@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.2.1, Jan 31, 2012"
+.TH XORRISO 1 "Version 1.2.1, Feb 02, 2012"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -586,8 +586,10 @@ Enable automatic sorting of program arguments to a sequence that most likely
 makes some sense. This command may be given at any position among the commands
 which are handed over as program arguments.
 .br
-It works only if it is given as program argument. I.e. not 
-in startup files. not with \-options_from_file, not in dialog mode.
+It works only if it is given as program argument, and with a single dash.
+I.e. not in startup files, not with \-options_from_file, not in dialog mode,
+not as "x" and not as "\-\-x". It affects only the commands given
+as program arguments.
 .TP
 \fB\-list_arg_sorting\fR
 List all xorriso commands in the order which applies if option \-x is in effect.

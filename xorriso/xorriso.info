@@ -543,8 +543,10 @@ behavior at the cost of losing freedom of expression.
      most likely makes some sense. This command may be given at any
      position among the commands which are handed over as program
      arguments.
-     It works only if it is given as program argument. I.e. not in
-     startup files. not with -options_from_file, not in dialog mode.
+     It works only if it is given as program argument, and with a
+     single dash.  I.e. not in startup files, not with
+     -options_from_file, not in dialog mode, not as "x" and not as
+     "--x". It affects only the commands given as program arguments.
 
 -list_arg_sorting
      List all xorriso commands in the order which applies if option -x
@@ -4387,7 +4389,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -iso_rr_pattern   controls pattern expansion: Manip.        (line  10)
 * -jigdo   clears JTE or or adds parameter to JTE: Jigdo.     (line  33)
 * -joliet   enables production of Joliet tree: SetWrite.      (line  10)
-* -list_arg_sorting   prints sorting order of -x: ArgSort.    (line  24)
+* -list_arg_sorting   prints sorting order of -x: ArgSort.    (line  26)
 * -list_delimiter   replaces '--':       Scripting.           (line  60)
 * -list_extras   lists compile time extra features: Scripting.
                                                               (line  26)
@@ -4721,7 +4723,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Session, mount command line, -mount_cmd: Inquiry.           (line  41)
 * Session, mount parameters, -mount_opts: Inquiry.            (line  57)
 * Session, select as input, -load:       Loading.             (line  11)
-* Sorting order, for -x, -list_arg_sorting: ArgSort.          (line  24)
+* Sorting order, for -x, -list_arg_sorting: ArgSort.          (line  26)
 * SUN Disk Label, production:            Bootable.            (line 187)
 * SUN SPARC boot images, activation:     Bootable.            (line 220)
 * System area, _definiton:               Bootable.            (line 121)
@@ -4776,49 +4778,49 @@ Node: Processing18416
 Node: Dialog21960
 Node: Options23623
 Node: ArgSort25292
-Node: AqDrive26646
-Node: Loading29683
-Node: Insert43952
-Node: SetInsert53658
-Node: Manip62226
-Node: CmdFind70956
-Node: Filter83061
-Node: Writing87399
-Node: SetWrite95400
-Node: Bootable109705
-Node: Jigdo122925
-Node: Charset127171
-Node: Exception129930
-Node: DialogCtl136043
-Node: Inquiry138630
-Node: Navigate143493
-Node: Verify151751
-Node: Restore160418
-Node: Emulation167323
-Node: Scripting177128
-Node: Frontend184293
-Node: Examples185592
-Node: ExDevices186769
-Node: ExCreate187428
-Node: ExDialog188710
-Node: ExGrowing189973
-Node: ExModifying190778
-Node: ExBootable191281
-Node: ExCharset191833
-Node: ExPseudo192653
-Node: ExCdrecord193551
-Node: ExMkisofs193868
-Node: ExGrowisofs195208
-Node: ExException196343
-Node: ExTime196797
-Node: ExIncBackup197256
-Node: ExRestore201242
-Node: ExRecovery202202
-Node: Files202772
-Node: Seealso204070
-Node: Bugreport204793
-Node: Legal205374
-Node: CommandIdx206304
-Node: ConceptIdx221546
+Node: AqDrive26767
+Node: Loading29804
+Node: Insert44073
+Node: SetInsert53779
+Node: Manip62347
+Node: CmdFind71077
+Node: Filter83182
+Node: Writing87520
+Node: SetWrite95521
+Node: Bootable109826
+Node: Jigdo123046
+Node: Charset127292
+Node: Exception130051
+Node: DialogCtl136164
+Node: Inquiry138751
+Node: Navigate143614
+Node: Verify151872
+Node: Restore160539
+Node: Emulation167444
+Node: Scripting177249
+Node: Frontend184414
+Node: Examples185713
+Node: ExDevices186890
+Node: ExCreate187549
+Node: ExDialog188831
+Node: ExGrowing190094
+Node: ExModifying190899
+Node: ExBootable191402
+Node: ExCharset191954
+Node: ExPseudo192774
+Node: ExCdrecord193672
+Node: ExMkisofs193989
+Node: ExGrowisofs195329
+Node: ExException196464
+Node: ExTime196918
+Node: ExIncBackup197377
+Node: ExRestore201363
+Node: ExRecovery202323
+Node: Files202893
+Node: Seealso204191
+Node: Bugreport204914
+Node: Legal205495
+Node: CommandIdx206425
+Node: ConceptIdx221667
 
 End Tag Table
