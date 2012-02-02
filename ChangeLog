@@ -1,4 +1,9 @@
-SVN trunk (to become libisoburn-1.2.0.tar.gz or higher)
+SVN trunk (to become libisoburn-1.2.2.tar.gz or higher)
+===============================================================================
+* New commands -x, -list_arg_sorting
+
+
+libisoburn-1.2.0.tar.gz  Sat Jan 28 2012
 ===============================================================================
 * Bug fix: mkisofs emulation did not record mtime in ECMA-119 directories
 * Bug fix: Program abort while drive tray is loading led to endless loop
@@ -7,7 +12,6 @@ SVN trunk (to become libisoburn-1.2.0.tar.gz or higher)
 * New relaxations isoburn_igopt_joliet_rec_mtime,
   isoburn_igopt_iso1999_rec_mtime
 * Made -compliance "rec_mtime" default for xorriso
-
 
 libisoburn-1.1.8.tar.gz  Mon Nov 21 2011
 ===============================================================================
