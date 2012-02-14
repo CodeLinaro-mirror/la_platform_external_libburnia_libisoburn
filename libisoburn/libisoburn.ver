@@ -2,6 +2,7 @@ LIBISOBURN1 {
 global:
 isoburn_activate_session;
 isoburn_attach_image;
+isoburn_attach_start_lba;
 isoburn_cancel_prepared_write;
 isoburn_disc_available_space;
 isoburn_disc_erasable;
@@ -18,6 +19,7 @@ isoburn_drive_set_msgs_submit;
 isoburn_drive_wrote_well;
 isoburn_finish;
 isoburn_get_attached_image;
+isoburn_get_attached_start_lba;
 isoburn_get_fifo_status;
 isoburn_get_min_start_byte;
 isoburn_get_mount_params;

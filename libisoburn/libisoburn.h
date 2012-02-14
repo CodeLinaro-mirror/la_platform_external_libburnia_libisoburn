@@ -1629,6 +1629,14 @@ int isoburn_igopt_get_disc_label(struct isoburn_imgen_opts *opts,
 */
 IsoImage *isoburn_get_attached_image(struct burn_drive *d);
 
+/** Get the start address of the image that is attached to the drive, if any.
+    @since 1.2.2
+    @param d The drive to inquire
+    @return  The logical block address where the System Area of the image
+             starts. <0 means that the address is invalid.
+*/
+int isoburn_get_attached_start_lba(struct burn_drive *d);
+
 
 /** Load the ISO filesystem directory tree from the medium in the given drive.
     This will give libisoburn the base on which it can let libisofs perform
@@ -1712,6 +1720,17 @@ int isoburn_get_img_partition_offset(struct burn_drive *drive,
     @return <=0 error , 1 = success
 */ 
 int isoburn_attach_image(struct burn_drive *d, IsoImage *image);
+
+
+/** Set the start address of the image that is attached to the drive, if any.
+    @since 1.2.2
+    @param d    The drive to inquire
+    @param lba  The logical block address where the System Area of the image
+                starts. <0 means that the address is invalid.
+    @param flag Bitfield, submit 0 for now.
+    @return     <=0 error (e.g. because no image is attached), 1 = success
+*/
+int isoburn_attach_start_lba(struct burn_drive *d, int lba, int flag);
 
 
 /** Return the best possible estimation of the currently available capacity of

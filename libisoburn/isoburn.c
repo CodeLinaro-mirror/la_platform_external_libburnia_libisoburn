@@ -142,6 +142,7 @@ int isoburn_new(struct isoburn **objpt, int flag)
  o->target_iso_head_size= Libisoburn_target_head_sizE;
  o->target_iso_head= NULL;
  o->image= NULL;
+ o->image_start_lba= -1;
  o->iso_data_source= NULL;
  o->read_pacifier= NULL;
  o->read_pacifier_handle= NULL;
