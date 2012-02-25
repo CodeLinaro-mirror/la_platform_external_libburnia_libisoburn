@@ -1667,14 +1667,20 @@ int Xorriso_make_restore_path(struct XorrisO *xorriso,
    ipfx= Xorriso_lst_get_text(s, 0);
    li= strlen(ipfx);
    dpfx= Xorriso_lst_get_text(d, 0);
-   if(strncmp(img_path, ipfx, li) != 0)
+   if(li == 1 && ipfx[0] == '/') {
+     li= 0;
+     if(img_path[0] != '/')
  continue;
-   if(img_path[li] != 0 && img_path[li] != '/')
+   } else {
+     if(strncmp(img_path, ipfx, li) != 0)
  continue;
+     if(img_path[li] != 0 && img_path[li] != '/')
+ continue;
+   }
    if(strlen(dpfx) + strlen(img_path) - li + 1 >= SfileadrL)
      return(-1);
    if(img_path[li]=='/')
-     sprintf(disk_path, "%s/%s", dpfx, img_path + strlen(ipfx) + 1);
+     sprintf(disk_path, "%s/%s", dpfx, img_path + li + 1);
    else
      strcpy(disk_path, dpfx);
    found_s= s;
