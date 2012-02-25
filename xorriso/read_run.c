@@ -596,7 +596,7 @@ int Xorriso_tree_restore_node(struct XorrisO *xorriso, IsoNode *node,
           xorriso->pacifier_byte_count - last_p_count >= 128*1024) {
          Xorriso_pacifier_callback(xorriso, "files restored",
                              xorriso->pacifier_count,
-                             xorriso->pacifier_total, "", 2|4);
+                             xorriso->pacifier_total, "", 2 | 4 | 8);
          last_p_count= xorriso->pacifier_byte_count;
        }
      }
@@ -1044,7 +1044,7 @@ went_well:;
  if(!(flag&2))
    Xorriso_pacifier_callback(xorriso, "files restored",
                              xorriso->pacifier_count,
-                             xorriso->pacifier_total, "", 4);
+                             xorriso->pacifier_total, "", 4 | 8);
  ret= 1;
 ex:;
  if(split_parts!=NULL) 
