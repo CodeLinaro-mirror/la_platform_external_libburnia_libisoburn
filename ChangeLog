@@ -1,6 +1,8 @@
 SVN trunk (to become libisoburn-1.2.2.tar.gz or higher)
 ===============================================================================
 * New commands -x, -list_arg_sorting
+* New API calls isoburn_get_attached_start_lba(), isoburn_attach_start_lba()
+* Bug fix: -osirrox on:sort_lba_on -extract from / restored nearly nothing
 
 
 libisoburn-1.2.0.tar.gz  Sat Jan 28 2012
