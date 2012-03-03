@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.2.1, Feb 02, 2012"
+@c man .TH XORRISO 1 "Version 1.2.1, Feb 03, 2012"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2389,6 +2389,26 @@ Like -set_filter but affecting all data files below eventual directories.
 @cindex Image, discard pending changes, -rollback
 Discard the manipulated ISO image and reload it from -indev.
 (Use -rollback_end if immediate program end is desired.)
+@c man .TP
+@item -changes_pending "no"|"yes"|"mkisofs_printed"|"show_status"
+@kindex -changes_pending   overrides change status
+@cindex Image, override change status, -changes_pending
+Write runs are performed only if a change of the image has been made 
+since the image was loaded or created blank. Vice versa the program will
+start a write run for pending changes when it ends normally (i.e. not by abort
+and not by command -rollback_end).
+@*
+The command -changes_pending can be used to override the automatically
+determined state. This is mainly useful for setting state "yes" despite
+no real changes were made. The sequence -changes_pending "no" -end
+is equivalent to the command -rollback_end. State "mkisofs_printed"
+is caused by emulation command -as mkisofs if option -print-size is present.
+@*
+The pseudo-state "show_status" can be used to print the current state to result
+channel.
+@*
+Image loading or manipulations which happen after this command will again
+update automatically the change status of the image.
 @c man .TP
 @item -commit
 @kindex -commit   writes pending ISO image

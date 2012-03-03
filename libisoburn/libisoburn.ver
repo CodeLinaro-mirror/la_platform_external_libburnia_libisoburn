@@ -136,6 +136,7 @@ Xorriso_option_boot_image;
 Xorriso_option_calm_drive;
 Xorriso_option_cdi;
 Xorriso_option_cdx;
+Xorriso_option_changes_pending;
 Xorriso_option_charset;
 Xorriso_option_check_md5;
 Xorriso_option_check_media;
