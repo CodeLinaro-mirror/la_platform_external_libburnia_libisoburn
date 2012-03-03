@@ -2369,6 +2369,10 @@ The reserved filter name "@minus{}@minus{}remove-all-filters" revokes
 filtering. This will revoke suffix renamings as well.
 Use "@minus{}@minus{}remove-all-filters+" to
 prevent any suffix renaming.
+@*
+Attaching or detaching filters will not alter the state of -changes_pending.
+If the filter manipulations shall be the only changes in a write run, then
+explicitely execute -changes_pending "yes".
 @c man .TP
 @item -set_filter_r name iso_rr_path [***]
 @kindex -set_filter_r   applies filter to file tree

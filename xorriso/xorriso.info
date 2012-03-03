@@ -1757,6 +1757,10 @@ there are many small files.
      The reserved filter name "--remove-all-filters" revokes filtering.
      This will revoke suffix renamings as well.  Use
      "--remove-all-filters+" to prevent any suffix renaming.
+     Attaching or detaching filters will not alter the state of
+     -changes_pending.  If the filter manipulations shall be the only
+     changes in a write run, then explicitely execute -changes_pending
+     "yes".
 
 -set_filter_r name iso_rr_path [***]
      Like -set_filter but affecting all data files below eventual
@@ -4481,7 +4485,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -session_log   logs written sessions:  Scripting.           (line 138)
 * -session_string   composes session info line: Inquiry.      (line  67)
 * -set_filter   applies filter to file:  Filter.              (line  60)
-* -set_filter_r   applies filter to file tree: Filter.        (line  85)
+* -set_filter_r   applies filter to file tree: Filter.        (line  89)
 * -setfacl   sets ACL in ISO image:      Manip.               (line  73)
 * -setfacl_list   sets ACL in ISO image: Manip.               (line 101)
 * -setfacl_r   sets ACL in ISO image:    Manip.               (line  98)
@@ -4594,7 +4598,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Examples:                              Examples.            (line   6)
 * extattr, _definiton:                   Extras.              (line  54)
 * Filter, _definition:                   Filter.              (line   6)
-* Filter, apply to file tree, -set_filter_r: Filter.          (line  85)
+* Filter, apply to file tree, -set_filter_r: Filter.          (line  89)
 * Filter, apply to file, -set_filter:    Filter.              (line  60)
 * Filter, ban registration, -close_filter_list: Filter.       (line  52)
 * Filter, register, -external_filter:    Filter.              (line  20)
@@ -4803,42 +4807,42 @@ Node: SetInsert53787
 Node: Manip62358
 Node: CmdFind71091
 Node: Filter83198
-Node: Writing87536
-Node: SetWrite96495
-Node: Bootable110800
-Node: Jigdo124021
-Node: Charset128267
-Node: Exception131026
-Node: DialogCtl137139
-Node: Inquiry139734
-Node: Navigate144597
-Node: Verify152857
-Node: Restore161524
-Node: Emulation168430
-Node: Scripting178229
-Node: Frontend185381
-Node: Examples186681
-Node: ExDevices187858
-Node: ExCreate188517
-Node: ExDialog189800
-Node: ExGrowing191063
-Node: ExModifying191868
-Node: ExBootable192371
-Node: ExCharset192923
-Node: ExPseudo193743
-Node: ExCdrecord194641
-Node: ExMkisofs194958
-Node: ExGrowisofs196298
-Node: ExException197433
-Node: ExTime197887
-Node: ExIncBackup198346
-Node: ExRestore202332
-Node: ExRecovery203292
-Node: Files203862
-Node: Seealso205160
-Node: Bugreport205883
-Node: Legal206464
-Node: CommandIdx207394
-Node: ConceptIdx222709
+Node: Writing87753
+Node: SetWrite96712
+Node: Bootable111017
+Node: Jigdo124238
+Node: Charset128484
+Node: Exception131243
+Node: DialogCtl137356
+Node: Inquiry139951
+Node: Navigate144814
+Node: Verify153074
+Node: Restore161741
+Node: Emulation168647
+Node: Scripting178446
+Node: Frontend185598
+Node: Examples186898
+Node: ExDevices188075
+Node: ExCreate188734
+Node: ExDialog190017
+Node: ExGrowing191280
+Node: ExModifying192085
+Node: ExBootable192588
+Node: ExCharset193140
+Node: ExPseudo193960
+Node: ExCdrecord194858
+Node: ExMkisofs195175
+Node: ExGrowisofs196515
+Node: ExException197650
+Node: ExTime198104
+Node: ExIncBackup198563
+Node: ExRestore202549
+Node: ExRecovery203509
+Node: Files204079
+Node: Seealso205377
+Node: Bugreport206100
+Node: Legal206681
+Node: CommandIdx207611
+Node: ConceptIdx222926
 
 End Tag Table
