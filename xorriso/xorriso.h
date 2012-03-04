@@ -701,6 +701,7 @@ int Xorriso_option_cdi(struct XorrisO *xorriso, char *iso_rr_path, int flag);
 int Xorriso_option_cdx(struct XorrisO *xorriso, char *disk_path, int flag);
 
 /* Option -changes_pending */
+/* @since 1.2.2 */
 int Xorriso_option_changes_pending(struct XorrisO *xorriso, char *state,
                                    int flag);
 
