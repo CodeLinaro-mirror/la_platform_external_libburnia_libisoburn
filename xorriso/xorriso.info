@@ -149,11 +149,11 @@ File: xorriso.info,  Node: Media,  Next: Methods,  Prev: Model,  Up: Top
 There are two families of media in the MMC standard:
 *Multi-session media* are CD-R, CD-RW, DVD-R, DVD+R, DVD+R/DL, BD-R, and
 unformatted DVD-RW. These media provide a table of content which
-describes their existing sessions. See option *-toc*.
+describes their existing sessions. See command *-toc*.
 Similar to multi-session media are DVD-R DL and minimally blanked
 DVD-RW.  They allow only a single session of which the size must be
-known in advance.  `xorriso' will write onto them only if option -close
-is set to "on".
+known in advance.  `xorriso' will write onto them only if command
+-close is set to "on".
 *Overwriteable media* are DVD-RAM, DVD+RW, BD-RE, and formatted DVD-RW.
 They allow random write access but do not provide information about
 their session history. If they contain one or more ISO 9660 sessions
@@ -181,18 +181,18 @@ formatting to new media if necessary.
 *Appendable* media accept further sessions. Either they are MMC
 multi-session media in appendable state, or they are overwriteable media
 which contain an ISO image suitable for `xorriso'.
-Appendable is the state after writing a session with option -close off.
+Appendable is the state after writing a session with command -close off.
 
 *Closed* media cannot be written. They may contain an ISO image suitable
 for `xorriso'.
 Closed is the state of DVD-ROM media and of multi-session media which
-were written with option -close on. If the drive is read-only hardware
+were written with command -close on. If the drive is read-only hardware
 then it will probably show any media as closed CD-ROM resp. DVD-ROM.
 Overwriteable media assume this state in such read-only drives or if
 they contain unrecognizable data in the first 32 data blocks.
 Read-only drives may or may not show session histories of multi-session
 media. Often only the first and the last session are visible. Sometimes
-not even that. Option -rom_toc_scan might or might not help in such
+not even that. Command -rom_toc_scan might or might not help in such
 cases.
 
 
@@ -203,8 +203,8 @@ File: xorriso.info,  Node: Methods,  Next: Drives,  Prev: Media,  Up: Top
 
 A new empty ISO image gets *created* if there is no input drive with a
 valid ISO 9660 image when the first time an output drive is defined.
-This is achieved by option -dev on blank media or by option -outdev on
-media in any state.
+This is achieved by command -dev on blank media or by command -outdev
+on media in any state.
 The new empty image can be populated with directories and files.
 Before it can be written, the medium in the output drive must get into
 blank state if it was not blank already.
@@ -220,7 +220,7 @@ existing ISO 9660 + Rock Ridge directory tree. It is possible to hide
 files from previous sessions but they still exist on the medium and
 with many types of optical media it is quite easy to recover them by
 mounting older sessions.
-Growing is achieved by option -dev.
+Growing is achieved by command -dev.
 
    The write method of *modifying* produces compact filesystem images
 with no outdated files or directory trees. Modifying can write its
@@ -232,10 +232,10 @@ media but to blank media only.
 So for this method one needs either two optical drives or has to work
 with filesystem objects as source and/or target medium.
 Modifying takes place if input drive and output drive are not the same
-and if option -grow_blindly is set to its default "off".  This is
-achieved by options -indev and -outdev.
+and if command -grow_blindly is set to its default "off".  This is
+achieved by commands -indev and -outdev.
 
-   If option -grow_blindly is set to a non-negative number and if
+   If command -grow_blindly is set to a non-negative number and if
 -indev and -outdev are both set to different drives, then *blind
 growing* is performed. It produces an add-on session which is ready for
 being written to the given block address. This is the usage model of
@@ -312,10 +312,10 @@ Use of backdoors can cause severe memory and/or tty corruption.
 file or device by using its path with the "stdio:" prefix. By default
 any address in the /dev tree without prefix "stdio:" will work only if
 it leads to a MMC drive.
-One may use option *-ban_stdio_write* to surely prevent this risk and
+One may use command *-ban_stdio_write* to surely prevent this risk and
 to allow only MMC drives.
 One may prepend "mmc:" to a path to surely disallow any automatic
-"stdio:".  By option -drive_class one may ban certain paths or allow
+"stdio:".  By command -drive_class one may ban certain paths or allow
 access without prefix "stdio:" to other paths.
 
 
@@ -343,7 +343,7 @@ ISO image.  The content of the boot image files is not in the scope of
 El Torito.
 Most bootable GNU/Linux CDs are equipped with ISOLINUX or GRUB boot
 images.  `xorriso' is able to create or maintain an El Torito object
-which makes such an image bootable. For details see option -boot_image.
+which makes such an image bootable. For details see command -boot_image.
 It is possible to make ISO images bootable from USB stick or other
 hard-disk-like media by -boot_image parameter system_area= . This
 installs a Master Boot Record which may get adjusted according to the
@@ -359,7 +359,7 @@ Endian (SGI), MIPS Little Endian (DEC), SUN SPARC.
 *ACL* are an advanced way of controlling access permissions to file
 objects. Neither ISO 9660 nor Rock Ridge specify a way to record ACLs.
 So libisofs has introduced a standard conformant extension named AAIP
-for that purpose.  It uses this extension if enabled by option *-acl*.
+for that purpose.  It uses this extension if enabled by command *-acl*.
 AAIP enhanced images are supposed to be mountable normally, but one
 cannot expect that the mounted filesystem will show and respect the
 ACLs.  For now, only `xorriso' is able to retrieve those ACLs.  It can
@@ -378,7 +378,7 @@ be attached to file objects. AAIP is able to represent them and
 the user namespace. I.e. those which begin with "user.", like "user.x"
 or "user.whatever". Name has to be a 0 terminated string.  Value may be
 any array of bytes which does not exceed the size of 4095 bytes.  xattr
-processing happens only if it is enabled by option *-xattr*.
+processing happens only if it is enabled by command *-xattr*.
 As with ACL, currently only `xorriso' is able to retrieve xattr from
 AAIP enhanced images, to restore them to xattr capable file systems, or
 to print them.
@@ -393,7 +393,7 @@ File: xorriso.info,  Node: Processing,  Next: Dialog,  Prev: Extras,  Up: Top
 
 Commands are either actions which happen immediately or settings which
 influence following actions. So their sequence does matter, unless they
-are given as program arguments and option *-x* is among them.
+are given as program arguments and command *-x* is among them.
 Commands consist of a command word, followed by zero or more parameter
 words. If the list of parameter words is of variable length (indicated
 by "[...]" or "[***]") then it must be terminated by either the *list
@@ -401,7 +401,7 @@ delimiter*, occur at the end of the argument list, or occur at the end
 of an input line.
 
    At program start the list delimiter is the string "--".  This may be
-changed with the -list_delimiter option in order to allow "--" as
+changed with the -list_delimiter command in order to allow "--" as
 parameter in a variable length list.  However, it is advised to reset
 the delimiter to "--" immediately afterwards.
 For brevity the list delimiter is referred as "--" throughout this text.
@@ -437,13 +437,13 @@ enclose whitespace and make it part of words (e.g. of file names). Each
 mark type can enclose the marks of the other type. A trailing backslash
 \ outside quotations or an open quotation cause the next input line to
 be appended.
-Quoted input accepts any ASCII character except NUL (0) as the content
+Quoted input accepts any 8-bit character except NUL (0) as the content
 of the quotes.  Nevertheless it can be cumbersome for the user to
 produce those characters directly. Therefore quoted input and program
 arguments allow optional *Backslash Interpretation* which can represent
-all ASCII characters except NUL (0) via backslash codes as in $'...' of
+all 8-bit characters except NUL (0) via backslash codes as in $'...' of
 bash.
-This is not enabled by default. See option -backslash_codes.
+This is not enabled by default. See command -backslash_codes.
 
    When the program starts then it first looks for argument -no_rc. If
 this is not present then it looks for its startup files and reads their
@@ -475,7 +475,7 @@ position. The Delete key removes the character under the cursor. Up and
 Down arrow keys navigate through the history of previous input lines.
 See info readline for more info about libreadline.
 
-   Option -page activates a built-in result text pager which may be
+   Command -page activates a built-in result text pager which may be
 convenient in dialog mode. After an action has output the given number
 of terminal lines, the pager prompts the user for a line of input.
 An empty line lets `xorriso' resume work until the next page is output.
@@ -497,8 +497,8 @@ File: xorriso.info,  Node: Options,  Next: Examples,  Prev: Dialog,  Up: Top
 *********
 
 All command words are shown with a leading dash although this dash is
-not mandatory for the option to be recognized. Nevertheless within
-option -as the dashes of the emulated options are mandatory.
+not mandatory for the command to be recognized. Nevertheless within
+command -as the dashes of the emulated commands are mandatory.
 Normally any number of leading dashes is ignored with command words and
 inner dashes are interpreted as underscores.
 
@@ -522,7 +522,7 @@ inner dashes are interpreted as underscores.
 * Inquiry::             Drive and media related inquiry actions
 * Navigate::            Navigation in ISO image and disk filesystem
 * Verify::              Evaluation of readability and recovery
-* Restore::             osirrox ISO-to-disk restore options
+* Restore::             osirrox ISO-to-disk restore commands
 * Emulation::           Command compatibility emulations (cdrtools)
 * Scripting::           Scripting, dialog and program control features
 * Frontend::            Support for frontend programs via stdin and stdout
@@ -554,7 +554,7 @@ loss of expressivity.
      program arguments.
 
 -list_arg_sorting
-     List all xorriso commands in the order which applies if option -x
+     List all xorriso commands in the order which applies if command -x
      is in effect.
      This list may also be helpful without -x for a user who ponders
      over the sequence in which to put commands. Deviations from the
@@ -566,7 +566,7 @@ File: xorriso.info,  Node: AqDrive,  Next: Loading,  Prev: ArgSort,  Up: Options
 9.2 Acquiring source and target drive
 =====================================
 
-The effect of acquiring a drive may depend on several options in the
+The effect of acquiring a drive may depend on several commands in the
 next paragraph "Influencing the behavior of image loading".  If
 desired, their enabling commands have to be performed before the
 commands which acquire the drive.
@@ -626,13 +626,14 @@ File: xorriso.info,  Node: Loading,  Next: Insert,  Prev: AqDrive,  Up: Options
 9.3 Influencing the behavior of image loading
 =============================================
 
-The following options should normally be performed before loading an
+The following commands should normally be performed before loading an
 image by acquiring an input drive. In rare cases it is desirable to
 activate them only after image loading.
 
 -load entity id
      Load a particular (possibly outdated) ISO session from -dev or
-     -indev.  Usually all available sessions are shown with option -toc.
+     -indev.  Usually all available sessions are shown with command
+     -toc.
      entity depicts the kind of addressing. id depicts the particular
      address. The following entities are defined:
      "auto" with any id addresses the last session in -toc. This is the
@@ -707,7 +708,7 @@ activate them only after image loading.
      given search pattern. When refusing an image, give up the input
      drive and issue an event of the given severity (like FAILURE, see
      -abort_on). An empty search pattern accepts any image.
-     This option does not hamper the creation of an empty image from
+     This command does not hamper the creation of an empty image from
      blank input media and does not discard an already loaded image.
 
 -in_charset character_set_name
@@ -766,13 +767,13 @@ activate them only after image loading.
      will obtain ACLs from disk file objects, store ACLs in the ISO
      image using the libisofs specific AAIP format, load AAIP data from
      ISO images, test ACL during file comparison, and restore ACLs to
-     disk files when extracting them from ISO images.  See also options
-     -getfacl, -setfacl.
+     disk files when extracting them from ISO images.  See also
+     commands -getfacl, -setfacl.
 
 -xattr "on"|"off"
      Enable or disable processing of xattr attributes in user namespace.
      If enabled, then `xorriso' will handle xattr similar to ACL.  See
-     also options -getfattr, -setfattr and above paragraph about xattr.
+     also commands -getfattr, -setfattr and above paragraph about xattr.
 
 -md5 "on"|"all"|"off"|"load_check_off"
      Enable or disable processing of MD5 checksums for the overall
@@ -780,7 +781,7 @@ activate them only after image loading.
      checksum tags get loaded only if the tags of superblock and
      directory tree match properly. The MD5 checksums of data files and
      whole session get loaded from the image if there are any.
-     With options -compare and -update the recorded MD5 of a file will
+     With commands -compare and -update the recorded MD5 of a file will
      be used to avoid content reading from the image. Only the disk file
      content will be read and compared with that MD5. This can save
      much time if -disk_dev_ino "on" is not suitable.
@@ -800,7 +801,7 @@ activate them only after image loading.
      checksum tag of the first session.  Therefore load_check_off is in
      effect when `xorriso' -as mkisofs option -M is performed.
      The test can be re-enabled by mode "load_check_on".
-     Checksums can be exploited via options -check_md5, -check_md5_r,
+     Checksums can be exploited via commands -check_md5, -check_md5_r,
      via find actions get_md5, check_md5, and via -check_media.
 
 -for_backup
@@ -986,7 +987,7 @@ filesystem.
      they do not match, then perform the necessary image manipulations
      to make iso_rr_path a matching copy of disk_path. By default this
      comparison will imply lengthy content reading before a decision is
-     made. Options -disk_dev_ino or -md5 may accelerate comparison if
+     made. Commands -disk_dev_ino or -md5 may accelerate comparison if
      they were already in effect when the loaded session was recorded.
      If disk_path is a directory and iso_rr_path does not exist yet,
      then the whole subtree will be inserted. Else only directory
@@ -997,7 +998,7 @@ filesystem.
      both addresses get compared whether they have counterparts below
      the other address and whether both counterparts match. If there is
      a mismatch then the necessary update manipulation is done.
-     Note that the comparison result may depend on option -follow. Its
+     Note that the comparison result may depend on command -follow. Its
      setting should always be the same as with the first adding of
      disk_path as iso_rr_path.
      If iso_rr_path does not exist yet, then it gets added. If
@@ -1027,11 +1028,11 @@ filesystem.
      /file/part_2_of_3_at_2047m_with_2047m_of_5753194821 \
      -cut_out /my/disk/file 4094m 2047m \
      /file/part_3_of_3_at_4094m_with_2047m_of_5753194821
-     While option -split_size is set larger than 0, and if all pieces
+     While command -split_size is set larger than 0, and if all pieces
      of a file reside in the same ISO directory with no other files,
      and if the names look like above, then their ISO directory will be
-     recognized and handled like a regular file. This affects options
-     -compare*, -update*, and overwrite situations.  See option
+     recognized and handled like a regular file. This affects commands
+     -compare*, -update*, and overwrite situations.  See command
      -split_size for details.
 
 -cpr disk_path [***] iso_rr_path
@@ -1225,10 +1226,10 @@ File: xorriso.info,  Node: SetInsert,  Next: Manip,  Prev: Insert,  Up: Options
      Default is 0 which will exclude files larger than -file_size_limit
      by a FAILURE event.  A well tested -split_size is 2047m. Sizes
      above -file_size_limit are not permissible.
-     While option -split_size is set larger than 0 such a directory
+     While command -split_size is set larger than 0 such a directory
      with split file pieces will be recognized and handled like a
-     regular file by options -compare* , -update*, and in overwrite
-     situations. There are -ossirox options "concat_split_on" and
+     regular file by commands -compare* , -update*, and in overwrite
+     situations. There are -ossirox parameters "concat_split_on" and
      "concat_split_off" which control the handling when files get
      restored to disk.
      In order to be recognizable, the names of the part files have to
@@ -1274,7 +1275,7 @@ whether they stem from the loaded image or were newly inserted.
 
 -rm_r iso_rr_path [***]
      Delete the given files or directory trees from the ISO image.  See
-     also the note with option -rm.
+     also the note with command -rm.
 
 -rmdir iso_rr_path [***]
      Delete empty directories.
@@ -1365,7 +1366,7 @@ whether they stem from the loaded image or were newly inserted.
      Only names from the user namespace are allowed. I.e. a name has to
      begin with "user.", like "user.x" or "user.whatever".
      Values and names undergo the normal input processing of `xorriso'.
-     See also option -backslash_codes. Other than with option
+     See also command -backslash_codes. Other than with command
      -setfattr_list, the byte value 0 cannot be expressed via -setfattr.
 
 -setfattr_r [-]name value iso_rr_path [***]
@@ -1389,7 +1390,7 @@ whether they stem from the loaded image or were newly inserted.
      allowed in names.  Value may contain any kind of bytes. It must be
      in quotes. Trailing whitespace after the end quote will be
      ignored. Non-printables bytes and quotes must be represented as
-     \XYZ by their octal ASCII code XYZ.  Use code \000 for 0-bytes.
+     \XYZ by their octal 8-bit code XYZ.  Use code \000 for 0-bytes.
 
 -alter_date type timestring iso_rr_path [***]
      Alter the date entries of a file in the ISO image. type is one of
@@ -1606,7 +1607,7 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Options
           channel.
     setfacl
           attaches ACLs after removing existing ones. The new ACL is
-          given in text form as defined with option -setfacl.
+          given in text form as defined with command -setfacl.
           E.g.: -exec setfacl u:lisa:rw,u::rw,g::r,o::-,m::rw --
     getfattr
           prints xattr name-value pairs from user namespace to the
@@ -1628,7 +1629,7 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Options
           safe.  Mode "b" prints backslash encoding. Not suitable for
           shell parsing.
           E.g. -exec list_extattr e -
-          Option -backslash_codes does not affect the output.
+          Command -backslash_codes does not affect the output.
     get_md5
           prints the MD5 sum, if recorded, together with file path.
     check_md5
@@ -1806,7 +1807,7 @@ File: xorriso.info,  Node: Writing,  Next: SetWrite,  Prev: Filter,  Up: Options
      mode or blind growing.)  -commit is performed automatically at end
      of program if there are uncommitted manipulations pending.
      So, to perform a final write operation with no new -dev and no new
-     loading of image, rather execute option -end.  If you want to go
+     loading of image, rather execute command -end.  If you want to go
      on without image loading, execute -commit_eject "none".  To eject
      after write without image loading, use -commit_eject "all".
      To suppress a final write, execute -rollback_end.
@@ -1851,7 +1852,7 @@ File: xorriso.info,  Node: Writing,  Next: SetWrite,  Prev: Filter,  Up: Options
      but produces media which are only suitable for a single session.
      Some drives announce this state by not offering feature 21h, but
      some drives offer it anyway.  If feature 21h is missing, then
-     `xorriso' will refuse to write on DVD-RW if not option -close is
+     `xorriso' will refuse to write on DVD-RW if not command -close is
      set to "on".
      The progress reports issued by some drives while blanking are
      quite unrealistic. Do not conclude success or failure from the
@@ -1870,7 +1871,7 @@ File: xorriso.info,  Node: Writing,  Next: SetWrite,  Prev: Filter,  Up: Options
      unformatted BD-R.
      "fast" does the same as "full" but tries to be quicker.
      "by_index_" selects a format out of the descriptor list issued by
-     option -list_formats. The index number from that list is to be
+     command -list_formats. The index number from that list is to be
      appended to the mode word. E.g: "by_index_3".
      "fast_by_index_" does the same as "by_index_" but tries to be
      quicker.
@@ -1928,7 +1929,7 @@ File: xorriso.info,  Node: Writing,  Next: SetWrite,  Prev: Filter,  Up: Options
      DVD-RW, DVD+R, DVD+R DL, or BD-R media. It is indicated by warning
      messages when the drive gets acquired, and by a remark "but next
      track is damaged" with the line "Media status :" of command -toc.
-     The setting of option -close determines whether the medium stays
+     The setting of command -close determines whether the medium stays
      appendable.
      Mode "as_needed" gracefully refuses on media which are not
      reported as damaged. Mode "force" attempts the close operation
@@ -1948,7 +1949,7 @@ File: xorriso.info,  Node: SetWrite,  Next: Bootable,  Prev: Writing,  Up: Optio
 ================================
 
 Rock Ridge info will be generated by the program unconditionally.  ACLs
-will be written according to the setting of option -acl.
+will be written according to the setting of command -acl.
 
 -joliet "on"|"off"
      If enabled by "on", generate Joliet tree additional to ISO 9660 +
@@ -1960,7 +1961,7 @@ will be written according to the setting of option -acl.
      bit in order to circumvent bugs of the intended reader system or
      to get unofficial extra features.
      There are several adjustable rules which have a keyword each. If
-     they are mentioned with this option then their rule gets added to
+     they are mentioned with this command then their rule gets added to
      the relaxation list. This list can be erased by rules "strict" or
      "clear". It can be reset to its start setting by "default". All of
      the following relaxation rules can be revoked individually by
@@ -1988,10 +1989,11 @@ will be written according to the setting of option -acl.
      "no_j_force_dots" does not add a dot to Joliet file names which
      have none.
      "lowercase" allows lowercase characters in ISO file names.
-     "full_ascii" allows all ASCII characters in ISO file names.
+     "full_ascii" allows all 8-bit characters except 0x0 and '/' in ISO
+     file names.
      "untranslated_names" might be dangerous for inadverted reader
      programs which rely on the restriction to at most 37 characters in
-     ISO file names.  This option allows ISO file names up to 96
+     ISO file names.  This rule allows ISO file names up to 96
      characters with no character conversion. If a file name has more
      characters, then image production will fail deliberately.
      "untranslated_name_len="number enables untranslated_names with a
@@ -2092,7 +2094,7 @@ will be written according to the setting of option -acl.
      GMT.  It is supposed to match this GRUB line:
      search --fs-uuid --set YYYY-MM-DD-hh-mm-ss-cc
      E.g. 2010040711405800 is 7 Apr 2010 11:40:58 (+0 centiseconds).
-     Timestrings for the other types may be given as with option
+     Timestrings for the other types may be given as with command
      -alter_date.  They are prone to timezone computations. The
      timestrings "default" or "overridden" cause default settings: "c"
      and "m" will show the current time of image creation. "x" and "f"
@@ -2146,7 +2148,7 @@ will be written according to the setting of option -acl.
 -zisofs option[:options]
      Set global parameters for zisofs compression. This data format is
      recognized and transparently uncompressed by some Linux kernels.
-     It is to be applied via option -set_filter with built-in filter
+     It is to be applied via command -set_filter with built-in filter
      "--zisofs".  Parameters are:
      "level="[0-9] zlib compression: 0=none, 1=fast,..., 9=slow
      "block_size="32k|64k|128k size of compression blocks
@@ -2186,7 +2188,7 @@ will be written according to the setting of option -acl.
      GNU/Linux specific: Set the number of bytes to be transmitted with
      each write operation to DVD or BD media. A number of 64 KB may
      improve throughput with bus systems which show latency problems.
-     The default depends on media type, on option -stream_recording ,
+     The default depends on media type, on command -stream_recording ,
      and on compile time options.
 
 -stdio_sync "on"|"off"|number
@@ -2209,7 +2211,7 @@ will be written according to the setting of option -acl.
 -close "on"|"off"
      If "on" then mark the written medium as not appendable any more
      (if possible at all with the given type of target media).
-     This is the contrary of cdrecord, wodim, cdrskin option -multi,
+     This is the contrary of cdrecord, wodim, cdrskin command -multi,
      and is one aspect of growisofs option -dvd-compat.
 
 -padding number["k"|"m"]|"included"|"appended"
@@ -2416,8 +2418,8 @@ filesystem and announced by an MBR partition table entry.
      *sparc_label=*text causes the production of a SUN Disk Label with
      the given text as ASCII label. This boot block format allows to
      append images for partitions 2 to 8. Partition 1 will always be
-     the ISO image.  See option -append_partition.  The first 512 bytes
-     of any data provided by system_area= will be overwritten.
+     the ISO image.  See command -append_partition.  The first 512
+     bytes of any data provided by system_area= will be overwritten.
      *mips_discard* and *sparc_discard* revoke any boot file
      declarations made by mips_path= or mipsel_path=. They also disable
      production of SUN Disk Label.  This removes the ban on production
@@ -2551,7 +2553,7 @@ There is an input conversion from input character set to the local
 character set which applies when an ISO image gets loaded. A conversion
 from local character set to the output character set is performed when
 an image tree gets written. The sets can be defined independently by
-options -in_charset and -out_charset. Normally one will have both
+commands -in_charset and -out_charset. Normally one will have both
 identical, if ever.
 If conversions are desired then `xorriso' needs to know the name of the
 local character set. `xorriso' can inquire the same info as shell
@@ -2562,7 +2564,7 @@ The default output charset is the local character set of the terminal
 where `xorriso' runs. So by default no conversion happens between local
 filesystem names and emerging names in the image. The situation stays
 ambigous and the reader has to riddle what character set was used.
-By option -auto_charset it is possible to attribute the output charset
+By command -auto_charset it is possible to attribute the output charset
 name to the image. This makes the situation unambigous. But if your
 terminal character set does not match the character set of the local
 file names, then this attribute can become plainly wrong and cause
@@ -2614,9 +2616,9 @@ failed unexpectedly.
      Set the severity threshold for events to abort the program.
      Useful: "NEVER", "ABORT", "FATAL", "FAILURE" , "MISHAP", "SORRY"
      It may become necessary to abort the program anyway, despite the
-     setting by this option. Expect not many "ABORT" events to be
+     setting by this command. Expect not many "ABORT" events to be
      ignorable.
-     A special property of this option is that it works preemptive if
+     A special property of this command is that it works preemptive if
      given as program start argument. I.e. the first -abort_on setting
      among the start arguments is in effect already when the first
      operations of `xorriso' begin. Only "-abort_on" with dash "-" is
@@ -2647,7 +2649,7 @@ failed unexpectedly.
      Event messages are sent to the info channel "I" which is usually
      stderr but may be influenced by command -pkt_output.  Info
      messages which belong to no event get attributed severity "NOTE".
-     A special property of this option is that the first -report_about
+     A special property of this command is that the first -report_about
      setting among the start arguments is in effect already when the
      first operations of `xorriso' begin. Only "-report_about" with
      dash "-" is recognized that way.
@@ -2674,7 +2676,7 @@ failed unexpectedly.
      that the drive is left in unusable state and needs poweroff to be
      reset. So during burning, blanking, and formatting wait for at
      least their normal run time before killing externally.
-     A special property of this option is that the first
+     A special property of this command is that the first
      -signal_handling setting among the start arguments is in effect
      already when the first operations of `xorriso' begin. Only
      "-signal_handling" with dash "-" is recognized that way.
@@ -2683,10 +2685,10 @@ failed unexpectedly.
      Control the program behavior at problem event occasions.  For now
      this applies to occasions "image_loading" which is given while an
      image tree is read from the input device, and to "file_extraction"
-     which is given with osirrox options like -extract.
+     which is given with osirrox commands like -extract.
      With "image_loading" there are three behaviors available:
      "best_effort" goes on with reading after events with severity
-     below FAILURE if the threshold of option -abort_on allows this.
+     below FAILURE if the threshold of command -abort_on allows this.
      "failure" aborts image tree reading on first event of at least
      SORRY.  It issues an own FAILURE event.  This is the default.
      "fatal" acts like "failure" but issues the own event as FATAL.
@@ -2744,9 +2746,9 @@ File: xorriso.info,  Node: DialogCtl,  Next: Inquiry,  Prev: Exception,  Up: Opt
      subtree.
      Setting "off" silently kills any kind of image file object resp.
      performs above irrevocable actions.
-     To really produce user prompts, option -dialog needs to be set to
+     To really produce user prompts, command -dialog needs to be set to
      "on".  Note that the prompt does not appear in situations where
-     file removal is forbidden by option -overwrite. -reassure only
+     file removal is forbidden by command -overwrite. -reassure only
      imposes an additional curb for removing existing file objects.
      Be aware that file objects get deleted from the ISO image
      immediately after confirmation. They are gone even if the running
@@ -2764,7 +2766,7 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Opti
      Show list of available MMC drives with the addresses of their
      libburn standard device files.
      This is only possible when no ISO image changes are pending.
-     After this option was executed, there is no drive current and no
+     After this command was executed, there is no drive current and no
      image loaded.
      In order to be visible, a device has to offer rw-permissions with
      its libburn standard device file. Thus it might be only the
@@ -2792,7 +2794,7 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Opti
      or DVD-ROM with only one or two sessions on it. The last of these
      sessions is supposed to be the most recent real session then.
      Some read-only drives and media show no usable session history at
-     all.  Option -rom_toc_scan might help.
+     all.  Command -rom_toc_scan might help.
 
 -mount_cmd drive entity id path
      Emit an appropriate command line for mounting the ISO session
@@ -2807,7 +2809,7 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Opti
      volume id, or "auto" with any text as id.
      path will be used as mount point and must already exist as a
      directory on disk.
-     The command gets printed to the result channel. See option -mount
+     The command gets printed to the result channel. See command -mount
      for direct execution of this command.
 
 -mount_opts option[:option...]
@@ -2836,9 +2838,9 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Opti
 -print_size
      Print the foreseeable consumption of 2048 byte blocks by next
      -commit. This can last a while as a -commit gets prepared and only
-     in last moment is revoked by this option.  The result depends on
+     in last moment is revoked by this command.  The result depends on
      several settings and also on the kind of output device.  If no
-     -jidgo options are given and not command -as "mkisofs" was used,
+     -jidgo options are set and not command -as "mkisofs" was used,
      then -padding (300 kB by default) is not counted as part of the
      image size.
 
@@ -2848,7 +2850,7 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Opti
 
 -pvd_info
      Print various id strings which can be found in loaded ISO images.
-     Some of them may be changed by options like -volid or -publisher.
+     Some of them may be changed by commands like -volid or -publisher.
      For these ids -pvd_info reports what would be written with the
      next -commit.
 
@@ -2925,7 +2927,7 @@ File: xorriso.info,  Node: Navigate,  Next: Verify,  Prev: Inquiry,  Up: Options
      Print the access permissions of the given files in the ISO image
      using the format of shell command getfacl. If a file has no ACL
      then it gets fabricated from the -chmod settings. A file may have
-     a real ACL if it was introduced into the ISO image while option
+     a real ACL if it was introduced into the ISO image while command
      -acl was set to "on".
 
 -getfacl_r iso_rr_pattern [***]
@@ -3052,7 +3054,7 @@ indicate error.
 `xorriso' can scan a medium for readable data blocks, classify them
 according to their read speed, save them to a file, and keep track of
 successfuly saved blocks for further tries on the same medium.
-By option -md5 checksums may get recorded with data files and whole
+By command -md5 checksums may get recorded with data files and whole
 sessions. These checksums are reachable only via indev and a loaded
 image.  They work independently of the media type and can detect
 transmission errors.
@@ -3061,9 +3063,10 @@ transmission errors.
      Try to read data blocks from the indev drive, optionally copy them
      to a disk file, and finally report about the encountered quality.
      Several options may be used to modify the default behavior.
-     The options given with this command override the default settings
-     which may have been changed by option -check_media_defaults. See
-     there for a description of options.
+     The parameters given with this command override the default
+     settings which may have been changed by command
+     -check_media_defaults. See there for a description of available
+     options.
      The result list tells intervals of 2 KiB blocks with start
      address, number of blocks and quality. Qualities which begin with
      "+" are supposed to be valid readable data. Qualities with "-" are
@@ -3189,12 +3192,12 @@ transmission errors.
      Compare the data content of the given files in the loaded image
      with their recorded MD5 checksums, if there are any. In case of
      any mismatch an event of the given severity is issued. It may then
-     be handled by appropriate settings of options -abort_on or
+     be handled by appropriate settings of commands -abort_on or
      -return_with which both can cause non-zero exit values of the
      program run. Severity ALL suppresses that event.
-     This option reports match and mismatch of data files to the result
-     channel.  Non-data files cause NOTE events. There will also be
-     UPDATE events from data reading.
+     This command reports match and mismatch of data files to the
+     result channel.  Non-data files cause NOTE events. There will also
+     be UPDATE events from data reading.
      If no iso_rr_path is given then the whole loaded session is
      compared with its MD5 sum. Be aware that this covers only one
      session and not the whole image if there are older sessions.
@@ -3206,8 +3209,8 @@ transmission errors.
 
 File: xorriso.info,  Node: Restore,  Next: Emulation,  Prev: Verify,  Up: Options
 
-9.19 osirrox ISO-to-disk restore options
-========================================
+9.19 osirrox ISO-to-disk restore commands
+=========================================
 
 Normally `xorriso' only writes to disk files which were given as stdio:
 pseudo-drives or as log files.  But its alter ego osirrox is able to
@@ -3326,7 +3329,7 @@ The directory permissions on disk have to allow rwx.
 -paste_in iso_rr_path disk_path byte_offset byte_count
      Read the content of a ISO data file and write it into a data file
      on disk beginning at the byte_offset. Write at most byte_count
-     bytes.  This is the inverse of option -cut_out.
+     bytes.  This is the inverse of command -cut_out.
 
 -mount drive entity id path
      Produce the same line as -mount_cmd and then execute it as
@@ -3372,15 +3375,15 @@ said programs trigger comparable actions.
      of `xorriso'.  -pacifier gets set to "mkisofs" if files are added
      to the image.
      -graft-points is equivalent to -pathspecs on. Note that pathspecs
-     without "=" are interpreted differently than with `xorriso' option
-     -add.  Directories get merged with the root directory of the ISO
-     image, other filetypes get mapped into that root directory.
+     without "=" are interpreted differently than with `xorriso'
+     command -add.  Directories get merged with the root directory of
+     the ISO image, other filetypes get mapped into that root directory.
      If pathspecs are given and if no output file was chosen before or
      during the "mkisofs" option list, then standard output (-outdev
      "-") will get into effect.  If -o points to a regular file, then
      it will be truncated to 0 bytes when finally writing begins. This
      truncation does not happen if the drive is chosen by `xorriso'
-     options before -as mkisofs or after its list delimiter.
+     commands before -as mkisofs or after its list delimiter.
      Directories and symbolic links are no valid -o targets.
      Writing to stdout is possible only if -as "mkisofs" was among the
      start arguments or if other start arguments pointed the output
@@ -3402,9 +3405,9 @@ said programs trigger comparable actions.
      -md5 can be set to "off" by --old-root-no-md5 .
      Not original mkisofs options are --quoted_path_list , --hardlinks
      , --acl , --xattr , --md5 , --stdio_sync .  They work like the
-     `xorriso' options with the same name and hardcoded parameter "on",
-     e.g. -acl "on".  Explicit parameters are expected by --stdio_sync
-     and --scdbackup_tag.
+     `xorriso' commands with the same name and hardcoded parameter
+     "on", e.g. -acl "on".  Explicit parameters are expected by
+     --stdio_sync and --scdbackup_tag.
      The capability to preserve multi-session history on overwriteable
      media gets disabled by default. It can be enabled by using
      --emul-toc with the first session. See -compliance no_emul_toc.
@@ -3428,12 +3431,12 @@ said programs trigger comparable actions.
      -mipsel-boot leads to mipsel_path= .
      -partition_offset number is -boot_image any
      partition_offset=number.
-     Option -append_partition is supported.
+     Command -append_partition is supported.
      -untranslated_name_len number is -compliance
      untranslated_name_len=number.
      --old-empty is -compliance old_empty.
      The options of genisoimage Jigdo Template Extraction are
-     recognized and performed via `xorriso' option -jigdo. See the
+     recognized and performed via `xorriso' command -jigdo. See the
      "Alias:" names there for the meaning of the genisoimage options.
 
      Personalities "*xorrisofs*", "*genisoimage*", and "*genisofs*" are
@@ -3442,8 +3445,8 @@ said programs trigger comparable actions.
      "genisofs", "mkisofs", or "genisoimage", then it performs
      -read_mkisofsrc and prepends -as "genisofs" to the program
      arguments.  I.e. all arguments will be interpreted mkisofs style
-     until "--" is encountered.  From then on, options are interpreted
-     as `xorriso' options.
+     until "--" is encountered.  From then on, arguments are
+     interpreted as `xorriso' commands.
      --no_rc as first argument of such a program start prevents
      interpretation of startup files. See section FILES below.
 
@@ -3476,7 +3479,7 @@ said programs trigger comparable actions.
      "cdrskin", "cdrecord", or "wodim", then it automatically prepends
      -as "cdrskin" to the program arguments. I.e. all arguments will be
      interpreted cdrecord style until "--" is encountered.  From then
-     on, options are interpreted as `xorriso' options.
+     on, arguments are interpreted as `xorriso' commands.
      --no_rc as first argument of such a program start prevents
      interpretation of `xorriso' startup files.  See section FILES
      below.
@@ -3521,7 +3524,7 @@ File: xorriso.info,  Node: Scripting,  Next: Frontend,  Prev: Emulation,  Up: Op
 ===================================================
 
 -no_rc
-     Only if used as first program argument this option prevents
+     Only if used as first program argument this command prevents
      reading and interpretation of startup files. See section FILES
      below.
 
@@ -3597,9 +3600,9 @@ File: xorriso.info,  Node: Scripting,  Next: Frontend,  Prev: Emulation,  Up: Op
      "with_program_arguments" translates all program arguments.
      Mode "encode_output" encodes output characters. It combines
      "encode_results" with "encode_infos". Inside single or double
-     quotation marks encoding applies to ASCII characters octal 001 to
+     quotation marks encoding applies to 8-bit characters octal 001 to
      037 , 177 to 377 and to backslash(134).  Outside quotation marks
-     some harmless control characters stay unencoded: bell(007),
+     some harmless ASCII control characters stay unencoded: bell(007),
      backspace(010), tab(011), linefeed(012), formfeed(014),
      carriage_return(015).
      Mode "off" is default and disables any translation.  Mode "on" is
@@ -3664,7 +3667,7 @@ File: xorriso.info,  Node: Scripting,  Next: Frontend,  Prev: Emulation,  Up: Op
      Mode "on" enables very verbous logging of SCSI commands and drive
      replies.  Logging messages get printed to stderr, not to any of
      the `xorriso' output channels.
-     A special property of this option is that the first -scsi_log
+     A special property of this command is that the first -scsi_log
      setting among the start arguments is in effect already when the
      first operations of `xorriso' begin.  Only "-scsi_log" with dash
      "-" is recognized that way.
@@ -3792,7 +3795,7 @@ $ xorriso -outdev /dev/sr2 \
 
 Note that '/pictures/*private*' is a pattern for iso_rr_paths while
 pictures/confidential/work* gets expanded by the shell with addresses
-from the hard disk. Options -add and -map have different parameter
+from the hard disk. Commands -add and -map have different parameter
 rules but finally the same effect: they put files into the image.
 
 
@@ -3804,9 +3807,10 @@ File: xorriso.info,  Node: ExDialog,  Next: ExGrowing,  Prev: ExCreate,  Up: Exa
 Some settings are already given as start argument. The other activities
 are done as dialog input. The pager gets set to 20 lines of 80
 characters.
-The drive is acquired by option -dev rather than -outdev in order to see
-the message about its current content. By option -blank this content is
-made ready for being overwritten and the loaded ISO image is made empty.
+The drive is acquired by command -dev rather than -outdev in order to
+see the message about its current content. By command -blank this
+content is made ready for being overwritten and the loaded ISO image is
+made empty.
 In order to be able to eject the medium, the session needs to be
 committed explicitly.
 
@@ -3902,7 +3906,7 @@ session with the same files gets added with converted file names.  In
 order to avoid any weaknesses of the local character set, this command
 pretends that it uses already the final target set UTF-8.  Therefore
 strange file names may appear in messages, which will be made
-terminal-safe by option -backslash_codes.
+terminal-safe by command -backslash_codes.
 
 $ xorriso -in_charset ISO-8859-1 -local_charset UTF-8 \
 -out_charset UTF-8 -backslash_codes on -dev /dev/sr0 \
@@ -4090,29 +4094,29 @@ on the old one.
 This makes sense if the full backup leaves substantial remaining
 capacity on media and if the expected changes are much smaller than the
 full backup.  To apply zisofs compression to those data files which get
-newly copied from the local filesystem, insert these options
+newly copied from the local filesystem, insert these commands
 immediately before -commit :
 
 -hardlinks perform_update \
 -find / -type f -pending_data -exec set_filter --zisofs -- \
 
-Options -disk_dev_ino and -for_backup depend on stable device and inode
-numbers on disk. Without them, an update run may use -md5 "on" to match
-recorded MD5 sums against the current file content on hard disk. This
-is usually much faster than the default which compares both contents
-directly.
+Commands -disk_dev_ino and -for_backup depend on stable device and
+inode numbers on disk. Without them, an update run may use -md5 "on" to
+match recorded MD5 sums against the current file content on hard disk.
+This is usually much faster than the default which compares both
+contents directly.
 With *mount* option *-o "sbsector="* on GNU/Linux resp. *-s* on FreeBSD
 it is possible to access the session trees which represent the older
 backup versions. With CD media, GNU/Linux mount accepts session numbers
 directly by its option "session=".
 Multi-session media and most overwriteable media written by `xorriso'
-can tell the sbsectors of their sessions by `xorriso' option -toc.
-Used after -commit the following option prints the matching mount
+can tell the sbsectors of their sessions by `xorriso' command -toc.
+Used after -commit the following command prints the matching mount
 command for the newly written session (here for mount point /mnt):
 
 -mount_cmd "indev" "auto" "auto" /mnt
 
-Options -mount_cmd and -mount are also able to produce the mount
+Commands -mount_cmd and -mount are also able to produce the mount
 commands for older sessions in the table-of-content. E.g. as superuser:
 
 # osirrox -mount /dev/sr0 "volid" '*2008_12_05*' /mnt
@@ -4200,7 +4204,7 @@ their program name pre-select certain settings:
 *xorrisofs* starts `xorriso' with -as mkisofs emulation.
 *xorrecord* starts `xorriso' with -as cdrecord emulation.
 *osirrox* starts with -osirrox "on:o_excl_off" which allows to copy
-files from ISO image to disk and to apply option -mount to one or more
+files from ISO image to disk and to apply command -mount to one or more
 of the existing ISO sessions.
 
 11.2 Startup Files
@@ -4318,32 +4322,32 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 
 * #   starts a comment line:             Scripting.           (line 162)
 * -abort_on   controls abort on error:   Exception.           (line  27)
-* -abstract_file   sets abstract file name: SetWrite.         (line 164)
-* -acl   controls handling of ACLs:      Loading.             (line 142)
+* -abstract_file   sets abstract file name: SetWrite.         (line 165)
+* -acl   controls handling of ACLs:      Loading.             (line 143)
 * -add   inserts one or more paths:      Insert.              (line  42)
 * -add_plainly   inserts one or more paths: Insert.           (line  61)
 * -alter_date   sets timestamps in ISO image: Manip.          (line 147)
 * -alter_date_r   sets timestamps in ISO image: Manip.        (line 167)
 * -append_partition   adds arbitrary file after image end: Bootable.
                                                               (line 199)
-* -application_id   sets application id: SetWrite.            (line 123)
+* -application_id   sets application id: SetWrite.            (line 124)
 * -as   emulates mkisofs or cdrecord:    Emulation.           (line  13)
-* -assert_volid   rejects undesired images: Loading.          (line  83)
-* -auto_charset   learns character set from image: Loading.   (line  97)
+* -assert_volid   rejects undesired images: Loading.          (line  84)
+* -auto_charset   learns character set from image: Loading.   (line  98)
 * -backslash_codes   enables backslash conversion: Scripting. (line  67)
-* -ban_stdio_write   demands real drive: Loading.             (line 246)
-* -biblio_file   sets biblio file name:  SetWrite.            (line 171)
+* -ban_stdio_write   demands real drive: Loading.             (line 247)
+* -biblio_file   sets biblio file name:  SetWrite.            (line 172)
 * -blank   erases media:                 Writing.             (line  61)
 * -boot_image   controls bootability:    Bootable.            (line  26)
-* -calm_drive   reduces drive activity:  Loading.             (line 235)
+* -calm_drive   reduces drive activity:  Loading.             (line 236)
 * -cd   sets working directory in ISO:   Navigate.            (line   7)
 * -cdx   sets working directory on disk: Navigate.            (line  16)
 * -changes_pending   overrides change status: Writing.        (line  13)
 * -charset   sets input/output character set: Charset.        (line  43)
-* -check_md5   verifies file checksum:   Verify.              (line 147)
-* -check_md5_r   verifies file tree checksums: Verify.        (line 163)
+* -check_md5   verifies file checksum:   Verify.              (line 148)
+* -check_md5_r   verifies file tree checksums: Verify.        (line 164)
 * -check_media   reads media block by block: Verify.          (line  21)
-* -check_media_defaults   sets -check_media options: Verify.  (line  40)
+* -check_media_defaults   sets -check_media options: Verify.  (line  41)
 * -chgrp   sets group in ISO image:      Manip.               (line  50)
 * -chgrp_r   sets group in ISO image:    Manip.               (line  55)
 * -chmod   sets permissions in ISO image: Manip.              (line  58)
@@ -4351,7 +4355,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -chown   sets ownership in ISO image:  Manip.               (line  42)
 * -chown_r   sets ownership in ISO image: Manip.              (line  47)
 * -clone   copies ISO directory tree:    Insert.              (line 171)
-* -close   controls media closing:       SetWrite.            (line 266)
+* -close   controls media closing:       SetWrite.            (line 267)
 * -close_damaged   closes damaged track and session: Writing. (line 152)
 * -close_filter_list   bans filter registration: Filter.      (line  52)
 * -commit   writes pending ISO image:    Writing.             (line  29)
@@ -4360,7 +4364,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -compare_l   reports ISO/disk differences: Navigate.        (line 164)
 * -compare_r   reports ISO/disk differences: Navigate.        (line 159)
 * -compliance   controls standard compliance: SetWrite.       (line  14)
-* -copyright_file   sets copyright file name: SetWrite.       (line 158)
+* -copyright_file   sets copyright file name: SetWrite.       (line 159)
 * -cp_clone   copies ISO directory tree: Insert.              (line 183)
 * -cp_rx   copies file trees to disk:    Restore.             (line 108)
 * -cpax   copies files to disk:          Restore.             (line 104)
@@ -4371,18 +4375,18 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -device_links   gets list of drives:   Inquiry.             (line  18)
 * -devices   gets list of drives:        Inquiry.             (line   7)
 * -dialog   enables dialog mode:         DialogCtl.           (line   7)
-* -disk_dev_ino   fast incremental backup: Loading.           (line 189)
+* -disk_dev_ino   fast incremental backup: Loading.           (line 190)
 * -disk_pattern   controls pattern expansion: Insert.         (line  31)
 * -displacement   compensate altered image start address: Loading.
-                                                              (line  35)
-* -drive_class   controls drive accessability: Loading.       (line  53)
+                                                              (line  36)
+* -drive_class   controls drive accessability: Loading.       (line  54)
 * -du   show directory size in ISO image: Navigate.           (line  89)
-* -dummy   controls write simulation:    SetWrite.            (line 255)
+* -dummy   controls write simulation:    SetWrite.            (line 256)
 * -dus   show directory size in ISO image: Navigate.          (line  93)
 * -dusx   show directory size on disk:   Navigate.            (line 102)
 * -dux   show directory size on disk:    Navigate.            (line  97)
-* -dvd_obs   set write block size:       SetWrite.            (line 242)
-* -early_stdio_test   classifies stdio drives: Loading.       (line 251)
+* -dvd_obs   set write block size:       SetWrite.            (line 243)
+* -early_stdio_test   classifies stdio drives: Loading.       (line 252)
 * -eject    ejects drive tray:           Writing.             (line  52)
 * -end   writes pending session and ends program: Scripting.  (line 156)
 * -errfile_log   logs problematic disk files: Scripting.      (line 118)
@@ -4397,20 +4401,20 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -find   traverses and alters ISO tree: CmdFind.             (line   7)
 * -findx   traverses disk tree:          Navigate.            (line 106)
 * -follow   softlinks and mount points:  SetInsert.           (line  76)
-* -for_backup    -acl,-xattr,-hardlinks,-md5: Loading.        (line 184)
+* -for_backup    -acl,-xattr,-hardlinks,-md5: Loading.        (line 185)
 * -format   formats media:               Writing.             (line  88)
-* -fs   sets size of fifo:               SetWrite.            (line 259)
+* -fs   sets size of fifo:               SetWrite.            (line 260)
 * -getfacl   shows ACL in ISO image:     Navigate.            (line  70)
 * -getfacl_r   shows ACL in ISO image:   Navigate.            (line  77)
 * -getfattr   shows xattr in ISO image:  Navigate.            (line  81)
 * -getfattr_r   shows xattr in ISO image: Navigate.           (line  85)
-* -gid   sets global ownership:          SetWrite.            (line 199)
+* -gid   sets global ownership:          SetWrite.            (line 200)
 * -grow_blindly   overides next writeable address: AqDrive.   (line  46)
-* -hardlinks   controls handling of hard links: Loading.      (line 109)
+* -hardlinks   controls handling of hard links: Loading.      (line 110)
 * -help   prints help text:              Scripting.           (line  20)
 * -hide   excludes file names from directory trees: Manip.    (line 171)
 * -history   brings text into readline history: Scripting.    (line  44)
-* -in_charset   sets input character set: Loading.            (line  91)
+* -in_charset   sets input character set: Loading.            (line  92)
 * -indev   acquires a drive for input:   AqDrive.             (line  24)
 * -iso_rr_pattern   controls pattern expansion: Manip.        (line  10)
 * -jigdo   clears JTE or or adds parameter to JTE: Jigdo.     (line  33)
@@ -4437,7 +4441,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -map_l   inserts paths from disk file: Insert.              (line  94)
 * -map_single   inserts path:            Insert.              (line  90)
 * -mark   sets synchronizing message:    Frontend.            (line  25)
-* -md5   controls handling of MD5 sums:  Loading.             (line 155)
+* -md5   controls handling of MD5 sums:  Loading.             (line 156)
 * -mkdir   creates ISO directory:        Insert.              (line 166)
 * -mount   issues mount command for ISO session: Restore.     (line 126)
 * -mount_cmd   composes mount command line: Inquiry.          (line  41)
@@ -4450,17 +4454,17 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -not_paths   sets absolute exclusion paths: SetInsert.      (line  55)
 * -options_from_file   reads commands from file: Scripting.   (line  12)
 * -osirrox   enables ISO-to-disk copying: Restore.            (line  18)
-* -out_charset   sets output character set: SetWrite.         (line 189)
+* -out_charset   sets output character set: SetWrite.         (line 190)
 * -outdev   acquires a drive for output: AqDrive.             (line  31)
 * -overwrite   enables overwriting in ISO: SetInsert.         (line 127)
 * -pacifier   controls pacifier text form: Emulation.         (line 158)
-* -padding   sets amount or mode of image padding: SetWrite.  (line 272)
+* -padding   sets amount or mode of image padding: SetWrite.  (line 273)
 * -page   set terminal geometry:         DialogCtl.           (line  19)
 * -paste_in   copies file into disk file: Restore.            (line 121)
 * -path_list   inserts paths from disk file: Insert.          (line  75)
 * -pathspecs   sets meaning of = with -add: SetInsert.        (line 118)
 * -pkt_output   consolidates text output: Frontend.           (line   7)
-* -preparer_id   sets preparer id:       SetWrite.            (line 177)
+* -preparer_id   sets preparer id:       SetWrite.            (line 178)
 * -print   prints result text line:      Scripting.           (line  99)
 * -print_info   prints message text line: Scripting.          (line 102)
 * -print_mark   prints synchronizing text line: Scripting.    (line 105)
@@ -4468,7 +4472,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -prog   sets program name:             Frontend.            (line  30)
 * -prog_help   prints help text:         Frontend.            (line  33)
 * -prompt   prompts for enter key:       Scripting.           (line 110)
-* -publisher   sets publisher id:        SetWrite.            (line 117)
+* -publisher   sets publisher id:        SetWrite.            (line 118)
 * -pvd_info   shows image id strings:    Inquiry.             (line  93)
 * -pwd   tells working directory in ISO: Navigate.            (line  20)
 * -pwdx   tells working directory on disk: Navigate.          (line  23)
@@ -4484,7 +4488,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -rmdir   deletes ISO directory:        Manip.               (line  32)
 * -rollback   discards pending changes:  Writing.             (line   9)
 * -rollback_end   ends program without writing: Scripting.    (line 159)
-* -rom_toc_scan   searches for sessions: Loading.             (line 210)
+* -rom_toc_scan   searches for sessions: Loading.             (line 211)
 * -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 168)
 * -scsi_log   reports SCSI commands:     Scripting.           (line 147)
 * -session_log   logs written sessions:  Scripting.           (line 138)
@@ -4502,28 +4506,29 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -signal_handling   controls handling of system signals: Exception.
                                                               (line  69)
 * -sleep   waits for a given time span:  Scripting.           (line 114)
-* -speed   set write speed:              SetWrite.            (line 215)
+* -speed   set write speed:              SetWrite.            (line 216)
 * -split_size   enables large file splitting: SetInsert.      (line 140)
 * -status   shows current settings:      Scripting.           (line  47)
 * -status_history_max   curbs -status history: Scripting.     (line  56)
-* -stdio_sync   controls stdio buffer:   SetWrite.            (line 249)
-* -stream_recording   controls defect management: SetWrite.   (line 230)
-* -system_id   sets system id:           SetWrite.            (line 132)
+* -stdio_sync   controls stdio buffer:   SetWrite.            (line 250)
+* -stream_recording   controls defect management: SetWrite.   (line 231)
+* -system_id   sets system id:           SetWrite.            (line 133)
 * -tell_media_space   reports free space: Inquiry.            (line  89)
 * -temp_mem_limit   curbs memory consumption: Scripting.      (line  92)
 * -toc   shows list of sessions:         Inquiry.             (line  28)
-* -uid   sets global ownership:          SetWrite.            (line 195)
+* -uid   sets global ownership:          SetWrite.            (line 196)
 * -update   inserts path if different:   Insert.              (line  99)
 * -update_l   inserts paths if different: Insert.             (line 121)
 * -update_r   inserts paths if different: Insert.             (line 110)
 * -use_readline   enables readline for dialog: DialogCtl.     (line  28)
 * -version   prints help text:           Scripting.           (line  23)
-* -volid   sets volume id:               SetWrite.            (line  93)
-* -volset_id   sets volume set id:       SetWrite.            (line 112)
-* -volume_date   sets volume timestamp:  SetWrite.            (line 139)
-* -x   enables automatic execution order of options: ArgSort. (line  16)
-* -xattr   controls handling of xattr (EA): Loading.          (line 150)
-* -zisofs   controls zisofs production:  SetWrite.            (line 203)
+* -volid   sets volume id:               SetWrite.            (line  94)
+* -volset_id   sets volume set id:       SetWrite.            (line 113)
+* -volume_date   sets volume timestamp:  SetWrite.            (line 140)
+* -x   enables automatic execution order of arguments: ArgSort.
+                                                              (line  16)
+* -xattr   controls handling of xattr (EA): Loading.          (line 151)
+* -zisofs   controls zisofs production:  SetWrite.            (line 204)
 
 
 File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
@@ -4535,7 +4540,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Menu:
 
 * ACL, _definiton:                       Extras.              (line  38)
-* ACL, control handling, -acl:           Loading.             (line 142)
+* ACL, control handling, -acl:           Loading.             (line 143)
 * ACL, set in ISO image, -setfacl:       Manip.               (line  73)
 * ACL, set in ISO image, -setfacl_list:  Manip.               (line 101)
 * ACL, set in ISO image, -setfacl_r:     Manip.               (line  98)
@@ -4543,10 +4548,10 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * ACL, show in ISO image, -getfacl_r:    Navigate.            (line  77)
 * Appendable media, _definition:         Media.               (line  38)
 * Appended Filesystem Image, -append_partition: Bootable.     (line 199)
-* Automatic execution order, of options, -x: ArgSort.         (line  16)
+* Automatic execution order, of arguments, -x: ArgSort.       (line  16)
 * Backslash Interpretation, _definition: Processing.          (line  52)
-* Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 189)
-* Backup, enable features, -for_backup:  Loading.             (line 184)
+* Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 190)
+* Backup, enable features, -for_backup:  Loading.             (line 185)
 * Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 168)
 * Blank media, _definition:              Media.               (line  29)
 * Blind growing, _definition:            Methods.             (line  40)
@@ -4554,10 +4559,10 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Bugs, reporting:                       Bugreport.           (line   6)
 * cdrecord, Emulation:                   Emulation.           (line 111)
 * Character Set, _definition:            Charset.             (line   6)
-* Character Set, for input, -in_charset: Loading.             (line  91)
+* Character Set, for input, -in_charset: Loading.             (line  92)
 * Character Set, for input/output, -charset: Charset.         (line  43)
-* Character Set, for output, -out_charset: SetWrite.          (line 189)
-* Character set, learn from image, -auto_charset: Loading.    (line  97)
+* Character Set, for output, -out_charset: SetWrite.          (line 190)
+* Character set, learn from image, -auto_charset: Loading.    (line  98)
 * Character Set, of terminal, -local_charset: Charset.        (line  47)
 * Closed media, _definition:             Media.               (line  43)
 * Comment, #:                            Scripting.           (line 162)
@@ -4580,9 +4585,9 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Directory, delete, -rmdir:             Manip.               (line  32)
 * disk_path, _definition:                Insert.              (line   6)
 * Drive, _definiton:                     Drives.              (line   6)
-* Drive, accessability, -drive_class:    Loading.             (line  53)
-* Drive, classify stdio, -early_stdio_test: Loading.          (line 251)
-* Drive, demand real MMC, -ban_stdio_write: Loading.          (line 246)
+* Drive, accessability, -drive_class:    Loading.             (line  54)
+* Drive, classify stdio, -early_stdio_test: Loading.          (line 252)
+* Drive, demand real MMC, -ban_stdio_write: Loading.          (line 247)
 * Drive, eject tray, -eject:             Writing.             (line  52)
 * Drive, for input and output, -dev:     AqDrive.             (line  12)
 * Drive, for input, -indev:              AqDrive.             (line  24)
@@ -4590,7 +4595,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, get drive list, -device_links:  Inquiry.             (line  18)
 * Drive, get drive list, -devices:       Inquiry.             (line   7)
 * Drive, list supported media, -list_profiles: Writing.       (line 166)
-* Drive, reduce activity, -calm_drive:   Loading.             (line 235)
+* Drive, reduce activity, -calm_drive:   Loading.             (line 236)
 * Drive, report SCSI commands, -scsi_log: Scripting.          (line 147)
 * Drive, write and eject, -commit_eject: Writing.             (line  56)
 * EA, _definiton:                        Extras.              (line  54)
@@ -4610,27 +4615,27 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Filter, show chain, -show_stream:      Navigate.            (line 169)
 * Filter, show chains of tree, -show_stream_r: Navigate.      (line 183)
 * Filter, unregister, -unregister_filter: Filter.             (line  48)
-* Filter, zisofs parameters, -zisofs:    SetWrite.            (line 203)
-* Group, global in ISO image, -gid:      SetWrite.            (line 199)
+* Filter, zisofs parameters, -zisofs:    SetWrite.            (line 204)
+* Group, global in ISO image, -gid:      SetWrite.            (line 200)
 * Group, in ISO image, -chgrp:           Manip.               (line  50)
 * Group, in ISO image, -chgrp_r:         Manip.               (line  55)
 * Growing, _definition:                  Methods.             (line  19)
-* Hard links, control handling, -hardlinks: Loading.          (line 109)
+* Hard links, control handling, -hardlinks: Loading.          (line 110)
 * hidden, set in ISO image, -hide:       Manip.               (line 171)
 * Image, _definition:                    Model.               (line   9)
-* Image, demand volume id, -assert_volid: Loading.            (line  83)
+* Image, demand volume id, -assert_volid: Loading.            (line  84)
 * Image, discard pending changes, -rollback: Writing.         (line   9)
 * Image, override change status, -changes_pending: Writing.   (line  13)
-* Image, set abstract file name, -abstract_file: SetWrite.    (line 164)
-* Image, set application id, -application_id: SetWrite.       (line 123)
-* Image, set biblio file name, -biblio_file: SetWrite.        (line 171)
-* Image, set copyright file name, -copyright_file: SetWrite.  (line 158)
-* Image, set preparer id, -preparer_id:  SetWrite.            (line 177)
-* Image, set publisher id, -publisher:   SetWrite.            (line 117)
-* Image, set system id, -system_id:      SetWrite.            (line 132)
-* Image, set volume id, -volid:          SetWrite.            (line  93)
-* Image, set volume set id, -volset_id:  SetWrite.            (line 112)
-* Image, set volume timestamp, -volume_date: SetWrite.        (line 139)
+* Image, set abstract file name, -abstract_file: SetWrite.    (line 165)
+* Image, set application id, -application_id: SetWrite.       (line 124)
+* Image, set biblio file name, -biblio_file: SetWrite.        (line 172)
+* Image, set copyright file name, -copyright_file: SetWrite.  (line 159)
+* Image, set preparer id, -preparer_id:  SetWrite.            (line 178)
+* Image, set publisher id, -publisher:   SetWrite.            (line 118)
+* Image, set system id, -system_id:      SetWrite.            (line 133)
+* Image, set volume id, -volid:          SetWrite.            (line  94)
+* Image, set volume set id, -volset_id:  SetWrite.            (line 113)
+* Image, set volume timestamp, -volume_date: SetWrite.        (line 140)
 * Image, show id strings, -pvd_info:     Inquiry.             (line  93)
 * Insert, enable overwriting, -overwrite: SetInsert.          (line 127)
 * Insert, file exclusion absolute, -not_paths: SetInsert.     (line  55)
@@ -4660,7 +4665,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * List delimiter, _definiton:            Processing.          (line   9)
 * MBR, _definiton:                       Extras.              (line  26)
 * MBR, set, -boot_image system_area=:    Bootable.            (line 121)
-* MD5, control handling, -md5:           Loading.             (line 155)
+* MD5, control handling, -md5:           Loading.             (line 156)
 * Media, erase, -blank:                  Writing.             (line  61)
 * Media, format, -format:                Writing.             (line  88)
 * Media, list formats, -list_formats:    Writing.             (line 126)
@@ -4688,7 +4693,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Navigate, tell ISO working directory, -pwd: Navigate.       (line  20)
 * Next writeable address, -grow_blindly: AqDrive.             (line  46)
 * Overwriteable media, _definition:      Media.               (line  14)
-* Ownership, global in ISO image, -uid:  SetWrite.            (line 195)
+* Ownership, global in ISO image, -uid:  SetWrite.            (line 196)
 * Ownership, in ISO image, -chown:       Manip.               (line  42)
 * Ownership, in ISO image, -chown_r:     Manip.               (line  47)
 * Partition offset, _definiton:          Bootable.            (line 146)
@@ -4743,7 +4748,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Restore, enable ISO-to-disk, -osirrox: Restore.             (line  18)
 * Rock Ridge, _definiton:                Extras.              (line   6)
 * Session, _definition:                  Model.               (line   6)
-* Session, altered start address, -displacement: Loading.     (line  35)
+* Session, altered start address, -displacement: Loading.     (line  36)
 * Session, info string, -session_string: Inquiry.             (line  67)
 * Session, issue mount command, -mount:  Restore.             (line 126)
 * Session, log when written, -session_log: Scripting.         (line 138)
@@ -4754,7 +4759,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * SUN Disk Label, production:            Bootable.            (line 187)
 * SUN SPARC boot images, activation:     Bootable.            (line 220)
 * System area, _definiton:               Bootable.            (line 121)
-* Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 210)
+* Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 211)
 * Table-of-content, show, -toc:          Inquiry.             (line  28)
 * Timestamps, set in ISO image, -alter_date: Manip.           (line 147)
 * Timestamps, set in ISO image, -alter_date_r: Manip.         (line 167)
@@ -4764,27 +4769,27 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Verify, compare ISO and disk file, -compare: Navigate.      (line 146)
 * Verify, compare ISO and disk tree, -compare_r: Navigate.    (line 159)
 * Verify, compare ISO and disk, -compare_l: Navigate.         (line 164)
-* Verify, file checksum, -check_md5:     Verify.              (line 147)
-* Verify, file tree checksums, -check_md5_r: Verify.          (line 163)
-* Verify, preset -check_media, -check_media_defaults: Verify. (line  40)
-* Write, block size, -dvd_obs:           SetWrite.            (line 242)
+* Verify, file checksum, -check_md5:     Verify.              (line 148)
+* Verify, file tree checksums, -check_md5_r: Verify.          (line 164)
+* Verify, preset -check_media, -check_media_defaults: Verify. (line  41)
+* Write, block size, -dvd_obs:           SetWrite.            (line 243)
 * Write, bootability, -boot_image:       Bootable.            (line  26)
-* Write, buffer syncing, -stdio_sync:    SetWrite.            (line 249)
-* Write, close media, -close:            SetWrite.            (line 266)
+* Write, buffer syncing, -stdio_sync:    SetWrite.            (line 250)
+* Write, close media, -close:            SetWrite.            (line 267)
 * Write, compliance to specs, -compliance: SetWrite.          (line  14)
-* Write, defect management, -stream_recording: SetWrite.      (line 230)
+* Write, defect management, -stream_recording: SetWrite.      (line 231)
 * Write, enable Joliet, -joliet:         SetWrite.            (line  10)
-* Write, fifo size, -fs:                 SetWrite.            (line 259)
+* Write, fifo size, -fs:                 SetWrite.            (line 260)
 * Write, free space, -tell_media_space:  Inquiry.             (line  89)
 * Write, log problematic disk files, -errfile_log: Scripting. (line 118)
 * Write, log written sessions, -session_log: Scripting.       (line 138)
-* Write, padding image, -padding:        SetWrite.            (line 272)
+* Write, padding image, -padding:        SetWrite.            (line 273)
 * Write, pending ISO image, -commit:     Writing.             (line  29)
 * Write, predict image size, -print_size: Inquiry.            (line  80)
-* Write, set speed, -speed:              SetWrite.            (line 215)
-* Write, simulation, -dummy:             SetWrite.            (line 255)
+* Write, set speed, -speed:              SetWrite.            (line 216)
+* Write, simulation, -dummy:             SetWrite.            (line 256)
 * xattr, _definiton:                     Extras.              (line  54)
-* xattr, control handling, -xattr:       Loading.             (line 150)
+* xattr, control handling, -xattr:       Loading.             (line 151)
 * xattr, set in ISO image, -setfattr:    Manip.               (line 111)
 * xattr, set in ISO image, -setfattr_list: Manip.             (line 127)
 * xattr, set in ISO image, -setfattr_r:  Manip.               (line 124)
@@ -4798,56 +4803,56 @@ Node: Top420
 Node: Overview1375
 Node: Model3264
 Node: Media6151
-Node: Methods8817
-Node: Drives11386
-Node: Extras14699
-Node: Processing18417
-Node: Dialog22034
-Node: Options23710
-Node: ArgSort25380
-Node: AqDrive26869
-Node: Loading29912
-Node: Insert44184
-Node: SetInsert53894
-Node: Manip62465
-Node: CmdFind71198
-Node: Filter83305
-Node: Writing87860
-Node: SetWrite96820
-Node: Bootable111125
-Node: Jigdo124346
-Node: Charset128592
-Node: Exception131351
-Node: DialogCtl137464
-Node: Inquiry140059
-Node: Navigate144922
-Node: Verify153182
-Node: Restore161849
-Node: Emulation168755
-Node: Scripting178555
-Node: Frontend185707
-Node: Examples187007
-Node: ExDevices188184
-Node: ExCreate188843
-Node: ExDialog190127
-Node: ExGrowing191390
-Node: ExModifying192195
-Node: ExBootable192699
-Node: ExCharset193251
-Node: ExPseudo194071
-Node: ExCdrecord194969
-Node: ExMkisofs195286
-Node: ExGrowisofs196626
-Node: ExException197761
-Node: ExTime198215
-Node: ExIncBackup198674
-Node: ExRestore202660
-Node: ExRecovery203620
-Node: Files204190
-Node: Seealso205488
-Node: Bugreport206211
-Node: Legal206792
-Node: CommandIdx207722
-Node: ConceptIdx223037
+Node: Methods8822
+Node: Drives11397
+Node: Extras14712
+Node: Processing18433
+Node: Dialog22053
+Node: Options23730
+Node: ArgSort25404
+Node: AqDrive26894
+Node: Loading29938
+Node: Insert44222
+Node: SetInsert53937
+Node: Manip62513
+Node: CmdFind71249
+Node: Filter83358
+Node: Writing87913
+Node: SetWrite96877
+Node: Bootable111210
+Node: Jigdo124432
+Node: Charset128678
+Node: Exception131439
+Node: DialogCtl137558
+Node: Inquiry140155
+Node: Navigate145021
+Node: Verify153282
+Node: Restore161971
+Node: Emulation168880
+Node: Scripting178691
+Node: Frontend185851
+Node: Examples187151
+Node: ExDevices188328
+Node: ExCreate188987
+Node: ExDialog190272
+Node: ExGrowing191537
+Node: ExModifying192342
+Node: ExBootable192846
+Node: ExCharset193398
+Node: ExPseudo194219
+Node: ExCdrecord195117
+Node: ExMkisofs195434
+Node: ExGrowisofs196774
+Node: ExException197909
+Node: ExTime198363
+Node: ExIncBackup198822
+Node: ExRestore202813
+Node: ExRecovery203773
+Node: Files204343
+Node: Seealso205642
+Node: Bugreport206365
+Node: Legal206946
+Node: CommandIdx207876
+Node: ConceptIdx223255
 
 End Tag Table
