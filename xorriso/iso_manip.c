@@ -1260,6 +1260,7 @@ int Xorriso_mkdir(struct XorrisO *xorriso, char *path, int flag)
  if(!(flag&1)) {
    sprintf(xorriso->info_text, "Created directory in ISO image: ");
    Text_shellsafe(eff_path, xorriso->info_text, 1);
+   strcat(xorriso->info_text, "\n");
    Xorriso_info(xorriso, 0);
  }
  ret= 1;
