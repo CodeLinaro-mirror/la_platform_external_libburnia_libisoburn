@@ -242,7 +242,7 @@ void isoburn_version(int *major, int *minor, int *micro);
 */
 #define isoburn_libisofs_req_major  1
 #define isoburn_libisofs_req_minor  2
-#define isoburn_libisofs_req_micro  0 
+#define isoburn_libisofs_req_micro  1 
 
 /** The minimum version of libburn to be used with this version of libisoburn
     at compile time.
@@ -1185,6 +1185,45 @@ int isoburn_igopt_get_extensions(struct isoburn_imgen_opts *o, int *ext);
 #define isoburn_igopt_iso1999_rec_mtime    0x10000
 int isoburn_igopt_set_relaxed(struct isoburn_imgen_opts *o, int relax);
 int isoburn_igopt_get_relaxed(struct isoburn_imgen_opts *o, int *relax);
+
+
+/** If not isoburn_igopt_allow_deep_paths is in effect, then it may become
+    necessary to relocate directories so that no ECMA-119 file path
+    has more than 8 components. These directories are grafted into either
+    the root directory of the ISO image or into a dedicated relocation
+    directory. For details see libisofs.h.
+    Wrapper for: iso_write_opts_set_rr_reloc()
+    @since 1.2.2
+    @param o     The option set to work on
+    @param name  The name of the relocation directory in the root directory.
+                 Do not prepend "/". An empty name or NULL will direct
+                 relocated directories into the root directory. This is the
+                 default.
+                 If the given name does not exist in the root directory when
+                 isoburn_disc_write() is called, and if there are directories
+                 at path level 8, then directory /name will be created
+                 automatically.
+    @param flags Bitfield for control purposes.
+                 bit0= Mark the relocation directory by a Rock Ridge RE entry,
+                       if it gets created during isoburn_disc_write(). This
+                       will make it invisible for most Rock Ridge readers.
+                 bit1= not settable via API (used internally)
+    @return      > 0 success, <= 0 failure
+*/
+int isoburn_igopt_set_rr_reloc(struct isoburn_imgen_opts *o, char *name,
+                               int flags);
+
+/** Obtain the settings of isoburn_igopt_set_rr_reloc().
+    @since 1.2.2
+    @param o     The option set to work on
+    @param name  Will return NULL or a pointer to the name of the relocation
+                 directory in the root directory. Do not alter or dispose the
+                 memory which holds this name.
+    @param flags Will return the flags bitfield.
+    @return      > 0 success, <= 0 failure
+*/
+int isoburn_igopt_get_rr_reloc(struct isoburn_imgen_opts *o, char **name,
+                               int *flags);
 
 
 /** Caution: This option breaks any assumptions about names that
