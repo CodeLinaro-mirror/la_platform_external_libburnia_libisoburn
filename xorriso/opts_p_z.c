@@ -440,17 +440,6 @@ int Xorriso_option_reassure(struct XorrisO *xorriso, char *mode, int flag)
 }
 
 
-/* Option -unregister_filter */
-int Xorriso_option_unregister_filter(struct XorrisO *xorriso, char *name,
-                                     int flag)
-{
- int ret;
-
- ret= Xorriso_external_filter(xorriso, name, "", "", 0, NULL, 1);
- return(ret);
-}
-
-
 /* Option -report_about */
 int Xorriso_option_report_about(struct XorrisO *xorriso, char *in_severity,
                                 int flag)
@@ -1494,6 +1483,17 @@ int Xorriso_option_uid(struct XorrisO *xorriso, char *uid, int flag)
  ret= Xorriso_convert_uidstring(xorriso, uid, &(xorriso->global_uid), 0);
  if(ret>0) 
    xorriso->do_global_uid= 1;
+ return(ret);
+}
+
+
+/* Option -unregister_filter */
+int Xorriso_option_unregister_filter(struct XorrisO *xorriso, char *name,
+                                     int flag)
+{
+ int ret;
+
+ ret= Xorriso_external_filter(xorriso, name, "", "", 0, NULL, 1);
  return(ret);
 }
 
