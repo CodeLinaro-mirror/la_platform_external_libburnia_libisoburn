@@ -240,6 +240,7 @@ Xorriso_option_return_with;
 Xorriso_option_rmi;
 Xorriso_option_rollback;
 Xorriso_option_rom_toc_scan;
+Xorriso_option_rr_reloc_dir;
 Xorriso_option_scdbackup_tag;
 Xorriso_option_scsi_log;
 Xorriso_option_session_log;

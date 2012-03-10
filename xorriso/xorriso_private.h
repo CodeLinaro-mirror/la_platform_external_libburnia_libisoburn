@@ -170,6 +170,8 @@ struct XorrisO { /* the global context of xorriso */
  char scdbackup_tag_listname[SfileadrL];
 
  int relax_compliance;        /* opaque bitfield to be set by xorrisoburn */
+ char rr_reloc_dir[256];
+ int rr_reloc_flags;
  int untranslated_name_len;
  int do_follow_pattern;
  int do_follow_param;
