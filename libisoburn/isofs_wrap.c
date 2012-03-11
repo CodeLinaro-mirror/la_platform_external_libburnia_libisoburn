@@ -218,8 +218,6 @@ create_blank_image:;
    {ret= -4; goto ex;}
  }
  
- memset((char *) &ropts, 0, sizeof(ropts));
-
  ret = isoburn_disc_get_msc1(d, &int_num);
  if (ret <= 0)
    {ret= -2; goto ex;}
@@ -284,11 +282,12 @@ displacement_rollover:;
  iso_read_opts_load_system_area(ropts, 1);
 
  ds = isoburn_data_source_new(d, read_opts->displacement,
-                              read_opts->displacement_sign);
+                         read_opts->displacement_sign,
+                         read_opts->cache_tiles, read_opts->cache_tile_blocks);
  if (ds == NULL) {
    isoburn_report_iso_error(ret, "Cannot create IsoDataSource object", 0,
                             "FATAL", 0);
-   goto ex;
+   ret= -1; goto ex;
  }
  if(o->iso_data_source!=NULL)
    iso_data_source_unref(o->iso_data_source);
@@ -302,6 +301,7 @@ displacement_rollover:;
  ret = iso_image_import(o->image, ds, ropts, &features);
  iso_tree_set_report_callback(o->image, NULL);
  iso_read_opts_free(ropts);
+ ropts= NULL;
 
  if (ret < 0) {
    isoburn_report_iso_error(ret, "Cannot import image", 0, "FAILURE", 0);
@@ -322,6 +322,8 @@ displacement_rollover:;
 ex:;
  if(msg != NULL)
    free(msg);
+ if(ropts != NULL)
+   iso_read_opts_free(ropts);
  return(ret);
 }
 

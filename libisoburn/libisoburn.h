@@ -759,6 +759,56 @@ int isoburn_ropt_new(struct isoburn_read_opts **o, int flag);
 */
 int isoburn_ropt_destroy(struct isoburn_read_opts **o, int flag);
 
+/** Sets the size and granularity of the cache which libisoburn provides to
+    libisofs for reading of ISO image data. This cache consists of several
+    tiles which are buffers of a given size. The ISO image is divided into
+    virtual tiles of that size. A cache tile may hold an in-memory copy
+    of such a virtual image tile.
+    When libisofs requests to read a block, then first the cache is inquired
+    whether it holds that block. If not, then the block is read via libburn
+    together with its neighbors in their virtual image tile into a free
+    cache tile. If no cache tile is free, then the one will be re-used which
+    has the longest time of not being hit by a read attempt.
+
+    A larger cache might speed up image loading by reducing the number of
+    libburn read calls on the directory tree. It might also help with
+    reading the content of many small files, if for some reason it is not an
+    option to sort access by LBA.
+    Caching will not provide much benefit with libburn "stdio:" drives,
+    because the operating system is supposed to provide the same speed-up
+    in a more flexible way.
+
+    @since 1.2.2
+    @param o            The option set to work on.
+                        It is permissible to submit NULL in order to just
+                        have the parameters tested.
+    @param cache_tiles  Number of tiles in the cache. Not less than 1.
+                        Default is 32.
+    @param tile_blocks  Number of blocks per tile. Must be a power of 2.
+                        Default is 32.
+                        cache_tiles * tile_blocks * 2048 must not exceed
+                        1073741824 (= 1 GiB).
+    @param flag         Bitfield for control purposes. Unused yet. Submit 0.
+    @return             <=0 error , >0 ok
+*/ 
+int isoburn_ropt_set_data_cache(struct isoburn_read_opts *o,
+                                int cache_tiles, int tile_blocks, int flag);
+
+/** Inquire the current settings of isoburn_set_data_cache().
+    @since 1.2.2
+    @param o            The option set to work on.
+                        NULL has the same effect as flag bit0.
+    @param cache_tiles  Will return the number of tiles in the cache.
+    @param tile_blocks  Will return the number of blocks per tile.
+    @param set_flag     Will return control bits. None are defined yet.
+    @param flag         Bitfield for control purposes
+                        bit0= return default values rather than current ones
+    @return             <=0 error , >0 reply is valid
+*/
+int isoburn_ropt_get_data_cache(struct isoburn_read_opts *o,
+                                int *cache_tiles, int *tile_blocks,
+                                int *set_flag, int flag);
+
 
 /** Which existing ISO 9660 extensions in the image to read or not to read.
     Whether to read the content of an existing image at all.
