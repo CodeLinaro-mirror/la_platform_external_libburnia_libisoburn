@@ -429,6 +429,12 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, char *show_adr,
  if(ret<=0)
    goto ex;
 
+ ret= Xorriso_set_data_cache(xorriso, ropts, xorriso->cache_num_tiles,
+                             xorriso->cache_tile_blocks,
+                             xorriso->cache_default);
+ if(ret<=0)
+   goto ex;
+
  ext= isoburn_ropt_noiso1999;
  if((xorriso->ino_behavior & (1 | 2)) && !(xorriso->do_aaip & (1 | 4 | 32))
     && !(xorriso->do_md5 & 1)) 

@@ -884,6 +884,21 @@ activate them only after image loading.
      non-empty write-only files are regarded as appendable rather than
      blank.
 
+-data_cache_size number_of_tiles blocks_per_tile
+     Set the size and granularity of the data cache which is used when
+     ISO images are loaded and when file content is read from ISO
+     images. The cache consists of several tiles, which each consists
+     of several blocks. A larger cache reduces the need for tiles being
+     read multiple times. Larger tiles might additionally improve the
+     data throughput from the drive, but can be wasteful if the data
+     are scattered over the medium.
+     Larger cache sizes help best with image loading from MMC drives.
+     They are an inferior alternative to -osirrox option "sort_lba_on".
+     blocks_per_tile must be a power of 2. E.g. 16, 32, or 64. The
+     overall cache size must not exceed 1 GiB.  The default values can
+     be restored by parameter "default" instead of one or both of the
+     numbers.  Currently the default is 32 tiles of 32 blocks = 2 MiB.
+
 
 File: xorriso.info,  Node: Insert,  Next: SetInsert,  Prev: Loading,  Up: Options
 
@@ -4388,6 +4403,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -cpr   inserts like with cp -r:        Insert.              (line 152)
 * -cpx   copies files to disk:           Restore.             (line  92)
 * -cut_out   inserts piece of data file: Insert.              (line 126)
+* -data_cache_size   adjusts read cache size: Loading.        (line 265)
 * -dev   acquires one drive for input and output: AqDrive.    (line  12)
 * -device_links   gets list of drives:   Inquiry.             (line  18)
 * -devices   gets list of drives:        Inquiry.             (line   7)
@@ -4641,6 +4657,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Growing, _definition:                  Methods.             (line  19)
 * Hard links, control handling, -hardlinks: Loading.          (line 110)
 * hidden, set in ISO image, -hide:       Manip.               (line 171)
+* Image reading, cache size, -data_cache_size: Loading.       (line 265)
 * Image, _definition:                    Model.               (line   9)
 * Image, demand volume id, -assert_volid: Loading.            (line  84)
 * Image, discard pending changes, -rollback: Writing.         (line   9)
@@ -4832,47 +4849,47 @@ Node: Options23730
 Node: ArgSort25404
 Node: AqDrive26894
 Node: Loading29938
-Node: Insert44222
-Node: SetInsert53937
-Node: Manip62513
-Node: CmdFind71249
-Node: Filter83358
-Node: Writing87913
-Node: SetWrite96877
-Node: Bootable112152
-Node: Jigdo125374
-Node: Charset129620
-Node: Exception132381
-Node: DialogCtl138500
-Node: Inquiry141097
-Node: Navigate145963
-Node: Verify154224
-Node: Restore162913
-Node: Emulation169822
-Node: Scripting179633
-Node: Frontend186793
-Node: Examples188093
-Node: ExDevices189270
-Node: ExCreate189929
-Node: ExDialog191214
-Node: ExGrowing192479
-Node: ExModifying193284
-Node: ExBootable193788
-Node: ExCharset194340
-Node: ExPseudo195161
-Node: ExCdrecord196059
-Node: ExMkisofs196376
-Node: ExGrowisofs197716
-Node: ExException198851
-Node: ExTime199305
-Node: ExIncBackup199764
-Node: ExRestore203755
-Node: ExRecovery204715
-Node: Files205285
-Node: Seealso206584
-Node: Bugreport207307
-Node: Legal207888
-Node: CommandIdx208818
-Node: ConceptIdx224333
+Node: Insert45147
+Node: SetInsert54862
+Node: Manip63438
+Node: CmdFind72174
+Node: Filter84283
+Node: Writing88838
+Node: SetWrite97802
+Node: Bootable113077
+Node: Jigdo126299
+Node: Charset130545
+Node: Exception133306
+Node: DialogCtl139425
+Node: Inquiry142022
+Node: Navigate146888
+Node: Verify155149
+Node: Restore163838
+Node: Emulation170747
+Node: Scripting180558
+Node: Frontend187718
+Node: Examples189018
+Node: ExDevices190195
+Node: ExCreate190854
+Node: ExDialog192139
+Node: ExGrowing193404
+Node: ExModifying194209
+Node: ExBootable194713
+Node: ExCharset195265
+Node: ExPseudo196086
+Node: ExCdrecord196984
+Node: ExMkisofs197301
+Node: ExGrowisofs198641
+Node: ExException199776
+Node: ExTime200230
+Node: ExIncBackup200689
+Node: ExRestore204680
+Node: ExRecovery205640
+Node: Files206210
+Node: Seealso207509
+Node: Bugreport208232
+Node: Legal208813
+Node: CommandIdx209743
+Node: ConceptIdx225331
 
 End Tag Table

@@ -161,6 +161,7 @@ Xorriso_option_cp_clone;
 Xorriso_option_cpri;
 Xorriso_option_cpx;
 Xorriso_option_cut_out;
+Xorriso_option_data_cache_size;
 Xorriso_option_dev;
 Xorriso_option_devices;
 Xorriso_option_dialog;
