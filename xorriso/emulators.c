@@ -651,10 +651,10 @@ int Xorriso_genisofs_ignore(struct XorrisO *xorriso, char *whom,
  /* mkisofs 2.01 options which are not scheduled for implementation, yet */
  static char ignored_arg0_options[][41]= {
    "-allow-leading-dots", "-ldots", "-allow-multidot",
-   "-cache-inodes", "-no-cache-inodes", "-check-oldnames",
-   "-disable-deep-relocation",
-   "-L", "-nobak",
-   "-no-bak", "-force-rr", "-relaxed-filenames", "-T",
+   "-cache-inodes", "-check-oldnames",
+   "-L", "-no-bak", "-no-cache-inodes",
+   "-no-split-symlink-components", "-no-split-symlink-fields", "-nobak",
+   "-force-rr", "-relaxed-filenames", "-T",
    "-no-iso-translate",
    ""
  };
