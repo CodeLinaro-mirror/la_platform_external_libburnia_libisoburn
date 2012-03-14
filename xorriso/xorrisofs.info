@@ -467,14 +467,14 @@ File: xorrisofs.info,  Node: SetCompl,  Next: SetExtras,  Prev: SetProduct,  Up:
      Alias of -d.
 
 -l
-     Allow up to 37 characters in ISO file names.
-     This violates ISO 9660 specs.
+     Allow up to 31 characters in ISO file names.
 
 -full-iso9660-filenames
      Alias of -l.
 
 -max-iso9660-filenames
-     Alias of -l.
+     Allow up to 37 characters in ISO file names.
+     This violates ISO 9660 specs.
 
 -N
      Omit the semicolon and the version numbers at the end of ISO names.
@@ -1601,8 +1601,8 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -f   follow symbolic links on disk:    SetInsert.           (line  24)
 * -file-mode   permissions for all data files: SetProduct.    (line  66)
 * -follow-links   follow symbolic links on disk: SetInsert.   (line  28)
-* -full-iso9660-filenames   allow 37 characters in ISO file names: SetCompl.
-                                                              (line  61)
+* -full-iso9660-filenames   allow 31 characters in ISO file names: SetCompl.
+                                                              (line  60)
 * -G   Fill System Area e.g. by MBR:     SystemArea.          (line  17)
 * -generic-boot   Fill System Area e.g. by MBR: SystemArea.   (line  24)
 * -graft-points   enable target=source pathspecs: SetInsert.  (line  31)
@@ -1634,11 +1634,11 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -joliet   enable production of Joliet directory tree: SetExtras.
                                                               (line 107)
 * -joliet-long   allow longer Joliet names: SetExtras.        (line 110)
-* -l   allow 37 characters in ISO file names: SetCompl.       (line  57)
+* -l   allow 31 characters in ISO file names: SetCompl.       (line  57)
 * -m   exclude disk files from inserting: SetInsert.          (line  35)
 * -M   set path for loading existing ISO image: Loading.      (line  11)
 * -max-iso9660-filenames   allow 37 characters in ISO file names: SetCompl.
-                                                              (line  64)
+                                                              (line  63)
 * -md5-list   set path of readable .md5: Jigdo.               (line  73)
 * -mips-boot   MIPS Big Endian boot image: SystemArea.        (line 103)
 * -mipsel-boot   MIPS Little Endian boot image: SystemArea.   (line 110)
@@ -1774,8 +1774,10 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Incremental insertion, enable, -old-root: SetInsert.        (line  70)
 * ISO 9660, _definition:                 Standards.           (line   6)
 * ISO 9660:1999, _definition:            Standards.           (line  26)
-* ISO file names, allow 37 characters, -l, -full-iso9660-filenames, -max-iso9660-filenames: SetCompl.
+* ISO file names, allow 31 characters, -l, -full-iso9660-filenames: SetCompl.
                                                               (line  57)
+* ISO file names, allow 37 characters, -max-iso9660-filenames: SetCompl.
+                                                              (line  63)
 * ISO file names, allow lowercase, -allow-lowercase: SetCompl.
                                                               (line  46)
 * ISO file names, omit trailing dot, -d, -omit-period: SetCompl.
@@ -1867,27 +1869,27 @@ Node: Loading6846
 Node: SetInsert9142
 Node: SetProduct13558
 Node: SetCompl17265
-Node: SetExtras19584
-Node: SetHide24316
-Node: ImageId25315
-Node: Bootable28820
-Node: SystemArea32885
-Node: Charset39219
-Node: Jigdo40245
-Node: Miscellaneous44512
-Node: Examples45676
-Node: ExSimple46162
-Node: ExGraft46641
-Node: ExMkisofs47888
-Node: ExGrowisofs49141
-Node: ExIncBackup50313
-Node: ExIncBckAcc53421
-Node: ExBootable55097
-Node: Files57189
-Node: Seealso58263
-Node: Bugreport58919
-Node: Legal59500
-Node: CommandIdx60315
-Node: ConceptIdx72148
+Node: SetExtras19616
+Node: SetHide24348
+Node: ImageId25347
+Node: Bootable28852
+Node: SystemArea32917
+Node: Charset39251
+Node: Jigdo40277
+Node: Miscellaneous44544
+Node: Examples45708
+Node: ExSimple46194
+Node: ExGraft46673
+Node: ExMkisofs47920
+Node: ExGrowisofs49173
+Node: ExIncBackup50345
+Node: ExIncBckAcc53453
+Node: ExBootable55129
+Node: Files57221
+Node: Seealso58295
+Node: Bugreport58951
+Node: Legal59532
+Node: CommandIdx60347
+Node: ConceptIdx72180
 
 End Tag Table

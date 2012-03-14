@@ -664,20 +664,21 @@ This violates ISO 9660 specs.
 Alias of -d.
 @c man .TP
 @item -l
-@kindex -l   allow 37 characters in ISO file names
-@cindex ISO file names, allow 37 characters, -l, -full-iso9660-filenames, -max-iso9660-filenames
+@kindex -l   allow 31 characters in ISO file names
+@cindex ISO file names, allow 31 characters, -l, -full-iso9660-filenames
 @*
-Allow up to 37 characters in ISO file names.
-@*
-This violates ISO 9660 specs.
+Allow up to 31 characters in ISO file names.
 @c man .TP
 @item -full-iso9660-filenames
-@kindex -full-iso9660-filenames   allow 37 characters in ISO file names
+@kindex -full-iso9660-filenames   allow 31 characters in ISO file names
 Alias of -l.
 @c man .TP
 @item -max-iso9660-filenames
 @kindex -max-iso9660-filenames   allow 37 characters in ISO file names
-Alias of -l.
+@cindex ISO file names, allow 37 characters, -max-iso9660-filenames
+Allow up to 37 characters in ISO file names.
+@*
+This violates ISO 9660 specs.
 @c man .TP
 @item -N
 @kindex -N   omit version number in ISO file names
