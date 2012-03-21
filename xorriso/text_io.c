@@ -433,7 +433,7 @@ int Xorriso_read_lines(struct XorrisO *xorriso, FILE *fp, int *linecount,
      }
  } else {
    (*argv)= Smem_malloC(sizeof(char *));
-   if(argv == NULL)
+   if(*argv == NULL)
      {ret= -1; goto ex;}
    (*argv)[0]= strdup(line);
    if((*argv)[0] == NULL)
