@@ -2685,7 +2685,7 @@ int Xorriso_normalize_acl_text(struct XorrisO *xorriso, char *in_text,
    if(pass == 0) {
      *access_acl_text= calloc(access_count + 1, 1);
      *default_acl_text= calloc(default_count + 1, 1);
-     if(access_acl_text == NULL || *default_acl_text == NULL) {
+     if(*access_acl_text == NULL || *default_acl_text == NULL) {
        Xorriso_no_malloc_memory(xorriso, access_acl_text, 0);
        {ret= -1; goto ex;}
      }
