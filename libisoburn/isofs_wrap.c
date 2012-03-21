@@ -204,7 +204,7 @@ create_blank_image:;
      iso_image_set_ignore_aclea(o->image,
                          (!!(read_opts->noacl)) | ((!!read_opts->noea) << 1) );
 
-     ret= isoburn_root_defaults(*image, 0);
+     ret= isoburn_root_defaults(o->image, 0);
      if(ret <= 0)
        goto ex;
    }

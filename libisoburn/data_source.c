@@ -273,7 +273,7 @@ static int isoburn_cached_drive_new(struct isoburn_cached_drive **o,
  int i, ret;
 
  *o = icd = calloc(1,sizeof(struct isoburn_cached_drive));
- if (o == NULL)
+ if (*o == NULL)
    return(-1);
  icd->drive = d;
  icd->tiles = NULL;
