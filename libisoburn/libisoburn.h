@@ -1158,7 +1158,7 @@ int isoburn_igopt_get_extensions(struct isoburn_imgen_opts *o, int *ext);
                  a few other characters are allowed.
            bit6= allow_full_ascii
                  Allow all ASCII characters to be appear on an ISO-9660
-                 filename. Note * that "/" and "\0" characters are never
+                 filename. Note that "/" and "\0" characters are never
                  allowed, even in RR names.
            bit7= joliet_longer_paths
                  Allow paths in the Joliet tree to have more than
@@ -1213,6 +1213,11 @@ int isoburn_igopt_get_extensions(struct isoburn_imgen_opts *o, int *ext);
           bit17= iso1999_rec_mtime
                  Like dir_rec_mtime, but for the ISO 9660:1999 tree.
                  @since 1.2.0
+          bit18= allow_7bit_ascii
+                 Like allow_full_ascii, but only allowing 7-bit characters.
+                 Lowercase letters get mapped to uppercase if not
+                 allow_lowercase is set.
+                 Gets overridden if allow_full_ascii is enabled.
     @return 1 success, <=0 failure
 */
 #define isoburn_igopt_omit_version_numbers       1
@@ -1231,8 +1236,9 @@ int isoburn_igopt_get_extensions(struct isoburn_imgen_opts *o, int *ext);
 #define isoburn_igopt_no_j_force_dots         8192
 #define isoburn_igopt_allow_dir_id_ext       16384
 #define isoburn_igopt_joliet_long_names      32768
-#define isoburn_igopt_joliet_rec_mtime      0x8000
-#define isoburn_igopt_iso1999_rec_mtime    0x10000
+#define isoburn_igopt_joliet_rec_mtime     0x10000
+#define isoburn_igopt_iso1999_rec_mtime    0x20000
+#define isoburn_igopt_allow_7bit_ascii     0x40000
 int isoburn_igopt_set_relaxed(struct isoburn_imgen_opts *o, int relax);
 int isoburn_igopt_get_relaxed(struct isoburn_imgen_opts *o, int *relax);
 

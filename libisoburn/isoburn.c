@@ -487,6 +487,7 @@ int isoburn_prepare_disc_aux(struct burn_drive *in_d, struct burn_drive *out_d,
  iso_write_opts_set_no_force_dots(wopts, opts->no_force_dots);
  iso_write_opts_set_allow_lowercase(wopts, opts->allow_lowercase);
  iso_write_opts_set_allow_full_ascii(wopts, opts->allow_full_ascii);
+ iso_write_opts_set_allow_7bit_ascii(wopts, opts->allow_7bit_ascii);
  iso_write_opts_set_relaxed_vol_atts(wopts, 1);
  iso_write_opts_set_joliet_longer_paths(wopts, opts->joliet_longer_paths);
  iso_write_opts_set_joliet_long_names(wopts, opts->joliet_long_names);
@@ -1037,6 +1038,7 @@ int isoburn_igopt_new(struct isoburn_imgen_opts **new_o, int flag)
  o->no_force_dots= 0;
  o->allow_lowercase= 0;
  o->allow_full_ascii= 0;
+ o->allow_7bit_ascii= 0;
  o->joliet_longer_paths= 0;
  o->joliet_long_names= 0;
  o->always_gmt= 0;
@@ -1153,6 +1155,7 @@ int isoburn_igopt_set_relaxed(struct isoburn_imgen_opts *o, int relax)
  o->joliet_long_names= !!(relax & isoburn_igopt_joliet_long_names);
  o->joliet_rec_mtime= !!(relax & isoburn_igopt_joliet_rec_mtime);
  o->iso1999_rec_mtime= !!(relax & isoburn_igopt_iso1999_rec_mtime);
+ o->allow_7bit_ascii= !!(relax & isoburn_igopt_allow_7bit_ascii);
  return(1);
 }
 
@@ -1170,7 +1173,8 @@ int isoburn_igopt_get_relaxed(struct isoburn_imgen_opts *o, int *relax)
          ((!!o->allow_dir_id_ext) << 14) |
          ((!!o->joliet_long_names) << 15) |
          ((!!o->joliet_rec_mtime) << 16) |
-         ((!!o->iso1999_rec_mtime) << 17);
+         ((!!o->iso1999_rec_mtime) << 17) |
+         ((!!o->allow_full_ascii) << 18);
  return(1);
 }
 
