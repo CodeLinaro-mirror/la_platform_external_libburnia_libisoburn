@@ -470,6 +470,7 @@ usage:;
    fprintf(stderr, "  -auto       xorriso/xorriso.texi -> xorriso/xorriso.1\n");
    fprintf(stderr, "  -filter     stdin                -> stdout\n");
    fprintf(stderr, "  -xorrisofs  process xorriso/xorrisofs.texi\n");
+   fprintf(stderr, "  -xorrecord  process xorriso/xorrecord.texi\n");
    exit(2);
  }
  for(i= 1; i < argc; i++) {
