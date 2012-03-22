@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISOFS 1 "Version 1.2.1, Mar 14, 2012"
+.TH XORRISOFS 1 "Version 1.2.1, Mar 22, 2012"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -438,6 +438,13 @@ This violates ISO 9660 specs.
 .TP
 \fB\-allow-lowercase\fR
 Allow lowercase character in ISO file names.
+.br
+This violates ISO 9660 specs.
+.TP
+\fB\-relaxed-filenames\fR
+Allow nearly all 7\-bit characters in ISO file names.
+Not allowed are 0x0 and '/'. If not option \-allow\-lowercase is given,
+then lowercase letters get converted to uppercase.
 .br
 This violates ISO 9660 specs.
 .TP

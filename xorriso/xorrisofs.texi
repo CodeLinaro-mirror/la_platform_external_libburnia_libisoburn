@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.2.1, Mar 14, 2012"
+@c man .TH XORRISOFS 1 "Version 1.2.1, Mar 22, 2012"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -648,6 +648,15 @@ This violates ISO 9660 specs.
 @kindex -allow-lowercase   lowercase in ISO file names
 @cindex ISO file names, allow lowercase, -allow-lowercase
 Allow lowercase character in ISO file names.
+@*
+This violates ISO 9660 specs.
+@c man .TP
+@item -relaxed-filenames
+@kindex -relaxed-filenames   7-bit special characters in ISO file names
+@cindex ISO file names, 7-bit special characters, -relaxed-filenames
+Allow nearly all 7-bit characters in ISO file names.
+Not allowed are 0x0 and '/'. If not option -allow-lowercase is given,
+then lowercase letters get converted to uppercase.
 @*
 This violates ISO 9660 specs.
 @c man .TP
