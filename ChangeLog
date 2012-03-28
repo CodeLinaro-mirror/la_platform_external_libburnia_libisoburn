@@ -9,6 +9,9 @@ SVN trunk (to become libisoburn-1.2.2.tar.gz or higher)
 * New -as mkisofs option -rr_reloc, implemented option -hide-rr-moved
 * Now ignoring -as mkisofs -no-split-symlink-components -no-split-symlink-fields
 * Bug fix: -osirrox on:sort_lba_on -extract from / restored nearly nothing
+* Bug fix: -as mkisofs without -graft-points could not handle names with "="
+* Bug fix: Relaxation options joliet_rec_mtime and iso1999_rec_mtime had wrong values
+
 
 libisoburn-1.2.0.tar.gz  Sat Jan 28 2012
 ===============================================================================
