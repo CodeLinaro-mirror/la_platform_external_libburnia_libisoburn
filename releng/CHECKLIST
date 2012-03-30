@@ -4,12 +4,11 @@
 
                          Release Engineering Check List
 
-Automated and semi-automated tests
+Automated and semi-automated tests:
 
- TEST: all auto_* tests are to be run by ./run_all_auto
+ TEST: releng - auto_* tests could be run altogether by ./run_all_auto
+              - manual_* tests are to be run individually and manually.
  FILE: http://people.debian.org/~danchev/libburnia/logs/releng/
-
- TEST: all manual_* tests are to be run individually and manually.
 
  TEST: cppcheck
  FILE: http://people.debian.org/~danchev/libburnia/logs/cppcheck/
@@ -22,7 +21,7 @@ Automated and semi-automated tests
  FILE: http://anonscm.debian.org/gitweb/?p=users/danchev/medistimator.git;a=summary
  FILE: http://people.debian.org/~danchev/libburnia/logs/medistimator/
 
-Non-automated tests
+Non-automated tests:
 
  TEST: valgrind
  FILE:
