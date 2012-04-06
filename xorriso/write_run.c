@@ -641,15 +641,15 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  if(out_cs == NULL)
    Xorriso_get_local_charset(xorriso, &out_cs, 0);
 
+ ret= Xorriso_get_drive_handles(xorriso, &dinfo, &drive,
+                                "on attempt to write", 2);
+ if(ret<=0)
+   goto ex;
  if(!(flag & 1)) {
    ret= Xorriso_auto_format(xorriso, 0);
    if(ret <=0 )
      {ret= 0; goto ex;}
  }
- ret= Xorriso_get_drive_handles(xorriso, &dinfo, &drive,
-                                "on attempt to write", 2);
- if(ret<=0)
-   goto ex;
 
  s= isoburn_disc_get_status(drive);
  if(xorriso->out_drive_handle == xorriso->in_drive_handle) {
