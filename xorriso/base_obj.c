@@ -301,6 +301,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
    m->logfile_fp[i]= NULL;
  }
  m->pktlog_fp= NULL;
+ m->stderr_fp= NULL;
  for(i= 0; i < Xorriso_max_outlist_stacK; i++) {
    m->result_msglists[i]= NULL;
    m->info_msglists[i]= NULL;

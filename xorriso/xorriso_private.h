@@ -514,6 +514,7 @@ struct XorrisO { /* the global context of xorriso */
  char logfile[4][SfileadrL];
  FILE *logfile_fp[4];
  FILE *pktlog_fp;
+ FILE *stderr_fp;
  struct Xorriso_lsT *result_msglists[Xorriso_max_outlist_stacK];
  struct Xorriso_lsT *info_msglists[Xorriso_max_outlist_stacK];
  int msglist_flags[Xorriso_max_outlist_stacK]; /* bit0= result is redirected

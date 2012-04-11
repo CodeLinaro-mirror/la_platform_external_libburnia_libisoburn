@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.2.3, Apr 02, 2012"
+@c man .TH XORRISOFS 1 "Version 1.2.3, Apr 11, 2012"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1520,6 +1520,14 @@ original mkisofs description texts.
 @*
 Suppress most messages of the program run, except those which indicate
 problems or errors.
+@c man .TP
+@item -log-file disk_path
+@kindex -log-file   redirect stderr messages
+@cindex Message output, redirect stderr, -log-file
+@*
+Truncate file disk_path to 0 size and redirect to it all messages which would
+normally appear on stderr. -log-file with empty text as disk_path re-enables
+output to stderr.
 @c man .TP
 @item -v
 @kindex -v   enable verbous messages

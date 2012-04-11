@@ -1095,6 +1095,11 @@ File: xorrisofs.info,  Node: Miscellaneous,  Next: ExSimple,  Prev: Jigdo,  Up: 
      Suppress most messages of the program run, except those which
      indicate problems or errors.
 
+-log-file disk_path
+     Truncate file disk_path to 0 size and redirect to it all messages
+     which would normally appear on stderr. -log-file with empty text
+     as disk_path re-enables output to stderr.
+
 -v
      Enable the output of informational program messages.
 
@@ -1641,6 +1646,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line 107)
 * -joliet-long   allow longer Joliet names: SetExtras.        (line 110)
 * -l   allow 31 characters in ISO file names: SetCompl.       (line  63)
+* -log-file   redirect stderr messages:  Miscellaneous.       (line  28)
 * -m   exclude disk files from inserting: SetInsert.          (line  35)
 * -M   set path for loading existing ISO image: Loading.      (line  11)
 * -max-iso9660-filenames   allow 37 characters in ISO file names: SetCompl.
@@ -1697,10 +1703,10 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -untranslated-filenames   very relaxed filename rules: SetCompl.
                                                               (line  36)
 * -untranslated_name_len   untranslated file names: SetCompl. (line  39)
-* -v   enable verbous messages:          Miscellaneous.       (line  28)
+* -v   enable verbous messages:          Miscellaneous.       (line  33)
 * -V   set Volume Id:                    ImageId.             (line  13)
-* -verbose   enable verbous messages:    Miscellaneous.       (line  31)
-* -version   report program version:     Miscellaneous.       (line  34)
+* -verbose   enable verbous messages:    Miscellaneous.       (line  36)
+* -version   report program version:     Miscellaneous.       (line  39)
 * -volid   set Volume Id:                ImageId.             (line  23)
 * -volset   set Volume Set Id:           ImageId.             (line  26)
 * -x   exclude disk files from inserting: SetInsert.          (line  45)
@@ -1826,6 +1832,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * MBR, append partition, -append_partition: SystemArea.       (line  86)
 * MBR, sectors per head, -partition_sec_hd: SystemArea.       (line  58)
 * MD5, record and load, --md5:           SetExtras.           (line  77)
+* Message output, redirect stderr, -log-file: Miscellaneous.  (line  28)
 * Message output, suppress, -quiet:      Miscellaneous.       (line  24)
 * Mountability, by non-trivial partition 1, -partition_offset: SystemArea.
                                                               (line  46)
@@ -1842,7 +1849,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Permissions, for all directories, -dir-mode: SetProduct.    (line  60)
 * Preparer Id, set, -p:                  ImageId.             (line  54)
 * Problems, reporting:                   Bugreport.           (line   6)
-* Program version, report, -version:     Miscellaneous.       (line  34)
+* Program version, report, -version:     Miscellaneous.       (line  39)
 * Publisher Id, set, -p, -publisher:     ImageId.             (line  30)
 * Rock Ridge, (always enabled), -R, -rock: SetExtras.         (line   8)
 * Rock Ridge, _definition:               Standards.           (line  14)
@@ -1857,7 +1864,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * System Id, set, -sysid:                ImageId.             (line  49)
 * Table-of-content, emulation off, --no-emul-toc: SetProduct. (line  44)
 * Table-of-content, emulation, --emul-toc: SetProduct.        (line  35)
-* Verbosity, high, -v, -verbose:         Miscellaneous.       (line  28)
+* Verbosity, high, -v, -verbose:         Miscellaneous.       (line  33)
 * Volume Id, set, -V, -volid:            ImageId.             (line  13)
 * Volume Set Id, set, -volset:           ImageId.             (line  26)
 * xattr, record and load, --xattr:       SetExtras.           (line  70)
@@ -1887,19 +1894,19 @@ Node: SystemArea33162
 Node: Charset39496
 Node: Jigdo40522
 Node: Miscellaneous44789
-Node: Examples45953
-Node: ExSimple46439
-Node: ExGraft46918
-Node: ExMkisofs48165
-Node: ExGrowisofs49418
-Node: ExIncBackup50590
-Node: ExIncBckAcc53698
-Node: ExBootable55374
-Node: Files57466
-Node: Seealso58540
-Node: Bugreport59196
-Node: Legal59777
-Node: CommandIdx60592
-Node: ConceptIdx72575
+Node: Examples46162
+Node: ExSimple46648
+Node: ExGraft47127
+Node: ExMkisofs48374
+Node: ExGrowisofs49627
+Node: ExIncBackup50799
+Node: ExIncBckAcc53907
+Node: ExBootable55583
+Node: Files57675
+Node: Seealso58749
+Node: Bugreport59405
+Node: Legal59986
+Node: CommandIdx60801
+Node: ConceptIdx72857
 
 End Tag Table
