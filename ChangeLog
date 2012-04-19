@@ -1,6 +1,7 @@
 SVN trunk (to become libisoburn-1.2.4.tar.gz or higher)
 ===============================================================================
-- no novelties yet
+* New -as mkisofs option -log-file
+* Bug fix: Memory corruption when reading bootable image that was truncated
 
 
 libisoburn-1.2.2.tar.gz  Mon Apr 02 2012
