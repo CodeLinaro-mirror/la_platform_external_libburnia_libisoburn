@@ -317,13 +317,14 @@ displacement_rollover:;
  read_opts->hasIso1999 = iso_read_image_features_has_iso1999(features);
  read_opts->hasElTorito = iso_read_image_features_has_eltorito(features);
  read_opts->size = iso_read_image_features_get_size(features);
- iso_read_image_features_destroy(features);
  ret= 1;
 ex:;
  if(msg != NULL)
    free(msg);
  if(ropts != NULL)
    iso_read_opts_free(ropts);
+ if(features != NULL)
+    iso_read_image_features_destroy(features);
  return(ret);
 }
 
