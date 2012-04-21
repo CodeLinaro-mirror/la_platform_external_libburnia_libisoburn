@@ -41,7 +41,3 @@
   and ask for parameters,
 
 * derive a GNU xorriso test suite from libisoburn test suite
-
-* auto_ tests should know whether they work underneath run_all_auto
-  or whether they run standalone
-
