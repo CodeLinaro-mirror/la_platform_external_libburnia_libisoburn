@@ -40,4 +40,3 @@
   shall present the manual tests, give an opportunity to skip the test,
   and ask for parameters,
 
-* derive a GNU xorriso test suite from libisoburn test suite

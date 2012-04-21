@@ -78,6 +78,16 @@ copy_files() {
   fi
 }
 
+copy_tree() {
+  if cp -a "$@"
+  then
+    dummy=dummy
+  else
+    echo "Failed to : cp -a " "$@" >&2
+    exit 1
+  fi
+}
+
 if test -e "$lone_dir"
 then
   echo "Already existing : $lone_dir" >&2
@@ -222,6 +232,13 @@ create_dir "$lone_dir"/test
 copy_files \
  test/compare_file.c \
  "$lone_dir"/test/compare_file.c
+
+
+# releng
+
+copy_tree releng "$lone_dir"/releng
+
+rm "$lone_dir"/releng/auto_cxx
 
 
 # nglibisofs
