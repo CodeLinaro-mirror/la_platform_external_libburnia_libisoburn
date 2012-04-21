@@ -250,15 +250,16 @@ to the general options of the test suite:
   SPECIFIC_HELP     0=normal operation, 1=print help text of script and exit 0
                     Default 0. Setable to 1 by option -h.
 
-  RELENG_STANDALONE 0=standalone, 1=supervised by run_all_auto script.
+  RELENG_STANDALONE 0=standalone, 1=supervised by run_all_auto script,
+                    -1=undefined.
 
-  RELENG_PARENT     Name of the parent process.
+  RELENG_PARENT     Name of the parent process. Default: unknown_parent
 
 The code piece inc/releng_getopts.inc defines the following functions
 for use by the single tests:
 
-  standalone_or_supervised Initialize the running mode - standalone or
-                           supervised by run_all_auto script.
+  standalone_or_supervised Initialize the running mode - standalone,
+                           supervised by run_all_auto, or unknown.
 
   print_help        Prints the help text for general options.
 
