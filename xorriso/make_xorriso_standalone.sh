@@ -239,6 +239,8 @@ copy_files \
 copy_tree releng "$lone_dir"/releng
 
 rm "$lone_dir"/releng/auto_cxx
+rm -r "$lone_dir"/releng/releng_generated_data
+create_dir "$lone_dir"/releng/releng_generated_data
 
 
 # nglibisofs
