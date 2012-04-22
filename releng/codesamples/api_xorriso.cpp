@@ -1,7 +1,7 @@
 // Just to ensure we are C++-clean. This should not spit too much noise
 
 /* Copyright 2011 George Danchev <danchev@spnet.net>
- * Licensed under GNU GPL version 2
+ * Released into the public domain
  */
 
 #if __WORDSIZE == 32
@@ -12,9 +12,9 @@
 #include <iostream>
 #include <inttypes.h>
 
-extern "C" {
+//extern "C" {
 #include "xorriso/xorriso.h"
-}
+//}
 
 int main() {
    int major=-1, minor=-1, micro=-1;
