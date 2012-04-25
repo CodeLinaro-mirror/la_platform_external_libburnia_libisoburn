@@ -4,14 +4,12 @@
 
                          Release Engineering Check List
 
-Automated and semi-automated tests:
-
  TEST: releng 
        auto_* tests could be run altogether by ./run_all_auto
        manual_* tests are to be run individually and manually
  LOGS: http://people.debian.org/~danchev/libburnia/logs/releng/
 
- TEST: cppcheck - static code validator
+ TEST: cppcheck - static code checker
  LOGS: http://people.debian.org/~danchev/libburnia/logs/cppcheck/
 
  TEST: medistimator - checks the dialog mode of xorriso, size estimation
@@ -22,9 +20,8 @@ Automated and semi-automated tests:
  FILE: http://anonscm.debian.org/gitweb/?p=users/danchev/medistimator.git;a=summary
  LOGS: http://people.debian.org/~danchev/libburnia/logs/medistimator/
 
-Non-automated tests:
+ TEST: Debian ISO image builder logs
+ LOGS: http://cdbuilder.debian.org/cdimage-log/
 
- TEST: valgrind - run-time validator
-
- TEST: buildd_logs - previous builds for several h/w architectures and kernels
+ TEST: Debian build daemon logs - several hardware architectures and kernels
  LOGS: http://buildd.debian.org
