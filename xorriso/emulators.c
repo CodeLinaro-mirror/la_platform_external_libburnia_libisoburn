@@ -1852,11 +1852,14 @@ rr_reloc_dir:;
          Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
          i+= count;
          goto problem_handler_2;
-       } else
-         goto is_pathspec_2;
+       } else {
+         sprintf(xorriso->info_text, "-as %s: Unrecognized option %s",
+                 whom, Text_shellsafe(argv[i], sfe, 0));
+         Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+         goto problem_handler_2;
+       }
      }
    } else {
-is_pathspec_2:;
      /* implementing mkisofs tendency to map single-path pathspecs to / */
      if((!xorriso->allow_graft_points) || 
         Fileliste__target_source_limit(argv[i], '=', &ept, 0)<=0) {
