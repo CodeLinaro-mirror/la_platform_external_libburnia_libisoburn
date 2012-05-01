@@ -3128,7 +3128,7 @@ transmission errors.
      time_limit=28800 item_limit=100000 data_to=" event=ALL
      abort_file=/var/opt/xorriso/do_abort_check_media
      sector_map=" map_with_volid=off patch_lba0=off report=blocks
-     bad_limit=valid slow_limit=1.0 chunk_size=0s
+     bad_limit=valid slow_limit=1.0 chunk_size=0s async_chunks=0
      Option "reset=now" restores these startup defaults.
      Non-default options are:
 
@@ -3224,6 +3224,11 @@ transmission errors.
           sets the number of bytes to be read in one read operation.
           This gets rounded down to full blocks of 2048 bytes. 0 means
           automatic size.
+    async_chunks=number
+          enables asynchronous MD5 processing if number is 2 or larger.
+          In this case the given number of read chunks is allocated as
+          fifo buffer.  On very fast MMC drives try: chunk_size=32s
+          async_chunks=16.
      
 -check_md5 severity iso_rr_path [***]
      Compare the data content of the given files in the loaded image
@@ -4381,8 +4386,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -cdx   sets working directory on disk: Navigate.            (line  16)
 * -changes_pending   overrides change status: Writing.        (line  13)
 * -charset   sets input/output character set: Charset.        (line  43)
-* -check_md5   verifies file checksum:   Verify.              (line 148)
-* -check_md5_r   verifies file tree checksums: Verify.        (line 164)
+* -check_md5   verifies file checksum:   Verify.              (line 153)
+* -check_md5_r   verifies file tree checksums: Verify.        (line 169)
 * -check_media   reads media block by block: Verify.          (line  21)
 * -check_media_defaults   sets -check_media options: Verify.  (line  41)
 * -chgrp   sets group in ISO image:      Manip.               (line  50)
@@ -4813,8 +4818,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Verify, compare ISO and disk file, -compare: Navigate.      (line 146)
 * Verify, compare ISO and disk tree, -compare_r: Navigate.    (line 159)
 * Verify, compare ISO and disk, -compare_l: Navigate.         (line 164)
-* Verify, file checksum, -check_md5:     Verify.              (line 148)
-* Verify, file tree checksums, -check_md5_r: Verify.          (line 164)
+* Verify, file checksum, -check_md5:     Verify.              (line 153)
+* Verify, file tree checksums, -check_md5_r: Verify.          (line 169)
 * Verify, preset -check_media, -check_media_defaults: Verify. (line  41)
 * Write, block size, -dvd_obs:           SetWrite.            (line 265)
 * Write, bootability, -boot_image:       Bootable.            (line  26)
@@ -4871,32 +4876,32 @@ Node: DialogCtl139832
 Node: Inquiry142429
 Node: Navigate147295
 Node: Verify155556
-Node: Restore164245
-Node: Emulation171154
-Node: Scripting180965
-Node: Frontend188125
-Node: Examples189425
-Node: ExDevices190602
-Node: ExCreate191261
-Node: ExDialog192546
-Node: ExGrowing193811
-Node: ExModifying194616
-Node: ExBootable195120
-Node: ExCharset195672
-Node: ExPseudo196493
-Node: ExCdrecord197391
-Node: ExMkisofs197708
-Node: ExGrowisofs199048
-Node: ExException200183
-Node: ExTime200637
-Node: ExIncBackup201096
-Node: ExRestore205087
-Node: ExRecovery206047
-Node: Files206617
-Node: Seealso207916
-Node: Bugreport208639
-Node: Legal209220
-Node: CommandIdx210150
-Node: ConceptIdx225738
+Node: Restore164522
+Node: Emulation171431
+Node: Scripting181242
+Node: Frontend188402
+Node: Examples189702
+Node: ExDevices190879
+Node: ExCreate191538
+Node: ExDialog192823
+Node: ExGrowing194088
+Node: ExModifying194893
+Node: ExBootable195397
+Node: ExCharset195949
+Node: ExPseudo196770
+Node: ExCdrecord197668
+Node: ExMkisofs197985
+Node: ExGrowisofs199325
+Node: ExException200460
+Node: ExTime200914
+Node: ExIncBackup201373
+Node: ExRestore205364
+Node: ExRecovery206324
+Node: Files206894
+Node: Seealso208193
+Node: Bugreport208916
+Node: Legal209497
+Node: CommandIdx210427
+Node: ConceptIdx226015
 
 End Tag Table
