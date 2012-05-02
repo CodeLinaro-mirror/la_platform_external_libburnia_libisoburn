@@ -3227,7 +3227,7 @@ transmission errors.
     async_chunks=number
           enables asynchronous MD5 processing if number is 2 or larger.
           In this case the given number of read chunks is allocated as
-          fifo buffer.  On very fast MMC drives try: chunk_size=32s
+          fifo buffer.  On very fast MMC drives try: chunk_size=64s
           async_chunks=16.
      
 -check_md5 severity iso_rr_path [***]

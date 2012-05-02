@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.2.3, Mai 01, 2012"
+.TH XORRISO 1 "Version 1.2.3, Mai 02, 2012"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -3661,7 +3661,7 @@ This gets rounded down to full blocks of 2048 bytes. 0 means automatic size.
 \fBasync_chunks=number\fR
 enables asynchronous MD5 processing if number is 2 or larger.
 In this case the given number of read chunks is allocated as fifo buffer.
-On very fast MMC drives try: chunk_size=32s async_chunks=16.
+On very fast MMC drives try: chunk_size=64s async_chunks=16.
 .TP
 \fB\-check_md5\fR severity iso_rr_path [***]
 Compare the data content of the given files in the loaded image with their
