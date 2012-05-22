@@ -67,8 +67,8 @@ enhance an ISO 9660 filesystem so that it can represent a POSIX
 compliant filesystem with ownership, access permissions, symbolic
 links, and other attributes.  Rock Ridge allows filenames of up to 255
 bytes and paths of up to 1024 bytes.
-Rock Ridge information is produced unconditionally with any `xorrisofs'
-image.
+xorrisofs produces Rock Ridge information by default. It is strongly
+discouraged to disable this feature.
 *Joliet* is the name of an additional directory tree which provides
 filenames up to 64 characters encoded as UTF-16.  A Joliet tree is
 mainly interesting for reading the ISO image by operating systems of
@@ -90,8 +90,9 @@ File: xorrisofs.info,  Node: Insert,  Next: Xorriso,  Prev: Standards,  Up: Top
 `xorrisofs' deals with two kinds of file addresses:
 *disk_path* is a path to an object in the local filesystem tree.
 *iso_rr_path* is the Rock Ridge address of a file object in the ISO
-image. (Do not confuse with the lowlevel ISO 9660 names visible if Rock
-Ridge gets ignored.)  
+image.  If no Rock Ridge information shall be stored in an emerging
+ISO, then the names will get mapped to ISO 9660 names of limited length
+and character set.  
 
 A program argument is handled as a *pathspec*, if it is not recognized
 as original mkisofs option or additional `xorrisofs' option.  A
@@ -498,7 +499,8 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
 
 -R
      With mkisofs this option enables Rock Ridge extensions. `xorrisofs'
-     produces them unconditionally.
+     produces them by default. It is strongly discouraged to disable
+     them by option --norock.
 
 -rock
      Alias of -R.
@@ -511,6 +513,12 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
 
 -rational-rock
      Alias of -r.
+
+--norock
+     This option disables the production of Rock Ridge extensions for
+     the ISO 9660 file objects. The multi-session capabilities of
+     `xorrisofs' depend much on the naming fidelity of Rock Ridge. So
+     it is strongly discouraged to disable it by this option.
 
 -D
      The standard ECMA-119 demands that no path in the image shall have
@@ -1546,18 +1554,19 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
  [index ]
 * Menu:
 
-* --acl   Recording of ACLs:             SetExtras.           (line  64)
+* --acl   Recording of ACLs:             SetExtras.           (line  71)
 * --boot-catalog-hide   Hide El Torito boot catalog: Bootable.
                                                               (line  95)
 * --efi-boot   El Torito EFI boot image: Bootable.            (line  58)
 * --embedded-boot   Fill System Area e.g. by MBR: SystemArea. (line  27)
 * --emul-toc   enable table-of-content emulation: SetProduct. (line  35)
-* --for_backup   Enable backup fidelity: SetExtras.           (line  60)
-* --hardlinks   Recording of hardlink relations: SetExtras.   (line  85)
-* --md5   Recording of MD5 checksums:    SetExtras.           (line  77)
+* --for_backup   Enable backup fidelity: SetExtras.           (line  67)
+* --hardlinks   Recording of hardlink relations: SetExtras.   (line  92)
+* --md5   Recording of MD5 checksums:    SetExtras.           (line  84)
 * --modification-date   set ISO image timestamps: ImageId.    (line  82)
 * --no-emul-toc   no table-of-content emulation: SetProduct.  (line  44)
 * --no_rc   do not execute startup files: Miscellaneous.      (line  16)
+* --norock   disable Rock Ridge production: SetExtras.        (line  25)
 * --old-empty   old block addresses for empty files: SetProduct.
                                                               (line  81)
 * --old-root-devno   enable disk idevno with -old-root: SetInsert.
@@ -1569,11 +1578,11 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line  41)
 * --quoted_path_list   read pathspecs from disk file: SetInsert.
                                                               (line  13)
-* --scdbackup_tag   Recording of MD5 checksum: SetExtras.     (line  94)
+* --scdbackup_tag   Recording of MD5 checksum: SetExtras.     (line 101)
 * --sort-weight   set output file address: SetProduct.        (line  49)
 * --stdio_sync   control forced output to disk files: SetProduct.
                                                               (line  25)
-* --xattr   Recording of xattr:          SetExtras.           (line  70)
+* --xattr   Recording of xattr:          SetExtras.           (line  77)
 * -A   set Application Id:               ImageId.             (line  38)
 * -abstract   set Abstract File path:    ImageId.             (line  66)
 * -allow-lowercase   lowercase in ISO file names: SetCompl.   (line  46)
@@ -1593,12 +1602,12 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -checksum_algorithm_template   choose .template checksums: Jigdo.
                                                               (line  87)
 * -copyright   set Copyright File path:  ImageId.             (line  77)
-* -D   allow deep directory hierachies:  SetExtras.           (line  24)
+* -D   allow deep directory hierachies:  SetExtras.           (line  31)
 * -d   omit trailing dot in ISO file names: SetCompl.         (line  56)
 * -dev   set path for loading existing ISO image: Loading.    (line  25)
 * -dir-mode   permissions for all directories: SetProduct.    (line  60)
 * -disable-deep-relocation   allow deep directory hierachies: SetExtras.
-                                                              (line  37)
+                                                              (line  44)
 * -disallow_dir_id_ext   enforce ISO level 1 directory names: SetCompl.
                                                               (line  24)
 * -e   El Torito EFI boot image:         Bootable.            (line  50)
@@ -1627,13 +1636,13 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -hide-list   keep matching files invisible in ISO tree: SetHide.
                                                               (line  16)
 * -hide-rr-moved   set deep directory relocation target: SetExtras.
-                                                              (line  57)
+                                                              (line  64)
 * -input-charset   set character set of disk file names: Charset.
                                                               (line  17)
 * -iso-level   define ISO 9660 limitations: SetCompl.         (line   7)
 * -isohybrid-mbr   Install ISOLINUX isohybrid MBR: SystemArea.
                                                               (line  30)
-* -J   enable production of Joliet directory tree: SetExtras. (line 103)
+* -J   enable production of Joliet directory tree: SetExtras. (line 110)
 * -jigdo-exclude   add exclusion pattern for .md5: Jigdo.     (line  59)
 * -jigdo-force-md5   add check pattern for .md5: Jigdo.       (line  52)
 * -jigdo-jigdo   set name of .jigdo file: Jigdo.              (line  38)
@@ -1643,8 +1652,8 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -jigdo-template-compress   choose compression algorithm: Jigdo.
                                                               (line  76)
 * -joliet   enable production of Joliet directory tree: SetExtras.
-                                                              (line 107)
-* -joliet-long   allow longer Joliet names: SetExtras.        (line 110)
+                                                              (line 114)
+* -joliet-long   allow longer Joliet names: SetExtras.        (line 117)
 * -l   allow 31 characters in ISO file names: SetCompl.       (line  63)
 * -log-file   redirect stderr messages:  Miscellaneous.       (line  28)
 * -m   exclude disk files from inserting: SetInsert.          (line  35)
@@ -1683,17 +1692,17 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -print-size   predict ISO image size:  Miscellaneous.       (line   8)
 * -publisher   set Publisher Id:         ImageId.             (line  35)
 * -quiet   suppress most messages:       Miscellaneous.       (line  24)
-* -R   Rock Ridge (is always enabled):   SetExtras.           (line   8)
+* -R   Rock Ridge (is enabled by default): SetExtras.         (line   8)
 * -r   Rock Ridge with altered owner and permission: SetExtras.
-                                                              (line  15)
+                                                              (line  16)
 * -rational-rock   Rock Ridge with altered owner and permission: SetExtras.
-                                                              (line  21)
+                                                              (line  22)
 * -relaxed-filenames   7-bit special characters in ISO file names: SetCompl.
                                                               (line  50)
-* -rock   Rock Ridge (is always enabled): SetExtras.          (line  12)
+* -rock   Rock Ridge (is enabled by default): SetExtras.      (line  13)
 * -root   redirect ISO root directory:   SetInsert.           (line  64)
 * -rr_reloc_dir   set deep directory relocation target: SetExtras.
-                                                              (line  40)
+                                                              (line  47)
 * -sparc-boot   SUN SPARC boot images:   SystemArea.          (line 128)
 * -sparc-label   SUN Disk Label text:    SystemArea.          (line 131)
 * -sysid   set System Id:                ImageId.             (line  49)
@@ -1722,9 +1731,9 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Menu:
 
 * Abstract File, set path, -abstract:    ImageId.             (line  66)
-* ACL, record and load, --acl:           SetExtras.           (line  64)
+* ACL, record and load, --acl:           SetExtras.           (line  71)
 * Application Id, set, -A, -appid:       ImageId.             (line  38)
-* Backup, enable fidelity, --for_backup: SetExtras.           (line  60)
+* Backup, enable fidelity, --for_backup: SetExtras.           (line  67)
 * Biblio File, set path, -biblio:        ImageId.             (line  72)
 * Block address, set sort weight, --sort-weight: SetProduct.  (line  49)
 * Bootability, boot catalog hidden, --boot-catalog-hide: Bootable.
@@ -1761,11 +1770,11 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Character sets, _definition:           Charset.             (line   6)
 * Copyright File, set path, -copyright:  ImageId.             (line  77)
 * Deep directories, allow, -D, -disable-deep-relocation: SetExtras.
-                                                              (line  24)
+                                                              (line  31)
 * Deep directories, relocation target, -hide-rr-moved: SetExtras.
-                                                              (line  57)
+                                                              (line  64)
 * Deep directories, relocation target, -rr_reloc_dir: SetExtras.
-                                                              (line  40)
+                                                              (line  47)
 * Disk files, exclude, -hide-list:       SetInsert.           (line  51)
 * Disk files, exclude, -m, -exclude, -x, -old-exclude: SetInsert.
                                                               (line  35)
@@ -1824,14 +1833,14 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Jigdo Template Extraction, -md5-list:  Jigdo.               (line  73)
 * Jigdo Template Extraction, _definition: Jigdo.              (line   6)
 * Joliet, _definition:                   Standards.           (line  21)
-* Joliet, allows longer names, -joliet-long: SetExtras.       (line 110)
-* Joliet, enable, -J, -joliet:           SetExtras.           (line 103)
+* Joliet, allows longer names, -joliet-long: SetExtras.       (line 117)
+* Joliet, enable, -J, -joliet:           SetExtras.           (line 110)
 * Links, follow on disk, -f, -follow-links: SetInsert.        (line  24)
-* Links, record and load hard links, --hardlinks: SetExtras.  (line  85)
+* Links, record and load hard links, --hardlinks: SetExtras.  (line  92)
 * MBR, _definition:                      SystemArea.          (line  10)
 * MBR, append partition, -append_partition: SystemArea.       (line  86)
 * MBR, sectors per head, -partition_sec_hd: SystemArea.       (line  58)
-* MD5, record and load, --md5:           SetExtras.           (line  77)
+* MD5, record and load, --md5:           SetExtras.           (line  84)
 * Message output, redirect stderr, -log-file: Miscellaneous.  (line  28)
 * Message output, suppress, -quiet:      Miscellaneous.       (line  24)
 * Mountability, by non-trivial partition 1, -partition_offset: SystemArea.
@@ -1841,7 +1850,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Padding, 300 KiB, -pad:                SetProduct.          (line  69)
 * Padding, disable, --old-empty:         SetProduct.          (line  81)
 * Padding, disable, -no-pad:             SetProduct.          (line  76)
-* pathspec, _definition:                 Insert.              (line  11)
+* pathspec, _definition:                 Insert.              (line  12)
 * pathspec, enable target=source, -graft-points: SetInsert.   (line  31)
 * pathspec, read list of, --quoted_path_list: SetInsert.      (line  13)
 * pathspec, read list of, -path-list:    SetInsert.           (line   8)
@@ -1851,11 +1860,12 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Problems, reporting:                   Bugreport.           (line   6)
 * Program version, report, -version:     Miscellaneous.       (line  39)
 * Publisher Id, set, -p, -publisher:     ImageId.             (line  30)
-* Rock Ridge, (always enabled), -R, -rock: SetExtras.         (line   8)
+* Rock Ridge, (enabled by default), -R, -rock: SetExtras.     (line   8)
 * Rock Ridge, _definition:               Standards.           (line  14)
 * Rock Ridge, altered owner and permission, -r, -rational-rock: SetExtras.
-                                                              (line  15)
-* scdbackup, record checksum tag, --scdbackup_tag: SetExtras. (line  94)
+                                                              (line  16)
+* Rock Ridge, disable production, --norock: SetExtras.        (line  25)
+* scdbackup, record checksum tag, --scdbackup_tag: SetExtras. (line 101)
 * Session, select path, -M, -prev-session, -dev: Loading.     (line  11)
 * Session, set load and write address, -C, -cdrecord-params: Loading.
                                                               (line  28)
@@ -1867,7 +1877,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Verbosity, high, -v, -verbose:         Miscellaneous.       (line  33)
 * Volume Id, set, -V, -volid:            ImageId.             (line  13)
 * Volume Set Id, set, -volset:           ImageId.             (line  26)
-* xattr, record and load, --xattr:       SetExtras.           (line  70)
+* xattr, record and load, --xattr:       SetExtras.           (line  77)
 * xorriso, mkisofs emulation:            Xorriso.             (line   6)
 * xorriso, options:                      Options.             (line   6)
 * zisofs file, enable recognition, -z, -transparent-compression: SetInsert.
@@ -1879,34 +1889,34 @@ Tag Table:
 Node: Top397
 Node: Overview1103
 Node: Standards1541
-Node: Insert3218
-Node: Xorriso4990
-Node: Options6129
-Node: Loading6846
-Node: SetInsert9142
-Node: SetProduct13558
-Node: SetCompl17265
-Node: SetExtras19861
-Node: SetHide24593
-Node: ImageId25592
-Node: Bootable29097
-Node: SystemArea33162
-Node: Charset39496
-Node: Jigdo40522
-Node: Miscellaneous44789
-Node: Examples46162
-Node: ExSimple46648
-Node: ExGraft47127
-Node: ExMkisofs48374
-Node: ExGrowisofs49627
-Node: ExIncBackup50799
-Node: ExIncBckAcc53907
-Node: ExBootable55583
-Node: Files57675
-Node: Seealso58749
-Node: Bugreport59405
-Node: Legal59986
-Node: CommandIdx60801
-Node: ConceptIdx72857
+Node: Insert3245
+Node: Xorriso5083
+Node: Options6222
+Node: Loading6939
+Node: SetInsert9235
+Node: SetProduct13651
+Node: SetCompl17358
+Node: SetExtras19954
+Node: SetHide25027
+Node: ImageId26026
+Node: Bootable29531
+Node: SystemArea33596
+Node: Charset39930
+Node: Jigdo40956
+Node: Miscellaneous45223
+Node: Examples46596
+Node: ExSimple47082
+Node: ExGraft47561
+Node: ExMkisofs48808
+Node: ExGrowisofs50061
+Node: ExIncBackup51233
+Node: ExIncBckAcc54341
+Node: ExBootable56017
+Node: Files58109
+Node: Seealso59183
+Node: Bugreport59839
+Node: Legal60420
+Node: CommandIdx61235
+Node: ConceptIdx73364
 
 End Tag Table
