@@ -1568,6 +1568,11 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
+ is_default= (xorriso->do_rockridge == 1);
+ sprintf(line, "-rockridge %s\n", (xorriso->do_rockridge == 1 ? "on" : "off"));
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
  Xorriso_lst_get_last(xorriso->jigdo_params, &plst, 0);
  Xorriso_lst_get_last(xorriso->jigdo_values, &vlst, 0);
  if(plst == NULL || vlst == NULL) {
