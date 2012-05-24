@@ -1123,6 +1123,7 @@ int isoburn_igopt_get_level(struct isoburn_imgen_opts *o, int *level);
 #define isoburn_igopt_no_emul_toc     512
 #define isoburn_igopt_will_cancel    1024
 #define isoburn_igopt_old_empty      2048
+#define isoburn_igopt_hfsplus        4096
 int isoburn_igopt_set_extensions(struct isoburn_imgen_opts *o, int ext);
 int isoburn_igopt_get_extensions(struct isoburn_imgen_opts *o, int *ext);
 
