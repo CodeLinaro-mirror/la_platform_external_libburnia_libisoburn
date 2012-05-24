@@ -588,8 +588,10 @@ no_image:;
  }
  if(bin_path_in_use) {
    is_default= !xorriso->boot_image_cat_hidden;
-   hpt= Xorriso__hide_mode_text(xorriso->boot_image_cat_hidden & 3, 0);
-   sprintf(line, "-boot_image %s cat_hidden=%s\n", form, hpt);
+   hpt= Xorriso__hide_mode_text(xorriso->boot_image_cat_hidden & 63, 0);
+   if(hpt != NULL)
+     sprintf(line, "-boot_image %s cat_hidden=%s\n", form, hpt);
+   Xorriso_free_meM(hpt);
    if(!(is_default && no_defaults))
      Xorriso_status_result(xorriso,filter,fp,flag&2);
  }

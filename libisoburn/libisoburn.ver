@@ -188,6 +188,7 @@ Xorriso_option_gid;
 Xorriso_option_grow_blindly;
 Xorriso_option_hardlinks;
 Xorriso_option_help;
+Xorriso_option_hfsplus;
 Xorriso_option_hide;
 Xorriso_option_history;
 Xorriso_option_iso_rr_pattern;

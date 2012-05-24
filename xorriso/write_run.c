@@ -753,6 +753,8 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
        hide_attr|= LIBISO_HIDE_ON_RR;
      if(xorriso->boot_image_cat_hidden & 2)
        hide_attr|= LIBISO_HIDE_ON_JOLIET;
+     if(xorriso->boot_image_cat_hidden & 4)
+       hide_attr|= LIBISO_HIDE_ON_HFSPLUS;
      iso_image_set_boot_catalog_hidden(image, hide_attr);
    } else if(xorriso->patch_isolinux_image & 1) {
      if(is_bootable == 1) {
@@ -808,8 +810,9 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  }
 
  isoburn_igopt_set_level(sopts, xorriso->iso_level);
- ext= isoburn_igopt_rockridge |
+ ext= ((!!xorriso->do_rockridge) * isoburn_igopt_rockridge) |
       ((!!xorriso->do_joliet) * isoburn_igopt_joliet) |
+      ((!!xorriso->do_hfsplus) * isoburn_igopt_hfsplus) |
       ((!!xorriso->do_iso1999) * isoburn_igopt_iso1999) |
       (( !(xorriso->ino_behavior & 2)) * isoburn_igopt_hardlinks) |
       (( (!(xorriso->ino_behavior & 2)) ||

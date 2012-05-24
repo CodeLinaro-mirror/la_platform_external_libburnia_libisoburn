@@ -930,6 +930,9 @@ int Xorriso_option_hardlinks(struct XorrisO *xorriso, char *mode, int flag);
 /* Command -help and part of -prog_help */
 int Xorriso_option_help(struct XorrisO *xorriso, int flag);
 
+/* Option -hfsplus "on"|"off" */
+int Xorriso_option_hfsplus(struct XorrisO *xorriso, char *mode, int flag);
+
 /* Command -hide */
 /* @since 0.6.0 */
 int Xorriso_option_hide(struct XorrisO *xorriso, char *hide_state,
@@ -1053,6 +1056,8 @@ int Xorriso_option_no_rc(struct XorrisO *xorriso, int flag);
                       @since 0.6.0
                 bit1= add to joliet hide list rather than disk exclusions
                       @since 0.6.0
+                bit2= add to HFS+ hide list rather than disk exclusions
+                      @since 1.2.4
 */
 int Xorriso_option_not_leaf(struct XorrisO *xorriso, char *pattern, int flag);
 
@@ -1069,6 +1074,11 @@ int Xorriso_option_not_mgt(struct XorrisO *xorriso, char *setting, int flag);
                 bit1= add to joliet hide list rather than disk exclusions
                       @since 0.6.0
                 bit2= enable disk pattern expansion regardless of -disk_pattern
+                bit8-13= consolidated hide state bits, duplicating bit0-1
+                         @since 1.2.4
+                   bit8= add to iso_rr_hidings, same as bit0
+                   bit9= add to joliet_hidings, same as bit1
+                  bit10= add to hfsplus_hidings
 */ 
 int Xorriso_option_not_paths(struct XorrisO *xorriso, int argc, char **argv,
                              int *idx, int flag);

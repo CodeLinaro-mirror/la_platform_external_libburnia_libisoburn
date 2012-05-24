@@ -92,6 +92,7 @@ libisofs="$libisofs $isofs"fsource.o
 libisofs="$libisofs $isofs"image.o
 libisofs="$libisofs $isofs"iso1999.o
 libisofs="$libisofs $isofs"joliet.o
+libisofs="$libisofs $isofs"hfsplus.o
 libisofs="$libisofs $isofs"libiso_msgs.o
 libisofs="$libisofs $isofs"messages.o
 libisofs="$libisofs $isofs"node.o
