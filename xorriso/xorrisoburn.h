@@ -598,5 +598,9 @@ int Xorriso_list_extras(struct XorrisO *xorriso, char *mode, int flag);
 int Xorriso_set_data_cache(struct XorrisO *xorriso, void *ropts,
                            int num_tiles, int tile_blocks, int flag);
 
+int Xorriso_hfsplus_file_creator_type(struct XorrisO *xorriso, char *path,
+                                      void *in_node, 
+                                      char *creator, char *hfs_type, int flag); 
+
 #endif /* Xorrisoburn_includeD */
 
