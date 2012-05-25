@@ -602,5 +602,8 @@ int Xorriso_hfsplus_file_creator_type(struct XorrisO *xorriso, char *path,
                                       void *in_node, 
                                       char *creator, char *hfs_type, int flag); 
 
+int Xorriso_hfsplus_bless(struct XorrisO *xorriso, char *path,
+                          void *in_node, char *blessing, int flag);
+
 #endif /* Xorrisoburn_includeD */
 
