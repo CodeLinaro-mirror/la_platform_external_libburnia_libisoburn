@@ -1089,6 +1089,8 @@ int isoburn_igopt_destroy(struct isoburn_imgen_opts **o, int flag)
  for(i= 0; i < Libisoburn_max_appended_partitionS; i++)
    if((*o)->appended_partitions[i] != NULL)
      free((*o)->appended_partitions[i]);
+ if ((*o)->system_area_data != NULL)
+     free((*o)->system_area_data);
  free(*o);
  *o= NULL;
  return(1);
