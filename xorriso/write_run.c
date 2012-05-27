@@ -861,6 +861,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
                                   xorriso->appended_part_types[i], part_image);
  }
  isoburn_igopt_set_disc_label(sopts, xorriso->ascii_disc_label); 
+ isoburn_igopt_set_hfsp_serial_number(sopts, xorriso->hfsp_serial_number);
 
  if(image!=NULL && 12+strlen(Xorriso_timestamP)<80) {
    strcpy(xorriso_id, xorriso->preparer_id);

@@ -608,7 +608,7 @@ int Xorriso_genisofs_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "--stdio_sync", "--quoted_path_list", "--efi-boot", "--embedded-boot",
     "-isohybrid-mbr", "-e", "-partition_offset", "-partition_hd_cyl",
     "-partition_sec_hd", "-partition_cyl_align", "-untranslated_name_len",
-    "-rr_reloc_dir",
+    "-rr_reloc_dir", "-hfsplus-serial-no",
     ""
  };
  static char arg2_options[][41]= {
@@ -729,14 +729,16 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 
 /* >>> ts B20523 : To be activated when HFS+ works */
 
+"  -hfsplus                    Generate HFS+ filesystem",
 "  -hide-hfsplus GLOBFILE      Hide HFS+ file",
 "  -hide-hfsplus-list FILE     File with list of HFS+ files to hide",
-"  -hfsplus                    Generate HFS+ filesystem",
 "  -hfsplus-file-creator-type CREATOR TYPE iso_rr_path",
 "                              Attach creator and type to a File",
 "  -hfs-bless FOLDER_NAME      Name of Folder to be blessed",
 "  -hfs-bless-by BLESS_TYPE ISO_RR_PATH",
 "                              Bless ISO_RR_PATH by BLESS_TYPE {p,i,s,9,x}",
+"  -hfsplus-serial-no HEXSTRING",
+"                              HFS serial number: 16 characters [0-9a-fA-F]",
 
 #endif
 
@@ -1088,7 +1090,8 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
  int with_boot_image= 0, with_cat_path= 0, with_emul_toc= 0;
  int old_root_md5= 1, old_root_dev= 0, old_root_ino= 1;
  int *weight_list= NULL, weight_count= 0;
- int *delay_opt_list= NULL, delay_opt_count= 0;
+ int *delay_opt_list= NULL, delay_opt_count= 0, bin_count;
+ uint8_t sn[8];
  char *sfe= NULL, *adr= NULL, ra_text[80], *pathspec= NULL;
  char *ept, *add_pt, *eff_path= NULL, *indev= NULL, msc[80], *cpt;
  char *old_root= NULL, *argpt, *hargv[1];
@@ -1526,6 +1529,20 @@ illegal_c:;
      i+= arg_count;
    } else if(strcmp(argpt, "-hfsplus") == 0) {
      xorriso->do_hfsplus= 1;
+   } else if(strcmp(argpt, "-hfsplus-serial-no") == 0) {
+     if(i+1>=argc)
+       goto not_enough_args;
+     i++;
+     ret= Hex_to_bin(argv[i], 8, &bin_count, (unsigned char *) sn, 0);
+     if(ret <= 0 || bin_count != 8) {
+       sprintf(xorriso->info_text,
+        "-as %s %s : Malformed hex string. Expected 16 characters [0-9a-fA-F]",
+        whom, argv[i - 1]);
+       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+       ret= 0; goto ex;
+     } else {
+       memcpy(xorriso->hfsp_serial_number, sn, 8);
+     }
    } else if(strcmp(argpt, "-graft-points")==0) {
      xorriso->allow_graft_points= 1;
    } else if(strcmp(argpt, "-path-list")==0 ||
