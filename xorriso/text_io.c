@@ -1400,6 +1400,18 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  }
 #endif /* Xorriso_with_isohybriD */
 
+ is_default= 1;
+ for(i= 0; i < 8; i++)
+   if(xorriso->hfsp_serial_number[i])
+     is_default= 0;
+ sprintf(line, "-boot_image any hfsplus_serial=");
+ for(i= 0; i < 8; i++)
+   sprintf(line + strlen(line), "%-2.2X",
+           (unsigned int) xorriso->hfsp_serial_number[i]);
+ strcat(line, "\n");
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso, filter, fp, flag & 2);
+
  sprintf(line,"-cd %s\n",
          (xorriso->wdi[0] ? Text_shellsafe(xorriso->wdi,sfe,0) : "'/'"));
  Xorriso_status_result(xorriso,filter,fp,flag&2);
