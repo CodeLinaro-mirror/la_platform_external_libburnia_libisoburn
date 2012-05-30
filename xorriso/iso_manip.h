@@ -70,5 +70,8 @@ int Xorriso__file_start_lba(IsoNode *node, int *lba, int flag);
 int Xorriso__mark_update_xinfo(void *data, int flag);
 int Xorriso__mark_update_cloner(void *old_data, void **new_data, int flag);
 
+int Xorriso_get_blessing(struct XorrisO *xorriso, IsoNode *node,
+                         int *bless_idx, char bless_code[17], int flag);
+
 #endif /* ! Xorriso_pvt_iso_manip_includeD */
 

@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2010 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2012 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -46,6 +46,8 @@ struct ExprtesT {
   15= -has_md5
   16= -disk_name char *arg1 (regex_t in *arg2)
   17= -hidden int *arg1 (bit0=iso_rr, bit1=joliet)
+  >>> -has_hfs_crtp
+  >>> -has_hfs_bless blessing|any
  */
  int test_type;
 
@@ -159,6 +161,10 @@ struct FindjoB {
    42= rm_merge
    43= clear_merge
    44= list_extattr
+   45= set_hfs_crtp creator type
+   46= get_hfs_crtp
+   47= set_hfs_bless blessing
+   48= get_hfs_bless
  */
  int action;
  int prune;
