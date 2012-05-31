@@ -800,10 +800,10 @@ not_enough_arguments:;
      if(i + 2 >= end_idx)
        goto not_enough_arguments;
      i+= 2;
-
      ret= Xorriso_hfsplus_file_creator_type(xorriso, "", NULL,
                                             argv[i - 1], argv[i], 3);
-
+     if(ret <= 0)
+       {ret= 0; goto ex;}
      ret= Findjob_set_crtp_filter(job, argv[i - 1], argv[i], 0);
      if(ret <= 0) {
        sprintf(xorriso->info_text, "-findi: cannot setup -has_hfs_crtp test");
