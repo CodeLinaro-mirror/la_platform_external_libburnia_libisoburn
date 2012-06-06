@@ -51,8 +51,8 @@ shares no source code with cdrtools.
 
 File: xorrisofs.info,  Node: Standards,  Next: Insert,  Prev: Overview,  Up: Top
 
-2 ISO 9660, Rock Ridge, Joliet
-******************************
+2 ISO 9660, Rock Ridge, Joliet, HFS+
+************************************
 
 *ISO 9660* (aka *ECMA-119*) is a read-only filesystem that is mainly
 used for optical media CD, DVD, BD, but may also reside on other
@@ -80,6 +80,14 @@ provides longer filenames. It allows single file names to have up to
 facilities which read neither Rock Ridge nor Joliet but need longer
 filenames nevertheless.  Production of this directory tree may be
 enabled by option -iso-level 4.
+*HFS+* is the name of a filesystem which is normally used for writing
+and reading on hard disks and similar devices. It is possible to embed
+a HFS+ partition into the emerging ISO 9660 image and to mark it by
+Apple Partition Map entries. This interferes with options which copy
+data into the first 32 KiB of the ISO image, like -G or -isohybrid-mbr.
+See option -hfsplus.
+The main purpose for having an embedded HFS+ partition is booting of
+certain models of Apple computers.
 
 
 File: xorrisofs.info,  Node: Insert,  Next: Xorriso,  Prev: Standards,  Up: Top
@@ -613,6 +621,43 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
      Oversized names get truncated. Without this option, oversized
      paths get excluded from the Joliet tree.
 
+-hfsplus
+     Enable the production of an additional HFS+ filesystem inside the
+     ISO 9660 image and mark it by Apple Partition Map (APM) entries in
+     the System Area, the first 32 KiB of the image.
+     This may collide with options like -G or -isohybrid-mbr which
+     submit user data for inclusion in the same address range.  The
+     first 8 bytes of the System Area get overwritten by { 0x45, 0x52,
+     0x08 0x00, 0xeb, 0x02, 0xff, 0xff } which can be executed as x86
+     machine code without negative effects.  So if an MBR gets combined
+     with this feature, then its first 8 bytes should contain no
+     essential commands.
+     The next blocks of 2 KiB in the System Area will be occupied by
+     APM entries.  The first one covers the part of the ISO image
+     before the HFS+ filesystem metadata. The second one marks the
+     range from HFS+ metadata to the end of file content data. If more
+     ISO image data follow, then a third partition entry gets produced.
+     Other features of xorriso might cause the need for more APM
+     entries.
+
+-hfsplus-file-creator-type creator type iso_rr_path
+     Set the HFS+ creator and type attributes of a file in the emerging
+     image.  These are two codes of 4 characters each.
+
+-hfsplus-bless-by blessing iso_rr_path
+     Issue a HFS+ blessing. They are roles which can be attributed to
+     up to four directories and a data file:
+     "ppc_bootdir", "intel_bootfile", "show_folder", "os9_folder",
+     "osx_folder".
+     They may be abbreviated as "p", "i", "s", "9", and "x".
+     Each such role can be attributed to at most one file object.
+     "intel_bootfile" is the one that would apply to a data file. All
+     others apply to directories.  No file object can bear more than
+     one blessing.
+
+-hfsplus-bless iso_rr_path
+     Alias for -hfsplus-bless-by "ppc_bootdir" iso_rr_path
+
 
 File: xorrisofs.info,  Node: SetHide,  Next: ImageId,  Prev: SetExtras,  Up: Options
 
@@ -639,6 +684,14 @@ File: xorrisofs.info,  Node: SetHide,  Next: ImageId,  Prev: SetExtras,  Up: Opt
 
 -hide-joliet-list disk_path
      Perform -hide-joliet using each line out of file disk_path as
+     argument disk_path_pattern.
+
+-hide-hfsplus disk_path_pattern
+     Like option -hide but making files invisible in the directory tree
+     of HFS+, if their disk_path matches the given shell parser pattern.
+
+-hide-hfsplus-list disk_path
+     Perform -hide-hfsplus using each line out of file disk_path as
      argument disk_path_pattern.
 
 
@@ -1542,6 +1595,8 @@ entitled to modify this text under that same license.
 
 `xorrisofs' is in part based on work by Vreixo Formoso who provides
 libisofs together with Mario Danic who also leads the libburnia team.
+Vladimir Serbinenko contributed the HFS+ filesystem code and related
+knowledge.
 Compliments towards Joerg Schilling whose cdrtools served me for ten
 years.
 
@@ -1628,7 +1683,15 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -graft-points   enable target=source pathspecs: SetInsert.  (line  31)
 * -hard-disk-boot   El Torito boot image emulation: Bootable. (line  68)
 * -help   list supported options:        Miscellaneous.       (line  20)
+* -hfsplus   enable production of HFS+ partition: SetExtras.  (line 124)
+* -hfsplus-bless   HFS+ blessing ppc_bootdir: SetExtras.      (line 147)
+* -hfsplus-file-creator-type   HFS+ creator-type attribute: SetExtras.
+                                                              (line 143)
 * -hide   keep matching files invisible in ISO tree: SetHide. (line   8)
+* -hide-hfsplus   keep matching files invisible in HFS+ tree: SetHide.
+                                                              (line  29)
+* -hide-hfsplus-list   keep matching files invisible in HFS+ tree: SetHide.
+                                                              (line  33)
 * -hide-joliet   keep matching files invisible in Joliet tree: SetHide.
                                                               (line  20)
 * -hide-joliet-list   keep matching files invisible in Joliet tree: SetHide.
@@ -1783,6 +1846,15 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * El Torito, _definition:                Bootable.            (line  13)
 * Examples:                              Examples.            (line   6)
 * Forced output, control, --stdio_sync:  SetProduct.          (line  25)
+* HFS+, _definition:                     Standards.           (line  32)
+* HFS+, enables production:              SetExtras.           (line 124)
+* HFS+, issue blessing ppc_bootdir, -hfsplus-bless: SetExtras.
+                                                              (line 158)
+* HFS+, issue blessing, -hfsplus-bless-by: SetExtras.         (line 147)
+* HFS+, set creator and type of file, -hfsplus-file-creator-type: SetExtras.
+                                                              (line 143)
+* Hiding, from HFS+, -hide-hfsplus:      SetHide.             (line  29)
+* Hiding, from HFS+, -hide-hfsplus-list: SetHide.             (line  33)
 * Hiding, from ISO and Rock Ridge, -hide: SetHide.            (line   8)
 * Hiding, from ISO and Rock Ridge, -hide-list: SetHide.       (line  16)
 * Hiding, from Joliet, -hide-joliet:     SetHide.             (line  20)
@@ -1889,34 +1961,34 @@ Tag Table:
 Node: Top397
 Node: Overview1103
 Node: Standards1541
-Node: Insert3245
-Node: Xorriso5083
-Node: Options6222
-Node: Loading6939
-Node: SetInsert9235
-Node: SetProduct13651
-Node: SetCompl17358
-Node: SetExtras19954
-Node: SetHide25027
-Node: ImageId26026
-Node: Bootable29531
-Node: SystemArea33596
-Node: Charset39930
-Node: Jigdo40956
-Node: Miscellaneous45223
-Node: Examples46596
-Node: ExSimple47082
-Node: ExGraft47561
-Node: ExMkisofs48808
-Node: ExGrowisofs50061
-Node: ExIncBackup51233
-Node: ExIncBckAcc54341
-Node: ExBootable56017
-Node: Files58109
-Node: Seealso59183
-Node: Bugreport59839
-Node: Legal60420
-Node: CommandIdx61235
-Node: ConceptIdx73364
+Node: Insert3732
+Node: Xorriso5570
+Node: Options6709
+Node: Loading7426
+Node: SetInsert9722
+Node: SetProduct14138
+Node: SetCompl17845
+Node: SetExtras20441
+Node: SetHide27375
+Node: ImageId28683
+Node: Bootable32188
+Node: SystemArea36253
+Node: Charset42587
+Node: Jigdo43613
+Node: Miscellaneous47880
+Node: Examples49253
+Node: ExSimple49739
+Node: ExGraft50218
+Node: ExMkisofs51465
+Node: ExGrowisofs52718
+Node: ExIncBackup53890
+Node: ExIncBckAcc56998
+Node: ExBootable58674
+Node: Files60766
+Node: Seealso61840
+Node: Bugreport62496
+Node: Legal63077
+Node: CommandIdx63972
+Node: ConceptIdx76684
 
 End Tag Table

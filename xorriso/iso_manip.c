@@ -3627,6 +3627,7 @@ int Xorriso_hfsplus_file_creator_type(struct XorrisO *xorriso, char *path,
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    goto failure;
  }
+ Xorriso_set_change_pending(xorriso, 0);
  return(1);
 
 failure:
