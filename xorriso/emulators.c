@@ -1300,6 +1300,10 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
    } else if(strcmp(argpt, "--old-root-no-ino")==0) {
      old_root_ino= 0;
 
+   } else if(strcmp(argpt, "-hfsplus") == 0) {
+     /* Already with -indev */
+     xorriso->do_hfsplus= 1;
+
    } else if(strcmp(argpt, "--hardlinks")==0) {
      Xorriso_option_hardlinks(xorriso, "on", 0);
    } else if(strcmp(argpt, "--acl")==0) {
@@ -1518,8 +1522,6 @@ illegal_c:;
      if(argv[i] != argpt)
        delay_opt_list[delay_opt_count - 1]|= 1<<31;
      i+= arg_count;
-   } else if(strcmp(argpt, "-hfsplus") == 0) {
-     xorriso->do_hfsplus= 1;
    } else if(strcmp(argpt, "-hfsplus-serial-no") == 0) {
      if(i+1>=argc)
        goto not_enough_args;

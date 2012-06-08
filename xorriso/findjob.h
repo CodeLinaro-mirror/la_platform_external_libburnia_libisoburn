@@ -165,6 +165,7 @@ struct FindjoB {
    46= get_hfs_crtp
    47= set_hfs_bless blessing
    48= get_hfs_bless
+   49= internal: update creator, type, and blessings from persistent isofs.*
  */
  int action;
  int prune;
