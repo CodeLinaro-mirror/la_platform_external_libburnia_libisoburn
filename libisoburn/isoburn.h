@@ -394,6 +394,7 @@ struct isoburn_imgen_opts {
     unsigned int joliet :1;
     unsigned int iso1999 :1;
     unsigned int hfsplus :1;
+    unsigned int fat :1;
 
     /* Whether to mark suitable IsoNode as hardlinks in RRIP PX */
     unsigned int hardlinks :1;
