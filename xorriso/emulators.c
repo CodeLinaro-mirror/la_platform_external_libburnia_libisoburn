@@ -575,7 +575,7 @@ int Xorriso_genisofs_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "--protective-msdos-label", "--boot-catalog-hide", "--no-emul-toc",
     "--emul-toc", "-disallow_dir_id_ext", "--old-empty",
     "--old-root-no-md5", "--old-root-devno", "--old-root-no-ino",
-    "--no_rc", "--norock", "-hfsplus",
+    "--no_rc", "--norock", "-hfsplus", "-fat",
     ""
  };
  static char arg1_options[][41]= {
@@ -1300,6 +1300,8 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
    } else if(strcmp(argpt, "--old-root-no-ino")==0) {
      old_root_ino= 0;
 
+   } else if(strcmp(argpt, "-fat") == 0) {
+     xorriso->do_fat= 1;
    } else if(strcmp(argpt, "-hfsplus") == 0) {
      /* Already with -indev */
      xorriso->do_hfsplus= 1;
@@ -1507,6 +1509,8 @@ illegal_c:;
    } else if(strcmp(argpt, "-joliet-long")==0) {
      Xorriso_relax_compliance(xorriso,
                               "joliet_long_paths:joliet_long_names", 0);
+   } else if(strcmp(argpt, "-fat") == 0) {
+     /* was already handled in first argument scan */;
    } else if(strcmp(argpt, "-hfs-bless") == 0 ||
              strcmp(argpt, "-hfs-bless-by") == 0 ||
              strcmp(argpt, "-hfsplus-file-creator-type") == 0) {

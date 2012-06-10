@@ -813,6 +813,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  ext= ((!!xorriso->do_rockridge) * isoburn_igopt_rockridge) |
       ((!!xorriso->do_joliet) * isoburn_igopt_joliet) |
       ((!!xorriso->do_hfsplus) * isoburn_igopt_hfsplus) |
+      ((!!xorriso->do_fat) * isoburn_igopt_fat) |
       ((!!xorriso->do_iso1999) * isoburn_igopt_iso1999) |
       (( !(xorriso->ino_behavior & 2)) * isoburn_igopt_hardlinks) |
       (( (!(xorriso->ino_behavior & 2)) ||

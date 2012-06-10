@@ -134,6 +134,7 @@ struct XorrisO { /* the global context of xorriso */
  int iso_level;
  int do_joliet;
  int do_hfsplus;
+ int do_fat;
  int do_rockridge;
  int do_iso1999;
 
