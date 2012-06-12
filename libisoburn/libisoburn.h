@@ -1513,7 +1513,15 @@ int isoburn_igopt_get_scdbackup_tag(struct isoburn_imgen_opts *o,
                           0 = auto (align if bit1)
                           1 = always align to cylinder boundary
                           2 = never align to cylinder boundary
-
+                    bit10-13= System area sub type
+                          @since 1.2.4 
+                          With type 0 = MBR:
+                            Gets overridden by bit0 and bit1. 
+                            0 = no particular sub type
+                            1 = CHRP: A single MBR partition of type 0x96
+                                covers the ISO image. Not compatible with
+                                any other feature which needs to have own
+                                MBR partition entries.
     @return 1 success, 0 no data to get, <0 failure
 */
 int isoburn_igopt_set_system_area(struct isoburn_imgen_opts *o,
