@@ -664,6 +664,10 @@ struct isoburn_imgen_opts {
     */
     uint32_t tail_blocks;
 
+    /* Disk file paths of content of PreP partition and EFI system partition */
+    char *prep_partition;
+    char *efi_boot_partition;
+
     /* Eventual disk file paths of prepared images which shall be appended
        after the ISO image and described by partiton table entries in a MBR.
     */
