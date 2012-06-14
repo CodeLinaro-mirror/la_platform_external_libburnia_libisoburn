@@ -644,7 +644,7 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
      Set the HFS+ creator and type attributes of a file in the emerging
      image.  These are two codes of 4 characters each.
 
--hfsplus-bless-by blessing iso_rr_path
+-hfs-bless-by blessing iso_rr_path
      Issue a HFS+ blessing. They are roles which can be attributed to
      up to four directories and a data file:
      "ppc_bootdir", "intel_bootfile", "show_folder", "os9_folder",
@@ -655,8 +655,8 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
      others apply to directories.  No file object can bear more than
      one blessing.
 
--hfsplus-bless iso_rr_path
-     Alias for -hfsplus-bless-by "ppc_bootdir" iso_rr_path
+-hfs-bless iso_rr_path
+     Alias for -hfs-bless-by "ppc_bootdir" iso_rr_path
 
 
 File: xorrisofs.info,  Node: SetHide,  Next: ImageId,  Prev: SetExtras,  Up: Options
@@ -1683,8 +1683,9 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -graft-points   enable target=source pathspecs: SetInsert.  (line  31)
 * -hard-disk-boot   El Torito boot image emulation: Bootable. (line  68)
 * -help   list supported options:        Miscellaneous.       (line  20)
+* -hfs-bless   HFS+ blessing ppc_bootdir: SetExtras.          (line 158)
+* -hfs-bless-by   HFS+ blessing ppc_bootdir: SetExtras.       (line 147)
 * -hfsplus   enable production of HFS+ partition: SetExtras.  (line 124)
-* -hfsplus-bless   HFS+ blessing ppc_bootdir: SetExtras.      (line 147)
 * -hfsplus-file-creator-type   HFS+ creator-type attribute: SetExtras.
                                                               (line 143)
 * -hide   keep matching files invisible in ISO tree: SetHide. (line   8)
@@ -1848,9 +1849,8 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Forced output, control, --stdio_sync:  SetProduct.          (line  25)
 * HFS+, _definition:                     Standards.           (line  32)
 * HFS+, enables production:              SetExtras.           (line 124)
-* HFS+, issue blessing ppc_bootdir, -hfsplus-bless: SetExtras.
-                                                              (line 158)
-* HFS+, issue blessing, -hfsplus-bless-by: SetExtras.         (line 147)
+* HFS+, issue blessing ppc_bootdir, -hfs-bless: SetExtras.    (line 158)
+* HFS+, issue blessing, -hfs-bless-by:   SetExtras.           (line 147)
 * HFS+, set creator and type of file, -hfsplus-file-creator-type: SetExtras.
                                                               (line 143)
 * Hiding, from HFS+, -hide-hfsplus:      SetHide.             (line  29)
@@ -1969,26 +1969,26 @@ Node: SetInsert9722
 Node: SetProduct14138
 Node: SetCompl17845
 Node: SetExtras20441
-Node: SetHide27375
-Node: ImageId28683
-Node: Bootable32188
-Node: SystemArea36253
-Node: Charset42587
-Node: Jigdo43613
-Node: Miscellaneous47880
-Node: Examples49253
-Node: ExSimple49739
-Node: ExGraft50218
-Node: ExMkisofs51465
-Node: ExGrowisofs52718
-Node: ExIncBackup53890
-Node: ExIncBckAcc56998
-Node: ExBootable58674
-Node: Files60766
-Node: Seealso61840
-Node: Bugreport62496
-Node: Legal63077
-Node: CommandIdx63972
-Node: ConceptIdx76684
+Node: SetHide27363
+Node: ImageId28671
+Node: Bootable32176
+Node: SystemArea36241
+Node: Charset42575
+Node: Jigdo43601
+Node: Miscellaneous47868
+Node: Examples49241
+Node: ExSimple49727
+Node: ExGraft50206
+Node: ExMkisofs51453
+Node: ExGrowisofs52706
+Node: ExIncBackup53878
+Node: ExIncBckAcc56986
+Node: ExBootable58662
+Node: Files60754
+Node: Seealso61828
+Node: Bugreport62484
+Node: Legal63065
+Node: CommandIdx63960
+Node: ConceptIdx76745
 
 End Tag Table

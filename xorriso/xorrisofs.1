@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISOFS 1 "Version 1.2.3, Jun 06, 2012"
+.TH XORRISOFS 1 "Version 1.2.3, Jun 14, 2012"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -648,7 +648,7 @@ more APM entries.
 Set the HFS+ creator and type attributes of a file in the emerging image.
 These are two codes of 4 characters each.
 .TP
-\fB\-hfsplus-bless-by\fR blessing iso_rr_path
+\fB\-hfs-bless-by\fR blessing iso_rr_path
 Issue a HFS+ blessing. They are roles which can be attributed to
 up to four directories and a data file:
 .br
@@ -660,8 +660,8 @@ Each such role can be attributed to at most one file object. "intel_bootfile"
 is the one that would apply to a data file. All others apply to directories.
 No file object can bear more than one blessing.
 .TP
-\fB\-hfsplus-bless\fR iso_rr_path
-Alias for \-hfsplus\-bless\-by "ppc_bootdir" iso_rr_path
+\fB\-hfs-bless\fR iso_rr_path
+Alias for \-hfs\-bless\-by "ppc_bootdir" iso_rr_path
 .TP
 .B Settings for file hiding:
 .TP

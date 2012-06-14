@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.2.3, Jun 06, 2012"
+@c man .TH XORRISOFS 1 "Version 1.2.3, Jun 14, 2012"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -913,9 +913,9 @@ more APM entries.
 Set the HFS+ creator and type attributes of a file in the emerging image.
 These are two codes of 4 characters each.
 @c man .TP
-@item -hfsplus-bless-by blessing iso_rr_path
-@kindex -hfsplus-bless   HFS+ blessing ppc_bootdir
-@cindex HFS+, issue blessing, -hfsplus-bless-by
+@item -hfs-bless-by blessing iso_rr_path
+@kindex -hfs-bless-by   HFS+ blessing ppc_bootdir
+@cindex HFS+, issue blessing, -hfs-bless-by
 Issue a HFS+ blessing. They are roles which can be attributed to
 up to four directories and a data file:
 @*
@@ -927,10 +927,10 @@ Each such role can be attributed to at most one file object. "intel_bootfile"
 is the one that would apply to a data file. All others apply to directories.
 No file object can bear more than one blessing.
 @c man .TP
-@item -hfsplus-bless iso_rr_path
-@kindex -hfsplus-bless   HFS+ blessing ppc_bootdir
-@cindex HFS+, issue blessing ppc_bootdir, -hfsplus-bless
-Alias for -hfsplus-bless-by "ppc_bootdir" iso_rr_path
+@item -hfs-bless iso_rr_path
+@kindex -hfs-bless   HFS+ blessing ppc_bootdir
+@cindex HFS+, issue blessing ppc_bootdir, -hfs-bless
+Alias for -hfs-bless-by "ppc_bootdir" iso_rr_path
 @end table
 @c man .TP
 @c man .B Settings for file hiding:
