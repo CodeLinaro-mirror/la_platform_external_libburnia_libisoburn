@@ -652,6 +652,18 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
  }
 
  s= isoburn_disc_get_status(drive);
+ if (xorriso->do_hfsplus && (
+     (xorriso->grow_blindly_msc2 >= 0 &&
+       xorriso->out_drive_handle != xorriso->in_drive_handle)
+     ||
+     (xorriso->out_drive_handle == xorriso->in_drive_handle && 
+      s != BURN_DISC_BLANK)
+    )) {
+   sprintf(xorriso->info_text,
+           "May not grow ISO image while -hfsplus is enabled");
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+   {ret= 0; goto ex;}
+ }
  if(xorriso->out_drive_handle == xorriso->in_drive_handle) {
    if(abs(xorriso->displacement_sign) == 1 && xorriso->displacement != 0 &&
       s != BURN_DISC_BLANK) {
