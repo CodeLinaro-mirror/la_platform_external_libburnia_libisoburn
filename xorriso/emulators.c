@@ -823,9 +823,10 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 "  -mipsel-boot FILE           Set mipsel boot image name (relative to image root)",
 "  -B FILES, -sparc-boot FILES Set sparc boot image names",
 "  -sparc-label label text     Set sparc boot disk label",
-
-/* >>> -chrp-boot-part -prep-boot-part -efi-boot-part */
-
+"  -efi-boot-part DISKFILE|--efi-boot-image",
+"                              Set data source for EFI System Partition",
+"  -chrp-boot-part             Mark ISO image size by MBR partition type 0x41",
+"  -prep-boot-part DISKFILE    Set data source for MBR partition type 0x96",
 "  -append_partition NUMBER TYPE FILE",
 "                              Append FILE after image. TYPE is hex: 0x..",
 "  --modification-date=YYYYMMDDhhmmsscc",
