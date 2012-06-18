@@ -345,16 +345,27 @@ Most bootable GNU/Linux CDs are equipped with ISOLINUX or GRUB boot
 images.  `xorriso' is able to create or maintain an El Torito object
 which makes such an image bootable. For details see command -boot_image.
 It is possible to make ISO images bootable from USB stick or other
-hard-disk-like media by -boot_image parameter system_area= . This
-installs a Master Boot Record which may get adjusted according to the
-needs of GRUB resp. ISOLINUX.  An *MBR* contains boot code and a
-partition table. It does not hamper CDROM booting. The new MBR of a
+hard-disk-like media. Several options install a *MBR* (Master Boot
+Record), It may get adjusted according to the needs of the intended
+boot firmware and the involved boot loaders, e.g. GRUB2 or ISOLINUX.  A
+MBR contains boot code and a partition table.  The new MBR of a
 follow-up session can get in effect only on overwriteable media.
+MBR is read by PC-BIOS when booting from USB stick or hard disk, and by
+PowerPC CHRP or PReP when booting.  An MBR partiton with type 0xee
+indicates the presence of GPT.
 Emulation -as mkisofs supports the example options out of the ISOLINUX
 wiki, the options used in GRUB script grub-mkrescue, and the example in
 the FreeBSD AvgLiveCD wiki.
-There is support for boot facilities other than PC BIOS: EFI, MIPS Big
-Endian (SGI), MIPS Little Endian (DEC), SUN SPARC.
+A *GPT* (GUID Partition Table) marks partitions in a more modern way.
+It is read by EFI when booting from USB stick or hard disk, and may be
+used for finding and mounting a HFS+ partition inside the ISO image.
+An *APM* (Apple Partition Map) marks the HFS+ partition.  It is read by
+Macs for booting and for mounting.
+MBR, GPT and APM are combinable. APM occupies the first 8 bytes of MBR
+boot code. All three do not hamper El Torito booting from CDROM.
+There is support for further facilities: MIPS Big Endian (SGI), MIPS
+Little Endian (DEC), SUN SPARC.  Those are mutually not combinable and
+also not combinable with MBR, GPT, or APM.
 
 *ACL* are an advanced way of controlling access permissions to file
 objects. Neither ISO 9660 nor Rock Ridge specify a way to record ACLs.
@@ -2480,9 +2491,11 @@ filesystem and announced by an MBR partition table entry.
      and it causes the LBA of the first boot image to be written into
      the MBR. For the first session this works only if also
      "system_area=" and "bin_path=" or "dir=" is given.
-     With types "any" and "grub" it shows a single partiton which
+     With types "any" and "grub" it shows a single partition which
      starts at byte 512 and ends where the ISO image ends.  This works
      with or without system_area= or boot image.
+     Bootspecs chrp_boot_part=, prep_boot_part=, and efi_boot_part=
+     overwrite this entry in the MBR partition table.
      In follow-up sessions the existing System Area is preserved by
      default.  If types "isolinux" or "grub" are set to "patch", then
      "partition_table=on" is activated without new boot image.  In this
@@ -2492,6 +2505,25 @@ filesystem and announced by an MBR partition table entry.
      when the new System Area is written.
      Special "system_area=/dev/zero" causes 32k of NUL-bytes.  Use this
      to discard an MBR which was loaded with the ISO image.
+     *chrp_boot_part=on* causes a single partition in MBR which covers
+     the whole ISO image and has type 0x41. This is not compatible with
+     any other feature that produces MBR partition entries. It makes
+     GPT unrecognizable.
+     *prep_boot_part=* inserts the content of a data file into the
+     image and marks it by an MBR partition of type 0x96. The parts of
+     the ISO image before and after this partition will be covered by
+     further MBR partitions.  The data file is supposed to contain ELF
+     executable code.
+     *efi_boot_part=* inserts the content of a data file into the image
+     and marks it by a GPT partition. If not chrp_boot_part=on, then
+     the first partition in MBR will have type 0xee to announce the
+     presence of GPT.  The data file is supposed to contain a FAT
+     filesystem.
+     Instead of a disk_path, the word --efi-boot-image may be given.
+     It exposes in GPT the content of the first El Torito EFI boot
+     image as EFI system partition. EFI boot images are introduced by
+     bootspec efi_path=.  The affected EFI boot image cannot show up in
+     HFS+ because it is stored outside the HFS+ partition.
      *partition_offset=*2kb_block_adr causes a partition table with a
      single partition that begins at the given block address. This is
      counted in 2048 byte blocks, not in 512 byte blocks. If the block
@@ -4456,7 +4488,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -alter_date   sets timestamps in ISO image: Manip.          (line 147)
 * -alter_date_r   sets timestamps in ISO image: Manip.        (line 167)
 * -append_partition   adds arbitrary file after image end: Bootable.
-                                                              (line 202)
+                                                              (line 223)
 * -application_id   sets application id: SetWrite.            (line 184)
 * -as   emulates mkisofs or cdrecord:    Emulation.           (line  13)
 * -assert_volid   rejects undesired images: Loading.          (line  84)
@@ -4672,15 +4704,16 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
  [index ]
 * Menu:
 
-* ACL, _definition:                      Extras.              (line  38)
+* ACL, _definition:                      Extras.              (line  49)
 * ACL, control handling, -acl:           Loading.             (line 143)
 * ACL, set in ISO image, -setfacl:       Manip.               (line  73)
 * ACL, set in ISO image, -setfacl_list:  Manip.               (line 101)
 * ACL, set in ISO image, -setfacl_r:     Manip.               (line  98)
 * ACL, show in ISO image, -getfacl:      Navigate.            (line  70)
 * ACL, show in ISO image, -getfacl_r:    Navigate.            (line  77)
+* APM, _definition:                      Extras.              (line  41)
 * Appendable media, _definition:         Media.               (line  38)
-* Appended Filesystem Image, -append_partition: Bootable.     (line 202)
+* Appended Filesystem Image, -append_partition: Bootable.     (line 223)
 * Automatic execution order, of arguments, -x: ArgSort.       (line  16)
 * Backslash Interpretation, _definition: Processing.          (line  52)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 190)
@@ -4697,12 +4730,13 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Character Set, for output, -out_charset: SetWrite.          (line 250)
 * Character set, learn from image, -auto_charset: Loading.    (line  98)
 * Character Set, of terminal, -local_charset: Charset.        (line  47)
+* CHRP partition, _definition:           Bootable.            (line 148)
 * Closed media, _definition:             Media.               (line  43)
 * Comment, #:                            Scripting.           (line 162)
 * Control, signal handling, -signal_handling: Exception.      (line  69)
 * Create, new ISO image, _definition:    Methods.             (line   6)
-* Cylinder alignment, _definition:       Bootable.            (line 167)
-* Cylinder size, _definition:            Bootable.            (line 156)
+* Cylinder alignment, _definition:       Bootable.            (line 188)
+* Cylinder size, _definition:            Bootable.            (line 177)
 * Damaged track and session, close, -close_damaged: Writing.  (line 152)
 * Delete, from ISO image, -rm:           Manip.               (line  21)
 * Delete, from ISO image, -rm_r:         Manip.               (line  28)
@@ -4731,8 +4765,9 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, reduce activity, -calm_drive:   Loading.             (line 236)
 * Drive, report SCSI commands, -scsi_log: Scripting.          (line 147)
 * Drive, write and eject, -commit_eject: Writing.             (line  56)
-* EA, _definition:                       Extras.              (line  54)
+* EA, _definition:                       Extras.              (line  65)
 * ECMA-119, _definition:                 Model.               (line   6)
+* EFI system partition, _definition:     Bootable.            (line 157)
 * El Torito, _definition:                Extras.              (line  19)
 * Emulation, -as:                        Emulation.           (line  13)
 * Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 146)
@@ -4740,7 +4775,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Emulation, mkisofs, -as:               Emulation.           (line  16)
 * Emulation, pacifier form, -pacifier:   Emulation.           (line 158)
 * Examples:                              Examples.            (line   6)
-* extattr, _definition:                  Extras.              (line  54)
+* extattr, _definition:                  Extras.              (line  65)
 * Filter, _definition:                   Filter.              (line   6)
 * Filter, apply to file tree, -set_filter_r: Filter.          (line  89)
 * Filter, apply to file, -set_filter:    Filter.              (line  60)
@@ -4750,12 +4785,13 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Filter, show chains of tree, -show_stream_r: Navigate.      (line 183)
 * Filter, unregister, -unregister_filter: Filter.             (line  48)
 * Filter, zisofs parameters, -zisofs:    SetWrite.            (line 264)
+* GPT, _definition:                      Extras.              (line  38)
 * Group, global in ISO image, -gid:      SetWrite.            (line 260)
 * Group, in ISO image, -chgrp:           Manip.               (line  50)
 * Group, in ISO image, -chgrp_r:         Manip.               (line  55)
 * Growing, _definition:                  Methods.             (line  19)
 * Hard links, control handling, -hardlinks: Loading.          (line 110)
-* HFS+ serial number:                    Bootable.            (line 196)
+* HFS+ serial number:                    Bootable.            (line 217)
 * hidden, set in ISO image, -hide:       Manip.               (line 171)
 * Image reading, cache size, -data_cache_size: Loading.       (line 265)
 * Image, _definition:                    Model.               (line   9)
@@ -4807,7 +4843,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Media, format, -format:                Writing.             (line  88)
 * Media, list formats, -list_formats:    Writing.             (line 126)
 * Media, list write speeds, -list_speeds: Writing.            (line 138)
-* MIPS boot file, activation:            Bootable.            (line 176)
+* MIPS boot file, activation:            Bootable.            (line 197)
 * mkisofs, Emulation:                    Emulation.           (line  16)
 * Modifying, _definition:                Methods.             (line  27)
 * Multi-session media, _definition:      Media.               (line   7)
@@ -4833,7 +4869,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Ownership, global in ISO image, -uid:  SetWrite.            (line 256)
 * Ownership, in ISO image, -chown:       Manip.               (line  42)
 * Ownership, in ISO image, -chown_r:     Manip.               (line  47)
-* Partition offset, _definition:         Bootable.            (line 146)
+* Partition offset, _definition:         Bootable.            (line 167)
 * Partition table, _definition:          Bootable.            (line 128)
 * Pathspec, _definition:                 SetInsert.           (line 120)
 * Pattern expansion, _definition:        Processing.          (line  24)
@@ -4841,6 +4877,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Pattern expansion, for ISO paths, -iso_rr_pattern: Manip.   (line  10)
 * Permissions, in ISO image, -chmod:     Manip.               (line  58)
 * Permissions, in ISO image, -chmod_r:   Manip.               (line  70)
+* PReP partition, _definition:           Bootable.            (line 152)
 * Problems, reporting:                   Bugreport.           (line   6)
 * Process, consolidate text output, -pkt_output: Frontend.    (line   7)
 * Process, control abort on error, -abort_on: Exception.      (line  27)
@@ -4894,8 +4931,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Session, mount parameters, -mount_opts: Inquiry.            (line  57)
 * Session, select as input, -load:       Loading.             (line  11)
 * Sorting order, for -x, -list_arg_sorting: ArgSort.          (line  27)
-* SUN Disk Label, production:            Bootable.            (line 187)
-* SUN SPARC boot images, activation:     Bootable.            (line 223)
+* SUN Disk Label, production:            Bootable.            (line 208)
+* SUN SPARC boot images, activation:     Bootable.            (line 244)
 * System area, _definition:              Bootable.            (line 121)
 * Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 211)
 * Table-of-content, show, -toc:          Inquiry.             (line  28)
@@ -4928,7 +4965,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Write, predict image size, -print_size: Inquiry.            (line  80)
 * Write, set speed, -speed:              SetWrite.            (line 276)
 * Write, simulation, -dummy:             SetWrite.            (line 316)
-* xattr, _definition:                    Extras.              (line  54)
+* xattr, _definition:                    Extras.              (line  65)
 * xattr, control handling, -xattr:       Loading.             (line 151)
 * xattr, set in ISO image, -setfattr:    Manip.               (line 111)
 * xattr, set in ISO image, -setfattr_list: Manip.             (line 127)
@@ -4946,53 +4983,53 @@ Node: Media6170
 Node: Methods8841
 Node: Drives11416
 Node: Extras14731
-Node: Processing18497
-Node: Dialog22117
-Node: Options23794
-Node: ArgSort25468
-Node: AqDrive26958
-Node: Loading30002
-Node: Insert45211
-Node: SetInsert55127
-Node: Manip63703
-Node: CmdFind72526
-Node: Filter86633
-Node: Writing91188
-Node: SetWrite100152
-Node: Bootable117985
-Node: Jigdo131396
-Node: Charset135642
-Node: Exception138403
-Node: DialogCtl144522
-Node: Inquiry147119
-Node: Navigate151985
-Node: Verify160282
-Node: Restore169248
-Node: Emulation176157
-Node: Scripting185968
-Node: Frontend193128
-Node: Examples194428
-Node: ExDevices195605
-Node: ExCreate196264
-Node: ExDialog197549
-Node: ExGrowing198814
-Node: ExModifying199619
-Node: ExBootable200123
-Node: ExCharset200675
-Node: ExPseudo201496
-Node: ExCdrecord202394
-Node: ExMkisofs202711
-Node: ExGrowisofs204051
-Node: ExException205186
-Node: ExTime205640
-Node: ExIncBackup206099
-Node: ExRestore210090
-Node: ExRecovery211050
-Node: Files211620
-Node: Seealso212919
-Node: Bugreport213642
-Node: Legal214223
-Node: CommandIdx215234
-Node: ConceptIdx231033
+Node: Processing19183
+Node: Dialog22803
+Node: Options24480
+Node: ArgSort26154
+Node: AqDrive27644
+Node: Loading30688
+Node: Insert45897
+Node: SetInsert55813
+Node: Manip64389
+Node: CmdFind73212
+Node: Filter87319
+Node: Writing91874
+Node: SetWrite100838
+Node: Bootable118671
+Node: Jigdo133372
+Node: Charset137618
+Node: Exception140379
+Node: DialogCtl146498
+Node: Inquiry149095
+Node: Navigate153961
+Node: Verify162258
+Node: Restore171224
+Node: Emulation178133
+Node: Scripting187944
+Node: Frontend195104
+Node: Examples196404
+Node: ExDevices197581
+Node: ExCreate198240
+Node: ExDialog199525
+Node: ExGrowing200790
+Node: ExModifying201595
+Node: ExBootable202099
+Node: ExCharset202651
+Node: ExPseudo203472
+Node: ExCdrecord204370
+Node: ExMkisofs204687
+Node: ExGrowisofs206027
+Node: ExException207162
+Node: ExTime207616
+Node: ExIncBackup208075
+Node: ExRestore212066
+Node: ExRecovery213026
+Node: Files213596
+Node: Seealso214895
+Node: Bugreport215618
+Node: Legal216199
+Node: CommandIdx217210
+Node: ConceptIdx233009
 
 End Tag Table
