@@ -1708,6 +1708,10 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Options
           the blessing will lose it then.  No file object can bear more
           than one blessing.
           E.g.: -find /my/blessed/directory -exec set_hfs_bless p
+          Further there is blessing "none" or "n" which revokes any
+          blessing from the found files. This -find run will not stop
+          when the first match is reached.
+          E.g.: -find / -has_hfs_bless any -exec set_hfs_bless none
     get_hfs_bless
           prints the HFS+ blessing role and the iso_rr_path, if the
           file is blessed at all.
@@ -4993,43 +4997,43 @@ Node: Insert45897
 Node: SetInsert55813
 Node: Manip64389
 Node: CmdFind73212
-Node: Filter87319
-Node: Writing91874
-Node: SetWrite100838
-Node: Bootable118671
-Node: Jigdo133372
-Node: Charset137618
-Node: Exception140379
-Node: DialogCtl146498
-Node: Inquiry149095
-Node: Navigate153961
-Node: Verify162258
-Node: Restore171224
-Node: Emulation178133
-Node: Scripting187944
-Node: Frontend195104
-Node: Examples196404
-Node: ExDevices197581
-Node: ExCreate198240
-Node: ExDialog199525
-Node: ExGrowing200790
-Node: ExModifying201595
-Node: ExBootable202099
-Node: ExCharset202651
-Node: ExPseudo203472
-Node: ExCdrecord204370
-Node: ExMkisofs204687
-Node: ExGrowisofs206027
-Node: ExException207162
-Node: ExTime207616
-Node: ExIncBackup208075
-Node: ExRestore212066
-Node: ExRecovery213026
-Node: Files213596
-Node: Seealso214895
-Node: Bugreport215618
-Node: Legal216199
-Node: CommandIdx217210
-Node: ConceptIdx233009
+Node: Filter87568
+Node: Writing92123
+Node: SetWrite101087
+Node: Bootable118920
+Node: Jigdo133621
+Node: Charset137867
+Node: Exception140628
+Node: DialogCtl146747
+Node: Inquiry149344
+Node: Navigate154210
+Node: Verify162507
+Node: Restore171473
+Node: Emulation178382
+Node: Scripting188193
+Node: Frontend195353
+Node: Examples196653
+Node: ExDevices197830
+Node: ExCreate198489
+Node: ExDialog199774
+Node: ExGrowing201039
+Node: ExModifying201844
+Node: ExBootable202348
+Node: ExCharset202900
+Node: ExPseudo203721
+Node: ExCdrecord204619
+Node: ExMkisofs204936
+Node: ExGrowisofs206276
+Node: ExException207411
+Node: ExTime207865
+Node: ExIncBackup208324
+Node: ExRestore212315
+Node: ExRecovery213275
+Node: Files213845
+Node: Seealso215144
+Node: Bugreport215867
+Node: Legal216448
+Node: CommandIdx217459
+Node: ConceptIdx233258
 
 End Tag Table
