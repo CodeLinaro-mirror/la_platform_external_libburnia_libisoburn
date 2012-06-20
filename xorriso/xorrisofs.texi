@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.2.3, Jun 17, 2012"
+@c man .TH XORRISOFS 1 "Version 1.2.3, Jun 20, 2012"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1300,6 +1300,34 @@ The disk path should lead to one of the Syslinux files isohdp[fp]x*.bin .
 The MBR gets patched according to isohybrid needs. The first partition
 describes the range of the ISO image. Its start is at block 0 by default,
 but may be set to 64 disk blocks by option -partition_offset 16.
+@c man .TP
+@item -isohybrid-gpt-basdat
+@kindex -isohybrid-gpt-basdat   Mark boot image in GPT
+@cindex Bootability, mark boot image in GPT, -isohybrid-gpt-basdat
+Mark the current El Torito boot image (see options -b and -e) in GPT as
+partition of type Basic Data. This works only with -isohybrid-mbr and
+has the same impact on the system area as -efi-boot-part. It cannot be
+combined with -efi-boot-part or -hfsplus.
+@c man .TP
+@item -isohybrid-gpt-hfsplus
+@kindex -isohybrid-gpt-hfsplus   Mark boot image in GPT
+@cindex Bootability, mark boot image in GPT, -isohybrid-gpt-hfsplus
+Mark the current El Torito boot image (see options -b and -e) in GPT as
+partition of type HFS+.
+Impact and restrictions are like with -isohybrid-gpt-basdat.
+@c man .TP
+@c man .TP
+@item -isohybrid-apm-hfsplus
+@kindex -isohybrid-apm-hfsplus   Mark boot image in APM
+@cindex Bootability, mark boot image in APM, -isohybrid-apm-hfsplus
+Mark the current El Torito boot image (see options -b and -e) in Apple
+Partition Map as partition of type HFS+. This works only with -isohybrid-mbr
+and has a similar impact on the system area as -hfsplus. It cannot be
+combined with -efi-boot-part or -hfsplus.
+@*
+The ISOLINUX isohybrid MBR file must begin by a known pattern of
+32 bytes of x86 machine code which essentially does nothing. It will get
+overwritten by 32 bytes of APM header mock-up.
 @c man .TP
 @item @minus{}@minus{}protective-msdos-label
 @kindex @minus{}@minus{}protective-msdos-label   Patch System Area partition table

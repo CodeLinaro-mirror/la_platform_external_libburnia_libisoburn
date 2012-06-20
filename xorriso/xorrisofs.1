@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISOFS 1 "Version 1.2.3, Jun 17, 2012"
+.TH XORRISOFS 1 "Version 1.2.3, Jun 20, 2012"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -940,6 +940,28 @@ The disk path should lead to one of the Syslinux files isohdp[fp]x*.bin .
 The MBR gets patched according to isohybrid needs. The first partition
 describes the range of the ISO image. Its start is at block 0 by default,
 but may be set to 64 disk blocks by option \-partition_offset 16.
+.TP
+\fB\-isohybrid-gpt-basdat\fR
+Mark the current El Torito boot image (see options \-b and \-e) in GPT as
+partition of type Basic Data. This works only with \-isohybrid\-mbr and
+has the same impact on the system area as \-efi\-boot\-part. It cannot be
+combined with \-efi\-boot\-part or \-hfsplus.
+.TP
+\fB\-isohybrid-gpt-hfsplus\fR
+Mark the current El Torito boot image (see options \-b and \-e) in GPT as
+partition of type HFS+.
+Impact and restrictions are like with \-isohybrid\-gpt\-basdat.
+.TP
+.TP
+\fB\-isohybrid-apm-hfsplus\fR
+Mark the current El Torito boot image (see options \-b and \-e) in Apple
+Partition Map as partition of type HFS+. This works only with \-isohybrid\-mbr
+and has a similar impact on the system area as \-hfsplus. It cannot be
+combined with \-efi\-boot\-part or \-hfsplus.
+.br
+The ISOLINUX isohybrid MBR file must begin by a known pattern of
+32 bytes of x86 machine code which essentially does nothing. It will get
+overwritten by 32 bytes of APM header mock\-up.
 .TP
 \fB--protective-msdos-label\fR
 Patch the System Area by a simple PC\-DOS partition table where partition 1
