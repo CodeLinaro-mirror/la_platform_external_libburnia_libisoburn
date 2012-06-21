@@ -655,8 +655,14 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
      others apply to directories.  No file object can bear more than
      one blessing.
 
--hfs-bless iso_rr_path
-     Alias for -hfs-bless-by "ppc_bootdir" iso_rr_path
+-hfs-bless disk_path
+     Issue HFS+ blessing "ppc_bootdir" to the directory which stems
+     from the directory disk_path in the local filesystem tree.
+     This works only if there is at least one data file underneath the
+     directory.  disk_path can become ambigous if files from different
+     local filesystem sub-trees are put into the same sub-tree of the
+     ISO image.  Consider to use -hfs-bless-by "p" for unambigous
+     addressing via iso_rr_path.
 
 
 File: xorrisofs.info,  Node: SetHide,  Next: ImageId,  Prev: SetExtras,  Up: Options
@@ -1738,7 +1744,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -hard-disk-boot   El Torito boot image emulation: Bootable. (line  68)
 * -help   list supported options:        Miscellaneous.       (line  20)
 * -hfs-bless   HFS+ blessing ppc_bootdir: SetExtras.          (line 158)
-* -hfs-bless-by   HFS+ blessing ppc_bootdir: SetExtras.       (line 147)
+* -hfs-bless-by   HFS+ blessing:         SetExtras.           (line 147)
 * -hfsplus   enable production of HFS+ partition: SetExtras.  (line 124)
 * -hfsplus-file-creator-type   HFS+ creator-type attribute: SetExtras.
                                                               (line 143)
@@ -2040,26 +2046,26 @@ Node: SetInsert9732
 Node: SetProduct14148
 Node: SetCompl17855
 Node: SetExtras20451
-Node: SetHide27373
-Node: ImageId28681
-Node: Bootable32186
-Node: SystemArea36251
-Node: Charset45290
-Node: Jigdo46316
-Node: Miscellaneous50583
-Node: Examples51956
-Node: ExSimple52442
-Node: ExGraft52921
-Node: ExMkisofs54168
-Node: ExGrowisofs55421
-Node: ExIncBackup56593
-Node: ExIncBckAcc59701
-Node: ExBootable61377
-Node: Files63469
-Node: Seealso64543
-Node: Bugreport65199
-Node: Legal65780
-Node: CommandIdx66675
-Node: ConceptIdx80024
+Node: SetHide27759
+Node: ImageId29067
+Node: Bootable32572
+Node: SystemArea36637
+Node: Charset45676
+Node: Jigdo46702
+Node: Miscellaneous50969
+Node: Examples52342
+Node: ExSimple52828
+Node: ExGraft53307
+Node: ExMkisofs54554
+Node: ExGrowisofs55807
+Node: ExIncBackup56979
+Node: ExIncBckAcc60087
+Node: ExBootable61763
+Node: Files63855
+Node: Seealso64929
+Node: Bugreport65585
+Node: Legal66166
+Node: CommandIdx67061
+Node: ConceptIdx80410
 
 End Tag Table
