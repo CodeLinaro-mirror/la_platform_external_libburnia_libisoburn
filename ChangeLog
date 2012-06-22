@@ -7,6 +7,7 @@ SVN trunk (to become libisoburn-1.2.4.tar.gz or higher)
 * New xorriso command -hfsplus
 * New -find tests -has_hfs_crtp, has_hfs_bless
 * New -find actions set/get_hfs_crtp,  set/get_hfs_bless
+* New -find test -disk_path
 * New -boot_image bootspec hfsplus_serial=
 * New -boot_image bootspecs efi_boot_part, prep_boot_part, chrp_boot_part
 * Command -hide allows hiding in HFS+ filesystem
