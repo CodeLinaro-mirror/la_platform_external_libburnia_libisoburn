@@ -2587,6 +2587,15 @@ filesystem and announced by an MBR partition table entry.
      *hfsplus_serial=*hexstring sets a string of 16 digits "0" to "9"
      and letters "a" to "f", which will be used as unique serial number
      of an emerging HFS+ filesystem.
+     *hfsplus_block_size=*number sets the allocation block size to be
+     used when producing HFS+ filesystems. Permissible are 512, 2048,
+     or 0.  The latter lets the program decide.
+     *apm_block_size=*number sets the block size to be used when
+     describing partitions by an Apple Partition Map. Permissible are
+     512, 2048, or 0. The latter lets the program decide.
+     Note that size 512 is not compatible with production of GPT, and
+     that size 2048 will not be mountable -t hfsplus at least by older
+     Linux kernels.
 
 
 -append_partition partition_number type_code disk_path
@@ -4498,7 +4507,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -alter_date   sets timestamps in ISO image: Manip.          (line 147)
 * -alter_date_r   sets timestamps in ISO image: Manip.        (line 167)
 * -append_partition   adds arbitrary file after image end: Bootable.
-                                                              (line 223)
+                                                              (line 232)
 * -application_id   sets application id: SetWrite.            (line 184)
 * -as   emulates mkisofs or cdrecord:    Emulation.           (line  13)
 * -assert_volid   rejects undesired images: Loading.          (line  84)
@@ -4721,9 +4730,10 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * ACL, set in ISO image, -setfacl_r:     Manip.               (line  98)
 * ACL, show in ISO image, -getfacl:      Navigate.            (line  70)
 * ACL, show in ISO image, -getfacl_r:    Navigate.            (line  77)
+* APM block size:                        Bootable.            (line 223)
 * APM, _definition:                      Extras.              (line  41)
 * Appendable media, _definition:         Media.               (line  38)
-* Appended Filesystem Image, -append_partition: Bootable.     (line 223)
+* Appended Filesystem Image, -append_partition: Bootable.     (line 232)
 * Automatic execution order, of arguments, -x: ArgSort.       (line  16)
 * Backslash Interpretation, _definition: Processing.          (line  52)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 190)
@@ -4801,6 +4811,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Group, in ISO image, -chgrp_r:         Manip.               (line  55)
 * Growing, _definition:                  Methods.             (line  19)
 * Hard links, control handling, -hardlinks: Loading.          (line 110)
+* HFS+ allocation block size:            Bootable.            (line 220)
 * HFS+ serial number:                    Bootable.            (line 217)
 * hidden, set in ISO image, -hide:       Manip.               (line 171)
 * Image reading, cache size, -data_cache_size: Loading.       (line 265)
@@ -4942,7 +4953,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Session, select as input, -load:       Loading.             (line  11)
 * Sorting order, for -x, -list_arg_sorting: ArgSort.          (line  27)
 * SUN Disk Label, production:            Bootable.            (line 208)
-* SUN SPARC boot images, activation:     Bootable.            (line 244)
+* SUN SPARC boot images, activation:     Bootable.            (line 253)
 * System area, _definition:              Bootable.            (line 121)
 * Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 211)
 * Table-of-content, show, -toc:          Inquiry.             (line  28)
@@ -5007,39 +5018,39 @@ Node: Filter87916
 Node: Writing92471
 Node: SetWrite101435
 Node: Bootable119268
-Node: Jigdo133969
-Node: Charset138215
-Node: Exception140976
-Node: DialogCtl147095
-Node: Inquiry149692
-Node: Navigate154558
-Node: Verify162855
-Node: Restore171821
-Node: Emulation178730
-Node: Scripting188541
-Node: Frontend195701
-Node: Examples197001
-Node: ExDevices198178
-Node: ExCreate198837
-Node: ExDialog200122
-Node: ExGrowing201387
-Node: ExModifying202192
-Node: ExBootable202696
-Node: ExCharset203248
-Node: ExPseudo204069
-Node: ExCdrecord204967
-Node: ExMkisofs205284
-Node: ExGrowisofs206624
-Node: ExException207759
-Node: ExTime208213
-Node: ExIncBackup208672
-Node: ExRestore212663
-Node: ExRecovery213623
-Node: Files214193
-Node: Seealso215492
-Node: Bugreport216215
-Node: Legal216796
-Node: CommandIdx217807
-Node: ConceptIdx233606
+Node: Jigdo134511
+Node: Charset138757
+Node: Exception141518
+Node: DialogCtl147637
+Node: Inquiry150234
+Node: Navigate155100
+Node: Verify163397
+Node: Restore172363
+Node: Emulation179272
+Node: Scripting189083
+Node: Frontend196243
+Node: Examples197543
+Node: ExDevices198720
+Node: ExCreate199379
+Node: ExDialog200664
+Node: ExGrowing201929
+Node: ExModifying202734
+Node: ExBootable203238
+Node: ExCharset203790
+Node: ExPseudo204611
+Node: ExCdrecord205509
+Node: ExMkisofs205826
+Node: ExGrowisofs207166
+Node: ExException208301
+Node: ExTime208755
+Node: ExIncBackup209214
+Node: ExRestore213205
+Node: ExRecovery214165
+Node: Files214735
+Node: Seealso216034
+Node: Bugreport216757
+Node: Legal217338
+Node: CommandIdx218349
+Node: ConceptIdx234148
 
 End Tag Table
