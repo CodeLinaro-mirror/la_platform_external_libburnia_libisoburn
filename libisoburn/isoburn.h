@@ -683,6 +683,14 @@ struct isoburn_imgen_opts {
      */
     uint8_t hfsp_serial_number[8];
 
+    /* Allocation block size of HFS+ : 0= auto , 512, or 2048
+     */
+    int hfsp_block_size;
+
+    /* Block size of and in APM : 0= auto , 512, or 2048
+     */
+    int apm_block_size;
+
 };
 
 
