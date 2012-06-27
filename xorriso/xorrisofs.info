@@ -640,6 +640,24 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
      Other features of xorriso might cause the need for more APM
      entries.
 
+-hfsplus-serial-no
+     Set a string of 16 digits "0" to "9" and letters "a" to "f", which
+     will be used as unique serial number of an emerging HFS+
+     filesystem.
+
+-hfsplus-block-size number
+     Set the allocation block size to be used when producing HFS+
+     filesystems. Permissible are 512, 2048, or 0.  The latter lets the
+     program decide.
+
+-apm-block-size number
+     Set the block size to be used when describing partitions by an
+     Apple Partition Map. Permissible are 512, 2048, or 0. The latter
+     lets the program decide.
+     Note that size 512 is not compatible with production of GPT, and
+     that size 2048 will not be mountable -t hfsplus at least by older
+     Linux kernels.
+
 -hfsplus-file-creator-type creator type iso_rr_path
      Set the HFS+ creator and type attributes of a file in the emerging
      image.  These are two codes of 4 characters each.
@@ -1034,6 +1052,9 @@ and also not combinable with MBR, GPT, or APM.
      partition of type 0x41. This is not compatible with any other
      feature that produces MBR partition entries. It makes GPT
      unrecognizable.
+     CHRP is used in conjunction with HFS. It is not yet tested whether
+     HFS+ filesystems produced with option -hfsplus would boot on any
+     CHRP capable machine.
 
 -prep-boot-part disk_path
      Copy a file from disk into the emerging ISO image and mark it by a
@@ -1703,7 +1724,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line 115)
 * -appid   set Application Id:           ImageId.             (line  46)
 * -b   El Torito PC-BIOS boot image:     Bootable.            (line  32)
-* -B   SUN SPARC boot images:            SystemArea.          (line 168)
+* -B   SUN SPARC boot images:            SystemArea.          (line 171)
 * -biblio   set Biblio File path:        ImageId.             (line  72)
 * -boot-info-table   Patch El Torito boot image: Bootable.    (line  80)
 * -boot-load-size   El Torito boot image load size: Bootable. (line  63)
@@ -1743,11 +1764,15 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -graft-points   enable target=source pathspecs: SetInsert.  (line  31)
 * -hard-disk-boot   El Torito boot image emulation: Bootable. (line  68)
 * -help   list supported options:        Miscellaneous.       (line  20)
-* -hfs-bless   HFS+ blessing ppc_bootdir: SetExtras.          (line 158)
-* -hfs-bless-by   HFS+ blessing:         SetExtras.           (line 147)
+* -hfs-bless   HFS+ blessing ppc_bootdir: SetExtras.          (line 176)
+* -hfs-bless-by   HFS+ blessing:         SetExtras.           (line 165)
 * -hfsplus   enable production of HFS+ partition: SetExtras.  (line 124)
+* -hfsplus-block-size  set APM block size: SetExtras.         (line 153)
+* -hfsplus-block-size  set HFS+ allocation block size: SetExtras.
+                                                              (line 148)
 * -hfsplus-file-creator-type   HFS+ creator-type attribute: SetExtras.
-                                                              (line 143)
+                                                              (line 161)
+* -hfsplus-serial-no   set HFS+ serial number: SetExtras.     (line 143)
 * -hide   keep matching files invisible in ISO tree: SetHide. (line   8)
 * -hide-hfsplus   keep matching files invisible in HFS+ tree: SetHide.
                                                               (line  29)
@@ -1790,8 +1815,8 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -max-iso9660-filenames   allow 37 characters in ISO file names: SetCompl.
                                                               (line  69)
 * -md5-list   set path of readable .md5: Jigdo.               (line  73)
-* -mips-boot   MIPS Big Endian boot image: SystemArea.        (line 155)
-* -mipsel-boot   MIPS Little Endian boot image: SystemArea.   (line 162)
+* -mips-boot   MIPS Big Endian boot image: SystemArea.        (line 158)
+* -mipsel-boot   MIPS Little Endian boot image: SystemArea.   (line 165)
 * -N   omit version number in ISO file names: SetCompl.       (line  73)
 * -no-emul-boot   El Torito boot image emulation: Bootable.   (line  72)
 * -no-pad   do not add zeros to ISO tree: SetProduct.         (line  76)
@@ -1815,7 +1840,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line  75)
 * -partition_sec_hd   MBR sectors per head: SystemArea.       (line  91)
 * -path-list   read pathspecs from disk file: SetInsert.      (line   8)
-* -prep-boot-part   PReP partition:      SystemArea.          (line 149)
+* -prep-boot-part   PReP partition:      SystemArea.          (line 152)
 * -preparer  set Preparer Id:            ImageId.             (line  63)
 * -prev-session   set path for loading existing ISO image: Loading.
                                                               (line  22)
@@ -1833,8 +1858,8 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -root   redirect ISO root directory:   SetInsert.           (line  64)
 * -rr_reloc_dir   set deep directory relocation target: SetExtras.
                                                               (line  47)
-* -sparc-boot   SUN SPARC boot images:   SystemArea.          (line 180)
-* -sparc-label   SUN Disk Label text:    SystemArea.          (line 183)
+* -sparc-boot   SUN SPARC boot images:   SystemArea.          (line 183)
+* -sparc-label   SUN Disk Label text:    SystemArea.          (line 186)
 * -sysid   set System Id:                ImageId.             (line  49)
 * -transparent-compression   enable recognition of zisofs files: SetInsert.
                                                               (line  61)
@@ -1879,15 +1904,15 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
                                                               (line  80)
 * Bootability, control, --efi-boot:      Bootable.            (line  58)
 * Bootability, control, -b, -eltorito-boot: Bootable.         (line  32)
-* Bootability, control, -B, -sparc-boot: SystemArea.          (line 168)
+* Bootability, control, -B, -sparc-boot: SystemArea.          (line 171)
 * Bootability, control, -e:              Bootable.            (line  50)
-* Bootability, control, -mips-boot:      SystemArea.          (line 155)
-* Bootability, control, -mipsel-boot:    SystemArea.          (line 162)
+* Bootability, control, -mips-boot:      SystemArea.          (line 158)
+* Bootability, control, -mipsel-boot:    SystemArea.          (line 165)
 * Bootability, fill System Area e.g. by MBR, -G, --embedded-boot, -generic-boot: SystemArea.
                                                               (line  25)
 * Bootability, for CHRP, -chrp-boot-part: SystemArea.         (line 143)
 * Bootability, for EFI, -efi-boot-part:  SystemArea.          (line 132)
-* Bootability, for PReP, -prep-boot-part: SystemArea.         (line 149)
+* Bootability, for PReP, -prep-boot-part: SystemArea.         (line 152)
 * Bootability, install ISOLINUX isohybrid MBR, -isohybrid-mbr: SystemArea.
                                                               (line  38)
 * Bootability, mark boot image in APM, -isohybrid-apm-hfsplus: SystemArea.
@@ -1901,7 +1926,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
                                                               (line  72)
 * Bootability, patch System Area partition table, --protective-msdos-label: SystemArea.
                                                               (line  70)
-* Bootability, SUN Disk Label text, -sparc-label: SystemArea. (line 183)
+* Bootability, SUN Disk Label text, -sparc-label: SystemArea. (line 186)
 * Bugs, reporting:                       Bugreport.           (line   6)
 * Character Set, for disk file names, -input-charset: Charset.
                                                               (line  17)
@@ -1926,10 +1951,13 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * GPT, _definition:                      SystemArea.          (line  13)
 * HFS+, _definition:                     Standards.           (line  32)
 * HFS+, enables production:              SetExtras.           (line 124)
-* HFS+, issue blessing ppc_bootdir, -hfs-bless: SetExtras.    (line 158)
-* HFS+, issue blessing, -hfs-bless-by:   SetExtras.           (line 147)
+* HFS+, issue blessing ppc_bootdir, -hfs-bless: SetExtras.    (line 176)
+* HFS+, issue blessing, -hfs-bless-by:   SetExtras.           (line 165)
+* HFS+, set allocation block size:       SetExtras.           (line 148)
+* HFS+, set APM block size:              SetExtras.           (line 153)
 * HFS+, set creator and type of file, -hfsplus-file-creator-type: SetExtras.
-                                                              (line 143)
+                                                              (line 161)
+* HFS+, set serial number:               SetExtras.           (line 143)
 * Hiding, from HFS+, -hide-hfsplus:      SetHide.             (line  29)
 * Hiding, from HFS+, -hide-hfsplus-list: SetHide.             (line  33)
 * Hiding, from ISO and Rock Ridge, -hide: SetHide.            (line   8)
@@ -2046,26 +2074,26 @@ Node: SetInsert9732
 Node: SetProduct14148
 Node: SetCompl17855
 Node: SetExtras20451
-Node: SetHide27759
-Node: ImageId29067
-Node: Bootable32572
-Node: SystemArea36637
-Node: Charset45676
-Node: Jigdo46702
-Node: Miscellaneous50969
-Node: Examples52342
-Node: ExSimple52828
-Node: ExGraft53307
-Node: ExMkisofs54554
-Node: ExGrowisofs55807
-Node: ExIncBackup56979
-Node: ExIncBckAcc60087
-Node: ExBootable61763
-Node: Files63855
-Node: Seealso64929
-Node: Bugreport65585
-Node: Legal66166
-Node: CommandIdx67061
-Node: ConceptIdx80410
+Node: SetHide28470
+Node: ImageId29778
+Node: Bootable33283
+Node: SystemArea37348
+Node: Charset46556
+Node: Jigdo47582
+Node: Miscellaneous51849
+Node: Examples53222
+Node: ExSimple53708
+Node: ExGraft54187
+Node: ExMkisofs55434
+Node: ExGrowisofs56687
+Node: ExIncBackup57859
+Node: ExIncBckAcc60967
+Node: ExBootable62643
+Node: Files64735
+Node: Seealso65809
+Node: Bugreport66465
+Node: Legal67046
+Node: CommandIdx67941
+Node: ConceptIdx81575
 
 End Tag Table
