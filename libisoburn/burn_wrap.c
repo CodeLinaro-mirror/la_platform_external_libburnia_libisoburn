@@ -863,8 +863,14 @@ void isoburn_disc_write(struct burn_write_opts *opts, struct burn_disc *disc)
  struct isoburn *o;
  struct burn_drive *drive;
  char *reasons= NULL, *msg= NULL, *adr= NULL;
- enum burn_write_types write_type;
  struct stat stbuf;
+
+#ifdef Libisoburn_write_type_autO
+
+ /* <<< on its way out */ 
+ enum burn_write_types write_type;
+
+#endif /* Libisoburn_write_type_autO */
 
  drive= burn_write_opts_get_drive(opts);
 
@@ -932,6 +938,12 @@ void isoburn_disc_write(struct burn_write_opts *opts, struct burn_disc *disc)
     goto ex;
  }
 
+ sprintf(reasons, "%d", (int) write_type);
+ sprintf(msg, "Write_type = %s\n",
+              (write_type == BURN_WRITE_SAO ? "SAO" :
+              (write_type == BURN_WRITE_TAO ? "TAO" : reasons)));
+ isoburn_msgs_submit(o, 0x00060000, msg, 0, "DEBUG", 0);
+
 #else /* Libisoburn_write_type_autO */
 
  /* The caller is in charge to select the write type */
@@ -948,12 +960,6 @@ void isoburn_disc_write(struct burn_write_opts *opts, struct burn_disc *disc)
  }
 
 #endif /* ! Libisoburn_write_type_autO */
-
- sprintf(reasons, "%d", (int) write_type);
- sprintf(msg, "Write_type = %s\n",
-              (write_type == BURN_WRITE_SAO ? "SAO" :
-              (write_type == BURN_WRITE_TAO ? "TAO" : reasons)));
- isoburn_msgs_submit(o, 0x00060000, msg, 0, "DEBUG", 0);
 
 #ifdef Hardcoded_cd_rW
  /* <<< A70929 : hardcoded CD-RW with fabricated -msinfo */
