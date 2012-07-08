@@ -189,6 +189,10 @@ struct XorrisO { /* the global context of xorriso */
  mode_t global_dir_mode;
  mode_t global_file_mode;
 
+ int do_tao; /* 1= Use TAO resp. Incremental
+               -1= Use SAO resp. DAO
+                0= let libburn choose */
+
  struct Xorriso_lsT *filters;
  int filter_list_closed;
 

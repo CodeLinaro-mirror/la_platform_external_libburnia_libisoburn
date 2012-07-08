@@ -178,6 +178,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->do_global_mode= 0;
  m->global_dir_mode= 0555;
  m->global_file_mode= 0444;
+ m->do_tao= 0;
  m->filters= NULL;
  m->filter_list_closed= 0;
  m->zlib_level_default= m->zlib_level= 6;

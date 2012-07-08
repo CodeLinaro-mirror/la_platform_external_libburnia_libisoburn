@@ -2359,6 +2359,14 @@ according to the setting of command -acl.
      This is the contrary of cdrecord, wodim, cdrskin command -multi,
      and is one aspect of growisofs option -dvd-compat.
 
+-write_type "auto"|"tao"|"sao/dao"
+     Set the write type for the next burn run. "auto" will select SAO
+     with blank CD media, DAO with DVD-R[W] if -close is "on", and
+     elsewise CD TAO or the equivalent write type of the particular
+     DVD/BD media.  Choosing TAO or SAO/DAO explicitely might cause the
+     burn run to fail if the desired write type is not possible with
+     the given media state.
+
 -padding number["k"|"m"]|"included"|"appended"
      Append the given number of extra bytes to the image stream.  This
      is a traditional remedy for a traditional bug in block device read
@@ -4272,7 +4280,7 @@ $ xorriso \
 
 To be used several times on the same medium, whenever an update of the
 two disk trees to the medium is desired. Begin with a blank medium and
-update it until he run fails gracefully due to lack of remaining space
+update it until the run fails gracefully due to lack of remaining space
 on the old one.
 This makes sense if the full backup leaves substantial remaining
 capacity on media and if the expected changes are much smaller than the
@@ -4644,7 +4652,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -outdev   acquires a drive for output: AqDrive.             (line  31)
 * -overwrite   enables overwriting in ISO: SetInsert.         (line 127)
 * -pacifier   controls pacifier text form: Emulation.         (line 158)
-* -padding   sets amount or mode of image padding: SetWrite.  (line 339)
+* -padding   sets amount or mode of image padding: SetWrite.  (line 347)
 * -page   set terminal geometry:         DialogCtl.           (line  19)
 * -paste_in   copies file into disk file: Restore.            (line 121)
 * -path_list   inserts paths from disk file: Insert.          (line  78)
@@ -4715,6 +4723,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -volid   sets volume id:               SetWrite.            (line 160)
 * -volset_id   sets volume set id:       SetWrite.            (line 179)
 * -volume_date   sets volume timestamp:  SetWrite.            (line 206)
+* -write_type   chooses TAO or SAO/DAO:  SetWrite.            (line 339)
 * -x   enables automatic execution order of arguments: ArgSort.
                                                               (line  16)
 * -xattr   controls handling of xattr (EA): Loading.          (line 151)
@@ -4987,11 +4996,12 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Write, free space, -tell_media_space:  Inquiry.             (line  89)
 * Write, log problematic disk files, -errfile_log: Scripting. (line 118)
 * Write, log written sessions, -session_log: Scripting.       (line 138)
-* Write, padding image, -padding:        SetWrite.            (line 339)
+* Write, padding image, -padding:        SetWrite.            (line 347)
 * Write, pending ISO image, -commit:     Writing.             (line  29)
 * Write, predict image size, -print_size: Inquiry.            (line  80)
 * Write, set speed, -speed:              SetWrite.            (line 282)
 * Write, simulation, -dummy:             SetWrite.            (line 322)
+* Write, TAO or SAO/DAO, -write_type:    SetWrite.            (line 339)
 * xattr, _definition:                    Extras.              (line  65)
 * xattr, control handling, -xattr:       Loading.             (line 151)
 * xattr, set in ISO image, -setfattr:    Manip.               (line 111)
@@ -5023,40 +5033,40 @@ Node: CmdFind73212
 Node: Filter87916
 Node: Writing92471
 Node: SetWrite101435
-Node: Bootable119658
-Node: Jigdo134901
-Node: Charset139147
-Node: Exception141908
-Node: DialogCtl148027
-Node: Inquiry150624
-Node: Navigate155490
-Node: Verify163787
-Node: Restore172753
-Node: Emulation179662
-Node: Scripting189473
-Node: Frontend196633
-Node: Examples197933
-Node: ExDevices199110
-Node: ExCreate199769
-Node: ExDialog201054
-Node: ExGrowing202319
-Node: ExModifying203124
-Node: ExBootable203628
-Node: ExCharset204180
-Node: ExPseudo205001
-Node: ExCdrecord205899
-Node: ExMkisofs206216
-Node: ExGrowisofs207556
-Node: ExException208691
-Node: ExTime209145
-Node: ExIncBackup209604
-Node: ExRestore213595
-Node: ExRecovery214555
-Node: Files215125
-Node: Seealso216424
-Node: Bugreport217147
-Node: Legal217728
-Node: CommandIdx218739
-Node: ConceptIdx234538
+Node: Bootable120068
+Node: Jigdo135311
+Node: Charset139557
+Node: Exception142318
+Node: DialogCtl148437
+Node: Inquiry151034
+Node: Navigate155900
+Node: Verify164197
+Node: Restore173163
+Node: Emulation180072
+Node: Scripting189883
+Node: Frontend197043
+Node: Examples198343
+Node: ExDevices199520
+Node: ExCreate200179
+Node: ExDialog201464
+Node: ExGrowing202729
+Node: ExModifying203534
+Node: ExBootable204038
+Node: ExCharset204590
+Node: ExPseudo205411
+Node: ExCdrecord206309
+Node: ExMkisofs206626
+Node: ExGrowisofs207966
+Node: ExException209101
+Node: ExTime209555
+Node: ExIncBackup210014
+Node: ExRestore214006
+Node: ExRecovery214966
+Node: Files215536
+Node: Seealso216835
+Node: Bugreport217558
+Node: Legal218139
+Node: CommandIdx219150
+Node: ConceptIdx235022
 
 End Tag Table

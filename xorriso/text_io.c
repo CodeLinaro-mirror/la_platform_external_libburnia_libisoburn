@@ -1692,6 +1692,12 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
+ is_default= (xorriso->do_tao == 0);
+ sprintf(line,"-write_type %s\n",
+      xorriso->do_tao == 0 ? "auto" : xorriso->do_tao > 0 ? "tao" : "sao/dao");
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
  is_default= !xorriso->do_dummy;
  sprintf(line,"-dummy %s\n",(xorriso->do_dummy ? "on" : "off"));
  if(!(is_default && no_defaults))
