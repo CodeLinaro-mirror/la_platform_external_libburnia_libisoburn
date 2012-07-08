@@ -157,7 +157,7 @@ LIBBURN_MISCONFIGURATION_ = 0;
 #ifdef Xorriso_with_libjtE
 
 /* The minimum requirement of libisoburn towards the libjte header
-   at compile time is the same as the one of a usable libisfs itowards libjte.
+   at compile time is the same as the one of a usable libisofs towards libjte.
    So the requirement is defined in libisofs/libisofs.h :
      iso_libjte_req_major , iso_libjte_req_minor , iso_libjte_req_micro
 */
@@ -917,6 +917,10 @@ void isoburn_disc_write(struct burn_write_opts *opts, struct burn_disc *disc)
    }
  }
 
+#ifdef Libisoburn_write_type_autO
+
+ /* <<< on its way out */ 
+
  write_type= burn_write_opts_auto_write_type(opts, disc, reasons, 0);
  if (write_type == BURN_WRITE_NONE) {
     sprintf(msg, "Failed to find a suitable write mode:\n%s", reasons);
@@ -927,6 +931,23 @@ void isoburn_disc_write(struct burn_write_opts *opts, struct burn_disc *disc)
     burn_drive_cancel(drive);
     goto ex;
  }
+
+#else /* Libisoburn_write_type_autO */
+
+ /* The caller is in charge to select the write type */
+ ret = burn_precheck_write(opts, disc, reasons, 0);
+ if(ret <= 0) {
+   sprintf(msg, "Write parameters not properly set for this medium:\n   %s",
+           reasons);
+   isoburn_msgs_submit(o, 0x00060000, msg, 0, "FAILURE", 0);
+   if(o!=NULL)
+     o->wrote_well= 0;
+   /* To cause a negative reply with burn_drive_wrote_well() */
+   burn_drive_cancel(drive);
+   goto ex;
+ }
+
+#endif /* ! Libisoburn_write_type_autO */
 
  sprintf(reasons, "%d", (int) write_type);
  sprintf(msg, "Write_type = %s\n",
