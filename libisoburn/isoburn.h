@@ -165,6 +165,9 @@ struct isoburn {
  void *msgs_submit_handle;  /* specific to application method */
  int msgs_submit_flag;      /* specific to application method */
 
+ /* Forwarding an image generation option to the burn wrapper */
+ int do_tao;
+ 
 };
 
 
@@ -690,6 +693,13 @@ struct isoburn_imgen_opts {
     /* Block size of and in APM : 0= auto , 512, or 2048
      */
     int apm_block_size;
+
+    /* Write mode for optical media:
+     *   0 = auto
+     *   1 = TAO, Incremental, no RESERVE TRACK
+     *  -1 = SAO, DAO, RESERVE TRACK
+     */
+    int do_tao;
 
 };
 
