@@ -83,8 +83,10 @@ int Xorriso_transfer_properties(struct XorrisO *xorriso, struct stat *stbuf,
                               "FAILURE", 1 | 2);
      ret= 0; goto ex;
    }
+
+   /* Preserve namespace isofs, but not ACL or system xattr */
    ret= iso_node_set_attrs(node, num_attrs, names, value_lengths, values,
-                           1 | 8);
+                           1 | 8 | 16);
    if(ret < 0) {
      Xorriso_process_msg_queues(xorriso,0);
      Xorriso_report_iso_error(xorriso, "", ret,
