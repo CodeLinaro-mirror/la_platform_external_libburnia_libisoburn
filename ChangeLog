@@ -26,6 +26,7 @@ SVN trunk (to become libisoburn-1.2.4.tar.gz or higher)
 * New -as mkisofs options -prep-boot-part, -efi-boot-part, -chrp-boot-part
 * New -as mkisofs options -isohybrid-gpt-basdat, -isohybrid-gpt-hfsplus, -isohybrid-apm-hfsplus
 * Bug fix: Memory corruption when reading bootable image that was truncated
+* Bug fix: -update deleted MD5 of files of which only attributes had changed
 
 libisoburn-1.2.2.tar.gz  Mon Apr 02 2012
 ===============================================================================
