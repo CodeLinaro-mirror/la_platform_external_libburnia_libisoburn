@@ -50,7 +50,7 @@ RELENG_ISOLINUX_BIN="isolinux/isolinux.bin"
 RELENG_BOOT_CAT="isolinux/boot.cat"
 RELENG_IMG=t1
 RES=""
-REMOTE_URL="http://cdimage.debian.org/cdimage/daily-builds/daily/current/i386/iso-cd"
+REMOTE_URL="http://cdimage.debian.org/cdimage/daily-builds/daily/arch-latest/i386/iso-cd"
 REMOTE_IMG="debian-testing-i386-businesscard.iso"
 
 # check for required items
