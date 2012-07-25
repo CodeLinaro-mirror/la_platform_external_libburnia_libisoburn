@@ -1199,7 +1199,7 @@ int isoburn_report_iso_error(int iso_error_code, char msg_text[], int os_errno,
                bit15= -reserved-
    @return 1 seems to be a valid ISO image , 0 format not recognized, <0 error
 */
-int isoburn_read_iso_head_parse(struct burn_drive *d, unsigned char *data,
+int isoburn_read_iso_head_parse(unsigned char *data,
                                 int *image_blocks, char *info, int flag)
 {
  int i, info_mode;
@@ -1297,13 +1297,13 @@ int isoburn_read_iso_head(struct burn_drive *d, int lba,
  }
 
  if(flag&(1<<14)) {
-   ret= isoburn_read_iso_head_parse(d, buffer, image_blocks, info, info_mode);
+   ret= isoburn_read_iso_head_parse(buffer, image_blocks, info, info_mode);
    if(ret<0)
      goto ex;
    if(ret>0)
      {ret= 2; goto ex;}
  }
- ret= isoburn_read_iso_head_parse(d, buffer+32*1024, image_blocks, info,
+ ret= isoburn_read_iso_head_parse(buffer+32*1024, image_blocks, info,
                                   info_mode);
  if(ret<=0)
    goto ex;
