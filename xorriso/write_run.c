@@ -2495,7 +2495,7 @@ int Xorriso_update_iso_lba0(struct XorrisO *xorriso, int iso_lba, int isosize,
      }
    } else {
      ret= 0;
-     if(drive != 0)
+     if(drive != NULL)
        ret= isoburn_read_iso_head(drive, iso_lba, &isosize, head_buffer, 2);
      if(ret<=0) {
        Xorriso_process_msg_queues(xorriso,0);
