@@ -3350,9 +3350,10 @@ transmission errors.
           transfers within the data_to= file a copy of the currently
           loaded session head to the start of that file and patches it
           to be valid at that position.  This makes the loaded session
-          the default session of the image file when it gets mounted or
-          loaded as stdio: drive. But it usually makes the original
-          session 1 inaccessible.
+          the last valid session of the image file when it gets mounted
+          or loaded as stdio: drive. New sessions will be appended
+          after this last session and will overwrite any sessions which
+          have followed it.
     patch_lba0="force"
           performs patch_lba0="on" even if `xorriso' believes that the
           copied data are not valid.
@@ -4536,8 +4537,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -cdx   sets working directory on disk: Navigate.            (line  16)
 * -changes_pending   overrides change status: Writing.        (line  13)
 * -charset   sets input/output character set: Charset.        (line  43)
-* -check_md5   verifies file checksum:   Verify.              (line 153)
-* -check_md5_r   verifies file tree checksums: Verify.        (line 169)
+* -check_md5   verifies file checksum:   Verify.              (line 154)
+* -check_md5_r   verifies file tree checksums: Verify.        (line 170)
 * -check_media   reads media block by block: Verify.          (line  21)
 * -check_media_defaults   sets -check_media options: Verify.  (line  41)
 * -chgrp   sets group in ISO image:      Manip.               (line  50)
@@ -4980,8 +4981,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Verify, compare ISO and disk file, -compare: Navigate.      (line 146)
 * Verify, compare ISO and disk tree, -compare_r: Navigate.    (line 159)
 * Verify, compare ISO and disk, -compare_l: Navigate.         (line 164)
-* Verify, file checksum, -check_md5:     Verify.              (line 153)
-* Verify, file tree checksums, -check_md5_r: Verify.          (line 169)
+* Verify, file checksum, -check_md5:     Verify.              (line 154)
+* Verify, file tree checksums, -check_md5_r: Verify.          (line 170)
 * Verify, preset -check_media, -check_media_defaults: Verify. (line  41)
 * Write, block size, -dvd_obs:           SetWrite.            (line 309)
 * Write, bootability, -boot_image:       Bootable.            (line  26)
@@ -5041,32 +5042,32 @@ Node: DialogCtl148437
 Node: Inquiry151034
 Node: Navigate155900
 Node: Verify164197
-Node: Restore173163
-Node: Emulation180072
-Node: Scripting189883
-Node: Frontend197043
-Node: Examples198343
-Node: ExDevices199520
-Node: ExCreate200179
-Node: ExDialog201464
-Node: ExGrowing202729
-Node: ExModifying203534
-Node: ExBootable204038
-Node: ExCharset204590
-Node: ExPseudo205411
-Node: ExCdrecord206309
-Node: ExMkisofs206626
-Node: ExGrowisofs207966
-Node: ExException209101
-Node: ExTime209555
-Node: ExIncBackup210014
-Node: ExRestore214006
-Node: ExRecovery214966
-Node: Files215536
-Node: Seealso216835
-Node: Bugreport217558
-Node: Legal218139
-Node: CommandIdx219150
-Node: ConceptIdx235022
+Node: Restore173228
+Node: Emulation180137
+Node: Scripting189948
+Node: Frontend197108
+Node: Examples198408
+Node: ExDevices199585
+Node: ExCreate200244
+Node: ExDialog201529
+Node: ExGrowing202794
+Node: ExModifying203599
+Node: ExBootable204103
+Node: ExCharset204655
+Node: ExPseudo205476
+Node: ExCdrecord206374
+Node: ExMkisofs206691
+Node: ExGrowisofs208031
+Node: ExException209166
+Node: ExTime209620
+Node: ExIncBackup210079
+Node: ExRestore214071
+Node: ExRecovery215031
+Node: Files215601
+Node: Seealso216900
+Node: Bugreport217623
+Node: Legal218204
+Node: CommandIdx219215
+Node: ConceptIdx235087
 
 End Tag Table

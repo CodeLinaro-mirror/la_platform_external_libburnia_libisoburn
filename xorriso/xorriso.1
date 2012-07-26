@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.2.5, Jul 20, 2012"
+.TH XORRISO 1 "Version 1.2.5, Jul 26, 2012"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -3808,9 +3808,9 @@ prints their volume ids into the human readable TOC of sector_map=.
 transfers within the data_to= file a copy of the currently
 loaded session head to the start of that file and patches it to be valid
 at that position.
-This makes the loaded session the default session of the image file
-when it gets mounted or loaded as stdio: drive. But it usually makes
-the original session 1 inaccessible.
+This makes the loaded session the last valid session of the image file
+when it gets mounted or loaded as stdio: drive. New sessions will be appended
+after this last session and will overwrite any sessions which have followed it.
 .br
 \fBpatch_lba0="force"\fR
 performs patch_lba0="on" even if \fBxorriso\fR believes
