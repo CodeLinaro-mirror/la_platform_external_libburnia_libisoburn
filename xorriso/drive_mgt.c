@@ -320,6 +320,8 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, char *show_adr,
    aquire_flag= 1 | ((flag&(8|4))>>1) | ((xorriso->toc_emulation_flag & 3)<<3);
    if(xorriso->toc_emulation_flag & 4)
      aquire_flag|= 128;
+   if(xorriso->toc_emulation_flag & 8)
+     aquire_flag|= 512;
    if(!(xorriso->do_aaip & 1))
      aquire_flag|= 32;
    if((xorriso->ino_behavior & (1 | 2)) && !(xorriso->do_aaip & (4 | 32)))

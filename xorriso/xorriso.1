@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.2.5, Jul 26, 2012"
+.TH XORRISO 1 "Version 1.2.5, Aug 14, 2012"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -908,7 +908,7 @@ The speed advantage appears only if the loaded session was produced with
 Note that \-disk_dev_ino "off" is totally in effect only if \-hardlinks is "off",
 too.
 .TP
-\fB\-rom_toc_scan\fR "on"|"force"|"off"[:"emul_on"|"emul_off"]
+\fB\-rom_toc_scan\fR "on"|"force"|"off"[:"emul_on"|"emul_off"][:"emul_wide"|"emul_narrow"]
 Read\-only drives do not tell the actual media type but show any media as
 ROM (e.g. as DVD\-ROM). The session history of MMC multi\-session media might
 be truncated to first and last session or even be completely false.
@@ -930,8 +930,11 @@ On the other hand the emulation of session history on overwriteable media
 can hamper reading of partly damaged media. Setting "off:emul_off" disables
 the elsewise trustworthy table\-of\-content scan for those media.
 .br
-To be in effect, the \-rom_toc_scan setting has to be made before the \-*dev
-command which acquires drive and medium.
+The table\-of\-content scan on overwriteable media normally searches only up to
+the end of the session that is pointed to by the superblock at block 0.
+Setting "on:emul_wide" lets the scan continue up to the end of the medium.
+This may be useful after copying a medium with \-check_media patch_lba0=on
+when not the last session was loaded.
 .TP
 \fB\-calm_drive\fR "in"|"out"|"all"|"revoke"|"on"|"off"
 Reduce drive noise until it is actually used again. Some drives stay alert

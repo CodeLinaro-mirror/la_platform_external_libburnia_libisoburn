@@ -238,6 +238,8 @@ struct XorrisO { /* the global context of xorriso */
                                   do not emulate TOC on overwriteable media
                             bit2= bit7 for isoburn_drive_aquire()
                                   pretend any media to be -ROM
+                            bit3= bit9 for isoburn_drive_aquire()
+                                  Ignore enclosing session at LBA 0
                          */
 
  int image_start_mode;  /* From what address to load the ISO image

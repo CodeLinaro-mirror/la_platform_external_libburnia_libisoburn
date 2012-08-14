@@ -841,7 +841,7 @@ activate them only after image loading.
      Note that -disk_dev_ino "off" is totally in effect only if
      -hardlinks is "off", too.
 
--rom_toc_scan "on"|"force"|"off"[:"emul_on"|"emul_off"]
+-rom_toc_scan "on"|"force"|"off"[:"emul_on"|"emul_off"][:"emul_wide"|"emul_narrow"]
      Read-only drives do not tell the actual media type but show any
      media as ROM (e.g. as DVD-ROM). The session history of MMC
      multi-session media might be truncated to first and last session
@@ -863,8 +863,12 @@ activate them only after image loading.
      overwriteable media can hamper reading of partly damaged media.
      Setting "off:emul_off" disables the elsewise trustworthy
      table-of-content scan for those media.
-     To be in effect, the -rom_toc_scan setting has to be made before
-     the -*dev command which acquires drive and medium.
+     The table-of-content scan on overwriteable media normally searches
+     only up to the end of the session that is pointed to by the
+     superblock at block 0.  Setting "on:emul_wide" lets the scan
+     continue up to the end of the medium.  This may be useful after
+     copying a medium with -check_media patch_lba0=on when not the last
+     session was loaded.
 
 -calm_drive "in"|"out"|"all"|"revoke"|"on"|"off"
      Reduce drive noise until it is actually used again. Some drives
@@ -4528,11 +4532,11 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -assert_volid   rejects undesired images: Loading.          (line  84)
 * -auto_charset   learns character set from image: Loading.   (line  98)
 * -backslash_codes   enables backslash conversion: Scripting. (line  67)
-* -ban_stdio_write   demands real drive: Loading.             (line 247)
+* -ban_stdio_write   demands real drive: Loading.             (line 251)
 * -biblio_file   sets biblio file name:  SetWrite.            (line 238)
 * -blank   erases media:                 Writing.             (line  61)
 * -boot_image   controls bootability:    Bootable.            (line  26)
-* -calm_drive   reduces drive activity:  Loading.             (line 236)
+* -calm_drive   reduces drive activity:  Loading.             (line 240)
 * -cd   sets working directory in ISO:   Navigate.            (line   7)
 * -cdx   sets working directory on disk: Navigate.            (line  16)
 * -changes_pending   overrides change status: Writing.        (line  13)
@@ -4564,7 +4568,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -cpr   inserts like with cp -r:        Insert.              (line 155)
 * -cpx   copies files to disk:           Restore.             (line  92)
 * -cut_out   inserts piece of data file: Insert.              (line 129)
-* -data_cache_size   adjusts read cache size: Loading.        (line 265)
+* -data_cache_size   adjusts read cache size: Loading.        (line 269)
 * -dev   acquires one drive for input and output: AqDrive.    (line  12)
 * -device_links   gets list of drives:   Inquiry.             (line  18)
 * -devices   gets list of drives:        Inquiry.             (line   7)
@@ -4580,7 +4584,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -dusx   show directory size on disk:   Navigate.            (line 102)
 * -dux   show directory size on disk:    Navigate.            (line  97)
 * -dvd_obs   set write block size:       SetWrite.            (line 309)
-* -early_stdio_test   classifies stdio drives: Loading.       (line 252)
+* -early_stdio_test   classifies stdio drives: Loading.       (line 256)
 * -eject    ejects drive tray:           Writing.             (line  52)
 * -end   writes pending session and ends program: Scripting.  (line 156)
 * -errfile_log   logs problematic disk files: Scripting.      (line 118)
@@ -4789,8 +4793,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * disk_path, _definition:                Insert.              (line   6)
 * Drive, _definition:                    Drives.              (line   6)
 * Drive, accessability, -drive_class:    Loading.             (line  54)
-* Drive, classify stdio, -early_stdio_test: Loading.          (line 252)
-* Drive, demand real MMC, -ban_stdio_write: Loading.          (line 247)
+* Drive, classify stdio, -early_stdio_test: Loading.          (line 256)
+* Drive, demand real MMC, -ban_stdio_write: Loading.          (line 251)
 * Drive, eject tray, -eject:             Writing.             (line  52)
 * Drive, for input and output, -dev:     AqDrive.             (line  12)
 * Drive, for input, -indev:              AqDrive.             (line  24)
@@ -4798,7 +4802,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, get drive list, -device_links:  Inquiry.             (line  18)
 * Drive, get drive list, -devices:       Inquiry.             (line   7)
 * Drive, list supported media, -list_profiles: Writing.       (line 166)
-* Drive, reduce activity, -calm_drive:   Loading.             (line 236)
+* Drive, reduce activity, -calm_drive:   Loading.             (line 240)
 * Drive, report SCSI commands, -scsi_log: Scripting.          (line 147)
 * Drive, write and eject, -commit_eject: Writing.             (line  56)
 * EA, _definition:                       Extras.              (line  65)
@@ -4830,7 +4834,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * HFS+ allocation block size:            Bootable.            (line 220)
 * HFS+ serial number:                    Bootable.            (line 217)
 * hidden, set in ISO image, -hide:       Manip.               (line 171)
-* Image reading, cache size, -data_cache_size: Loading.       (line 265)
+* Image reading, cache size, -data_cache_size: Loading.       (line 269)
 * Image, _definition:                    Model.               (line   9)
 * Image, demand volume id, -assert_volid: Loading.            (line  84)
 * Image, discard pending changes, -rollback: Writing.         (line   9)
@@ -5027,47 +5031,47 @@ Node: Options24480
 Node: ArgSort26154
 Node: AqDrive27644
 Node: Loading30688
-Node: Insert45897
-Node: SetInsert55813
-Node: Manip64389
-Node: CmdFind73212
-Node: Filter87916
-Node: Writing92471
-Node: SetWrite101435
-Node: Bootable120068
-Node: Jigdo135311
-Node: Charset139557
-Node: Exception142318
-Node: DialogCtl148437
-Node: Inquiry151034
-Node: Navigate155900
-Node: Verify164197
-Node: Restore173228
-Node: Emulation180137
-Node: Scripting189948
-Node: Frontend197108
-Node: Examples198408
-Node: ExDevices199585
-Node: ExCreate200244
-Node: ExDialog201529
-Node: ExGrowing202794
-Node: ExModifying203599
-Node: ExBootable204103
-Node: ExCharset204655
-Node: ExPseudo205476
-Node: ExCdrecord206374
-Node: ExMkisofs206691
-Node: ExGrowisofs208031
-Node: ExException209166
-Node: ExTime209620
-Node: ExIncBackup210079
-Node: ExRestore214071
-Node: ExRecovery215031
-Node: Files215601
-Node: Seealso216900
-Node: Bugreport217623
-Node: Legal218204
-Node: CommandIdx219215
-Node: ConceptIdx235087
+Node: Insert46168
+Node: SetInsert56084
+Node: Manip64660
+Node: CmdFind73483
+Node: Filter88187
+Node: Writing92742
+Node: SetWrite101706
+Node: Bootable120339
+Node: Jigdo135582
+Node: Charset139828
+Node: Exception142589
+Node: DialogCtl148708
+Node: Inquiry151305
+Node: Navigate156171
+Node: Verify164468
+Node: Restore173499
+Node: Emulation180408
+Node: Scripting190219
+Node: Frontend197379
+Node: Examples198679
+Node: ExDevices199856
+Node: ExCreate200515
+Node: ExDialog201800
+Node: ExGrowing203065
+Node: ExModifying203870
+Node: ExBootable204374
+Node: ExCharset204926
+Node: ExPseudo205747
+Node: ExCdrecord206645
+Node: ExMkisofs206962
+Node: ExGrowisofs208302
+Node: ExException209437
+Node: ExTime209891
+Node: ExIncBackup210350
+Node: ExRestore214342
+Node: ExRecovery215302
+Node: Files215872
+Node: Seealso217171
+Node: Bugreport217894
+Node: Legal218475
+Node: CommandIdx219486
+Node: ConceptIdx235358
 
 End Tag Table

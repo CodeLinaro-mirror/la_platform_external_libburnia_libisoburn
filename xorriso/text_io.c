@@ -1831,10 +1831,11 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
 #endif /* Xorriso_with_readlinE */
 
  is_default= (xorriso->toc_emulation_flag == 0);
- sprintf(line,"-rom_toc_scan %s%s\n",
+ sprintf(line,"-rom_toc_scan %s:%s:%s\n",
          xorriso->toc_emulation_flag & 4 ? "force" :
                                 xorriso->toc_emulation_flag & 1 ? "on" : "off",
-         xorriso->toc_emulation_flag & 2 ? ":emul_off" : "");
+         xorriso->toc_emulation_flag & 2 ? "emul_off" : "emul_on",
+         xorriso->toc_emulation_flag & 8 ? "emul_wide" : "emul_narrow");
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso, filter, fp, flag & 2);
 
