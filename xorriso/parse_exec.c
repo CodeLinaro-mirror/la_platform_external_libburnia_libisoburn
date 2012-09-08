@@ -1689,6 +1689,7 @@ next_command:;
    (*idx)+= 5;
    pline= arg1;
    prefix= arg2;
+   separators= "";
    if(*idx - 3 < argc)
      separators= argv[*idx - 3];
    max_words= 0;
