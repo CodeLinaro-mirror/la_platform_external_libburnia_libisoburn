@@ -1443,10 +1443,10 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso, filter, fp, flag & 2);
 
- if(strncmp(filter, "-cdi", 4) == 0)
-   sprintf(line,"-cdi ");
- else
    sprintf(line,"-cd ");
+ if(filter != NULL)
+   if(strncmp(filter, "-cdi", 4) == 0)
+     sprintf(line,"-cdi ");
  sprintf(line + strlen(line),"%s\n",
          (xorriso->wdi[0] ? Text_shellsafe(xorriso->wdi,sfe,0) : "'/'"));
  Xorriso_status_result(xorriso,filter,fp,flag&2);
