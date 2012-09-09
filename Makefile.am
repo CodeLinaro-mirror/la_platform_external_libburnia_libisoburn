@@ -244,6 +244,7 @@ EXTRA_DIST = \
 	doc/partition_offset.wiki \
 	doc/qemu_xorriso.wiki \
 	doc/startup_file.txt \
+	test/frontend_pipes_xorriso.c \
 	README \
 	AUTHORS \
 	CONTRIBUTORS \

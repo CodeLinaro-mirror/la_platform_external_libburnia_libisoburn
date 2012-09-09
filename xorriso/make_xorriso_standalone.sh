@@ -231,7 +231,8 @@ copy_files doc/partition_offset.wiki \
 create_dir "$lone_dir"/test
 copy_files \
  test/compare_file.c \
- "$lone_dir"/test/compare_file.c
+ test/frontend_pipes_xorriso.c \
+ "$lone_dir"/test
 
 
 # releng
