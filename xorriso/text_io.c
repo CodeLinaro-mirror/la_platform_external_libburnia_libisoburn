@@ -813,9 +813,21 @@ int Xorriso_fetch_outlists(struct XorrisO *xorriso, int stack_handle,
 {
  int ret, locked= 0;
 
+#ifdef Xorriso_fetch_with_msg_queueS
+
+ /* >>> This would need more locking around
+          xorriso->problem_status= sev;
+        Probably also locking of
+          Xorriso_info(), Xorriso_result
+        because unredirected output could collide.
+ */
+
  ret= Xorriso_process_msg_queues(xorriso, 0);
  if(ret <= 0)
    goto ex;
+
+#endif /* Xorriso_fetch_with_msg_queueS */
+
  if((flag & 3) == 0)
    flag|= 3;
 
