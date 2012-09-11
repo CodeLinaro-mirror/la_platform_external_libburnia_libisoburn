@@ -124,6 +124,7 @@ Xorriso_destroy;
 Xorriso_dialog;
 Xorriso_eval_problem_status;
 Xorriso_execute_option;
+Xorriso_fetch_outlists;
 Xorriso_get_problem_status;
 Xorriso_interpreter;
 Xorriso_lst_destroy_all;
