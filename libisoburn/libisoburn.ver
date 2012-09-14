@@ -300,7 +300,9 @@ Xorriso_pull_outlists;
 Xorriso_push_outlists;
 Xorriso_read_rc;
 Xorriso_set_problem_status;
+Xorriso_start_msg_watcher;
 Xorriso_startup_libraries;
+Xorriso_stop_msg_watcher;
 local: *;
 };
 

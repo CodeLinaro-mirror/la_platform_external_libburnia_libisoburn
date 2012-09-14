@@ -274,6 +274,7 @@ int main(int argc, char **argv)
    {ret= 6; goto emergency_exit;}
 
 end_successfully:; /* normal shutdown, including eventual -commit */
+ Xorriso_stop_msg_watcher(xorriso, 1);
  Xorriso_process_msg_queues(xorriso, 0);
  if(Xorriso_change_is_pending(xorriso, 1))
    Xorriso_option_end(xorriso, 2);
