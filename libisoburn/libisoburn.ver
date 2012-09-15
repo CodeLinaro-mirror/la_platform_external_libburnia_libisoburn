@@ -292,6 +292,7 @@ Xorriso_option_write_type;
 Xorriso_option_xattr;
 Xorriso_option_zisofs;
 Xorriso_parse_line;
+Xorriso_peek_outlists;
 Xorriso_prescan_args;
 Xorriso_process_errfile;
 Xorriso_process_msg_queues;
