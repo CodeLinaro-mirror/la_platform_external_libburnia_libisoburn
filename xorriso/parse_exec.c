@@ -1761,7 +1761,7 @@ next_command:;
           ret, line_count);
      }
    } else if(strcmp(arg1, "start") == 0) {
-     ret= Xorriso_start_msg_watcher(xorriso, NULL, NULL, 0);
+     ret= Xorriso_start_msg_watcher(xorriso, NULL, NULL, NULL, NULL, 0);
      fprintf(stderr, "xorriso -test: Xorriso_start_msg_watcher() = %d\n", ret);
    } else if(strcmp(arg1, "stop") == 0) {
      ret= Xorriso_stop_msg_watcher(xorriso, 0);
@@ -1864,7 +1864,7 @@ if(0){
    if(xorriso->add_plainly>1)
      goto add_plain_argument;
 unknown_option:;
-   sprintf(xorriso->info_text, "Not a known option:  '%s'\n",
+   sprintf(xorriso->info_text, "Not a known command:  '%s'\n",
            original_cmd);
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    {ret= 0; goto eval_any_problems;}
@@ -2223,7 +2223,7 @@ protect_stdout:;
        i+= arg_count;
      } else if((flag & 2) && ((was_dashed && xorriso->add_plainly <= 1) ||
                               xorriso->add_plainly <= 0)) {
-       sprintf(xorriso->info_text, "Not a known option:  '%s'\n",
+       sprintf(xorriso->info_text, "Not a known command:  '%s'\n",
                original_cmd);
        Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
        error_seen= 1;
