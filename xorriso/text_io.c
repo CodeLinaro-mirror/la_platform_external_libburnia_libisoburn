@@ -2008,7 +2008,7 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  ret= (xorriso->system_area_options & 0x300) >> 8;
  is_default= (ret == 0);
  sprintf(line,"-boot_image any partition_cyl_align=%s\n",
-         ret == 0 ? "auto" : ret == 1 ? "on" : "off");
+         ret == 0 ? "auto" : ret == 1 ? "on" : ret == 3 ? "all" : "off");
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 

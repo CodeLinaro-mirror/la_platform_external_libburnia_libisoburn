@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.2.5, Aug 14, 2012"
+.TH XORRISO 1 "Version 1.2.5, Sep 21, 2012"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -789,7 +789,7 @@ will be copied to \-in_charset.
 Enable or disable recording and interpretation of the output character
 set name in an xattr attribute of the image root directory. If enabled and
 if a recorded character set name is found, then this name will be used as
-namoe of the input character set when reading an image.
+name of the input character set when reading an image.
 .br
 Note that the default output charset is the local character set of the
 terminal where \fBxorriso\fR runs. Before attributing this local
@@ -2916,6 +2916,9 @@ Mode "auto" is default. Alignment by padding happens only with
 "isolinux" "partition_table=on".
 .br
 Mode "on" causes alignment by padding with "partition_table=on" for any type.
+Mode "all" is like "on" but also pads up partitions from \-append_partition
+to an aligned size.
+.br
 Mode "off" disables alignment for any type.
 .br
 \fBmips_path=\fRiso_rr_path declares a data file in the image to be a
@@ -2962,7 +2965,8 @@ size 2048 will not be mountable \-t hfsplus at least by older Linux kernels.
 Cause a prepared filesystem image to be appended to the ISO image and to be
 described by a partition table entry in a boot block at the start of the
 emerging ISO image. The partition entry will bear the size of the submitted
-file rounded up to the next multiple of 2048 bytes.
+file rounded up to the next multiple of 2048 bytes or to the next multiple
+of the cylinder size.
 .br
 Beware of subsequent multi\-session runs. The appended partition will get
 overwritten.

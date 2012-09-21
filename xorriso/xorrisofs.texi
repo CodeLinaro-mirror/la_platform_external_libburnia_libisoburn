@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.2.5, Jul 20, 2012"
+@c man .TH XORRISOFS 1 "Version 1.2.5, Sep 21, 2012"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1418,6 +1418,9 @@ option -isohybrid-mbr is given.
 @*
 Mode "on" causes alignment by padding with option
 @minus{}@minus{}protective-msdos-label too.
+Mode "all" is like "on" but also pads up partitions from -append_partition 
+to an aligned size.
+@*
 Mode "off" disables alignment unconditionally.
 @c man .TP
 @item -append_partition partition_number type_code disk_path
@@ -1426,7 +1429,8 @@ Mode "off" disables alignment unconditionally.
 Cause a prepared filesystem image to be appended to the ISO image and to be
 described by a partition table entry in a boot block at the start of the
 emerging ISO image. The partition entry will bear the size of the submitted
-file rounded up to the next multiple of 2048 bytes.
+file rounded up to the next multiple of 2048 bytes or to the next multiple
+of the cylinder size.
 @*
 Beware of subsequent multi-session runs. The appended partition will get
 overwritten.

@@ -959,6 +959,9 @@ treatment_patch:;
    else if(strcmp(treatpt + 20, "off") == 0)
      xorriso->system_area_options=
                                (xorriso->system_area_options & ~0x300) | 0x200;
+   else if(strcmp(treatpt + 20, "all") == 0)
+     xorriso->system_area_options=
+                               (xorriso->system_area_options & ~0x300) | 0x300;
    else {
      sprintf(xorriso->info_text,
              "-boot_image %s partition_cyl_align: unknown mode : %s",
