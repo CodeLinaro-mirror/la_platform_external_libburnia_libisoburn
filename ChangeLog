@@ -1,6 +1,13 @@
 SVN trunk (to become libisoburn-1.2.6.tar.gz or higher)
 ===============================================================================
-- no novelties yet -
+* Bug fix: SIGSEGV by uninitialized local variable with
+           -check_media patch_lba0="on". Regression by version 1.0.6
+* New API calls Xorriso_parse_line() and Xorriso__dispose_words()
+* New API call Xorriso_fetch_outlists()
+* New API call Xorriso_peek_outlists()
+* New API call Xorriso_start_msg_watcher()
+* New -boot_image partition_cyl_align mode "all"
+
 
 libisoburn-1.2.4.tar.gz  Fri Jul 20 2012
 ===============================================================================
