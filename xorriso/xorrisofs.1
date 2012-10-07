@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISOFS 1 "Version 1.2.5, Sep 21, 2012"
+.TH XORRISOFS 1 "Version 1.2.5, Oct 07, 2012"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -976,6 +976,11 @@ Mark the current El Torito boot image (see options \-b and \-e) in GPT as
 partition of type Basic Data. This works only with \-isohybrid\-mbr and
 has the same impact on the system area as \-efi\-boot\-part. It cannot be
 combined with \-efi\-boot\-part or \-hfsplus.
+.br
+The first three boot images which are marked by GPT will also show up
+as partition entries of type 0xfe in MBR. 
+The MBR partition for PC\-BIOS gets type 0x00 rather than 0x17 in this case.
+Often the further MBR entries are the ones which actually get used by EFI.
 .TP
 \fB\-isohybrid-gpt-hfsplus\fR
 Mark the current El Torito boot image (see options \-b and \-e) in GPT as
