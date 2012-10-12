@@ -753,13 +753,13 @@ characters from at most 3 characters.
      Set the Volume Set Id of the ISO image.  Permissible are up to 128
      characters.
 
--p text
+-P text
      Set the Publisher Id of the ISO image. This may identify the
      person or organisation who specified what shall be recorded.
      Permissible are up to 128 characters.
 
 -publisher text
-     Alias of -p.
+     Alias of -P.
 
 -A text
      Set the Application Id of the ISO image.  This may identify the
@@ -1844,7 +1844,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -output-charset   set character set of ISO file names: Charset.
                                                               (line  21)
 * -p   set Preparer Id:                  ImageId.             (line  54)
-* -p   set Publisher Id:                 ImageId.             (line  30)
+* -P   set Publisher Id:                 ImageId.             (line  30)
 * -pad   add 300 KiB of zeros to ISO tree: SetProduct.        (line  69)
 * -partition_cyl_align   Image size alignment: SystemArea.    (line 109)
 * -partition_hd_cyl   MBR heads per cylinder: SystemArea.     (line  92)
@@ -2048,7 +2048,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Preparer Id, set, -p:                  ImageId.             (line  54)
 * Problems, reporting:                   Bugreport.           (line   6)
 * Program version, report, -version:     Miscellaneous.       (line  39)
-* Publisher Id, set, -p, -publisher:     ImageId.             (line  30)
+* Publisher Id, set, -P, -publisher:     ImageId.             (line  30)
 * Rock Ridge, (enabled by default), -R, -rock: SetExtras.     (line   8)
 * Rock Ridge, _definition:               Standards.           (line  14)
 * Rock Ridge, altered owner and permission, -r, -rational-rock: SetExtras.

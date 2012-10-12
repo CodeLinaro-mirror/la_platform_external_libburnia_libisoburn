@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.2.5, Oct 07, 2012"
+@c man .TH XORRISOFS 1 "Version 1.2.5, Oct 11, 2012"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1053,16 +1053,16 @@ Alias of -V.
 Set the Volume Set Id of the ISO image.
 Permissible are up to 128 characters.
 @c man .TP
-@item -p text
-@kindex -p   set Publisher Id
-@cindex Publisher Id, set, -p, -publisher
+@item -P text
+@kindex -P   set Publisher Id
+@cindex Publisher Id, set, -P, -publisher
 Set the Publisher Id of the ISO image. This may identify the person or
 organisation who specified what shall be recorded.
 Permissible are up to 128 characters.
 @c man .TP
 @item -publisher text
 @kindex -publisher   set Publisher Id
-Alias of -p.
+Alias of -P.
 @c man .TP
 @item -A text
 @kindex -A   set Application Id
