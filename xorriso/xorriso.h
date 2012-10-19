@@ -1186,6 +1186,11 @@ int Xorriso_option_list_profiles(struct XorrisO *xorriso, char *which,
 /* @since 1.1.2 */
 int Xorriso_option_list_speeds(struct XorrisO *xorriso, int flag);
 
+/* Command -lns alias -lnsi */
+/* @since 1.2.6 */
+int Xorriso_option_lnsi(struct XorrisO *xorriso, char *target, char *path,
+                        int flag);
+
 /* Command -load session|track|sbsector value */
 /* @param flag bit0= with adr_mode sbsector: adr_value is possibly 16 too high
    @return <=0 error , 1 success, 2 revoked by -reassure

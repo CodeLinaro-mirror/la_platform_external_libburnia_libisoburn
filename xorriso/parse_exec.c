@@ -528,7 +528,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "assert_volid","boot_image","clone","compare","compare_r","drive_class",
     "data_cache_size",
     "errfile_log","error_behavior","extract","extract_single",
-    "jigdo","load","logfile",
+    "jigdo","lns","lnsi","load","logfile",
     "map","map_single","page","return_with",
     "scdbackup_tag","update","update_r","volume_date",
     ""
@@ -671,7 +671,7 @@ int Xorriso_cmd_sorting_rank(struct XorrisO *xorriso,
 
    "* Inserting files into ISO image:",
    "disk_pattern", "add_plainly",
-   "mkdir", "add", "path_list", "quoted_path_list",
+   "mkdir", "lns", "add", "path_list", "quoted_path_list",
    "map", "map_single", "map_l", "update", "update_r", "update_l",
    "cut_out", "cpr", 
    "clone", "cp_clone",
@@ -1370,6 +1370,10 @@ next_command:;
 
  } else if(strcmp(cmd,"list_speeds")==0) {
    ret= Xorriso_option_list_speeds(xorriso, 0);
+
+ } else if(strcmp(cmd, "lns") == 0 || strcmp(cmd, "lnsi") == 0) {
+   (*idx)+= 2;
+   ret= Xorriso_option_lnsi(xorriso, arg1, arg2, 0);
 
  } else if(strcmp(cmd,"load")==0) {
    (*idx)+= 2;

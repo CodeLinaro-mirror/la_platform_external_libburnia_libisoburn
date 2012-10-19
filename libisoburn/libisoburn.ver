@@ -215,6 +215,7 @@ Xorriso_option_list_extras;
 Xorriso_option_list_formats;
 Xorriso_option_list_profiles;
 Xorriso_option_list_speeds;
+Xorriso_option_lnsi;
 Xorriso_option_load;
 Xorriso_option_logfile;
 Xorriso_option_lsi;
