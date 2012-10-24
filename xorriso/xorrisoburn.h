@@ -605,5 +605,7 @@ int Xorriso_hfsplus_file_creator_type(struct XorrisO *xorriso, char *path,
 int Xorriso_hfsplus_bless(struct XorrisO *xorriso, char *path,
                           void *in_node, char *blessing, int flag);
 
+int Xorriso_pretend_full_disc(struct XorrisO *xorriso, int flag);
+
 #endif /* Xorrisoburn_includeD */
 

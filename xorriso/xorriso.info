@@ -1946,7 +1946,10 @@ File: xorriso.info,  Node: Writing,  Next: SetWrite,  Prev: Filter,  Up: Options
      quite unrealistic. Do not conclude success or failure from the
      reported percentages. Blanking was successful if no SORRY event or
      worse occured.
-
+     Mode may be prepended by "force:" in order to override the
+     evaluation of the medium state by libburn. E.g. "force:fast".
+     Blanking will nevertheless only succeed if the drive is willing to
+     do it.
 -format mode
      Convert unformatted DVD-RW into overwriteable ones, "de-ice"
      DVD+RW, format newly purchased BD-RE or BD-R, re-format DVD-RAM or
@@ -2370,8 +2373,8 @@ according to the setting of command -acl.
 
 -write_type "auto"|"tao"|"sao/dao"
      Set the write type for the next burn run. "auto" will select SAO
-     with blank CD media, DAO with DVD-R[W] if -close is "on", and
-     elsewise CD TAO or the equivalent write type of the particular
+     with blank CD media, DAO with blank DVD-R[W] if -close is "on",
+     and elsewise CD TAO or the equivalent write type of the particular
      DVD/BD media.  Choosing TAO or SAO/DAO explicitely might cause the
      burn run to fail if the desired write type is not possible with
      the given media state.
@@ -4560,7 +4563,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -chown_r   sets ownership in ISO image: Manip.              (line  47)
 * -clone   copies ISO directory tree:    Insert.              (line 179)
 * -close   controls media closing:       SetWrite.            (line 333)
-* -close_damaged   closes damaged track and session: Writing. (line 152)
+* -close_damaged   closes damaged track and session: Writing. (line 155)
 * -close_filter_list   bans filter registration: Filter.      (line  52)
 * -commit   writes pending ISO image:    Writing.             (line  29)
 * -commit_eject    writes and ejects:    Writing.             (line  56)
@@ -4607,7 +4610,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -findx   traverses disk tree:          Navigate.            (line 106)
 * -follow   softlinks and mount points:  SetInsert.           (line  76)
 * -for_backup    -acl,-xattr,-hardlinks,-md5: Loading.        (line 185)
-* -format   formats media:               Writing.             (line  88)
+* -format   formats media:               Writing.             (line  91)
 * -fs   sets size of fifo:               SetWrite.            (line 326)
 * -getfacl   shows ACL in ISO image:     Navigate.            (line  70)
 * -getfacl_r   shows ACL in ISO image:   Navigate.            (line  77)
@@ -4629,9 +4632,9 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -list_delimiter   replaces '--':       Scripting.           (line  60)
 * -list_extras   lists compile time extra features: Scripting.
                                                               (line  26)
-* -list_formats   lists available formats: Writing.           (line 126)
-* -list_profiles   lists supported media: Writing.            (line 166)
-* -list_speeds   lists available write speeds: Writing.       (line 138)
+* -list_formats   lists available formats: Writing.           (line 129)
+* -list_profiles   lists supported media: Writing.            (line 169)
+* -list_speeds   lists available write speeds: Writing.       (line 141)
 * -lns   creates ISO symbolic link:      Insert.              (line 174)
 * -load   addresses a particular session as input: Loading.   (line  11)
 * -local_charset   sets terminal character set: Charset.      (line  47)
@@ -4785,7 +4788,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Create, new ISO image, _definition:    Methods.             (line   6)
 * Cylinder alignment, _definition:       Bootable.            (line 188)
 * Cylinder size, _definition:            Bootable.            (line 177)
-* Damaged track and session, close, -close_damaged: Writing.  (line 152)
+* Damaged track and session, close, -close_damaged: Writing.  (line 155)
 * Delete, from ISO image, -rm:           Manip.               (line  21)
 * Delete, from ISO image, -rm_r:         Manip.               (line  28)
 * Delete, ISO directory, -rmdir:         Manip.               (line  32)
@@ -4809,7 +4812,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, for output, -outdev:            AqDrive.             (line  31)
 * Drive, get drive list, -device_links:  Inquiry.             (line  18)
 * Drive, get drive list, -devices:       Inquiry.             (line   7)
-* Drive, list supported media, -list_profiles: Writing.       (line 166)
+* Drive, list supported media, -list_profiles: Writing.       (line 169)
 * Drive, reduce activity, -calm_drive:   Loading.             (line 240)
 * Drive, report SCSI commands, -scsi_log: Scripting.          (line 147)
 * Drive, write and eject, -commit_eject: Writing.             (line  56)
@@ -4889,9 +4892,9 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * MBR, set, -boot_image system_area=:    Bootable.            (line 121)
 * MD5, control handling, -md5:           Loading.             (line 156)
 * Media, erase, -blank:                  Writing.             (line  61)
-* Media, format, -format:                Writing.             (line  88)
-* Media, list formats, -list_formats:    Writing.             (line 126)
-* Media, list write speeds, -list_speeds: Writing.            (line 138)
+* Media, format, -format:                Writing.             (line  91)
+* Media, list formats, -list_formats:    Writing.             (line 129)
+* Media, list write speeds, -list_speeds: Writing.            (line 141)
 * MIPS boot file, activation:            Bootable.            (line 199)
 * mkisofs, Emulation:                    Emulation.           (line  16)
 * Modifying, _definition:                Methods.             (line  27)
@@ -5046,41 +5049,41 @@ Node: Manip64854
 Node: CmdFind73677
 Node: Filter88381
 Node: Writing92936
-Node: SetWrite101900
-Node: Bootable120533
-Node: Jigdo135926
-Node: Charset140172
-Node: Exception142933
-Node: DialogCtl149052
-Node: Inquiry151649
-Node: Navigate156515
-Node: Verify164812
-Node: Restore173843
-Node: Emulation180752
-Node: Scripting190563
-Node: Frontend197723
-Node: Examples199023
-Node: ExDevices200200
-Node: ExCreate200859
-Node: ExDialog202144
-Node: ExGrowing203409
-Node: ExModifying204214
-Node: ExBootable204718
-Node: ExCharset205270
-Node: ExPseudo206091
-Node: ExCdrecord206989
-Node: ExMkisofs207306
-Node: ExGrowisofs208646
-Node: ExException209781
-Node: ExTime210235
-Node: ExIncBackup210694
-Node: ExRestore214686
-Node: ExRecovery215646
-Node: Files216216
-Node: Seealso217515
-Node: Bugreport218238
-Node: Legal218819
-Node: CommandIdx219830
-Node: ConceptIdx235775
+Node: SetWrite102114
+Node: Bootable120753
+Node: Jigdo136146
+Node: Charset140392
+Node: Exception143153
+Node: DialogCtl149272
+Node: Inquiry151869
+Node: Navigate156735
+Node: Verify165032
+Node: Restore174063
+Node: Emulation180972
+Node: Scripting190783
+Node: Frontend197943
+Node: Examples199243
+Node: ExDevices200420
+Node: ExCreate201079
+Node: ExDialog202364
+Node: ExGrowing203629
+Node: ExModifying204434
+Node: ExBootable204938
+Node: ExCharset205490
+Node: ExPseudo206311
+Node: ExCdrecord207209
+Node: ExMkisofs207526
+Node: ExGrowisofs208866
+Node: ExException210001
+Node: ExTime210455
+Node: ExIncBackup210914
+Node: ExRestore214906
+Node: ExRecovery215866
+Node: Files216436
+Node: Seealso217735
+Node: Bugreport218458
+Node: Legal219039
+Node: CommandIdx220050
+Node: ConceptIdx235995
 
 End Tag Table
