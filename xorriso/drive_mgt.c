@@ -2966,7 +2966,6 @@ int Xorriso_check_media(struct XorrisO *xorriso, struct SpotlisT **spotlist,
                                 Xorriso_read_quality_off_tracK, 0);
          if(ret <= 0)
            goto ex;
-         xorriso->pacifier_count+= track_lba - last_track_end;
        }
        last_track_end= track_lba + track_blocks;
 
