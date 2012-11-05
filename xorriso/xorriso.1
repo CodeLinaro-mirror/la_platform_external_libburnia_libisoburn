@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.2.5, Oct 23, 2012"
+.TH XORRISO 1 "Version 1.2.5, Nov 05, 2012"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -2467,7 +2467,9 @@ The name must not contain a '/' character and must not be longer than
 255 bytes.
 .TP
 \fB\-volid\fR text
-Specify the volume ID, which can be considered to be the name of the image.
+Specify the volume ID, which most operating systems will consider to be
+the volume name of the image or medium.
+.br
 \fBxorriso\fR accepts any text up to 32 characters,
 but according to rarely obeyed specs stricter rules apply:
 .br

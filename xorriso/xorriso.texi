@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.2.5, Oct 23, 2012"
+@c man .TH XORRISO 1 "Version 1.2.5, Nov 05, 2012"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2924,7 +2924,9 @@ The name must not contain a '/' character and must not be longer than
 @item -volid text
 @kindex -volid   sets volume id
 @cindex Image, set volume id, -volid
-Specify the volume ID, which can be considered to be the name of the image.
+Specify the volume ID, which most operating systems will consider to be
+the volume name of the image or medium.
+@*
 @command{xorriso} accepts any text up to 32 characters,
 but according to rarely obeyed specs stricter rules apply:
 @*
