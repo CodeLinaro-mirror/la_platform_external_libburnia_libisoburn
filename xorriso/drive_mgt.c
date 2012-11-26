@@ -1311,7 +1311,7 @@ int Xorriso_toc(struct XorrisO *xorriso, int flag)
  }
  if(profile_no == 0x41 && num_sessions >= 300) { 
    sprintf(xorriso->info_text,
-           "Sequential BD-R medi/m now contains %d sessions. It is likely to soon fail writing.",
+           "Sequential BD-R medium now contains %d sessions. It is likely to soon fail writing.",
            num_sessions);
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
  }
