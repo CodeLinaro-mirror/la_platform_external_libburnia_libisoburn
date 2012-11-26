@@ -334,12 +334,12 @@ int Xorriso_cpmv_args(struct XorrisO *xorriso, char *cmd,
  }
 
  ret= Xorriso_opt_args(xorriso, cmd, argc, argv, *idx, &end_idx, optc, optv,
-                       (flag&2)|16); /* ignore last argument */
+                       1 | (flag&2) | 16); /* ignore last argument */
  if(ret<=0)
    goto ex;
  /* demand one match, or 0 with a constant */
  ret= Xorriso_opt_args(xorriso, cmd, argc, argv, end_idx, &end_idx, &destc,
-                       &destv, ((flag&4)>>1) | 32 | 64);
+                       &destv, 1 | ((flag&4)>>1) | 32 | 64);
  if(ret<=0)
    goto ex;
 
