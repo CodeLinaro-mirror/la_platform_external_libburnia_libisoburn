@@ -591,6 +591,8 @@ struct XorrisO { /* the global context of xorriso */
  int msgw_fetch_lock_ini;
  pthread_mutex_t msgw_fetch_lock;
 
+ struct Xorriso_msg_sievE *msg_sieve;
+
  int status_history_max; /* for -status long_history */
  
  /* 0= no logging of SCSI commands, 1= to stderr */

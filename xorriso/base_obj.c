@@ -330,6 +330,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->msgw_stack_handle= -1;
  m->msgw_msg_pending= 0;
  m->msgw_fetch_lock_ini= 0;
+ m->msg_sieve= NULL;
  m->msglist_stackfill= 0;
  m->status_history_max= Xorriso_status_history_maX;
  m->scsi_log= 0;
@@ -566,6 +567,7 @@ int Xorriso_destroy(struct XorrisO **xorriso, int flag)
    pthread_mutex_destroy(&(m->msg_watcher_lock));
  if(m->msgw_fetch_lock_ini)
    pthread_mutex_destroy(&(m->msgw_fetch_lock));
+ Xorriso_sieve_dispose(m, 0);
  
  free((char *) m);
  *xorriso= NULL;

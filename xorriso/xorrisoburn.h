@@ -24,6 +24,7 @@
 
 struct SpotlisT;          /* List of intervals with different read qualities */
 struct CheckmediajoB;     /* Parameters for Xorriso_check_media() */
+struct Xorriso_msg_sievE; /* Fishes for info particles in reply messages */
 
 
 int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag);
