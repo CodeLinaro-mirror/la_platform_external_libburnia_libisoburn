@@ -331,6 +331,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->msgw_msg_pending= 0;
  m->msgw_fetch_lock_ini= 0;
  m->msg_sieve= NULL;
+ m->msg_sieve_disabled= 0;
  m->msglist_stackfill= 0;
  m->status_history_max= Xorriso_status_history_maX;
  m->scsi_log= 0;

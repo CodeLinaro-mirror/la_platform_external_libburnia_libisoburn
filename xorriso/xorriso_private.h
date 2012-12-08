@@ -592,6 +592,7 @@ struct XorrisO { /* the global context of xorriso */
  pthread_mutex_t msgw_fetch_lock;
 
  struct Xorriso_msg_sievE *msg_sieve;
+ int msg_sieve_disabled;
 
  int status_history_max; /* for -status long_history */
  

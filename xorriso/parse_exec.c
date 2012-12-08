@@ -529,7 +529,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "data_cache_size",
     "errfile_log","error_behavior","extract","extract_single",
     "jigdo","lns","lnsi","load","logfile",
-    "map","map_single","page","return_with",
+    "map","map_single","msg_op","page","return_with",
     "scdbackup_tag","update","update_r","volume_date",
     ""
  };
@@ -735,7 +735,7 @@ int Xorriso_cmd_sorting_rank(struct XorrisO *xorriso,
    "check_media_defaults", "check_media", "check_md5", "check_md5_r",
 
    "* Support for frontend programs via stdin and stdout (2):",
-   "pkt_output", "logfile", "mark",
+   "pkt_output", "logfile", "mark", "msg_op",
 
    "* Dialog mode control:",
    "dialog", "page", "use_readline", "reassure",
@@ -1437,6 +1437,10 @@ next_command:;
    (*idx)++;
    ret= Xorriso_option_mount_opts(xorriso, arg1, 0);
 
+ } else if(strcmp(cmd,"msg_op") == 0) {
+   (*idx)+= 2;
+   ret= Xorriso_option_msg_op(xorriso, arg1, arg2, 0);
+
  } else if(strcmp(cmd,"mv")==0 || strcmp(cmd,"mvi")==0) {
    ret= Xorriso_option_mvi(xorriso, argc, argv, idx, 0);
 
@@ -1829,7 +1833,7 @@ next_command:;
 
    } else if(strcmp(arg1, "sieve_get_result") == 0) {
      (*idx)++;
-     sev1= "Media summary:";
+     name= "Media summary:";
      if(*idx - 1 < argc)
        name= argv[*idx - 1];
      ret= Xorriso_sieve_get_result(xorriso, name, &pargc, &pargv, &available,

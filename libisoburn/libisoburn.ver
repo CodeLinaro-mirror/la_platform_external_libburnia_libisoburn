@@ -227,6 +227,7 @@ Xorriso_option_md5;
 Xorriso_option_mkdiri;
 Xorriso_option_mount;
 Xorriso_option_mount_opts;
+Xorriso_option_msg_op;
 Xorriso_option_mvi;
 Xorriso_option_no_rc;
 Xorriso_option_not_leaf;
