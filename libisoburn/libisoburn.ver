@@ -283,6 +283,7 @@ Xorriso_option_system_id;
 Xorriso_option_tell_media_space;
 Xorriso_option_temp_mem_limit;
 Xorriso_option_toc;
+Xorriso_option_toc_of;
 Xorriso_option_uid;
 Xorriso_option_unregister_filter;
 Xorriso_option_update;

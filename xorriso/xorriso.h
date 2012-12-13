@@ -623,14 +623,14 @@ int Xorriso_process_errfile(struct XorrisO *xorriso,
      These functions can use Xorriso_parse_line() too, if they submit the
      xorriso parameter as NULL. They may not use the struct XorrisO object
      in any way.
-     Synchronization between watcher and emitters of commands can be achived
+     Synchronization between watcher and emitters of commands can be achieved
      by Xorriso_peek_outlists().
      The main motivation for the message watcher is to inspect and display
      messages of long lasting xorriso commands while they are still executing.
      E.g. of -commit, -blank, -format.
      One would normally start it before such a command and stop it afterwards.
      But of course, the watcher can stay activated all the time and process
-     all message output via its handler calls.i
+     all message output via its handler calls.
 
    The message sieve does not interfere with outlists and message watcher.
    The message watcher will only see messages which are not caught by outlists
@@ -1202,7 +1202,7 @@ int Xorriso_option_add_plainly(struct XorrisO *xorriso, char *mode,
                                    int flag);
 
 
-/* Command -alter_date, alter_date_r */
+/* Command -alter_date, -alter_date_r */
 /* @param flag bit0=recursive (-alter_date_r)
 */
 int Xorriso_option_alter_date(struct XorrisO *xorriso, 
@@ -1843,6 +1843,9 @@ int Xorriso_option_temp_mem_limit(struct XorrisO *xorriso, char *size,
 
 /* Command -toc */
 int Xorriso_option_toc(struct XorrisO *xorriso, int flag);
+
+/* Command -toc_of */
+int Xorriso_option_toc_of(struct XorrisO *xorriso, char *which, int flag);
 
 /* Command -uid */
 int Xorriso_option_uid(struct XorrisO *xorriso, char *uid, int flag);

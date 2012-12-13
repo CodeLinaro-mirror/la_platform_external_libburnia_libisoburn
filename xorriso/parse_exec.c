@@ -519,7 +519,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "rom_toc_scan","rr_reloc_dir","scsi_log",
     "session_log","signal_handling","sleep",
     "speed","split_size","status","status_history_max",
-    "stdio_sync","stream_recording","system_id","temp_mem_limit",
+    "stdio_sync","stream_recording","system_id","temp_mem_limit","toc_of",
     "uid","unregister_filter","use_readline","volid","volset_id",
     "write_type","xattr","zisofs",
     ""
@@ -660,7 +660,7 @@ int Xorriso_cmd_sorting_rank(struct XorrisO *xorriso,
 
    "* Drive and media related inquiry actions (2):",
    "list_profiles", "list_formats", "list_speeds",
-   "toc", "pvd_info",
+   "toc", "toc_of", "pvd_info",
 
    "* Settings for file insertion:",
    "file_size_limit", "not_mgt", "not_paths", "not_leaf", "not_list",
@@ -1897,6 +1897,10 @@ next_command:;
 
  } else if(strcmp(cmd,"toc")==0) {
    Xorriso_option_toc(xorriso, 0);
+
+ } else if(strcmp(cmd,"toc_of")==0) {
+   (*idx)++;
+   Xorriso_option_toc_of(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"uid")==0) {
    (*idx)++;

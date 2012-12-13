@@ -2986,7 +2986,7 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Comm
      "dvd", "cdrom", "cd".
 
 -toc
-     Show media specific table of content. This is the session history
+     Show media specific tables of content. This is the session history
      of the medium, not the ISO image directory tree.
      In case of overwriteable media holding a valid ISO image, it may
      happen that only a single session gets shown. But if the first
@@ -2997,6 +2997,15 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Comm
      sessions is supposed to be the most recent real session then.
      Some read-only drives and media show no usable session history at
      all.  Command -rom_toc_scan might help.
+     If input device and output device are both aquired and not the
+     same, then both tables-of-content get shown.
+
+-toc_of "in"|"out"|"all"
+     Like command -toc but explicitely choosing which drive's
+     table-of-content to show. "in" shows -indev or -dev, "out" shows
+     -outdev or -dev, "all" shows the same as -toc.
+     As further difference to -toc, this command does not emit FAILURE
+     events when the desired drive is not aquired.
 
 -mount_cmd drive entity id path
      Emit an appropriate command line for mounting the ISO session
@@ -4715,8 +4724,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -md5   controls handling of MD5 sums:  Loading.             (line 156)
 * -mkdir   creates ISO directory:        Insert.              (line 169)
 * -mount   issues mount command for ISO session: Restore.     (line 126)
-* -mount_cmd   composes mount command line: Inquiry.          (line  41)
-* -mount_cmd   controls mount command:   Inquiry.             (line  57)
+* -mount_cmd   composes mount command line: Inquiry.          (line  50)
+* -mount_cmd   controls mount command:   Inquiry.             (line  66)
 * -msg_op   perform operations on program messages: Frontend. (line  30)
 * -mv   renames file in ISO image:       Manip.               (line  35)
 * -no_rc   disables startup files:       Scripting.           (line   7)
@@ -4740,12 +4749,12 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -print   prints result text line:      Scripting.           (line  99)
 * -print_info   prints message text line: Scripting.          (line 102)
 * -print_mark   prints synchronizing text line: Scripting.    (line 105)
-* -print_size   predicts image size:     Inquiry.             (line  80)
+* -print_size   predicts image size:     Inquiry.             (line  89)
 * -prog   sets program name:             Frontend.            (line  89)
 * -prog_help   prints help text:         Frontend.            (line  92)
 * -prompt   prompts for enter key:       Scripting.           (line 110)
 * -publisher   sets publisher id:        SetWrite.            (line 186)
-* -pvd_info   shows image id strings:    Inquiry.             (line  93)
+* -pvd_info   shows image id strings:    Inquiry.             (line 102)
 * -pwd   tells working directory in ISO: Navigate.            (line  20)
 * -pwdx   tells working directory on disk: Navigate.          (line  23)
 * -quoted_not_list   sets exclusions:    SetInsert.           (line  72)
@@ -4768,7 +4777,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 168)
 * -scsi_log   reports SCSI commands:     Scripting.           (line 147)
 * -session_log   logs written sessions:  Scripting.           (line 138)
-* -session_string   composes session info line: Inquiry.      (line  67)
+* -session_string   composes session info line: Inquiry.      (line  76)
 * -set_filter   applies filter to file:  Filter.              (line  60)
 * -set_filter_r   applies filter to file tree: Filter.        (line  89)
 * -setfacl   sets ACL in ISO image:      Manip.               (line  73)
@@ -4789,9 +4798,10 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -stdio_sync   controls stdio buffer:   SetWrite.            (line 318)
 * -stream_recording   controls defect management: SetWrite.   (line 299)
 * -system_id   sets system id:           SetWrite.            (line 201)
-* -tell_media_space   reports free space: Inquiry.            (line  89)
+* -tell_media_space   reports free space: Inquiry.            (line  98)
 * -temp_mem_limit   curbs memory consumption: Scripting.      (line  92)
 * -toc   shows list of sessions:         Inquiry.             (line  28)
+* -toc_of   shows list of sessions:      Inquiry.             (line  43)
 * -uid   sets global ownership:          SetWrite.            (line 264)
 * -update   inserts path if different:   Insert.              (line 102)
 * -update_l   inserts paths if different: Insert.             (line 124)
@@ -4922,7 +4932,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Image, set volume id, -volid:          SetWrite.            (line 160)
 * Image, set volume set id, -volset_id:  SetWrite.            (line 181)
 * Image, set volume timestamp, -volume_date: SetWrite.        (line 208)
-* Image, show id strings, -pvd_info:     Inquiry.             (line  93)
+* Image, show id strings, -pvd_info:     Inquiry.             (line 102)
 * Insert, enable overwriting, -overwrite: SetInsert.          (line 127)
 * Insert, file exclusion absolute, -not_paths: SetInsert.     (line  55)
 * Insert, file exclusion from file, -not_list: SetInsert.     (line  67)
@@ -5039,11 +5049,11 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Rock Ridge, _definition:               Extras.              (line   6)
 * Session, _definition:                  Model.               (line   6)
 * Session, altered start address, -displacement: Loading.     (line  36)
-* Session, info string, -session_string: Inquiry.             (line  67)
+* Session, info string, -session_string: Inquiry.             (line  76)
 * Session, issue mount command, -mount:  Restore.             (line 126)
 * Session, log when written, -session_log: Scripting.         (line 138)
-* Session, mount command line, -mount_cmd: Inquiry.           (line  41)
-* Session, mount parameters, -mount_opts: Inquiry.            (line  57)
+* Session, mount command line, -mount_cmd: Inquiry.           (line  50)
+* Session, mount parameters, -mount_opts: Inquiry.            (line  66)
 * Session, select as input, -load:       Loading.             (line  11)
 * Sorting order, for -x, -list_arg_sorting: ArgSort.          (line  27)
 * SUN Disk Label, production:            Bootable.            (line 210)
@@ -5073,12 +5083,12 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Write, enable HFS+, -hfsplus:          SetWrite.            (line  14)
 * Write, enable Joliet, -joliet:         SetWrite.            (line  10)
 * Write, fifo size, -fs:                 SetWrite.            (line 328)
-* Write, free space, -tell_media_space:  Inquiry.             (line  89)
+* Write, free space, -tell_media_space:  Inquiry.             (line  98)
 * Write, log problematic disk files, -errfile_log: Scripting. (line 118)
 * Write, log written sessions, -session_log: Scripting.       (line 138)
 * Write, padding image, -padding:        SetWrite.            (line 349)
 * Write, pending ISO image, -commit:     Writing.             (line  29)
-* Write, predict image size, -print_size: Inquiry.            (line  80)
+* Write, predict image size, -print_size: Inquiry.            (line  89)
 * Write, set speed, -speed:              SetWrite.            (line 284)
 * Write, simulation, -dummy:             SetWrite.            (line 324)
 * Write, TAO or SAO/DAO, -write_type:    SetWrite.            (line 341)
@@ -5119,34 +5129,34 @@ Node: Charset140512
 Node: Exception143274
 Node: DialogCtl149394
 Node: Inquiry151992
-Node: Navigate156859
-Node: Verify165157
-Node: Restore174189
-Node: Emulation181099
-Node: Scripting190911
-Node: Frontend198072
-Node: Examples202666
-Node: ExDevices203844
-Node: ExCreate204503
-Node: ExDialog205788
-Node: ExGrowing207053
-Node: ExModifying207858
-Node: ExBootable208362
-Node: ExCharset208914
-Node: ExPseudo209735
-Node: ExCdrecord210633
-Node: ExMkisofs210950
-Node: ExGrowisofs212290
-Node: ExException213425
-Node: ExTime213879
-Node: ExIncBackup214338
-Node: ExRestore218330
-Node: ExRecovery219290
-Node: Files219860
-Node: Seealso221159
-Node: Bugreport221882
-Node: Legal222463
-Node: CommandIdx223474
-Node: ConceptIdx239492
+Node: Navigate157310
+Node: Verify165608
+Node: Restore174640
+Node: Emulation181550
+Node: Scripting191362
+Node: Frontend198523
+Node: Examples203117
+Node: ExDevices204295
+Node: ExCreate204954
+Node: ExDialog206239
+Node: ExGrowing207504
+Node: ExModifying208309
+Node: ExBootable208813
+Node: ExCharset209365
+Node: ExPseudo210186
+Node: ExCdrecord211084
+Node: ExMkisofs211401
+Node: ExGrowisofs212741
+Node: ExException213876
+Node: ExTime214330
+Node: ExIncBackup214789
+Node: ExRestore218781
+Node: ExRecovery219741
+Node: Files220311
+Node: Seealso221610
+Node: Bugreport222333
+Node: Legal222914
+Node: CommandIdx223925
+Node: ConceptIdx240016
 
 End Tag Table
