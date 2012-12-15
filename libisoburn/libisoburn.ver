@@ -119,6 +119,7 @@ Xorriso__get_patch_level_text;
 Xorriso__is_compatible;
 Xorriso__preset_signal_behavior;
 Xorriso__severity_cmp;
+Xorriso__severity_list;
 Xorriso__version;
 Xorriso_change_is_pending;
 Xorriso_destroy;

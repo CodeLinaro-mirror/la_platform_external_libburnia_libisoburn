@@ -352,12 +352,12 @@ int Xorriso__sev_to_text(int severity, char **severity_name,
 {
  int ret;
 
-  ret= iso_sev_to_text(severity, severity_name);
-  if(ret>0)
-    return(ret);
-  ret= burn_sev_to_text(severity, severity_name, 0);
-  if(ret>0)
-    return(ret);
+ ret= iso_sev_to_text(severity, severity_name);
+ if(ret>0)
+   return(ret);
+ ret= burn_sev_to_text(severity, severity_name, 0);
+ if(ret>0)
+   return(ret);
  *severity_name= "";
  return(0);
 }
@@ -393,6 +393,12 @@ int Xorriso__severity_cmp(char *sev1, char *sev2)
  if(s1 > s2)
    return(1);
  return(0);
+}
+
+
+char *Xorriso__severity_list(int flag)
+{
+ return(burn_list_sev_texts(0));
 }
 
 
