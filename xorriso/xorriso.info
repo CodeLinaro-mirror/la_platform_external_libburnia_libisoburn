@@ -3988,6 +3988,18 @@ File: xorriso.info,  Node: Frontend,  Next: ExDevices,  Prev: Scripting,  Up: Co
      number of strings. Each string begins by a line that tells the
      number of lines of the string. Then follow these lines. They are to
      be concatenated with a newline character inbetween each of them.
+     *compare_sev*
+     The parameter_text should contain two comma separated severity
+     texts as issued by this program. Like "SORRY,UPDATE". See also
+     paragraph "Exception processing".
+     These two severity texts get compared and a number gets printed to
+     the result channel. This number is 0 if both severities are equal.
+     It is -1 if the first severity is lower than the second one.  It
+     is 1 is the first severity is higher than the second one.
+     Above example "SORRY,UPDATE" will yield 1.
+     *list_sev*
+     Print to the result channel a blank separated list of all severity
+     names.  Sorted from low to high severity.
 -prog text
      Use text as name of this program in subsequent messages
 
@@ -4750,8 +4762,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -print_info   prints message text line: Scripting.          (line 102)
 * -print_mark   prints synchronizing text line: Scripting.    (line 105)
 * -print_size   predicts image size:     Inquiry.             (line  89)
-* -prog   sets program name:             Frontend.            (line  89)
-* -prog_help   prints help text:         Frontend.            (line  92)
+* -prog   sets program name:             Frontend.            (line 101)
+* -prog_help   prints help text:         Frontend.            (line 104)
 * -prompt   prompts for enter key:       Scripting.           (line 110)
 * -publisher   sets publisher id:        SetWrite.            (line 186)
 * -pvd_info   shows image id strings:    Inquiry.             (line 102)
@@ -5021,7 +5033,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Program, end without writing, -rollback_end: Scripting.     (line 159)
 * Program, list extra features, -list_extras: Scripting.      (line  26)
 * Program, print help text, -help:       Scripting.           (line  20)
-* Program, print help text, -prog_help:  Frontend.            (line  92)
+* Program, print help text, -prog_help:  Frontend.            (line 104)
 * Program, print message text line, -print_info: Scripting.   (line 102)
 * Program, print result text line, -print: Scripting.         (line  99)
 * Program, print synchronizing text line, -print_mark: Scripting.
@@ -5029,7 +5041,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Program, print version, -version:      Scripting.           (line  23)
 * Program, prompt for enter key, -prompt: Scripting.          (line 110)
 * Program, replace --, -list_delimiter:  Scripting.           (line  60)
-* Program, set name, -prog:              Frontend.            (line  89)
+* Program, set name, -prog:              Frontend.            (line 101)
 * Program, show current settings, -status: Scripting.         (line  47)
 * Program, status history, -status_history_max: Scripting.    (line  56)
 * Program, wait a time span, -sleep:     Scripting.           (line 114)
@@ -5135,28 +5147,28 @@ Node: Restore174640
 Node: Emulation181550
 Node: Scripting191362
 Node: Frontend198523
-Node: Examples203117
-Node: ExDevices204295
-Node: ExCreate204954
-Node: ExDialog206239
-Node: ExGrowing207504
-Node: ExModifying208309
-Node: ExBootable208813
-Node: ExCharset209365
-Node: ExPseudo210186
-Node: ExCdrecord211084
-Node: ExMkisofs211401
-Node: ExGrowisofs212741
-Node: ExException213876
-Node: ExTime214330
-Node: ExIncBackup214789
-Node: ExRestore218781
-Node: ExRecovery219741
-Node: Files220311
-Node: Seealso221610
-Node: Bugreport222333
-Node: Legal222914
-Node: CommandIdx223925
-Node: ConceptIdx240016
+Node: Examples203771
+Node: ExDevices204949
+Node: ExCreate205608
+Node: ExDialog206893
+Node: ExGrowing208158
+Node: ExModifying208963
+Node: ExBootable209467
+Node: ExCharset210019
+Node: ExPseudo210840
+Node: ExCdrecord211738
+Node: ExMkisofs212055
+Node: ExGrowisofs213395
+Node: ExException214530
+Node: ExTime214984
+Node: ExIncBackup215443
+Node: ExRestore219435
+Node: ExRecovery220395
+Node: Files220965
+Node: Seealso222264
+Node: Bugreport222987
+Node: Legal223568
+Node: CommandIdx224579
+Node: ConceptIdx240670
 
 End Tag Table
