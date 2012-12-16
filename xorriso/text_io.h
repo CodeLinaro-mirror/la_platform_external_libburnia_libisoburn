@@ -86,5 +86,15 @@ int Xorriso_report_md5_outcome(struct XorrisO *xorriso, char *severity,
 
 int Xorriso_protect_stdout(struct XorrisO *xorriso, int flag);
 
+int Xorriso_msg_op_parse(struct XorrisO *xorriso, char *line,
+                         char *prefix, char *separators,
+                         int max_words, int pflag, int input_lines,
+                         int flag);
+
+int Xorriso_msg_op_parse_bulk(struct XorrisO *xorriso,
+                              char *prefix, char *separators,
+                              int max_words, int pflag, int bulk_lines,
+                              int flag);
+
 #endif /* ! Xorriso_pvt_textio_includeD */
 
