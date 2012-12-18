@@ -1659,7 +1659,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 persistent over reboot on modern Linux systems.",
 "",
 "  -toc           Show media specific tables of content (sessions).",
-"  -toc_of \"in\"|\"out\"|\"all\"",
+"  -toc_of \"in\"|\"out\"|\"all\"[\":short\"]",
 "                 Show -toc of either input drive or output drive or both.",
 "",
 "  -mount_cmd drive entity id path",

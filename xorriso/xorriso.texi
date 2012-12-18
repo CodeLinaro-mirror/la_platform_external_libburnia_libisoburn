@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.2.5, Dec 16, 2012"
+@c man .TH XORRISO 1 "Version 1.2.5, Dec 18, 2012"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -4012,14 +4012,17 @@ Command -rom_toc_scan might help.
 If input device and output device are both aquired and not the same,
 then both tables-of-content get shown.
 @c man .TP
-@item -toc_of "in"|"out"|"all"
+@item -toc_of "in"|"out"|"all"[":short"]
 @kindex -toc_of   shows list of sessions
 Like command -toc but explicitely choosing which drive's table-of-content
 to show. "in" shows -indev or -dev, "out" shows -outdev or -dev,
 "all" shows the same as -toc.
 @*
+If ":short" is appended to the drive choosing word, then only a short
+summary of drive state and medium content is printed.
+@*
 As further difference to -toc, this command does not emit FAILURE events
-when the desired drive is not aquired.
+if the desired drive is not aquired.
 @c man .TP
 @item -mount_cmd drive entity id path
 @kindex -mount_cmd   composes mount command line

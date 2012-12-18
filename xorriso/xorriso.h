@@ -1853,6 +1853,8 @@ int Xorriso_option_temp_mem_limit(struct XorrisO *xorriso, char *size,
                                   int flag);
 
 /* Command -toc */
+/* @param flag   bit0= short report form as with -dev, no table-of-content
+*/
 int Xorriso_option_toc(struct XorrisO *xorriso, int flag);
 
 /* Command -toc_of */
