@@ -172,7 +172,7 @@ int Xorriso_option_dialog(struct XorrisO *xorriso, char *mode, int flag)
  if(strcmp(mode, "on") == 0 || strcmp(mode, "multi_line") == 0)
    xorriso->dialog= 2;
  else if(strcmp(mode, "single_line") == 0)
-   xorriso->dialog= 2;
+   xorriso->dialog= 1;
  else if(strcmp(mode, "off") == 0)
    xorriso->dialog= 0;
  else {
