@@ -1589,6 +1589,8 @@ int Xorriso_sieve_clear_results(struct XorrisO *xorriso, int flag)
 {
  struct Xorriso_msg_filteR *f;
 
+ if(xorriso->msg_sieve == NULL)
+   return(1);
  for(f= xorriso->msg_sieve->first_filter; f != NULL; f= f->next) {
    f->num_results= 0;
    f->num_delivered= 0;
