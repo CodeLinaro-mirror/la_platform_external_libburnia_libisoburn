@@ -1528,8 +1528,8 @@ int Xorriso_option_joliet(struct XorrisO *xorriso, char *mode, int flag);
 
 /* Command -launch_frontend */
 /* @since 1.2.6 */
-int Xorriso_option_launch_frontend(struct XorrisO *xorriso, char *cmd,
-                           char *cmd_pipe_adr, char *reply_pipe_adr, int flag);
+int Xorriso_option_launch_frontend(struct XorrisO *xorriso,
+                                   int argc, char **argv, int *idx, int flag);
 
 /* Command -list_arg_sorting */
 /* @since 1.2.2 */

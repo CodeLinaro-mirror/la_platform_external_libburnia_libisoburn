@@ -534,7 +534,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     ""
  };
  static char arg3_commands[][40]= {
-    "append_partition", "launch_frontend",
+    "append_partition",
     ""
  };
  static char arg4_commands[][40]= {
@@ -551,7 +551,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "file_size_limit","find","findi","finds","findx",
     "getfacl","getfacli","getfacl_r","getfacl_ri",
     "getfattr","getfattri","getfattr_r","getfattr_ri","hide",
-    "ls","lsi","lsl","lsli","lsd","lsdi","lsdl","lsdli",
+    "launch_frontend","ls","lsi","lsl","lsli","lsd","lsdi","lsdl","lsdli",
     "lsx","lslx","lsdx","lsdlx","map_l","mv","mvi","mkdir","mkdiri",
     "not_paths","rm","rmi","rm_r","rm_ri","rmdir","rmdiri","update_l",
     "setfacl","setfacli","setfacl_list","setfacl_listi",
@@ -1357,8 +1357,7 @@ next_command:;
    ret= Xorriso_option_joliet(xorriso, arg1, 0);
 
  } else if(strcmp(cmd, "launch_frontend") == 0) {
-   (*idx)+= 3;
-   ret= Xorriso_option_launch_frontend(xorriso, arg1, arg2, arg3, 0);
+   ret= Xorriso_option_launch_frontend(xorriso, argc, argv, idx, 0);
 
  } else if(strcmp(cmd, "list_arg_sorting") == 0) {
    ret= Xorriso_option_list_arg_sorting(xorriso, 0);
