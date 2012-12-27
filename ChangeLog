@@ -4,16 +4,20 @@ SVN trunk (to become libisoburn-1.2.6.tar.gz or higher)
            -check_media patch_lba0="on". Regression by version 1.0.6
 * Bug fix: -partition_offset 16 kept -isohybrid-gpt-basdat from writing
            MBR partition table entries of type 0xef
+* Bug fix: -rollback did not work if indev and outdev were empty
 * New API calls Xorriso_parse_line() and Xorriso__dispose_words()
 * New API calls Xorriso_fetch_outlists() and Xorriso_peek_outlists()
 * New API call Xorriso_start_msg_watcher()
-* New API call Xorriso__severity_cmp()
+* New API calls Xorriso__severity_cmp() and Xorriso__severity_list()
 * New API calls Xorriso_sieve_add_filter, Xorriso_sieve_get_result,
   Xorriso_sieve_clear_results, Xorriso_sieve_dispose, Xorriso_sieve_big
 * New -boot_image partition_cyl_align mode "all"
 * New -blank mode prefix "force:"
 * New command -lns for creating symbolic links
+* New command -toc_of
 * New command -msg_op
+* New command -launch_frontend
+* Proof-of-concept of a GUI frontend program: xorriso-tcltk written in Tcl/Tk.
 
 
 libisoburn-1.2.4.tar.gz  Fri Jul 20 2012
