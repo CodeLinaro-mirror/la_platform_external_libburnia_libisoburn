@@ -172,6 +172,11 @@ xorriso_make_xorriso_1_CFLAGS =
 xorriso_make_xorriso_1_LDADD =
 xorriso_make_xorriso_1_SOURCES = xorriso/make_xorriso_1.c
 
+# A Proof-of-concept for frontends
+bin_SCRIPTS = \
+	frontend/xorriso-tcltk
+
+
 ## ========================================================================= ##
 
 ## Build documentation (You need Doxygen for this to work)
@@ -244,7 +249,8 @@ EXTRA_DIST = \
 	doc/partition_offset.wiki \
 	doc/qemu_xorriso.wiki \
 	doc/startup_file.txt \
-	test/frontend_pipes_xorriso.c \
+	frontend/frontend_pipes_xorriso.c \
+	frontend/README-tcltk \
 	README \
 	AUTHORS \
 	CONTRIBUTORS \

@@ -231,8 +231,14 @@ copy_files doc/partition_offset.wiki \
 create_dir "$lone_dir"/test
 copy_files \
  test/compare_file.c \
- test/frontend_pipes_xorriso.c \
  "$lone_dir"/test
+
+create_dir "$lone_dir"/frontend
+copy_files \
+ frontend/frontend_pipes_xorriso.c \
+ frontend/README-tcltk \
+ frontend/xorriso-tcltk \
+ "$lone_dir"/frontend
 
 
 # releng
