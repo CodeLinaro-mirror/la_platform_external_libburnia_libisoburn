@@ -89,7 +89,7 @@ formatted once to become overwritable. See options
 *blank=format_overwrite* and *blank=deformat*.
 If ISO 9660 filesystems are to be stored on overwritable media, then it
 is possible to emulate multiple sessions, by using option
-*-grow_overriteable_iso*. In this case, the need for blanking before
+*-grow_overwriteable_iso*. In this case, the need for blanking before
 re-use is emulated too.
 
 
@@ -222,7 +222,7 @@ File: xorrecord.info,  Node: Inquire,  Next: SetBurn,  Prev: DriveAddr,  Up: Opt
      a session contains an ISO 9660 filesystem, then its Volume Id is
      reported.  If the medium is writable, then the next writable block
      address is reported.
-     If not option *-grow_overriteable_iso* is given or no ISO 9660
+     If not option *-grow_overwriteable_iso* is given or no ISO 9660
      file system is present on the medium, then overwritable media are
      reported as being blank. This is due to the fact that they can be
      written from scratch without further preparation, and that MMC
@@ -656,7 +656,7 @@ option -multi is used. It will contain the files of hard disk directory
 
 $ xorrisofs -o image_1.iso -J -graft-points /dir1=./tree1
 $ xorrecord -v dev=/dev/sr0 speed=12 fs=8m \
--multi -grow_overwritable_iso \
+-multi -grow_overwriteable_iso \
 blank=as_needed -eject padsize=300k image_1.iso
 
 For the second session xorrisofs needs to know the -msinfo numbers of
@@ -679,7 +679,7 @@ Now burn the new session onto the same medium. This time without
 blanking:
 
 $ xorrecord -v dev=/dev/sr0 speed=12 fs=8m \
--multi -grow_overwritable_iso \
+-multi -grow_overwriteable_iso \
 -eject padsize=300k image_2.iso
 
 Operating systems which mount this medium will read the superblock of
@@ -697,7 +697,7 @@ pipeline without storing the ISO 9660 image as file on hard disk:
 $ xorrisofs -M /dev/sr0 -C $m  \
 -J -graft-points /dir2=./tree2 \
 | xorrecord -v dev=/dev/sr0 speed=12 fs=8m \
--waiti -multi -grow_overwritable_iso \
+-waiti -multi -grow_overwriteable_iso \
 -eject padsize=300k -
 
 This is also the main use case of program *xorriso* itself, where this
@@ -932,29 +932,29 @@ Tag Table:
 Node: Top401
 Node: Overview1111
 Node: Standards1632
-Node: Drive3783
-Node: Xorriso5107
-Node: Options5818
-Node: DriveAddr6186
-Node: Inquire7512
-Node: SetBurn10381
-Node: Verbous20591
-Node: NonCdrecord22141
-Node: Examples25307
-Node: ExDevices25968
-Node: ExMedium26186
-Node: ExBlank26449
-Node: ExFormat26670
-Node: ExDeformat27184
-Node: ExIsoSingle27451
-Node: ExIsoMulti27735
-Node: ExIsoFly29339
-Node: ExAfio30001
-Node: Files30982
-Node: Seealso31529
-Node: Bugreport31894
-Node: Legal32475
-Node: CommandIdx33402
-Node: ConceptIdx36388
+Node: Drive3784
+Node: Xorriso5108
+Node: Options5819
+Node: DriveAddr6187
+Node: Inquire7513
+Node: SetBurn10383
+Node: Verbous20593
+Node: NonCdrecord22143
+Node: Examples25309
+Node: ExDevices25970
+Node: ExMedium26188
+Node: ExBlank26451
+Node: ExFormat26672
+Node: ExDeformat27186
+Node: ExIsoSingle27453
+Node: ExIsoMulti27737
+Node: ExIsoFly29343
+Node: ExAfio30006
+Node: Files30987
+Node: Seealso31534
+Node: Bugreport31899
+Node: Legal32480
+Node: CommandIdx33407
+Node: ConceptIdx36393
 
 End Tag Table

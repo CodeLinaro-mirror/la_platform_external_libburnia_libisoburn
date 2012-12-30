@@ -278,7 +278,10 @@ no_volunteer:;
      ret= Xorriso_option_fs(xorriso, cpt, 0);
      if(ret<=0)
        goto ex;
-   } else if(strcmp(argv[i], "--grow_overwriteable_iso")==0) {
+   } else if(strcmp(argv[i], "--grow_overwriteable_iso")==0 ||
+             strcmp(argv[i], "--grow_overwritable_iso")==0 ||
+             strcmp(argv[i], "--grow_overriteable_iso")==0
+             ) { /* (A history of typos) */
                                                      /* intentional: argv[i] */
      do_grow= 1;
    } else if(strcmp(argpt, "-help")==0) {
