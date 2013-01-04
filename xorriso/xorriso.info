@@ -3442,12 +3442,15 @@ file objects already exist then the settings of -overwrite and
 Access permissions of files in the ISO image do not restrict restoring.
 The directory permissions on disk have to allow rwx.
 
--osirrox "on"|"device_files"|"off"|"banned"|[:option:...]
+-osirrox setting[:option:...]
      Setting "off" disables disk filesystem manipulations. This is the
      default unless the program was started with leafname "osirrox".
      Elsewise the capability to restore files can be enabled explicitly
      by -osirrox "on".  It can be irrevocably disabled by -osirrox
      "banned".
+     The setting "blocked" is like "off". But it can only be revoked by
+     setting "unblock", which elsewise is like "on". This can be used
+     to curb command scripts which might use "on" undesiredly.
      To enable restoring of special files by "device_files" is
      potentially dangerous.  The meaning of the number st_rdev (see man
      2 stat) depends much on the operating system. Best is to restore
@@ -4017,6 +4020,10 @@ File: xorriso.info,  Node: Frontend,  Next: ExDevices,  Prev: Scripting,  Up: Co
 -launch_frontend program [arguments ...] --
      Start the program that is given as first parameter. Submit the
      other parameters as program arguments. Enable xorriso dialog mode.
+     Two nameless pipe objects are created. xorriso standard input gets
+     connected to the standard output of the started program.  xorriso
+     standard output and standard error get connected to the standard
+     input of that program.
      xorriso will abort when the started program ends or if it cannot
      be started at all. In both cases it will return a non-zero exit
      value.  The exit value will be zero if the frontend sends -end or
@@ -4026,6 +4033,8 @@ File: xorriso.info,  Node: Frontend,  Next: ExDevices,  Prev: Scripting,  Up: Co
      The program name will not be searched in the $PATH directories.
      To make this clear, it must contain at least one /-character.
      Best is an absolute path.
+     Example:
+     xorriso -launch_frontend "$(which xorriso-tcltk)" -stdio -
      The frontend program should first send via its standard output:
      -mark 0 -pkt_output on -msg_op start_sieve - -reassure off
      It should be ready to decode -pkt_output and to react on -mark
@@ -4698,10 +4707,10 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -compliance   controls standard compliance: SetWrite.       (line  58)
 * -copyright_file   sets copyright file name: SetWrite.       (line 227)
 * -cp_clone   copies ISO directory tree: Insert.              (line 191)
-* -cp_rx   copies file trees to disk:    Restore.             (line 108)
-* -cpax   copies files to disk:          Restore.             (line 104)
+* -cp_rx   copies file trees to disk:    Restore.             (line 111)
+* -cpax   copies files to disk:          Restore.             (line 107)
 * -cpr   inserts like with cp -r:        Insert.              (line 155)
-* -cpx   copies files to disk:           Restore.             (line  92)
+* -cpx   copies files to disk:           Restore.             (line  95)
 * -cut_out   inserts piece of data file: Insert.              (line 129)
 * -data_cache_size   adjusts read cache size: Loading.        (line 269)
 * -dev   acquires one drive for input and output: AqDrive.    (line  12)
@@ -4726,10 +4735,10 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -error_behavior   controls error workarounds: Exception.    (line  96)
 * -external_filter   registers data filter: Filter.           (line  20)
 * -external_filter   unregisters data filter: Filter.         (line  48)
-* -extract   copies file tree to disk:   Restore.             (line  60)
-* -extract_cut   copies file piece to disk: Restore.          (line  81)
-* -extract_l   copies files to disk:     Restore.             (line  76)
-* -extract_single   copies file to disk: Restore.             (line  72)
+* -extract   copies file tree to disk:   Restore.             (line  63)
+* -extract_cut   copies file piece to disk: Restore.          (line  84)
+* -extract_l   copies files to disk:     Restore.             (line  79)
+* -extract_single   copies file to disk: Restore.             (line  75)
 * -file_size_limit   limits data file size: SetInsert.        (line   7)
 * -find   traverses and alters ISO tree: CmdFind.             (line   7)
 * -findx   traverses disk tree:          Navigate.            (line 106)
@@ -4780,7 +4789,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -mark   sets synchronizing message:    Frontend.            (line  25)
 * -md5   controls handling of MD5 sums:  Loading.             (line 156)
 * -mkdir   creates ISO directory:        Insert.              (line 169)
-* -mount   issues mount command for ISO session: Restore.     (line 126)
+* -mount   issues mount command for ISO session: Restore.     (line 129)
 * -mount_cmd   composes mount command line: Inquiry.          (line  52)
 * -mount_cmd   controls mount command:   Inquiry.             (line  68)
 * -msg_op   perform operations on program messages: Frontend. (line  30)
@@ -4798,7 +4807,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -pacifier   controls pacifier text form: Emulation.         (line 158)
 * -padding   sets amount or mode of image padding: SetWrite.  (line 349)
 * -page   set terminal geometry:         DialogCtl.           (line  19)
-* -paste_in   copies file into disk file: Restore.            (line 121)
+* -paste_in   copies file into disk file: Restore.            (line 124)
 * -path_list   inserts paths from disk file: Insert.          (line  78)
 * -pathspecs   sets meaning of = with -add: SetInsert.        (line 118)
 * -pkt_output   consolidates text output: Frontend.           (line   7)
@@ -4807,8 +4816,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -print_info   prints message text line: Scripting.          (line 102)
 * -print_mark   prints synchronizing text line: Scripting.    (line 105)
 * -print_size   predicts image size:     Inquiry.             (line  91)
-* -prog   sets program name:             Frontend.            (line 142)
-* -prog_help   prints help text:         Frontend.            (line 145)
+* -prog   sets program name:             Frontend.            (line 148)
+* -prog_help   prints help text:         Frontend.            (line 151)
 * -prompt   prompts for enter key:       Scripting.           (line 110)
 * -publisher   sets publisher id:        SetWrite.            (line 186)
 * -pvd_info   shows image id strings:    Inquiry.             (line 104)
@@ -5080,7 +5089,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Program, end without writing, -rollback_end: Scripting.     (line 159)
 * Program, list extra features, -list_extras: Scripting.      (line  26)
 * Program, print help text, -help:       Scripting.           (line  20)
-* Program, print help text, -prog_help:  Frontend.            (line 145)
+* Program, print help text, -prog_help:  Frontend.            (line 151)
 * Program, print message text line, -print_info: Scripting.   (line 102)
 * Program, print result text line, -print: Scripting.         (line  99)
 * Program, print synchronizing text line, -print_mark: Scripting.
@@ -5088,7 +5097,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Program, print version, -version:      Scripting.           (line  23)
 * Program, prompt for enter key, -prompt: Scripting.          (line 110)
 * Program, replace --, -list_delimiter:  Scripting.           (line  60)
-* Program, set name, -prog:              Frontend.            (line 142)
+* Program, set name, -prog:              Frontend.            (line 148)
 * Program, show current settings, -status: Scripting.         (line  47)
 * Program, status history, -status_history_max: Scripting.    (line  56)
 * Program, wait a time span, -sleep:     Scripting.           (line 114)
@@ -5096,20 +5105,20 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Recovery, retrieve blocks, -check_media: Verify.            (line  21)
 * Relocation directory, set name, -rr_reloc_dir: SetWrite.    (line 141)
 * Rename, in ISO image, -mv:             Manip.               (line  35)
-* Restore, copy file into disk file, -paste_in: Restore.      (line 121)
-* Restore, copy file piece to disk, -extract_cut: Restore.    (line  81)
-* Restore, copy file to disk, -extract_single: Restore.       (line  72)
-* Restore, copy file tree to disk, -extract: Restore.         (line  60)
-* Restore, copy file trees to disk, -cp_rx: Restore.          (line 108)
-* Restore, copy files to disk, -cpax:    Restore.             (line 104)
-* Restore, copy files to disk, -cpx:     Restore.             (line  92)
-* Restore, copy files to disk, -extract_l: Restore.           (line  76)
+* Restore, copy file into disk file, -paste_in: Restore.      (line 124)
+* Restore, copy file piece to disk, -extract_cut: Restore.    (line  84)
+* Restore, copy file to disk, -extract_single: Restore.       (line  75)
+* Restore, copy file tree to disk, -extract: Restore.         (line  63)
+* Restore, copy file trees to disk, -cp_rx: Restore.          (line 111)
+* Restore, copy files to disk, -cpax:    Restore.             (line 107)
+* Restore, copy files to disk, -cpx:     Restore.             (line  95)
+* Restore, copy files to disk, -extract_l: Restore.           (line  79)
 * Restore, enable ISO-to-disk, -osirrox: Restore.             (line  18)
 * Rock Ridge, _definition:               Extras.              (line   6)
 * Session, _definition:                  Model.               (line   6)
 * Session, altered start address, -displacement: Loading.     (line  36)
 * Session, info string, -session_string: Inquiry.             (line  78)
-* Session, issue mount command, -mount:  Restore.             (line 126)
+* Session, issue mount command, -mount:  Restore.             (line 129)
 * Session, log when written, -session_log: Scripting.         (line 138)
 * Session, mount command line, -mount_cmd: Inquiry.           (line  52)
 * Session, mount parameters, -mount_opts: Inquiry.            (line  68)
@@ -5191,31 +5200,31 @@ Node: Inquiry151992
 Node: Navigate157452
 Node: Verify165750
 Node: Restore174782
-Node: Emulation181692
-Node: Scripting191504
-Node: Frontend198665
-Node: Examples206223
-Node: ExDevices207401
-Node: ExCreate208060
-Node: ExDialog209345
-Node: ExGrowing210610
-Node: ExModifying211415
-Node: ExBootable211919
-Node: ExCharset212471
-Node: ExPseudo213292
-Node: ExCdrecord214190
-Node: ExMkisofs214507
-Node: ExGrowisofs215847
-Node: ExException216982
-Node: ExTime217436
-Node: ExIncBackup217895
-Node: ExRestore221887
-Node: ExRecovery222847
-Node: Files223417
-Node: Seealso224716
-Node: Bugreport225439
-Node: Legal226020
-Node: CommandIdx227031
-Node: ConceptIdx243260
+Node: Emulation181869
+Node: Scripting191681
+Node: Frontend198842
+Node: Examples206719
+Node: ExDevices207897
+Node: ExCreate208556
+Node: ExDialog209841
+Node: ExGrowing211106
+Node: ExModifying211911
+Node: ExBootable212415
+Node: ExCharset212967
+Node: ExPseudo213788
+Node: ExCdrecord214686
+Node: ExMkisofs215003
+Node: ExGrowisofs216343
+Node: ExException217478
+Node: ExTime217932
+Node: ExIncBackup218391
+Node: ExRestore222383
+Node: ExRecovery223343
+Node: Files223913
+Node: Seealso225212
+Node: Bugreport225935
+Node: Legal226516
+Node: CommandIdx227527
+Node: ConceptIdx243756
 
 End Tag Table
