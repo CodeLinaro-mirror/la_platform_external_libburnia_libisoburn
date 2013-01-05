@@ -2854,6 +2854,7 @@ proc browse_tree {adr_var which_fs} {
     pack $w.text_frame -side top -expand 1 -fill both
   }
   raise $w
+  update idletasks
   if {$have_bwidget == 1} {
     browse_tree_populate $which_fs
     focus $w.tree
@@ -4949,7 +4950,7 @@ may be used to perform permission manipulations.
 Policy \"readable\" adds read permission to all kinds of files and
 search permission to all directories.
 
-Policy \"readonly\" sets the permissions of all kinds files to read-only.
+Policy \"readonly\" sets the permissions of all kinds of files to read-only.
 Directories get added search permission.
 
 Policy \"mkisofs -r\" does what option -r of program mkisofs does:
