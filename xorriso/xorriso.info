@@ -3994,6 +3994,9 @@ File: xorriso.info,  Node: Frontend,  Next: ExDevices,  Prev: Scripting,  Up: Co
      number of strings. Each string begins by a line that tells the
      number of lines of the string. Then follow these lines. They are to
      be concatenated with a newline character inbetween each of them.
+     If -backslash_codes "encode_output" is enabled, then the strings
+     undergo encoding as if they were enclosed in quotes. Escpecially
+     each string will be put out as a single result line.
      *parse_bulk*
      Like "parse", but with the fifth parameter word being
      number_of_input_texts rather than number_of_input_lines. Each
@@ -4763,7 +4766,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -jigdo   clears JTE or or adds parameter to JTE: Jigdo.     (line  33)
 * -joliet   enables production of Joliet tree: SetWrite.      (line  10)
 * -launch_frontend   starts frontend program at pipes: Frontend.
-                                                              (line 113)
+                                                              (line 116)
 * -list_arg_sorting   prints sorting order of -x: ArgSort.    (line  27)
 * -list_delimiter   replaces '--':       Scripting.           (line  60)
 * -list_extras   lists compile time extra features: Scripting.
@@ -4816,8 +4819,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -print_info   prints message text line: Scripting.          (line 102)
 * -print_mark   prints synchronizing text line: Scripting.    (line 105)
 * -print_size   predicts image size:     Inquiry.             (line  91)
-* -prog   sets program name:             Frontend.            (line 148)
-* -prog_help   prints help text:         Frontend.            (line 151)
+* -prog   sets program name:             Frontend.            (line 151)
+* -prog_help   prints help text:         Frontend.            (line 154)
 * -prompt   prompts for enter key:       Scripting.           (line 110)
 * -publisher   sets publisher id:        SetWrite.            (line 186)
 * -pvd_info   shows image id strings:    Inquiry.             (line 104)
@@ -4975,7 +4978,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Filter, unregister, -unregister_filter: Filter.             (line  48)
 * Filter, zisofs parameters, -zisofs:    SetWrite.            (line 272)
 * Frontend program, start at pipes, -launch_frontend: Frontend.
-                                                              (line 113)
+                                                              (line 116)
 * GPT, _definition:                      Extras.              (line  38)
 * Group, global in ISO image, -gid:      SetWrite.            (line 268)
 * Group, in ISO image, -chgrp:           Manip.               (line  50)
@@ -5089,7 +5092,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Program, end without writing, -rollback_end: Scripting.     (line 159)
 * Program, list extra features, -list_extras: Scripting.      (line  26)
 * Program, print help text, -help:       Scripting.           (line  20)
-* Program, print help text, -prog_help:  Frontend.            (line 151)
+* Program, print help text, -prog_help:  Frontend.            (line 154)
 * Program, print message text line, -print_info: Scripting.   (line 102)
 * Program, print result text line, -print: Scripting.         (line  99)
 * Program, print synchronizing text line, -print_mark: Scripting.
@@ -5097,7 +5100,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Program, print version, -version:      Scripting.           (line  23)
 * Program, prompt for enter key, -prompt: Scripting.          (line 110)
 * Program, replace --, -list_delimiter:  Scripting.           (line  60)
-* Program, set name, -prog:              Frontend.            (line 148)
+* Program, set name, -prog:              Frontend.            (line 151)
 * Program, show current settings, -status: Scripting.         (line  47)
 * Program, status history, -status_history_max: Scripting.    (line  56)
 * Program, wait a time span, -sleep:     Scripting.           (line 114)
@@ -5203,28 +5206,28 @@ Node: Restore174782
 Node: Emulation181869
 Node: Scripting191681
 Node: Frontend198842
-Node: Examples206719
-Node: ExDevices207897
-Node: ExCreate208556
-Node: ExDialog209841
-Node: ExGrowing211106
-Node: ExModifying211911
-Node: ExBootable212415
-Node: ExCharset212967
-Node: ExPseudo213788
-Node: ExCdrecord214686
-Node: ExMkisofs215003
-Node: ExGrowisofs216343
-Node: ExException217478
-Node: ExTime217932
-Node: ExIncBackup218391
-Node: ExRestore222383
-Node: ExRecovery223343
-Node: Files223913
-Node: Seealso225212
-Node: Bugreport225935
-Node: Legal226516
-Node: CommandIdx227527
-Node: ConceptIdx243756
+Node: Examples206917
+Node: ExDevices208095
+Node: ExCreate208754
+Node: ExDialog210039
+Node: ExGrowing211304
+Node: ExModifying212109
+Node: ExBootable212613
+Node: ExCharset213165
+Node: ExPseudo213986
+Node: ExCdrecord214884
+Node: ExMkisofs215201
+Node: ExGrowisofs216541
+Node: ExException217676
+Node: ExTime218130
+Node: ExIncBackup218589
+Node: ExRestore222581
+Node: ExRecovery223541
+Node: Files224111
+Node: Seealso225410
+Node: Bugreport226133
+Node: Legal226714
+Node: CommandIdx227725
+Node: ConceptIdx243954
 
 End Tag Table
