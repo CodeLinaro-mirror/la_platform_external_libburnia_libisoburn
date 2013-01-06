@@ -86,6 +86,9 @@ Options:
  --silent_start
      Do not issue the start message xorriso-tcltk-version.
      This works only if --silent_start is the first argument.
+ --no_extract
+     Do not allow extraction of files from ISO filesystem to
+     hard disk. This is not revokable during the program run.
  --no_bwidget
      Do not try to load the Tcl/Tk package BWidget which is
      a prerequisite for the "/" file browser buttons.
