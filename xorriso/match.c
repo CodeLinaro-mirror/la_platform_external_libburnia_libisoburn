@@ -764,7 +764,9 @@ int Xorriso_warn_of_wildcards(struct XorrisO *xorriso, char *path, int flag)
             (flag&2) ? "-disk_pattern or -pathspecs" : "-iso_rr_pattern");
    }
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
-   sprintf(xorriso->info_text,"Pattern seen: %s\n", path);
+   sprintf(xorriso->info_text,"Pattern seen: ");
+   Text_shellsafe(path, xorriso->info_text, 1);
+   strcat(xorriso->info_text, "\n");
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
    return(1);
  }
