@@ -775,6 +775,7 @@ ex:;
    free((char *) current);
  }
  Xorriso_free_meM(name);
+ Dirseq_destroy(&dirseq, 0);
  return(ret);
 }
 

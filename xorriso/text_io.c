@@ -3613,6 +3613,8 @@ int Xorriso_msg_op_parse(struct XorrisO *xorriso, char *line,
      Sfile_str(xorriso->result_line, text_pt, 0);
      strcat(xorriso->result_line, "\n");
      Xorriso_result(xorriso, 1);
+     Xorriso_free_meM(text);
+     text= NULL;
    }
  } else {
    sprintf(xorriso->result_line, "0\n");
