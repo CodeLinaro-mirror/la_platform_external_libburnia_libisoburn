@@ -105,6 +105,7 @@ isoburn_set_read_pacifier;
 isoburn_set_truncate;
 isoburn_sync_after_write;
 isoburn_toc_disc_free;
+isoburn_toc_disc_get_incmpl_sess;
 isoburn_toc_disc_get_sectors;
 isoburn_toc_disc_get_sessions;
 isoburn_toc_drive_get_disc;

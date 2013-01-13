@@ -28,7 +28,6 @@ struct isoburn_toc_entry {
  int track_no; /* point */
  int start_lba;
  int track_blocks;
-
  char *volid; /* For caching a volume id from emulated toc on overwriteables */
 
  struct isoburn_toc_entry *next;
@@ -768,6 +767,7 @@ struct isoburn_toc_disc {
  struct isoburn_toc_track *tracks;               /* storage array */
  struct isoburn_toc_track **track_pointers;      /* storage array */
  int session_count;
+ int incomplete_session_count;
  int track_count;
  struct isoburn_toc_entry *toc;
 };
