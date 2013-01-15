@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.2.7, Jan 08, 2013"
+.TH XORRISO 1 "Version 1.2.7, Jan 15, 2013"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -3493,6 +3493,13 @@ then \-padding (300 kB by default) is not counted as part of the image size.
 \fB\-tell_media_space\fR
 Print available space on the output medium and the free space after
 subtracting already foreseeable consumption by next \-commit.
+.br
+Note that the title of the prediction "After commit :" is misleading.
+It is rather the space that may still be filled in this session without
+making the next \-commit fail from medium overflow.
+.br
+The free space after the next \-commit might be smaller by several MB.
+This depends on medium type, number of recorded sessions, and drive habits.
 .TP
 \fB\-pvd_info\fR 
 Print various ID strings which can be found in loaded ISO images. Some of

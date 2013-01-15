@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.2.7, Jan 08, 2013"
+@c man .TH XORRISO 1 "Version 1.2.7, Jan 15, 2013"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -4091,6 +4091,13 @@ then -padding (300 kB by default) is not counted as part of the image size.
 @cindex Write, free space, -tell_media_space
 Print available space on the output medium and the free space after
 subtracting already foreseeable consumption by next -commit.
+@*
+Note that the title of the prediction "After commit :" is misleading.
+It is rather the space that may still be filled in this session without
+making the next -commit fail from medium overflow.
+@*
+The free space after the next -commit might be smaller by several MB.
+This depends on medium type, number of recorded sessions, and drive habits.
 @c man .TP
 @item -pvd_info 
 @kindex -pvd_info   shows image id strings

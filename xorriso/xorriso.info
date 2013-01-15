@@ -3060,6 +3060,13 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Comm
 -tell_media_space
      Print available space on the output medium and the free space after
      subtracting already foreseeable consumption by next -commit.
+     Note that the title of the prediction "After commit :" is
+     misleading.  It is rather the space that may still be filled in
+     this session without making the next -commit fail from medium
+     overflow.
+     The free space after the next -commit might be smaller by several
+     MB.  This depends on medium type, number of recorded sessions, and
+     drive habits.
 
 -pvd_info
      Print various ID strings which can be found in loaded ISO images.
@@ -4823,7 +4830,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -prog_help   prints help text:         Frontend.            (line 154)
 * -prompt   prompts for enter key:       Scripting.           (line 110)
 * -publisher   sets publisher id:        SetWrite.            (line 186)
-* -pvd_info   shows image id strings:    Inquiry.             (line 104)
+* -pvd_info   shows image id strings:    Inquiry.             (line 111)
 * -pwd   tells working directory in ISO: Navigate.            (line  20)
 * -pwdx   tells working directory on disk: Navigate.          (line  23)
 * -quoted_not_list   sets exclusions:    SetInsert.           (line  72)
@@ -5003,7 +5010,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Image, set volume id, -volid:          SetWrite.            (line 160)
 * Image, set volume set id, -volset_id:  SetWrite.            (line 181)
 * Image, set volume timestamp, -volume_date: SetWrite.        (line 208)
-* Image, show id strings, -pvd_info:     Inquiry.             (line 104)
+* Image, show id strings, -pvd_info:     Inquiry.             (line 111)
 * Insert, enable overwriting, -overwrite: SetInsert.          (line 127)
 * Insert, file exclusion absolute, -not_paths: SetInsert.     (line  55)
 * Insert, file exclusion from file, -not_list: SetInsert.     (line  67)
@@ -5200,34 +5207,34 @@ Node: Charset140512
 Node: Exception143274
 Node: DialogCtl149394
 Node: Inquiry151992
-Node: Navigate157452
-Node: Verify165750
-Node: Restore174782
-Node: Emulation181869
-Node: Scripting191681
-Node: Frontend198842
-Node: Examples206917
-Node: ExDevices208095
-Node: ExCreate208754
-Node: ExDialog210039
-Node: ExGrowing211304
-Node: ExModifying212109
-Node: ExBootable212613
-Node: ExCharset213165
-Node: ExPseudo213986
-Node: ExCdrecord214884
-Node: ExMkisofs215201
-Node: ExGrowisofs216541
-Node: ExException217676
-Node: ExTime218130
-Node: ExIncBackup218589
-Node: ExRestore222581
-Node: ExRecovery223541
-Node: Files224111
-Node: Seealso225410
-Node: Bugreport226133
-Node: Legal226714
-Node: CommandIdx227725
-Node: ConceptIdx243954
+Node: Navigate157828
+Node: Verify166126
+Node: Restore175158
+Node: Emulation182245
+Node: Scripting192057
+Node: Frontend199218
+Node: Examples207293
+Node: ExDevices208471
+Node: ExCreate209130
+Node: ExDialog210415
+Node: ExGrowing211680
+Node: ExModifying212485
+Node: ExBootable212989
+Node: ExCharset213541
+Node: ExPseudo214362
+Node: ExCdrecord215260
+Node: ExMkisofs215577
+Node: ExGrowisofs216917
+Node: ExException218052
+Node: ExTime218506
+Node: ExIncBackup218965
+Node: ExRestore222957
+Node: ExRecovery223917
+Node: Files224487
+Node: Seealso225786
+Node: Bugreport226509
+Node: Legal227090
+Node: CommandIdx228101
+Node: ConceptIdx244330
 
 End Tag Table
