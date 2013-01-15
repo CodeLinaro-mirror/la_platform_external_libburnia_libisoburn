@@ -65,7 +65,7 @@ So here is the output of  xorriso-tcltk --help :
 ------------------------------------------------------------------------
 
 Usage:
-  /usr/bin/xorriso-tcltk [options]
+  frontend/xorriso-tcltk [options]
 Options:
  All options must be given with two dashes ("--option") in
  order to distinguish them from any options of the Tcl shell.
@@ -105,9 +105,11 @@ Options:
      reply messages and enable this logging.
      The log lines will be appended. Path "-" means stderr.
  --script_log_file path
-     Set a file address for logging of major xorriso commands
-     and enable this logging.
+     Set a file address for logging of essential xorriso
+     commands and enable this logging.
      The log lines will be appended. Path "-" means stderr.
+ --script_log_all_commands
+     With logging of commands log non-essential commands too.
 
 If neither --stdio nor --named_pipes is given, then this script
 will try to locate itself in the filesystem and start a xorriso
