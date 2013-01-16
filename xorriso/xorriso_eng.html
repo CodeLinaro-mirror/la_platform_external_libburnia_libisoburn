@@ -644,8 +644,17 @@ cdrecord and mkisofs.</DT>
 <DT><H3>Development snapshot, version 1.2.7 :</H3></DT>
 <DD>Bug fixes towards xorriso-1.2.6:
 <UL>
-<LI>- none yet -</LI>
+<LI>
+Bug fix: -print_size and -tell_media_space altered the pointers to MD5 
+          of data files which stem from a previous session. This produced
+          false mismatches with -check_md5_r.
+</LI>
+<LI>
+Bug fix: CD tracks were reported with the sizes of the tracks in the
+         first session.
+</LI>
 <!-- 
+<LI>- none yet -</LI>
  -->
 </UL>
 </DD>

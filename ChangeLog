@@ -1,6 +1,10 @@
 SVN trunk (to become libisoburn-1.2.8.tar.gz or higher)
 ===============================================================================
-- no novelties yet -
+* Bug fix: -tell_media_space altered the pointers to MD5 of data files
+           which stem from a previous session. This produced false
+           mismatches with -check_md5_r.
+* Bug fix: CD tracks were reported with the sizes of the tracks in the 
+           first session.
 
 libisoburn-1.2.6.tar.gz  Tue Jan 08 2013
 ===============================================================================
