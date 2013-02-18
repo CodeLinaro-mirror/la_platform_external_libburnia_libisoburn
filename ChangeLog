@@ -5,6 +5,8 @@ SVN trunk (to become libisoburn-1.2.8.tar.gz or higher)
            mismatches with -check_md5_r.
 * Bug fix: CD tracks were reported with the sizes of the tracks in the 
            first session.
+* New -as mkisofs options -eltorito-id , -eltorito-selcrit
+
 
 libisoburn-1.2.6.tar.gz  Tue Jan 08 2013
 ===============================================================================
