@@ -1702,6 +1702,14 @@ int Xorriso_list_speeds(struct XorrisO *xorriso, int flag)
    sprintf(respt + strlen(respt), " %5dk , %4.1fx%s\n",
            high, ((double) high) * 1000.0 / speed_factor, speed_unit);
    Xorriso_result(xorriso,0);
+   ret= burn_drive_get_best_speed(drive, 0, &item, 2);
+   if(ret > 0 && item != NULL)
+     if(item->write_speed != high) {
+       sprintf(respt, "Write speed 0:  %5dk , %4.1fx%s\n",
+               item->write_speed,
+             ((double) item->write_speed) * 1000.0 / speed_factor, speed_unit);
+       Xorriso_result(xorriso,0);
+     }
  } else {
    sprintf(xorriso->info_text,
            "Could not get any write speed information from drive");
