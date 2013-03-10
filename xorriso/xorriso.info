@@ -2013,6 +2013,9 @@ File: xorriso.info,  Node: Writing,  Next: SetWrite,  Prev: Filter,  Up: Command
      the best guesses for lower and upper speed limit.  "Write speed l"
      and "Write speed h" may appear only with CD and eventually
      override the list of other speed offers.
+     Only if the drive reports contradicting speed information there
+     will appear "Write speed 0", which tells the outcome of speed
+     selection by command -speed 0, if it deviates from "Write speed H".
 
 -close_damaged "as_needed"|"force"
      Try to close the upcomming track and session if the drive reported
@@ -3601,8 +3604,13 @@ said programs trigger comparable actions.
      -commit at the end of a "mkisofs" option list. Verbosity settings
      -v (= "UPDATE") and -quiet (= "SORRY") persist. The output file
      persists until things happen like -commit, -rollback, -dev, or end
-     of `xorriso'.  -pacifier gets set to "mkisofs" if files are added
-     to the image.
+     of `xorriso'.
+     Options which affect all file objects in the ISO image, like -r or
+     -dir-mode, will be applied only to files which are present in the
+     ISO image when the command -as ends. If you use several -as
+     mkisofs commands in the same run, then consider to put such
+     options into the last -as command.
+     -pacifier gets set to "mkisofs" if files are added to the image.
      -graft-points is equivalent to -pathspecs on. Note that pathspecs
      without "=" are interpreted differently than with `xorriso'
      command -add.  Directories get merged with the root directory of
@@ -4707,7 +4715,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -chown_r   sets ownership in ISO image: Manip.              (line  47)
 * -clone   copies ISO directory tree:    Insert.              (line 179)
 * -close   controls media closing:       SetWrite.            (line 335)
-* -close_damaged   closes damaged track and session: Writing. (line 155)
+* -close_damaged   closes damaged track and session: Writing. (line 158)
 * -close_filter_list   bans filter registration: Filter.      (line  52)
 * -commit   writes pending ISO image:    Writing.             (line  29)
 * -commit_eject    writes and ejects:    Writing.             (line  56)
@@ -4779,7 +4787,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -list_extras   lists compile time extra features: Scripting.
                                                               (line  26)
 * -list_formats   lists available formats: Writing.           (line 129)
-* -list_profiles   lists supported media: Writing.            (line 169)
+* -list_profiles   lists supported media: Writing.            (line 172)
 * -list_speeds   lists available write speeds: Writing.       (line 141)
 * -lns   creates ISO symbolic link:      Insert.              (line 174)
 * -load   addresses a particular session as input: Loading.   (line  11)
@@ -4814,7 +4822,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -out_charset   sets output character set: SetWrite.         (line 258)
 * -outdev   acquires a drive for output: AqDrive.             (line  31)
 * -overwrite   enables overwriting in ISO: SetInsert.         (line 127)
-* -pacifier   controls pacifier text form: Emulation.         (line 158)
+* -pacifier   controls pacifier text form: Emulation.         (line 163)
 * -padding   sets amount or mode of image padding: SetWrite.  (line 349)
 * -page   set terminal geometry:         DialogCtl.           (line  19)
 * -paste_in   copies file into disk file: Restore.            (line 124)
@@ -4836,7 +4844,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -quoted_not_list   sets exclusions:    SetInsert.           (line  72)
 * -quoted_path_list   inserts paths from disk file: Insert.   (line  83)
 * -read_mkisofsrc   searches and reads .mkisofsrc file: Emulation.
-                                                              (line 146)
+                                                              (line 151)
 * -reassure   enables confirmation question: DialogCtl.       (line  32)
 * -report_about   controls verbosity:    Exception.           (line  55)
 * -return_with   controls exit value:    Exception.           (line  39)
@@ -4850,7 +4858,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -rom_toc_scan   searches for sessions: Loading.             (line 211)
 * -rr_reloc_dir   sets name of relocation directory: SetWrite.
                                                               (line 141)
-* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 168)
+* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 173)
 * -scsi_log   reports SCSI commands:     Scripting.           (line 147)
 * -session_log   logs written sessions:  Scripting.           (line 138)
 * -session_string   composes session info line: Inquiry.      (line  78)
@@ -4917,12 +4925,12 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Backslash Interpretation, _definition: Processing.          (line  52)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 190)
 * Backup, enable features, -for_backup:  Loading.             (line 185)
-* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 168)
+* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 173)
 * Blank media, _definition:              Media.               (line  29)
 * Blind growing, _definition:            Methods.             (line  40)
 * Bootability, control, -boot_image:     Bootable.            (line  26)
 * Bugs, reporting:                       Bugreport.           (line   6)
-* cdrecord, Emulation:                   Emulation.           (line 111)
+* cdrecord, Emulation:                   Emulation.           (line 116)
 * Character Set, _definition:            Charset.             (line   6)
 * Character Set, for input, -in_charset: Loading.             (line  92)
 * Character Set, for input/output, -charset: Charset.         (line  43)
@@ -4936,7 +4944,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Create, new ISO image, _definition:    Methods.             (line   6)
 * Cylinder alignment, _definition:       Bootable.            (line 188)
 * Cylinder size, _definition:            Bootable.            (line 177)
-* Damaged track and session, close, -close_damaged: Writing.  (line 155)
+* Damaged track and session, close, -close_damaged: Writing.  (line 158)
 * Delete, from ISO image, -rm:           Manip.               (line  21)
 * Delete, from ISO image, -rm_r:         Manip.               (line  28)
 * Delete, ISO directory, -rmdir:         Manip.               (line  32)
@@ -4960,7 +4968,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, for output, -outdev:            AqDrive.             (line  31)
 * Drive, get drive list, -device_links:  Inquiry.             (line  18)
 * Drive, get drive list, -devices:       Inquiry.             (line   7)
-* Drive, list supported media, -list_profiles: Writing.       (line 169)
+* Drive, list supported media, -list_profiles: Writing.       (line 172)
 * Drive, reduce activity, -calm_drive:   Loading.             (line 240)
 * Drive, report SCSI commands, -scsi_log: Scripting.          (line 147)
 * Drive, write and eject, -commit_eject: Writing.             (line  56)
@@ -4969,10 +4977,10 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * EFI system partition, _definition:     Bootable.            (line 157)
 * El Torito, _definition:                Extras.              (line  19)
 * Emulation, -as:                        Emulation.           (line  13)
-* Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 146)
-* Emulation, cdrecord, -as:              Emulation.           (line 111)
+* Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 151)
+* Emulation, cdrecord, -as:              Emulation.           (line 116)
 * Emulation, mkisofs, -as:               Emulation.           (line  16)
-* Emulation, pacifier form, -pacifier:   Emulation.           (line 158)
+* Emulation, pacifier form, -pacifier:   Emulation.           (line 163)
 * Examples:                              Examples.            (line   6)
 * extattr, _definition:                  Extras.              (line  65)
 * Filter, _definition:                   Filter.              (line   6)
@@ -5200,41 +5208,41 @@ Node: Manip64864
 Node: CmdFind73688
 Node: Filter88393
 Node: Writing92949
-Node: SetWrite102128
-Node: Bootable120871
-Node: Jigdo136265
-Node: Charset140512
-Node: Exception143274
-Node: DialogCtl149394
-Node: Inquiry151992
-Node: Navigate157828
-Node: Verify166126
-Node: Restore175158
-Node: Emulation182245
-Node: Scripting192057
-Node: Frontend199218
-Node: Examples207293
-Node: ExDevices208471
-Node: ExCreate209130
-Node: ExDialog210415
-Node: ExGrowing211680
-Node: ExModifying212485
-Node: ExBootable212989
-Node: ExCharset213541
-Node: ExPseudo214362
-Node: ExCdrecord215260
-Node: ExMkisofs215577
-Node: ExGrowisofs216917
-Node: ExException218052
-Node: ExTime218506
-Node: ExIncBackup218965
-Node: ExRestore222957
-Node: ExRecovery223917
-Node: Files224487
-Node: Seealso225786
-Node: Bugreport226509
-Node: Legal227090
-Node: CommandIdx228101
-Node: ConceptIdx244330
+Node: SetWrite102337
+Node: Bootable121080
+Node: Jigdo136474
+Node: Charset140721
+Node: Exception143483
+Node: DialogCtl149603
+Node: Inquiry152201
+Node: Navigate158037
+Node: Verify166335
+Node: Restore175367
+Node: Emulation182454
+Node: Scripting192578
+Node: Frontend199739
+Node: Examples207814
+Node: ExDevices208992
+Node: ExCreate209651
+Node: ExDialog210936
+Node: ExGrowing212201
+Node: ExModifying213006
+Node: ExBootable213510
+Node: ExCharset214062
+Node: ExPseudo214883
+Node: ExCdrecord215781
+Node: ExMkisofs216098
+Node: ExGrowisofs217438
+Node: ExException218573
+Node: ExTime219027
+Node: ExIncBackup219486
+Node: ExRestore223478
+Node: ExRecovery224438
+Node: Files225008
+Node: Seealso226307
+Node: Bugreport227030
+Node: Legal227611
+Node: CommandIdx228622
+Node: ConceptIdx244851
 
 End Tag Table
