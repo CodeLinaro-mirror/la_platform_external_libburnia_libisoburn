@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.2.7, Mar 11, 2013"
+@c man .TH XORRISO 1 "Version 1.2.7, Mar 12, 2013"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -4115,9 +4115,12 @@ This depends on medium type, number of recorded sessions, and drive habits.
 @item -pvd_info 
 @kindex -pvd_info   shows image id strings
 @cindex Image, show id strings, -pvd_info
-Print various ID strings which can be found in loaded ISO
+Print various ID strings and timestamps which can be found in loaded ISO
 images. Some of the IDs may be changed by commands like -volid or -publisher.
 For these IDs -pvd_info reports what would be written with the next -commit.
+The timestamps get not automatically propagated from loaded image to newly
+written image. The ones for new images may be set by command -volume_date.
+See there for the meaning of the particular timestamps.
 @end table
 @c man .TP
 @c man .B Navigation in ISO image and disk filesystem:

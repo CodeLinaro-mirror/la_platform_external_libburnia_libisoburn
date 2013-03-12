@@ -3078,10 +3078,13 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Comm
      drive habits.
 
 -pvd_info
-     Print various ID strings which can be found in loaded ISO images.
-     Some of the IDs may be changed by commands like -volid or
-     -publisher.  For these IDs -pvd_info reports what would be written
-     with the next -commit.
+     Print various ID strings and timestamps which can be found in
+     loaded ISO images. Some of the IDs may be changed by commands like
+     -volid or -publisher.  For these IDs -pvd_info reports what would
+     be written with the next -commit.  The timestamps get not
+     automatically propagated from loaded image to newly written image.
+     The ones for new images may be set by command -volume_date.  See
+     there for the meaning of the particular timestamps.
 
 
 File: xorriso.info,  Node: Navigate,  Next: Verify,  Prev: Inquiry,  Up: Commands
@@ -5221,34 +5224,34 @@ Node: Charset141049
 Node: Exception143811
 Node: DialogCtl149931
 Node: Inquiry152529
-Node: Navigate158369
-Node: Verify166667
-Node: Restore175699
-Node: Emulation182786
-Node: Scripting192910
-Node: Frontend200071
-Node: Examples208146
-Node: ExDevices209324
-Node: ExCreate209983
-Node: ExDialog211268
-Node: ExGrowing212533
-Node: ExModifying213338
-Node: ExBootable213842
-Node: ExCharset214394
-Node: ExPseudo215215
-Node: ExCdrecord216113
-Node: ExMkisofs216430
-Node: ExGrowisofs217770
-Node: ExException218905
-Node: ExTime219359
-Node: ExIncBackup219818
-Node: ExRestore223810
-Node: ExRecovery224770
-Node: Files225340
-Node: Seealso226639
-Node: Bugreport227362
-Node: Legal227943
-Node: CommandIdx228954
-Node: ConceptIdx245183
+Node: Navigate158607
+Node: Verify166905
+Node: Restore175937
+Node: Emulation183024
+Node: Scripting193148
+Node: Frontend200309
+Node: Examples208384
+Node: ExDevices209562
+Node: ExCreate210221
+Node: ExDialog211506
+Node: ExGrowing212771
+Node: ExModifying213576
+Node: ExBootable214080
+Node: ExCharset214632
+Node: ExPseudo215453
+Node: ExCdrecord216351
+Node: ExMkisofs216668
+Node: ExGrowisofs218008
+Node: ExException219143
+Node: ExTime219597
+Node: ExIncBackup220056
+Node: ExRestore224048
+Node: ExRecovery225008
+Node: Files225578
+Node: Seealso226877
+Node: Bugreport227600
+Node: Legal228181
+Node: CommandIdx229192
+Node: ConceptIdx245421
 
 End Tag Table

@@ -796,6 +796,9 @@ int Xorriso_sieve_dispose(struct XorrisO *xorriso, int flag);
     "CopyrightFile:" up to 1 result from -pvd_info
                      argv[0]= file name
                      (Note: prefix is "CopyrightFile: ")
+    "Creation Time:" up to 1 result from -pvd_info
+                     argv[0]= YYYYMMDDhhmmsscc
+                     (Note: prefix is "Creation Time: ")
     "DVD obs 64 kB:" up to 1 result from -list_extras
                      argv[0]= "yes" or "no"
     "Drive current:" up to 2 results from -dev, -indev, -toc, others
@@ -805,6 +808,12 @@ int Xorriso_sieve_dispose(struct XorrisO *xorriso, int flag);
                      argv[0]= vendor
                      argv[1]= product
                      argv[2]= revision
+    "Eff. Time    :" up to 1 result from -pvd_info
+                     argv[0]= YYYYMMDDhhmmsscc
+                     (Note: prefix is "EffectiveTime: ")
+    "Expir. Time  :" up to 1 result from -pvd_info
+                     argv[0]= YYYYMMDDhhmmsscc
+                     (Note: prefix is "Expir. Time  : ")
     "Ext. filters :" up to 1 result from -list_extras
                      argv[0]= "yes" or "no" , possibly more info
                      (Note: prefix is "Ext. filters : ")
@@ -874,6 +883,9 @@ int Xorriso_sieve_dispose(struct XorrisO *xorriso, int flag);
                      argv[1]= data blocks (full count)
                      argv[2]= data (with unit letter k,m,g)
                      argv[3]= free (with unit letter k,m,g)
+    "Modif. Time  :" up to 1 result from -pvd_info
+                     argv[0]= YYYYMMDDhhmmsscc
+                     (Note: prefix is "Modif. Time  : ")
     "PVD address  :" up to 1 result from -pvd_info
                      argv[0]= block address with "s" appended
     "Preparer Id  :" up to 1 result from -pvd_info
