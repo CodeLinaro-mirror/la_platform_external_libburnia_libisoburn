@@ -1449,6 +1449,12 @@ whether they stem from the loaded image or were newly inserted.
      scdbackup timestamps:
      YYMMDD[.hhmm[ss]]
      where "A0" is year 2000, "B0" is 2010, etc.
+     ECMA-119 volume timestamps:
+     YYYYMMDDhhmmsscc
+     These are normally given as GMT. The suffix "LOC" causes local
+     timezone conversion. E.g. 2013010720574700, 2013010720574700LOC.
+     The last two digits cc (centiseconds) will be ignored, but must be
+     present in order to make the format recognizable.
 
 -alter_date_r type timestring iso_rr_path [***]
      Like -alter_date but affecting all files below eventual
@@ -2257,7 +2263,7 @@ according to the setting of command -acl.
      search --fs-uuid --set YYYY-MM-DD-hh-mm-ss-cc
      E.g. 2010040711405800 is 7 Apr 2010 11:40:58 (+0 centiseconds).
      Timestrings for the other types may be given as with command
-     -alter_date.  They are prone to timezone computations. The
+     -alter_date.  Some of them are prone to timezone computations. The
      timestrings "default" or "overridden" cause default settings: "c"
      and "m" will show the current time of image creation. "x" and "f"
      will be marked as insignificant.  "uuid" will be deactivated.
@@ -3073,9 +3079,9 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Comm
 
 -pvd_info
      Print various ID strings which can be found in loaded ISO images.
-     Some of them may be changed by commands like -volid or -publisher.
-     For these IDs -pvd_info reports what would be written with the
-     next -commit.
+     Some of the IDs may be changed by commands like -volid or
+     -publisher.  For these IDs -pvd_info reports what would be written
+     with the next -commit.
 
 
 File: xorriso.info,  Node: Navigate,  Next: Verify,  Prev: Inquiry,  Up: Commands
@@ -4686,7 +4692,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -add   inserts one or more paths:      Insert.              (line  45)
 * -add_plainly   inserts one or more paths: Insert.           (line  64)
 * -alter_date   sets timestamps in ISO image: Manip.          (line 147)
-* -alter_date_r   sets timestamps in ISO image: Manip.        (line 167)
+* -alter_date_r   sets timestamps in ISO image: Manip.        (line 173)
 * -append_partition   adds arbitrary file after image end: Bootable.
                                                               (line 234)
 * -application_id   sets application id: SetWrite.            (line 192)
@@ -4773,7 +4779,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -hardlinks   controls handling of hard links: Loading.      (line 110)
 * -help   prints help text:              Scripting.           (line  20)
 * -hfsplus   enables production of HFS+ partition: SetWrite.  (line  14)
-* -hide   excludes file names from directory trees: Manip.    (line 171)
+* -hide   excludes file names from directory trees: Manip.    (line 177)
 * -history   brings text into readline history: Scripting.    (line  44)
 * -in_charset   sets input character set: Loading.            (line  92)
 * -indev   acquires a drive for input:   AqDrive.             (line  24)
@@ -5002,7 +5008,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Hard links, control handling, -hardlinks: Loading.          (line 110)
 * HFS+ allocation block size:            Bootable.            (line 222)
 * HFS+ serial number:                    Bootable.            (line 219)
-* hidden, set in ISO image, -hide:       Manip.               (line 171)
+* hidden, set in ISO image, -hide:       Manip.               (line 177)
 * Image reading, cache size, -data_cache_size: Loading.       (line 269)
 * Image, _definition:                    Model.               (line   9)
 * Image, demand volume ID, -assert_volid: Loading.            (line  84)
@@ -5149,7 +5155,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 211)
 * Table-of-content, show, -toc:          Inquiry.             (line  28)
 * Timestamps, set in ISO image, -alter_date: Manip.           (line 147)
-* Timestamps, set in ISO image, -alter_date_r: Manip.         (line 167)
+* Timestamps, set in ISO image, -alter_date_r: Manip.         (line 173)
 * Tree, disk, traverse, -findx:          Navigate.            (line 106)
 * Tree, ISO, traverse and alter, -find:  CmdFind.             (line   7)
 * Verify, check blocks, -check_media:    Verify.              (line  21)
@@ -5205,44 +5211,44 @@ Node: Loading30695
 Node: Insert46151
 Node: SetInsert56287
 Node: Manip64864
-Node: CmdFind73688
-Node: Filter88393
-Node: Writing92949
-Node: SetWrite102337
-Node: Bootable121080
-Node: Jigdo136474
-Node: Charset140721
-Node: Exception143483
-Node: DialogCtl149603
-Node: Inquiry152201
-Node: Navigate158037
-Node: Verify166335
-Node: Restore175367
-Node: Emulation182454
-Node: Scripting192578
-Node: Frontend199739
-Node: Examples207814
-Node: ExDevices208992
-Node: ExCreate209651
-Node: ExDialog210936
-Node: ExGrowing212201
-Node: ExModifying213006
-Node: ExBootable213510
-Node: ExCharset214062
-Node: ExPseudo214883
-Node: ExCdrecord215781
-Node: ExMkisofs216098
-Node: ExGrowisofs217438
-Node: ExException218573
-Node: ExTime219027
-Node: ExIncBackup219486
-Node: ExRestore223478
-Node: ExRecovery224438
-Node: Files225008
-Node: Seealso226307
-Node: Bugreport227030
-Node: Legal227611
-Node: CommandIdx228622
-Node: ConceptIdx244851
+Node: CmdFind74008
+Node: Filter88713
+Node: Writing93269
+Node: SetWrite102657
+Node: Bootable121408
+Node: Jigdo136802
+Node: Charset141049
+Node: Exception143811
+Node: DialogCtl149931
+Node: Inquiry152529
+Node: Navigate158369
+Node: Verify166667
+Node: Restore175699
+Node: Emulation182786
+Node: Scripting192910
+Node: Frontend200071
+Node: Examples208146
+Node: ExDevices209324
+Node: ExCreate209983
+Node: ExDialog211268
+Node: ExGrowing212533
+Node: ExModifying213338
+Node: ExBootable213842
+Node: ExCharset214394
+Node: ExPseudo215215
+Node: ExCdrecord216113
+Node: ExMkisofs216430
+Node: ExGrowisofs217770
+Node: ExException218905
+Node: ExTime219359
+Node: ExIncBackup219818
+Node: ExRestore223810
+Node: ExRecovery224770
+Node: Files225340
+Node: Seealso226639
+Node: Bugreport227362
+Node: Legal227943
+Node: CommandIdx228954
+Node: ConceptIdx245183
 
 End Tag Table
