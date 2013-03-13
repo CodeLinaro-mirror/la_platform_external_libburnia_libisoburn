@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.2.7, Mar 12, 2013"
+.TH XORRISO 1 "Version 1.2.7, Mar 13, 2013"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1013,7 +1013,7 @@ decides.
 Renaming of files has similar collision handling, but directories can only
 be replaced, not merged. Note that if the target directory exists, then \-mv
 inserts the source objects into this directory rather than attempting
-to replace it.
+to replace it. Command \-move, on the other hand, would attempt to replace it.
 .PP
 The commands in this section alter the ISO image and not the local filesystem.
 .TP
@@ -1437,6 +1437,13 @@ See also the note with command \-rm.
 .TP
 \fB\-rmdir\fR iso_rr_path [***]
 Delete empty directories.
+.TP
+\fB\-move\fR iso_rr_path iso_rr_path
+Rename the file given by the first (origin) iso_rr_path to the second
+(destination) iso_rr_path.
+Deviate from rules of shell command mv by not moving the origin file underneath
+an existing destination directory. The origin file will rather replace such a
+directory, if this is allowed by command \-overwrite.
 .TP
 \fB\-mv\fR iso_rr_path [***] iso_rr_path
 Rename the given file objects in the ISO tree to the last

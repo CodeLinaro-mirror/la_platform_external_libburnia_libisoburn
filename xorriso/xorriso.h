@@ -1639,6 +1639,10 @@ int Xorriso_option_mount(struct XorrisO *xorriso, char *dev, char *adr_mode,
 /* Command -mount_opts option[:...] */
 int Xorriso_option_mount_opts(struct XorrisO *xorriso, char *mode, int flag);
 
+/* Command -move */
+int Xorriso_option_move(struct XorrisO *xorriso, char *origin, char *dest,
+                        int flag);
+
 /* Command -msg_op */
 int Xorriso_option_msg_op(struct XorrisO *xorriso, char *what, char *arg,
                           int flag);
