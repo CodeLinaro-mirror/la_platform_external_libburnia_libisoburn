@@ -795,11 +795,6 @@ no_boot:;
        if(i >= 426)
          has_isolinux_mbr= 0;
      }
-     for(i= 462; i < 510; i++)
-       if(lb0[i])
-     break;
-     if(i < 510)
-       has_isolinux_mbr= 0;
    }
    if(has_isolinux_mbr)
      strcat(respt, " , ISOLINUX isohybrid MBR pointing to boot image");
