@@ -869,6 +869,14 @@ treatment_patch:;
    else
      was_ok= 0;
 
+ } else if(strncmp(treatpt, "grub2_boot_info=", 16)==0) {
+   if(strcmp(treatpt + 16, "off") == 0)
+     xorriso->patch_isolinux_image= xorriso->patch_isolinux_image & ~512;
+   else if(strcmp(treatpt + 16, "on") == 0)
+     xorriso->patch_isolinux_image= xorriso->patch_isolinux_image | 512;
+   else
+     was_ok= 0;
+
  } else if(strncmp(treatpt, "load_size=", 10) == 0) {
    num= Scanf_io_size(treatpt + 10, 0);
    if(num < 512 && isolinux_grub) {
@@ -1117,6 +1125,25 @@ treatment_patch:;
    }
 
 #endif /* ! Xorriso_with_isohybriD */
+
+ } else if(strncmp(treatpt, "grub2_mbr=", 9) == 0 &&
+           strcmp(formpt, "grub")==0) {
+
+   if(strcmp(treatpt + 9, "off") == 0)
+     xorriso->system_area_options&= ~0x4000;
+   else if(strcmp(treatpt + 9, "on") == 0)
+     xorriso->system_area_options=
+                                  (xorriso->system_area_options & ~2) | 0x4000;
+   else {
+     sprintf(xorriso->info_text,
+             "Unrecognized keyword with -boot_image %s %s",
+             form, treatment);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+     sprintf(xorriso->info_text,
+             "Allowed with grub2_mbr= are: off , on");
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "HINT", 0);
+     {ret= 0; goto ex;}
+   }
 
  } else
    was_ok= 0;
