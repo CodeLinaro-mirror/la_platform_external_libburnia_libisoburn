@@ -499,6 +499,10 @@ int Xorriso_boot_status_non_mbr(struct XorrisO *xorriso, IsoImage *image,
    Text_shellsafe(xorriso->ascii_disc_label, line, 1);
    strcat(line, "\n");
    Xorriso_status_result(xorriso, filter, fp, flag & 2);
+   sprintf(line, "-boot_image grub grub2_sparc_core=");
+   Text_shellsafe(xorriso->grub2_sparc_core, line, 1);
+   strcat(line, "\n");
+   Xorriso_status_result(xorriso, filter, fp, flag & 2);
    return(0);
  }
  if(sa_type != 1 && sa_type != 2)

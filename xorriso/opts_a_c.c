@@ -852,13 +852,19 @@ treatment_patch:;
    Xorriso_add_mips_boot_file(xorriso, "", 1); /* give up MIPS boot files */
 
  } else if(strncmp(treatpt, "sparc_label=", 12) == 0) {
-   sprintf(eff_path, "-boot_image %s sparc_path=", formpt);
+   sprintf(eff_path, "-boot_image %s sparc_label=", formpt);
    ret= Xorriso_coordinate_system_area(xorriso, 3, 0, eff_path, 0);
    if(ret <= 0)
      goto ex;
    strncpy(xorriso->ascii_disc_label, treatpt + 12,
            Xorriso_disc_label_sizE - 1);
    xorriso->ascii_disc_label[Xorriso_disc_label_sizE - 1] = 0;
+
+ } else if(strncmp(treatpt, "grub2_sparc_core=", 17) == 0) {
+   ret= Xorriso_normalize_img_path(xorriso, xorriso->wdi, treatpt + 17,
+                                     xorriso->grub2_sparc_core, 2);
+   if(ret <= 0)
+     goto ex;
 
  } else if(strncmp(treatpt, "boot_info_table=", 16)==0) {
    if(strcmp(treatpt + 16, "off") == 0)
