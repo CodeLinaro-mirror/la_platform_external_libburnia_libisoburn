@@ -2509,9 +2509,14 @@ filesystem and announced by an MBR partition table entry.
      cdboot.
      *load_size=* is a value which depends on the boot image.  Default
      2048 should be overridden only if a better value is known.
-     *boot_info_table=on* may be used to apply patching to a boot image
-     which is given by "any" "bin_path=". "boot_info_table=off"
-     disables patching.
+     *boot_info_table=on* causes address patching to bytes 8 to 63 of
+     the boot image which is given by "any" "bin_path=".
+     "boot_info_table=off" disables this patching.
+     *grub2_boot_info=on* causes address patching to byte 2548 of the
+     boot image which is given by "any" "bin_path=".  The address is
+     written as 64 bit little-endian number. It is the 2KB block
+     address of the boot image content, multiplied by 4, and then
+     incremented by 5.  "grub2_boot_info=off" disables this patching.
      *platform_id=* defines by two hex digits the Platform ID of the
      boot image. "00" is 80x86 PC-BIOS, "01" is PowerPC, "02" is Mac,
      "ef" is EFI.
@@ -2540,6 +2545,11 @@ filesystem and announced by an MBR partition table entry.
      Other than a El Torito boot image, the file disk_path needs not to
      be added to the ISO image.
      -boot_image isolinux system_area= implies "partition_table=on".
+     *grub2_mbr=*disk_path works like "any" system_area= with additional
+     patching for modern GRUB MBRs. The content start address of the
+     first boot image is converted to a count of 512 byte blocks, and
+     an offset of 4 is added.  The result is written as 64 bit
+     little-endian number to byte address 0x1b0.
      *partition_table=on* causes a simple partition table to be written
      into bytes 446 to 511 of the System Area.
      With type "isolinux" it shows a partition that begins at byte 0
@@ -2627,6 +2637,11 @@ filesystem and announced by an MBR partition table entry.
      append images for partitions 2 to 8. Partition 1 will always be
      the ISO image.  See command -append_partition.  The first 512
      bytes of any data provided by system_area= will be overwritten.
+     *grub2_sparc_core=*iso_rr_path causes the content address and size
+     of the given file to be written after the SUN Disk Label. Both
+     numbers are counted in bytes. The address is written as 64 bit
+     big-endian number to byte 0x228. The size is written as 32 bit
+     big-endian number to byte 0x230.
      *mips_discard* and *sparc_discard* revoke any boot file
      declarations made by mips_path= or mipsel_path=. They also disable
      production of SUN Disk Label.  This removes the ban on production
@@ -4705,7 +4720,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -alter_date   sets timestamps in ISO image: Manip.          (line 154)
 * -alter_date_r   sets timestamps in ISO image: Manip.        (line 180)
 * -append_partition   adds arbitrary file after image end: Bootable.
-                                                              (line 234)
+                                                              (line 249)
 * -application_id   sets application id: SetWrite.            (line 192)
 * -as   emulates mkisofs or cdrecord:    Emulation.           (line  13)
 * -assert_volid   rejects undesired images: Loading.          (line  84)
@@ -4935,10 +4950,10 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * ACL, set in ISO image, -setfacl_r:     Manip.               (line 105)
 * ACL, show in ISO image, -getfacl:      Navigate.            (line  70)
 * ACL, show in ISO image, -getfacl_r:    Navigate.            (line  77)
-* APM block size:                        Bootable.            (line 225)
+* APM block size:                        Bootable.            (line 240)
 * APM, _definition:                      Extras.              (line  41)
 * Appendable media, _definition:         Media.               (line  38)
-* Appended Filesystem Image, -append_partition: Bootable.     (line 234)
+* Appended Filesystem Image, -append_partition: Bootable.     (line 249)
 * Automatic execution order, of arguments, -x: ArgSort.       (line  16)
 * Backslash Interpretation, _definition: Processing.          (line  52)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 190)
@@ -4955,13 +4970,13 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Character Set, for output, -out_charset: SetWrite.          (line 258)
 * Character set, learn from image, -auto_charset: Loading.    (line  98)
 * Character Set, of terminal, -local_charset: Charset.        (line  47)
-* CHRP partition, _definition:           Bootable.            (line 148)
+* CHRP partition, _definition:           Bootable.            (line 158)
 * Closed media, _definition:             Media.               (line  43)
 * Comment, #:                            Scripting.           (line 162)
 * Control, signal handling, -signal_handling: Exception.      (line  69)
 * Create, new ISO image, _definition:    Methods.             (line   6)
-* Cylinder alignment, _definition:       Bootable.            (line 188)
-* Cylinder size, _definition:            Bootable.            (line 177)
+* Cylinder alignment, _definition:       Bootable.            (line 198)
+* Cylinder size, _definition:            Bootable.            (line 187)
 * Damaged track and session, close, -close_damaged: Writing.  (line 158)
 * Delete, from ISO image, -rm:           Manip.               (line  21)
 * Delete, from ISO image, -rm_r:         Manip.               (line  28)
@@ -4992,7 +5007,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, write and eject, -commit_eject: Writing.             (line  56)
 * EA, _definition:                       Extras.              (line  65)
 * ECMA-119, _definition:                 Model.               (line   6)
-* EFI system partition, _definition:     Bootable.            (line 157)
+* EFI system partition, _definition:     Bootable.            (line 167)
 * El Torito, _definition:                Extras.              (line  19)
 * Emulation, -as:                        Emulation.           (line  13)
 * Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 151)
@@ -5018,8 +5033,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Group, in ISO image, -chgrp_r:         Manip.               (line  62)
 * Growing, _definition:                  Methods.             (line  19)
 * Hard links, control handling, -hardlinks: Loading.          (line 110)
-* HFS+ allocation block size:            Bootable.            (line 222)
-* HFS+ serial number:                    Bootable.            (line 219)
+* HFS+ allocation block size:            Bootable.            (line 237)
+* HFS+ serial number:                    Bootable.            (line 234)
 * hidden, set in ISO image, -hide:       Manip.               (line 184)
 * Image reading, cache size, -data_cache_size: Loading.       (line 269)
 * Image, _definition:                    Model.               (line   9)
@@ -5065,13 +5080,13 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Jigdo Template Extraction, _definition: Jigdo.              (line   6)
 * List delimiter, _definition:           Processing.          (line   9)
 * MBR, _definition:                      Extras.              (line  26)
-* MBR, set, -boot_image system_area=:    Bootable.            (line 121)
+* MBR, set, -boot_image system_area=:    Bootable.            (line 126)
 * MD5, control handling, -md5:           Loading.             (line 156)
 * Media, erase, -blank:                  Writing.             (line  61)
 * Media, format, -format:                Writing.             (line  91)
 * Media, list formats, -list_formats:    Writing.             (line 129)
 * Media, list write speeds, -list_speeds: Writing.            (line 141)
-* MIPS boot file, activation:            Bootable.            (line 199)
+* MIPS boot file, activation:            Bootable.            (line 209)
 * mkisofs, Emulation:                    Emulation.           (line  16)
 * Modifying, _definition:                Methods.             (line  27)
 * Multi-session media, _definition:      Media.               (line   7)
@@ -5097,15 +5112,15 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Ownership, global in ISO image, -uid:  SetWrite.            (line 264)
 * Ownership, in ISO image, -chown:       Manip.               (line  49)
 * Ownership, in ISO image, -chown_r:     Manip.               (line  54)
-* Partition offset, _definition:         Bootable.            (line 167)
-* Partition table, _definition:          Bootable.            (line 128)
+* Partition offset, _definition:         Bootable.            (line 177)
+* Partition table, _definition:          Bootable.            (line 138)
 * Pathspec, _definition:                 SetInsert.           (line 120)
 * Pattern expansion, _definition:        Processing.          (line  24)
 * Pattern expansion, for disk paths, -disk_pattern: Insert.   (line  35)
 * Pattern expansion, for ISO paths, -iso_rr_pattern: Manip.   (line  10)
 * Permissions, in ISO image, -chmod:     Manip.               (line  65)
 * Permissions, in ISO image, -chmod_r:   Manip.               (line  77)
-* PReP partition, _definition:           Bootable.            (line 152)
+* PReP partition, _definition:           Bootable.            (line 162)
 * Problems, reporting:                   Bugreport.           (line   6)
 * Process, consolidate text output, -pkt_output: Frontend.    (line   7)
 * Process, control abort on error, -abort_on: Exception.      (line  27)
@@ -5161,10 +5176,10 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Session, mount parameters, -mount_opts: Inquiry.            (line  68)
 * Session, select as input, -load:       Loading.             (line  11)
 * Sorting order, for -x, -list_arg_sorting: ArgSort.          (line  27)
-* SUN Disk Label, production:            Bootable.            (line 210)
-* SUN SPARC boot images, activation:     Bootable.            (line 255)
+* SUN Disk Label, production:            Bootable.            (line 220)
+* SUN SPARC boot images, activation:     Bootable.            (line 270)
 * Symbolic link, create, -lns:           Insert.              (line 175)
-* System area, _definition:              Bootable.            (line 121)
+* System area, _definition:              Bootable.            (line 126)
 * Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 211)
 * Table-of-content, show, -toc:          Inquiry.             (line  28)
 * Timestamps, set in ISO image, -alter_date: Manip.           (line 154)
@@ -5229,39 +5244,39 @@ Node: Filter89141
 Node: Writing93697
 Node: SetWrite103085
 Node: Bootable121836
-Node: Jigdo137230
-Node: Charset141477
-Node: Exception144239
-Node: DialogCtl150359
-Node: Inquiry152957
-Node: Navigate159035
-Node: Verify167333
-Node: Restore176365
-Node: Emulation183452
-Node: Scripting193576
-Node: Frontend200737
-Node: Examples208812
-Node: ExDevices209990
-Node: ExCreate210649
-Node: ExDialog211934
-Node: ExGrowing213199
-Node: ExModifying214004
-Node: ExBootable214508
-Node: ExCharset215060
-Node: ExPseudo215881
-Node: ExCdrecord216779
-Node: ExMkisofs217096
-Node: ExGrowisofs218436
-Node: ExException219571
-Node: ExTime220025
-Node: ExIncBackup220484
-Node: ExRestore224476
-Node: ExRecovery225436
-Node: Files226006
-Node: Seealso227305
-Node: Bugreport228028
-Node: Legal228609
-Node: CommandIdx229620
-Node: ConceptIdx245922
+Node: Jigdo138226
+Node: Charset142473
+Node: Exception145235
+Node: DialogCtl151355
+Node: Inquiry153953
+Node: Navigate160031
+Node: Verify168329
+Node: Restore177361
+Node: Emulation184448
+Node: Scripting194572
+Node: Frontend201733
+Node: Examples209808
+Node: ExDevices210986
+Node: ExCreate211645
+Node: ExDialog212930
+Node: ExGrowing214195
+Node: ExModifying215000
+Node: ExBootable215504
+Node: ExCharset216056
+Node: ExPseudo216877
+Node: ExCdrecord217775
+Node: ExMkisofs218092
+Node: ExGrowisofs219432
+Node: ExException220567
+Node: ExTime221021
+Node: ExIncBackup221480
+Node: ExRestore225472
+Node: ExRecovery226432
+Node: Files227002
+Node: Seealso228301
+Node: Bugreport229024
+Node: Legal229605
+Node: CommandIdx230616
+Node: ConceptIdx246918
 
 End Tag Table
