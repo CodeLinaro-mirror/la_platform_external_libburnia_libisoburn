@@ -49,7 +49,7 @@ int Xorriso_cdrskin_help(struct XorrisO *xorriso, int flag)
 {
  static char helptext[][80]= {
 "Usage: xorriso -as cdrecord [options|source_addresses]",
-"Note: This is not cdrecord. See xorriso -help, xorriso -version, man xorriso",
+"Note: This is not cdrecord. See xorriso -help, xorriso -version, man xorrecord",
 "Options:",
 "\t-version\tprint version information and exit emulation",
 "\t--devices\tprint list of available MMC drives and exit emulation",
