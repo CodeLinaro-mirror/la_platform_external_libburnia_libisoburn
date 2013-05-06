@@ -135,6 +135,8 @@ struct XorrisO { /* the global context of xorriso */
                             Do not try to detect hardlink splits and joinings.
                       bit4= with extract:
                             Do not create or use hln arrays if sort_lba_on
+                      bit5= with command -lsl
+                            Do not create hln array for hard link count
                     */
 
  int iso_level;
