@@ -80,6 +80,9 @@ Scans for optical drives, blanks re-useable optical media.
 Reads its instructions from command line arguments, dialog, and files.
 Provides navigation commands for interactive ISO image manipulation.
 Adjustable thresholds for abort, exit value, and problem reporting.
+Note that `xorriso' does not write audio CDs and that it does not
+produce UDF filesystems which are specified for official video DVD or
+BD.
 
 
 File: xorriso.info,  Node: Model,  Next: Media,  Prev: Overview,  Up: Top
@@ -5228,58 +5231,58 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 Tag Table:
 Node: Top420
 Node: Overview1375
-Node: Model3264
-Node: Media6170
-Node: Methods8841
-Node: Drives11416
-Node: Extras14731
-Node: Processing19183
-Node: Dialog22803
-Node: Commands24481
-Node: ArgSort26158
-Node: AqDrive27650
-Node: Loading30695
-Node: Insert46364
-Node: SetInsert56563
-Node: Manip65140
-Node: CmdFind74649
-Node: Filter89354
-Node: Writing93910
-Node: SetWrite103298
-Node: Bootable122049
-Node: Jigdo138439
-Node: Charset142686
-Node: Exception145448
-Node: DialogCtl151568
-Node: Inquiry154166
-Node: Navigate160244
-Node: Verify168542
-Node: Restore177574
-Node: Emulation184661
-Node: Scripting194785
-Node: Frontend201946
-Node: Examples210021
-Node: ExDevices211199
-Node: ExCreate211858
-Node: ExDialog213143
-Node: ExGrowing214408
-Node: ExModifying215213
-Node: ExBootable215717
-Node: ExCharset216269
-Node: ExPseudo217090
-Node: ExCdrecord217988
-Node: ExMkisofs218305
-Node: ExGrowisofs219645
-Node: ExException220780
-Node: ExTime221234
-Node: ExIncBackup221693
-Node: ExRestore225685
-Node: ExRecovery226645
-Node: Files227215
-Node: Seealso228514
-Node: Bugreport229237
-Node: Legal229818
-Node: CommandIdx230829
-Node: ConceptIdx247131
+Node: Model3404
+Node: Media6310
+Node: Methods8981
+Node: Drives11556
+Node: Extras14871
+Node: Processing19323
+Node: Dialog22943
+Node: Commands24621
+Node: ArgSort26298
+Node: AqDrive27790
+Node: Loading30835
+Node: Insert46504
+Node: SetInsert56703
+Node: Manip65280
+Node: CmdFind74789
+Node: Filter89494
+Node: Writing94050
+Node: SetWrite103438
+Node: Bootable122189
+Node: Jigdo138579
+Node: Charset142826
+Node: Exception145588
+Node: DialogCtl151708
+Node: Inquiry154306
+Node: Navigate160384
+Node: Verify168682
+Node: Restore177714
+Node: Emulation184801
+Node: Scripting194925
+Node: Frontend202086
+Node: Examples210161
+Node: ExDevices211339
+Node: ExCreate211998
+Node: ExDialog213283
+Node: ExGrowing214548
+Node: ExModifying215353
+Node: ExBootable215857
+Node: ExCharset216409
+Node: ExPseudo217230
+Node: ExCdrecord218128
+Node: ExMkisofs218445
+Node: ExGrowisofs219785
+Node: ExException220920
+Node: ExTime221374
+Node: ExIncBackup221833
+Node: ExRestore225825
+Node: ExRecovery226785
+Node: Files227355
+Node: Seealso228654
+Node: Bugreport229377
+Node: Legal229958
+Node: CommandIdx230969
+Node: ConceptIdx247271
 
 End Tag Table

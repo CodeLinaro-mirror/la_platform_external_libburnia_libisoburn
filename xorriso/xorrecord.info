@@ -49,7 +49,8 @@ no source code with cdrtools, but rather makes use of libburn for
 communicating with the drive.
 
 Another, more complete cdrecord emulator is program *cdrskin* which
-uses the same burn functions as *xorrecord*.
+uses the same burn functions as *xorrecord*, but is able to burn audio
+CDs and to handle CD-TEXT.
 
 
 File: xorrecord.info,  Node: Standards,  Next: Drive,  Prev: Overview,  Up: Top
@@ -931,30 +932,30 @@ File: xorrecord.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 Tag Table:
 Node: Top401
 Node: Overview1111
-Node: Standards1632
-Node: Drive3784
-Node: Xorriso5108
-Node: Options5819
-Node: DriveAddr6187
-Node: Inquire7513
-Node: SetBurn10383
-Node: Verbous20593
-Node: NonCdrecord22143
-Node: Examples25309
-Node: ExDevices25970
-Node: ExMedium26188
-Node: ExBlank26451
-Node: ExFormat26672
-Node: ExDeformat27186
-Node: ExIsoSingle27453
-Node: ExIsoMulti27737
-Node: ExIsoFly29343
-Node: ExAfio30006
-Node: Files30987
-Node: Seealso31534
-Node: Bugreport31899
-Node: Legal32480
-Node: CommandIdx33407
-Node: ConceptIdx36393
+Node: Standards1685
+Node: Drive3837
+Node: Xorriso5161
+Node: Options5872
+Node: DriveAddr6240
+Node: Inquire7566
+Node: SetBurn10436
+Node: Verbous20646
+Node: NonCdrecord22196
+Node: Examples25362
+Node: ExDevices26023
+Node: ExMedium26241
+Node: ExBlank26504
+Node: ExFormat26725
+Node: ExDeformat27239
+Node: ExIsoSingle27506
+Node: ExIsoMulti27790
+Node: ExIsoFly29396
+Node: ExAfio30059
+Node: Files31040
+Node: Seealso31587
+Node: Bugreport31952
+Node: Legal32533
+Node: CommandIdx33460
+Node: ConceptIdx36446
 
 End Tag Table

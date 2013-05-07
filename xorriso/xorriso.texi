@@ -174,6 +174,10 @@ Reads its instructions from command line arguments, dialog, and files.
 Provides navigation commands for interactive ISO image manipulation.
 @*
 Adjustable thresholds for abort, exit value, and problem reporting.
+@*
+@c man .sp 1
+Note that @command{xorriso} does not write audio CDs and that it does not
+produce UDF filesystems which are specified for official video DVD or BD.
 @c man .SS
 @c man .B General information paragraphs:
 @c man .br

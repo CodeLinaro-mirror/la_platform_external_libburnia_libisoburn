@@ -126,7 +126,8 @@ with the drive.
 @*
 @sp 1
 Another, more complete cdrecord emulator is program @strong{cdrskin}
-which uses the same burn functions as @strong{xorrecord}.
+which uses the same burn functions as @strong{xorrecord}, but is able
+to burn audio CDs and to handle CD-TEXT.
 @c man .SS
 @node Standards, Drive, Overview, Top
 @chapter MMC, Session, Track, Media types
