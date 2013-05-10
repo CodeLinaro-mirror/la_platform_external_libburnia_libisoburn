@@ -4463,10 +4463,10 @@ File: xorriso.info,  Node: ExIncBackup,  Next: ExRestore,  Prev: ExTime,  Up: Ex
 10.14 Incremental backup of a few directory trees
 =================================================
 
-This changes the directory trees /open_source_project and /personal_mail
-in the ISO image so that they become exact copies of their disk
-counterparts.  ISO file objects get created, deleted or get their
-attributes adjusted accordingly.
+This changes the directory trees /projects and /personal_mail in the
+ISO image so that they become exact copies of their disk counterparts.
+ISO file objects get created, deleted or get their attributes adjusted
+accordingly.
 ACL, xattr, hard links and MD5 checksums will be recorded.  Accelerated
 comparison is enabled at the expense of potentially larger backup size.
 Only media with the expected volume ID or blank media are accepted.
@@ -4553,8 +4553,8 @@ First check which backup sessions are on the medium:
 
 $ xorriso -outdev /dev/sr0 -toc
 
-Then load the desired session and copy the file trees to disk.  Enable
-restoring of ACL, xattr and hard links.  Avoid to create
+Then enable restoring of ACL, xattr and hard links. Load the desired
+session and copy the file trees to disk.  Avoid to create
 /home/thomas/restored without rwx-permission.
 
 $ xorriso -for_backup \
@@ -4562,8 +4562,7 @@ $ xorriso -for_backup \
 -indev /dev/sr0 \
 -osirrox on:auto_chmod_on \
 -chmod u+rwx / -- \
--extract /open_source_projects \
-/home/thomas/restored/open_source_projects \
+-extract /projects /home/thomas/restored/projects \
 -extract /personal_mail /home/thomas/restored/personal_mail \
 -rollback_end
 
@@ -5277,13 +5276,13 @@ Node: ExGrowisofs219786
 Node: ExException220921
 Node: ExTime221375
 Node: ExIncBackup221834
-Node: ExRestore225826
-Node: ExRecovery226786
-Node: Files227356
-Node: Seealso228655
-Node: Bugreport229378
-Node: Legal229959
-Node: CommandIdx230970
-Node: ConceptIdx247272
+Node: ExRestore225814
+Node: ExRecovery226747
+Node: Files227317
+Node: Seealso228616
+Node: Bugreport229339
+Node: Legal229920
+Node: CommandIdx230931
+Node: ConceptIdx247233
 
 End Tag Table
