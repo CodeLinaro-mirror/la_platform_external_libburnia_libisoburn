@@ -1270,7 +1270,7 @@ supplied by xorriso in the course of image production: Block address of
 the Primary Volume Descriptor, block address of the boot image file,
 size of the boot image file.
 @c man .TP
-@item  @minus{}@minus{}grub2-boot-info
+@item @minus{}@minus{}grub2-boot-info
 @kindex  @minus{}@minus{}grub2-boot-info   Patch El Torito boot image
 @cindex Bootability, boot image patching,  @minus{}@minus{}grub2-boot-info
 Overwrite bytes 2548 to 2555 in the current boot image by the address
@@ -1350,7 +1350,7 @@ Alias of -G.
 @kindex @minus{}@minus{}embedded-boot   Fill System Area e.g. by MBR
 Alias of -G.
 @c man .TP
-@item  @minus{}@minus{}grub2-mbr disk_path
+@item @minus{}@minus{}grub2-mbr disk_path
 @kindex  @minus{}@minus{}grub2-mbr   Install modern GRUB2 MBR
 @cindex Bootability, install modern GRUB2 MBR,  @minus{}@minus{}grub2-mbr
 Install disk_path in the System Area and treat it as modern GRUB2 MBR.
@@ -1558,7 +1558,7 @@ Alias of -B.
 @cindex Bootability, SUN Disk Label text, -sparc-label
 Set the ASCII label text of a SUN Disk Label.
 @c man .TP
-@item  @minus{}@minus{}grub2-sparc-core iso_rr_path
+@item @minus{}@minus{}grub2-sparc-core iso_rr_path
 @kindex  @minus{}@minus{}grub2-sparc-core   SUN SPARC core file
 @cindex Bootability, control,  @minus{}@minus{}grub2-sparc-core
 Cause the content address and size of the given data file in the image

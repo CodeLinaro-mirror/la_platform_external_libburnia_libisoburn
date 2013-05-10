@@ -920,7 +920,7 @@ supplied by xorriso in the course of image production: Block address of
 the Primary Volume Descriptor, block address of the boot image file,
 size of the boot image file.
 .TP
-\fB\fR --grub2-boot-info
+\fB--grub2-boot-info\fR
 Overwrite bytes 2548 to 2555 in the current boot image by the address
 of that boot image.
 The address is written as 64 bit little\-endian number. It is the
@@ -980,7 +980,7 @@ Alias of \-G.
 \fB--embedded-boot\fR disk_path
 Alias of \-G.
 .TP
-\fB\fR --grub2-mbr disk_path
+\fB--grub2-mbr\fR disk_path
 Install disk_path in the System Area and treat it as modern GRUB2 MBR.
 The content start address of the first boot
 image is converted to a count of 512 byte blocks, and an offset of 4 is added.
@@ -1151,7 +1151,7 @@ Alias of \-B.
 \fB\-sparc-label\fR text
 Set the ASCII label text of a SUN Disk Label.
 .TP
-\fB\fR --grub2-sparc-core iso_rr_path
+\fB--grub2-sparc-core\fR iso_rr_path
 Cause the content address and size of the given data file in the image
 to be written after the SUN Disk Label. Both numbers are counted in bytes.
 The address is written as 64 bit big\-endian number to byte 0x228.
