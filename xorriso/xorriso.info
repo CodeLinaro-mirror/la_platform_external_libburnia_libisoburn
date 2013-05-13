@@ -3095,6 +3095,10 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Comm
      -jidgo options are set and not command -as "mkisofs" was used,
      then -padding (300 kB by default) is not counted as part of the
      image size.
+     If an El Torito boot image file is already depicted, then command
+     -print_size automatically executes -boot_image "any" "next".  This
+     means that the properties of that boot image cannot be edited by
+     subsequent commands.
 
 -tell_media_space
      Print available space on the output medium and the free space after
@@ -4877,7 +4881,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -prog_help   prints help text:         Frontend.            (line 154)
 * -prompt   prompts for enter key:       Scripting.           (line 110)
 * -publisher   sets publisher id:        SetWrite.            (line 186)
-* -pvd_info   shows image id strings:    Inquiry.             (line 111)
+* -pvd_info   shows image id strings:    Inquiry.             (line 115)
 * -pwd   tells working directory in ISO: Navigate.            (line  20)
 * -pwdx   tells working directory on disk: Navigate.          (line  23)
 * -quoted_not_list   sets exclusions:    SetInsert.           (line  72)
@@ -4921,7 +4925,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -stdio_sync   controls stdio buffer:   SetWrite.            (line 318)
 * -stream_recording   controls defect management: SetWrite.   (line 299)
 * -system_id   sets system id:           SetWrite.            (line 201)
-* -tell_media_space   reports free space: Inquiry.            (line 100)
+* -tell_media_space   reports free space: Inquiry.            (line 104)
 * -temp_mem_limit   curbs memory consumption: Scripting.      (line  92)
 * -toc   shows list of sessions:         Inquiry.             (line  28)
 * -toc_of   shows list of sessions:      Inquiry.             (line  43)
@@ -5057,7 +5061,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Image, set volume id, -volid:          SetWrite.            (line 160)
 * Image, set volume set id, -volset_id:  SetWrite.            (line 181)
 * Image, set volume timestamp, -volume_date: SetWrite.        (line 208)
-* Image, show id strings, -pvd_info:     Inquiry.             (line 111)
+* Image, show id strings, -pvd_info:     Inquiry.             (line 115)
 * Insert, enable overwriting, -overwrite: SetInsert.          (line 127)
 * Insert, file exclusion absolute, -not_paths: SetInsert.     (line  55)
 * Insert, file exclusion from file, -not_list: SetInsert.     (line  67)
@@ -5209,7 +5213,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Write, enable HFS+, -hfsplus:          SetWrite.            (line  14)
 * Write, enable Joliet, -joliet:         SetWrite.            (line  10)
 * Write, fifo size, -fs:                 SetWrite.            (line 328)
-* Write, free space, -tell_media_space:  Inquiry.             (line 100)
+* Write, free space, -tell_media_space:  Inquiry.             (line 104)
 * Write, log problematic disk files, -errfile_log: Scripting. (line 118)
 * Write, log written sessions, -session_log: Scripting.       (line 138)
 * Write, padding image, -padding:        SetWrite.            (line 349)
@@ -5255,34 +5259,34 @@ Node: Charset142827
 Node: Exception145589
 Node: DialogCtl151709
 Node: Inquiry154307
-Node: Navigate160385
-Node: Verify168683
-Node: Restore177715
-Node: Emulation184802
-Node: Scripting194926
-Node: Frontend202087
-Node: Examples210162
-Node: ExDevices211340
-Node: ExCreate211999
-Node: ExDialog213284
-Node: ExGrowing214549
-Node: ExModifying215354
-Node: ExBootable215858
-Node: ExCharset216410
-Node: ExPseudo217231
-Node: ExCdrecord218129
-Node: ExMkisofs218446
-Node: ExGrowisofs219786
-Node: ExException220921
-Node: ExTime221375
-Node: ExIncBackup221834
-Node: ExRestore225814
-Node: ExRecovery226747
-Node: Files227317
-Node: Seealso228616
-Node: Bugreport229339
-Node: Legal229920
-Node: CommandIdx230931
-Node: ConceptIdx247233
+Node: Navigate160624
+Node: Verify168922
+Node: Restore177954
+Node: Emulation185041
+Node: Scripting195165
+Node: Frontend202326
+Node: Examples210401
+Node: ExDevices211579
+Node: ExCreate212238
+Node: ExDialog213523
+Node: ExGrowing214788
+Node: ExModifying215593
+Node: ExBootable216097
+Node: ExCharset216649
+Node: ExPseudo217470
+Node: ExCdrecord218368
+Node: ExMkisofs218685
+Node: ExGrowisofs220025
+Node: ExException221160
+Node: ExTime221614
+Node: ExIncBackup222073
+Node: ExRestore226053
+Node: ExRecovery226986
+Node: Files227556
+Node: Seealso228855
+Node: Bugreport229578
+Node: Legal230159
+Node: CommandIdx231170
+Node: ConceptIdx247472
 
 End Tag Table
