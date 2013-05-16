@@ -4,6 +4,7 @@ SVN trunk (to become libisoburn-1.3.0.tar.gz or higher)
            directories.
 * Bug fix: -as mkisofs -print-size failed with -isohybrid-mbr and a single
            boot image. Regression introduced by libisoburn-1.2.8.
+* Bug fix: -as mkisofs -path-list did not switch to --no-emul-toc by default.
 * Bug fix: Unspecified Expiration Time and Effective Time of ISO volume was
            represented by 0-bytes rather than ASCII '0' digits.
 * Bug fix: Reserved and unused fields of APM entries were not zeroed.
