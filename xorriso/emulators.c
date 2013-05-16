@@ -676,12 +676,12 @@ int Xorriso_genisofs_ignore(struct XorrisO *xorriso, char *whom,
    "-L", "-no-bak", "-no-cache-inodes",
    "-no-split-symlink-components", "-no-split-symlink-fields", "-nobak",
    "-force-rr", "-T",
-   "-no-iso-translate",
+   "-no-iso-translate", "-gui",
    ""
  };
  static char ignored_arg1_options[][41]= {
    "-check-session", "-hide-hfs", "-hide-hfs-list",
-   "-table-name", "-volset-seqno", "-volset-size",
+   "-table-name", "-volset-seqno", "-volset-size", "-sort",
    ""
  };
  int k;
