@@ -1766,8 +1766,13 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Commands
           higher it is, the lower will be the block address of the file
           data in the emerging ISO image.  Currently the boot catalog
           has a hardcoded weight of 1 billion.  Normally it should
-          occupy the block with the lowest possible address.  Data
-          files get added or loaded with initial weight 0.
+          occupy the block with the lowest possible address.
+          Data files which are loaded by -indev or -dev get a weight
+          between 1 and 2 exp 28 = 268,435,456, depending on their
+          block address. This shall keep them roughly in the same order
+          if the write method of modifying is applied.
+          Data files which are added by other commands get an initial
+          weight of 0.
           E.g.: -exec sort_weight 3 --
     show_stream
           shows the content stream chain of a data file.
@@ -5250,43 +5255,43 @@ Node: Insert46505
 Node: SetInsert56704
 Node: Manip65281
 Node: CmdFind74790
-Node: Filter89495
-Node: Writing94051
-Node: SetWrite103439
-Node: Bootable122190
-Node: Jigdo138580
-Node: Charset142827
-Node: Exception145589
-Node: DialogCtl151709
-Node: Inquiry154307
-Node: Navigate160624
-Node: Verify168922
-Node: Restore177954
-Node: Emulation185041
-Node: Scripting195165
-Node: Frontend202326
-Node: Examples210401
-Node: ExDevices211579
-Node: ExCreate212238
-Node: ExDialog213523
-Node: ExGrowing214788
-Node: ExModifying215593
-Node: ExBootable216097
-Node: ExCharset216649
-Node: ExPseudo217470
-Node: ExCdrecord218368
-Node: ExMkisofs218685
-Node: ExGrowisofs220025
-Node: ExException221160
-Node: ExTime221614
-Node: ExIncBackup222073
-Node: ExRestore226053
-Node: ExRecovery226986
-Node: Files227556
-Node: Seealso228855
-Node: Bugreport229578
-Node: Legal230159
-Node: CommandIdx231170
-Node: ConceptIdx247472
+Node: Filter89786
+Node: Writing94342
+Node: SetWrite103730
+Node: Bootable122481
+Node: Jigdo138871
+Node: Charset143118
+Node: Exception145880
+Node: DialogCtl152000
+Node: Inquiry154598
+Node: Navigate160915
+Node: Verify169213
+Node: Restore178245
+Node: Emulation185332
+Node: Scripting195456
+Node: Frontend202617
+Node: Examples210692
+Node: ExDevices211870
+Node: ExCreate212529
+Node: ExDialog213814
+Node: ExGrowing215079
+Node: ExModifying215884
+Node: ExBootable216388
+Node: ExCharset216940
+Node: ExPseudo217761
+Node: ExCdrecord218659
+Node: ExMkisofs218976
+Node: ExGrowisofs220316
+Node: ExException221451
+Node: ExTime221905
+Node: ExIncBackup222364
+Node: ExRestore226344
+Node: ExRecovery227277
+Node: Files227847
+Node: Seealso229146
+Node: Bugreport229869
+Node: Legal230450
+Node: CommandIdx231461
+Node: ConceptIdx247763
 
 End Tag Table
