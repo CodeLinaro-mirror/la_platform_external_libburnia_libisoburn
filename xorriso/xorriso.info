@@ -3882,7 +3882,7 @@ File: xorriso.info,  Node: Scripting,  Next: Frontend,  Prev: Emulation,  Up: Co
      "in_quotes" translates inside " and ' quotation.
      "with_quoted_input" translates inside and outside quotes.
      With the start program arguments there is mode:
-     "with_program_arguments" translates all program arguments.
+     "with_program_arguments" translates program arguments.
      Mode "encode_output" encodes output characters. It combines
      "encode_results" with "encode_infos". Inside single or double
      quotation marks encoding applies to 8-bit characters octal 001 to
@@ -5269,29 +5269,29 @@ Node: Verify169213
 Node: Restore178245
 Node: Emulation185332
 Node: Scripting195456
-Node: Frontend202617
-Node: Examples210692
-Node: ExDevices211870
-Node: ExCreate212529
-Node: ExDialog213814
-Node: ExGrowing215079
-Node: ExModifying215884
-Node: ExBootable216388
-Node: ExCharset216940
-Node: ExPseudo217761
-Node: ExCdrecord218659
-Node: ExMkisofs218976
-Node: ExGrowisofs220316
-Node: ExException221451
-Node: ExTime221905
-Node: ExIncBackup222364
-Node: ExRestore226344
-Node: ExRecovery227277
-Node: Files227847
-Node: Seealso229146
-Node: Bugreport229869
-Node: Legal230450
-Node: CommandIdx231461
-Node: ConceptIdx247763
+Node: Frontend202613
+Node: Examples210688
+Node: ExDevices211866
+Node: ExCreate212525
+Node: ExDialog213810
+Node: ExGrowing215075
+Node: ExModifying215880
+Node: ExBootable216384
+Node: ExCharset216936
+Node: ExPseudo217757
+Node: ExCdrecord218655
+Node: ExMkisofs218972
+Node: ExGrowisofs220312
+Node: ExException221447
+Node: ExTime221901
+Node: ExIncBackup222360
+Node: ExRestore226340
+Node: ExRecovery227273
+Node: Files227843
+Node: Seealso229142
+Node: Bugreport229865
+Node: Legal230446
+Node: CommandIdx231457
+Node: ConceptIdx247759
 
 End Tag Table

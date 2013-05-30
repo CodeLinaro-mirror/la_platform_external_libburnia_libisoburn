@@ -519,35 +519,6 @@ not_a_code:;
 }
 
 
-int Sfile_argv_bsl(int argc, char ***argv, int flag)
-{
- int i, ret, eaten;
- char **new_argv= NULL;
-
- if(argc <= 0)
-   return(0);
- new_argv= (char **) Smem_malloC(argc * sizeof(char *));
- if(new_argv == NULL)
-   return(-1);
- for(i= 0; i < argc; i++) {
-   new_argv[i]= strdup((*argv)[i]);
-   if(new_argv[i] == NULL)
-     {ret= -1; goto ex;}
-   ret= Sfile_bsl_interpreter(new_argv[i], strlen(new_argv[i]), &eaten, 0);
-   if(ret <= 0)
-     goto ex;
- }
- ret= 1;
-ex:;
- if(ret <= 0) {
-   if(new_argv != NULL)
-     free((char *) new_argv);
- } else
-   *argv= new_argv;
- return(ret);
-}
-
-
 /* @param flag bit0= only encode inside quotes
                bit1= encode < 32 outside quotes except 7, 8, 9, 10, 12, 13
                bit2= encode in any case above 126
