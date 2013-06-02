@@ -1,6 +1,10 @@
 SVN trunk (to become libisoburn-1.3.2.tar.gz or higher)
 ===============================================================================
-- no changes yet
+* Bug fix: -find -exec "sort_weight" did not mark the image as having
+           pending changes
+* Bug fix: -backslash_codes "with_program_arguments" was interpreted too late
+* New -pacifier behavior code "interval="
+* New -as mkisofs options --sort-weight-list and --sort-weight-patterns
 
 
 libisoburn-1.3.0.tar.gz  Fri May 17 2013
