@@ -1308,6 +1308,10 @@ File: xorrisofs.info,  Node: Miscellaneous,  Next: ExSimple,  Prev: Jigdo,  Up: 
      Suppress most messages of the program run, except those which
      indicate problems or errors.
 
+-gui
+     Increase the frequency of pacifier messages while writing an ISO
+     image.
+
 -log-file disk_path
      Truncate file disk_path to 0 size and redirect to it all messages
      which would normally appear on stderr. -log-file with empty text
@@ -1846,6 +1850,8 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -G   Fill System Area e.g. by MBR:     SystemArea.          (line  25)
 * -generic-boot   Fill System Area e.g. by MBR: SystemArea.   (line  32)
 * -graft-points   enable target=source pathspecs: SetInsert.  (line  31)
+* -gui   increase frequency of pacifier messages: Miscellaneous.
+                                                              (line  31)
 * -hard-disk-boot   El Torito boot image emulation: Bootable. (line  68)
 * -help   list supported options:        Miscellaneous.       (line  23)
 * -hfs-bless   HFS+ blessing ppc_bootdir: SetExtras.          (line 182)
@@ -1893,7 +1899,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line 114)
 * -joliet-long   allow longer Joliet names: SetExtras.        (line 117)
 * -l   allow 31 characters in ISO file names: SetCompl.       (line  63)
-* -log-file   redirect stderr messages:  Miscellaneous.       (line  31)
+* -log-file   redirect stderr messages:  Miscellaneous.       (line  35)
 * -m   exclude disk files from inserting: SetInsert.          (line  35)
 * -M   set path for loading existing ISO image: Loading.      (line  11)
 * -max-iso9660-filenames   allow 37 characters in ISO file names: SetCompl.
@@ -1951,10 +1957,10 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -untranslated-filenames   very relaxed filename rules: SetCompl.
                                                               (line  36)
 * -untranslated_name_len   untranslated file names: SetCompl. (line  39)
-* -v   enable verbous messages:          Miscellaneous.       (line  36)
+* -v   enable verbous messages:          Miscellaneous.       (line  40)
 * -V   set Volume Id:                    ImageId.             (line  13)
-* -verbose   enable verbous messages:    Miscellaneous.       (line  39)
-* -version   report program version:     Miscellaneous.       (line  42)
+* -verbose   enable verbous messages:    Miscellaneous.       (line  43)
+* -version   report program version:     Miscellaneous.       (line  46)
 * -volid   set Volume Id:                ImageId.             (line  23)
 * -volset   set Volume Set Id:           ImageId.             (line  26)
 * -x   exclude disk files from inserting: SetInsert.          (line  45)
@@ -2116,7 +2122,8 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * MBR, append partition, -append_partition: SystemArea.       (line 128)
 * MBR, sectors per head, -partition_sec_hd: SystemArea.       (line  99)
 * MD5, record and load, --md5:           SetExtras.           (line  84)
-* Message output, redirect stderr, -log-file: Miscellaneous.  (line  31)
+* Message output, increase frequency, -gui: Miscellaneous.    (line  31)
+* Message output, redirect stderr, -log-file: Miscellaneous.  (line  35)
 * Message output, suppress, -quiet:      Miscellaneous.       (line  27)
 * Mountability, by non-trivial partition 1, -partition_offset: SystemArea.
                                                               (line  87)
@@ -2133,7 +2140,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Permissions, for all directories, -dir-mode: SetProduct.    (line  85)
 * Preparer Id, set, -p:                  ImageId.             (line  54)
 * Problems, reporting:                   Bugreport.           (line   6)
-* Program version, report, -version:     Miscellaneous.       (line  42)
+* Program version, report, -version:     Miscellaneous.       (line  46)
 * Publisher Id, set, -P, -publisher:     ImageId.             (line  30)
 * Rock Ridge, (enabled by default), -R, -rock: SetExtras.     (line   8)
 * Rock Ridge, _definition:               Standards.           (line  14)
@@ -2149,7 +2156,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * System Id, set, -sysid:                ImageId.             (line  49)
 * Table-of-content, emulation off, --no-emul-toc: SetProduct. (line  44)
 * Table-of-content, emulation, --emul-toc: SetProduct.        (line  35)
-* Verbosity, high, -v, -verbose:         Miscellaneous.       (line  36)
+* Verbosity, high, -v, -verbose:         Miscellaneous.       (line  40)
 * Volume Id, set, -V, -volid:            ImageId.             (line  13)
 * Volume Set Id, set, -volset:           ImageId.             (line  26)
 * xattr, record and load, --xattr:       SetExtras.           (line  77)
@@ -2179,19 +2186,19 @@ Node: SystemArea39904
 Node: Charset50201
 Node: Jigdo51227
 Node: Miscellaneous55494
-Node: Examples57050
-Node: ExSimple57536
-Node: ExGraft58015
-Node: ExMkisofs59262
-Node: ExGrowisofs60515
-Node: ExIncBackup61687
-Node: ExIncBckAcc64795
-Node: ExBootable66471
-Node: Files68563
-Node: Seealso69637
-Node: Bugreport70293
-Node: Legal70874
-Node: CommandIdx71769
-Node: ConceptIdx86187
+Node: Examples57138
+Node: ExSimple57624
+Node: ExGraft58103
+Node: ExMkisofs59350
+Node: ExGrowisofs60603
+Node: ExIncBackup61775
+Node: ExIncBckAcc64883
+Node: ExBootable66559
+Node: Files68651
+Node: Seealso69725
+Node: Bugreport70381
+Node: Legal70962
+Node: CommandIdx71857
+Node: ConceptIdx86413
 
 End Tag Table
