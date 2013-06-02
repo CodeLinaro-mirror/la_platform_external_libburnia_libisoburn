@@ -3790,6 +3790,10 @@ said programs trigger comparable actions.
      X of Y MB written (fifo nn%) [buf mmm%]
      "mkisofs"
      nn% done, estimate finish Tue Jul 15 20:13:28 2008
+     The frequency of the messages can be adjusted by
+     "interval=number"
+     where number gives the seconds between two messages. Permissible
+     settings are 0.1 to 60.0.
 
 -scdbackup_tag list_path record_name
      Set the parameter "name" for a scdbackup checksum record.  It will
@@ -4906,7 +4910,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -rom_toc_scan   searches for sessions: Loading.             (line 214)
 * -rr_reloc_dir   sets name of relocation directory: SetWrite.
                                                               (line 141)
-* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 173)
+* -scdbackup_tag   enables scdbackup checksum tag: Emulation. (line 177)
 * -scsi_log   reports SCSI commands:     Scripting.           (line 147)
 * -session_log   logs written sessions:  Scripting.           (line 138)
 * -session_string   composes session info line: Inquiry.      (line  78)
@@ -4973,7 +4977,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Backslash Interpretation, _definition: Processing.          (line  52)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 193)
 * Backup, enable features, -for_backup:  Loading.             (line 188)
-* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 173)
+* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 177)
 * Blank media, _definition:              Media.               (line  29)
 * Blind growing, _definition:            Methods.             (line  40)
 * Bootability, control, -boot_image:     Bootable.            (line  26)
@@ -5268,30 +5272,30 @@ Node: Navigate160915
 Node: Verify169213
 Node: Restore178245
 Node: Emulation185332
-Node: Scripting195456
-Node: Frontend202613
-Node: Examples210688
-Node: ExDevices211866
-Node: ExCreate212525
-Node: ExDialog213810
-Node: ExGrowing215075
-Node: ExModifying215880
-Node: ExBootable216384
-Node: ExCharset216936
-Node: ExPseudo217757
-Node: ExCdrecord218655
-Node: ExMkisofs218972
-Node: ExGrowisofs220312
-Node: ExException221447
-Node: ExTime221901
-Node: ExIncBackup222360
-Node: ExRestore226340
-Node: ExRecovery227273
-Node: Files227843
-Node: Seealso229142
-Node: Bugreport229865
-Node: Legal230446
-Node: CommandIdx231457
-Node: ConceptIdx247759
+Node: Scripting195634
+Node: Frontend202791
+Node: Examples210866
+Node: ExDevices212044
+Node: ExCreate212703
+Node: ExDialog213988
+Node: ExGrowing215253
+Node: ExModifying216058
+Node: ExBootable216562
+Node: ExCharset217114
+Node: ExPseudo217935
+Node: ExCdrecord218833
+Node: ExMkisofs219150
+Node: ExGrowisofs220490
+Node: ExException221625
+Node: ExTime222079
+Node: ExIncBackup222538
+Node: ExRestore226518
+Node: ExRecovery227451
+Node: Files228021
+Node: Seealso229320
+Node: Bugreport230043
+Node: Legal230624
+Node: CommandIdx231635
+Node: ConceptIdx247937
 
 End Tag Table

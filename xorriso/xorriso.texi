@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.3.1, Mai 29, 2013"
+@c man .TH XORRISO 1 "Version 1.3.1, Jun 02, 2013"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -5047,6 +5047,13 @@ X of Y MB written (fifo nn%) [buf mmm%]
 "mkisofs" 
 @*
 nn% done, estimate finish Tue Jul 15 20:13:28 2008
+@*
+The frequency of the messages can be adjusted by
+@*
+"interval=number"
+@*
+where number gives the seconds between two messages. Permissible settings
+are 0.1 to 60.0.
 @c man .TP
 @item -scdbackup_tag list_path record_name
 @kindex -scdbackup_tag   enables scdbackup checksum tag
