@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.3.1, Jun 02, 2013"
+@c man .TH XORRISO 1 "Version 1.3.1, Jun 27, 2013"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2661,7 +2661,8 @@ newly purchased BD-RE or BD-R, re-format DVD-RAM or BD-RE.
 @*
 Defined modes are:
 @*
-  as_needed, full, fast, by_index_<num>, fast_by_index_<num> 
+  as_needed, full, fast, by_index_<num>, fast_by_index_<num>,
+  by_size_<num>, fast_by_size_<num>, without_spare 
 @*
 "as_needed" formats yet unformatted DVD-RW, DVD-RAM, BD-RE, or blank
 unformatted BD-R. Other media are left untouched.
@@ -2679,8 +2680,13 @@ mode word. E.g: "by_index_3".
 "by_size_" selects a format out of the descriptor list which provides at
 least the given size. That size is to be appended to the mode word.
 E.g: "by_size_4100m". This applies to media with Defect Management.
+On BD-RE it will not choose format 0x31, which offers no Defect Management.
 @*
 "fast_by_size_" does the same as "by_size_" but tries to be quicker.
+@*
+"without_spare" selects the largest format out of the descriptor list
+which provides no Spare Area for Defect Management. On BD-RE this
+will be format 0x31.
 @*
 The formatting action has no effect on media if -dummy is activated.
 @*
