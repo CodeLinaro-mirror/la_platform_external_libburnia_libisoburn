@@ -234,6 +234,7 @@ Xorriso_option_move;
 Xorriso_option_msg_op;
 Xorriso_option_mvi;
 Xorriso_option_no_rc;
+Xorriso_option_named_pipe_loop;
 Xorriso_option_not_leaf;
 Xorriso_option_not_list;
 Xorriso_option_not_mgt;

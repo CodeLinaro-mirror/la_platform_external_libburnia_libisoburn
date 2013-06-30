@@ -99,5 +99,8 @@ int Xorriso_msg_op_parse_bulk(struct XorrisO *xorriso,
 int Xorriso_launch_frontend(struct XorrisO *xorriso, int argc, char **argv,
                            char *cmd_pipe_adr, char *reply_pipe_adr, int flag);
 
+int Xorriso_named_pipe_loop(struct XorrisO *xorriso, 
+                            char *pipe_paths[3], int flag);
+
 #endif /* ! Xorriso_pvt_textio_includeD */
 
