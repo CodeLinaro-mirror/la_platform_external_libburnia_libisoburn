@@ -103,6 +103,7 @@ int Xorriso_set_signal_handling(struct XorrisO *xorriso, int flag)
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FATAL", 0);
    return(-1);
  }
+ mode|= 256; /* Ignore SIGPIPE */
 
  /* <<< */
  sprintf(xorriso->info_text, "burn_set_signal_handling(%d)", mode);
