@@ -295,6 +295,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->do_strict_acl= 0;
  m->dialog= 0;
  m->bsl_interpretation= 0;
+ m->sh_style_result= 0;
  m->search_mode= 0;
  m->structured_search= 1;
  m->do_iso_rr_pattern= 1;

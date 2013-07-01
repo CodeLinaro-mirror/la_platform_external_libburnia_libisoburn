@@ -2676,7 +2676,7 @@ int Xorriso_findi_action(struct XorrisO *xorriso, struct FindjoB *job,
    ret= 1;
    
  } else { /* includes : 15 in_iso */
-   Text_shellsafe(show_path, xorriso->result_line, 0);
+   Xorriso_esc_filepath(xorriso, show_path, xorriso->result_line, 0);
    strcat(xorriso->result_line, "\n");
    Xorriso_result(xorriso, 0);
    ret= 1;

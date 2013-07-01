@@ -102,5 +102,8 @@ int Xorriso_launch_frontend(struct XorrisO *xorriso, int argc, char **argv,
 int Xorriso_named_pipe_loop(struct XorrisO *xorriso, 
                             char *pipe_paths[3], int flag);
 
+char *Xorriso_esc_filepath(struct XorrisO *xorriso,
+                           char *in_text, char *out_text, int flag);
+
 #endif /* ! Xorriso_pvt_textio_includeD */
 

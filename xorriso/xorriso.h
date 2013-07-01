@@ -1664,6 +1664,7 @@ int Xorriso_option_mvi(struct XorrisO *xorriso, int argc, char **argv,
                       int *idx, int flag);
 
 /* Option -named_pipe_loop */
+/* @since 1.3.2 */
 int Xorriso_option_named_pipe_loop(struct XorrisO *xorriso, char *stdin_pipe,
                                    char *stdout_pipe, char *stderr_pipe,
                                    int flag);
@@ -1848,6 +1849,11 @@ int Xorriso_option_setfattr_listi(struct XorrisO *xorriso, char *path,
 */
 int Xorriso_option_set_filter(struct XorrisO *xorriso, char *name,
                               int argc, char **argv, int *idx, int flag);
+
+/* Option -sh_style_result */
+/* @since 1.3.2 */
+int Xorriso_option_sh_style_result(struct XorrisO *xorriso, char *mode,
+                                   int flag);
 
 /* Command -signal_handling */
 /* @param flag bit0= do not yet install the eventual handler

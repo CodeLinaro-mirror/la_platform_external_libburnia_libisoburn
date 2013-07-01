@@ -276,6 +276,7 @@ Xorriso_option_setfacl_listi;
 Xorriso_option_setfattri;
 Xorriso_option_setfattr_listi;
 Xorriso_option_set_filter;
+Xorriso_option_sh_style_result;
 Xorriso_option_signal_handling;
 Xorriso_option_sleep;
 Xorriso_option_speed;

@@ -517,7 +517,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "prog","prog_help","publisher","quoted_not_list","quoted_path_list",
     "reassure","report_about","rockridge",
     "rom_toc_scan","rr_reloc_dir","scsi_log",
-    "session_log","signal_handling","sleep",
+    "session_log","sh_style_result","signal_handling","sleep",
     "speed","split_size","status","status_history_max",
     "stdio_sync","stream_recording","system_id","temp_mem_limit","toc_of",
     "uid","unregister_filter","use_readline","volid","volset_id",
@@ -641,6 +641,7 @@ int Xorriso_cmd_sorting_rank(struct XorrisO *xorriso,
    "errfile_log", "session_log", "scsi_log",
    "options_from_file", "list_delimiter",
    "print", "print_info", "print_mark", "prompt", "sleep",
+   "sh_style_result",
 
    "* Drive and media related inquiry actions (1):",
    "devices", "device_links",
@@ -1703,6 +1704,10 @@ next_command:;
  } else if(strcmp(cmd,"show_stream")==0 || strcmp(cmd,"show_stream_r")==0) {
    ret= Xorriso_option_set_filter(xorriso, "", argc, argv, idx,
                                   (strcmp(cmd,"show_stream_r")==0) | 2 | 4);
+
+ } else if(strcmp(cmd,"sh_style_result")==0) {
+   (*idx)++;
+   ret= Xorriso_option_sh_style_result(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"signal_handling")==0) {
    (*idx)++;

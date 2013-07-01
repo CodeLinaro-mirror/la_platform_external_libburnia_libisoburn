@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.3.1, Jun 29, 2013"
+.TH XORRISO 1 "Version 1.3.1, Jul 01, 2013"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -4422,6 +4422,18 @@ quotation marks.
 .br
 For brevity the list delimiter is referred as "\-\-"
 throughout this text.
+.TP
+\fB\-sh_style_result\fR "on"|"off"
+Make the result output of some filesystem inspection commands look more like
+the output of equivalent shell commands. The most important effect is to
+prevent the wrapping of file addresses into quotation marks with commands
+  \-pwd \-pwdx \-ls \-lsd \-lsl \-lsdl \-lsx \-lsdx \-lslx \-lsdlx
+  \-du \-dus \-dux \-dusx \-findx \-find
+.br
+This will make ambigous the representation of file names which contain
+newline characters. On the other hand it should facilitate integration
+of xorriso into shell scripts which already use the corresponding
+shell commands.
 .TP
 \fB\-backslash_codes\fR "on"|"off"|mode[:mode]
 Enable or disable the interpretation of symbolic representations of special
