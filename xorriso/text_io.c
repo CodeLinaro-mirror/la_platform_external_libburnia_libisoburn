@@ -3695,6 +3695,8 @@ ex:;
 }
 
 
+/* @param flag bit0= do not issue prompt messages on info channel
+*/
 int Xorriso_msg_op_parse_bulk(struct XorrisO *xorriso,
                               char *prefix, char *separators,
                               int max_words, int pflag, int bulk_lines,
@@ -3705,16 +3707,18 @@ int Xorriso_msg_op_parse_bulk(struct XorrisO *xorriso,
  struct Xorriso_lsT *input_list= NULL, *input_end= NULL, *new_lst, *lst;
  char *pline= NULL;
 
- sprintf(xorriso->info_text,
+ if(!(flag & 1)) {
+   sprintf(xorriso->info_text,
     "Enter %d groups of lines. Each group begins by a line which tells the\n",
-    bulk_lines);
- Xorriso_info(xorriso, 0);
- sprintf(xorriso->info_text,
+           bulk_lines);
+   Xorriso_info(xorriso, 0);
+   sprintf(xorriso->info_text,
     "number of following lines in the group. Then come the announced lines\n");
- Xorriso_info(xorriso, 0);
- sprintf(xorriso->info_text,
+   Xorriso_info(xorriso, 0);
+   sprintf(xorriso->info_text,
     "Do this blindly. No further prompt will appear. Best be a computer.\n");
- Xorriso_info(xorriso, 0);
+   Xorriso_info(xorriso, 0);
+ }
 
  Xorriso_alloc_meM(pline, char, SfileadrL);
 
