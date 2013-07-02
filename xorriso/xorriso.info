@@ -4091,6 +4091,12 @@ File: xorriso.info,  Node: Frontend,  Next: ExDevices,  Prev: Scripting,  Up: Co
      number_of_input_texts should not be extremely high. On the other
      hand, large transactions of command, input texts, and results are
      desirable if connection latency is an issue.
+     *parse_silently*
+     Like "parse" but not issueing a prompting message. Confusing to
+     humans.
+     *parse_bulk_silently*
+     Like "parse_bulk" but not issueing a prompting message. Confusing
+     to humans.
      *compare_sev*
      The parameter_text should contain two comma separated severity
      texts as issued by this program. Like "SORRY,UPDATE". See also
@@ -4866,7 +4872,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -jigdo   clears JTE or or adds parameter to JTE: Jigdo.     (line  33)
 * -joliet   enables production of Joliet tree: SetWrite.      (line  10)
 * -launch_frontend   starts frontend program at pipes: Frontend.
-                                                              (line 134)
+                                                              (line 140)
 * -list_arg_sorting   prints sorting order of -x: ArgSort.    (line  27)
 * -list_delimiter   replaces '--':       Scripting.           (line  60)
 * -list_extras   lists compile time extra features: Scripting.
@@ -4898,7 +4904,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -msg_op   perform operations on program messages: Frontend. (line  30)
 * -mv   renames files in ISO image:      Manip.               (line  42)
 * -mv   renames single file in ISO image: Manip.              (line  35)
-* -named_pipe_loop   enters EOF resistant dialog: Frontend.   (line 117)
+* -named_pipe_loop   enters EOF resistant dialog: Frontend.   (line 123)
 * -no_rc   disables startup files:       Scripting.           (line   7)
 * -not_leaf   sets exclusion pattern:    SetInsert.           (line  62)
 * -not_list   sets exclusions from disk file: SetInsert.      (line  67)
@@ -4921,8 +4927,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -print_info   prints message text line: Scripting.          (line 113)
 * -print_mark   prints synchronizing text line: Scripting.    (line 116)
 * -print_size   predicts image size:     Inquiry.             (line  91)
-* -prog   sets program name:             Frontend.            (line 169)
-* -prog_help   prints help text:         Frontend.            (line 172)
+* -prog   sets program name:             Frontend.            (line 175)
+* -prog_help   prints help text:         Frontend.            (line 178)
 * -prompt   prompts for enter key:       Scripting.           (line 121)
 * -publisher   sets publisher id:        SetWrite.            (line 186)
 * -pvd_info   shows image id strings:    Inquiry.             (line 115)
@@ -5040,7 +5046,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Dialog, bring text into history, -history: Scripting.       (line  44)
 * Dialog, confirmation question, -reassure: DialogCtl.        (line  32)
 * Dialog, enable dialog mode, -dialog:   DialogCtl.           (line   7)
-* Dialog, EOF resistant, -named_pipe_loop: Frontend.          (line 117)
+* Dialog, EOF resistant, -named_pipe_loop: Frontend.          (line 123)
 * Dialog, line editing, -use_readline:   DialogCtl.           (line  28)
 * Dialog, terminal geometry, -page:      DialogCtl.           (line  19)
 * Directories, copy, -cp_clone:          Insert.              (line 192)
@@ -5083,7 +5089,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Filter, unregister, -unregister_filter: Filter.             (line  48)
 * Filter, zisofs parameters, -zisofs:    SetWrite.            (line 272)
 * Frontend program, start at pipes, -launch_frontend: Frontend.
-                                                              (line 134)
+                                                              (line 140)
 * GPT, _definition:                      Extras.              (line  38)
 * Group, global in ISO image, -gid:      SetWrite.            (line 268)
 * Group, in ISO image, -chgrp:           Manip.               (line  57)
@@ -5197,7 +5203,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Program, end without writing, -rollback_end: Scripting.     (line 170)
 * Program, list extra features, -list_extras: Scripting.      (line  26)
 * Program, print help text, -help:       Scripting.           (line  20)
-* Program, print help text, -prog_help:  Frontend.            (line 172)
+* Program, print help text, -prog_help:  Frontend.            (line 178)
 * Program, print message text line, -print_info: Scripting.   (line 113)
 * Program, print result text line, -print: Scripting.         (line 110)
 * Program, print synchronizing text line, -print_mark: Scripting.
@@ -5205,7 +5211,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Program, print version, -version:      Scripting.           (line  23)
 * Program, prompt for enter key, -prompt: Scripting.          (line 121)
 * Program, replace --, -list_delimiter:  Scripting.           (line  60)
-* Program, set name, -prog:              Frontend.            (line 169)
+* Program, set name, -prog:              Frontend.            (line 175)
 * Program, show current settings, -status: Scripting.         (line  47)
 * Program, status history, -status_history_max: Scripting.    (line  56)
 * Program, wait a time span, -sleep:     Scripting.           (line 125)
@@ -5314,28 +5320,28 @@ Node: Restore178554
 Node: Emulation185641
 Node: Scripting195943
 Node: Frontend203714
-Node: Examples212776
-Node: ExDevices213954
-Node: ExCreate214613
-Node: ExDialog215898
-Node: ExGrowing217163
-Node: ExModifying217968
-Node: ExBootable218472
-Node: ExCharset219024
-Node: ExPseudo219845
-Node: ExCdrecord220743
-Node: ExMkisofs221060
-Node: ExGrowisofs222400
-Node: ExException223535
-Node: ExTime223989
-Node: ExIncBackup224448
-Node: ExRestore228428
-Node: ExRecovery229361
-Node: Files229931
-Node: Seealso231230
-Node: Bugreport231953
-Node: Legal232534
-Node: CommandIdx233545
-Node: ConceptIdx250061
+Node: Examples212994
+Node: ExDevices214172
+Node: ExCreate214831
+Node: ExDialog216116
+Node: ExGrowing217381
+Node: ExModifying218186
+Node: ExBootable218690
+Node: ExCharset219242
+Node: ExPseudo220063
+Node: ExCdrecord220961
+Node: ExMkisofs221278
+Node: ExGrowisofs222618
+Node: ExException223753
+Node: ExTime224207
+Node: ExIncBackup224666
+Node: ExRestore228646
+Node: ExRecovery229579
+Node: Files230149
+Node: Seealso231448
+Node: Bugreport232171
+Node: Legal232752
+Node: CommandIdx233763
+Node: ConceptIdx250279
 
 End Tag Table
