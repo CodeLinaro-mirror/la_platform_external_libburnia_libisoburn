@@ -252,6 +252,7 @@ EXTRA_DIST = \
 	frontend/frontend_pipes_xorriso.c \
 	frontend/README-tcltk \
 	frontend/xorriso-tcltk \
+	frontend/sh_on_named_pipes.sh \
 	README \
 	AUTHORS \
 	CONTRIBUTORS \

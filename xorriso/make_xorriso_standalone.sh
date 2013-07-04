@@ -238,6 +238,7 @@ copy_files \
  frontend/frontend_pipes_xorriso.c \
  frontend/README-tcltk \
  frontend/xorriso-tcltk \
+ frontend/sh_on_named_pipes.sh \
  "$lone_dir"/frontend
 
 
