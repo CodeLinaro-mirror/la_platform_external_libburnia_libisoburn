@@ -107,7 +107,6 @@ int Xorriso_lst_new(struct Xorriso_lsT **lstring, char *text,
                     bit0= Return new object address in *entry
                     bit1= do not copy data (e.g. because *data is invalid)
                     bit2= attach data directly by pointer rather than by copying
-                    bit2= attach data directly by pointer rather than by copying
     @return <=0 error, 1 ok
 */
 int Xorriso_lst_append_binary(struct Xorriso_lsT **entry,

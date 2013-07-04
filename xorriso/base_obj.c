@@ -294,6 +294,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->do_restore_sort_lba= 0;
  m->do_strict_acl= 0;
  m->dialog= 0;
+ m->buffered_dialog= NULL;
  m->bsl_interpretation= 0;
  m->sh_style_result= 0;
  m->search_mode= 0;

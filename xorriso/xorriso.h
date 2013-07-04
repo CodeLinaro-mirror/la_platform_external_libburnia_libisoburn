@@ -1665,9 +1665,9 @@ int Xorriso_option_mvi(struct XorrisO *xorriso, int argc, char **argv,
 
 /* Option -named_pipe_loop */
 /* @since 1.3.2 */
-int Xorriso_option_named_pipe_loop(struct XorrisO *xorriso, char *stdin_pipe,
-                                   char *stdout_pipe, char *stderr_pipe,
-                                   int flag);
+int Xorriso_option_named_pipe_loop(struct XorrisO *xorriso, char *mode,
+                                   char *stdin_pipe, char *stdout_pipe,
+                                   char *stderr_pipe, int flag);
 
 /* Command -no_rc */
 int Xorriso_option_no_rc(struct XorrisO *xorriso, int flag);
