@@ -5,6 +5,10 @@ SVN trunk (to become libisoburn-1.3.2.tar.gz or higher)
 * Bug fix: -backslash_codes "with_program_arguments" was interpreted too late
 * New -pacifier behavior code "interval="
 * New -as mkisofs options --sort-weight-list and --sort-weight-patterns
+* New -format mode "without_spare" (for BD-RE)
+* New command -named_pipe_loop
+* New command -sh_style_result
+* New -msg_op opcdoes "parse_silently" and "parse_bulk_silently"
 
 
 libisoburn-1.3.0.tar.gz  Fri May 17 2013
