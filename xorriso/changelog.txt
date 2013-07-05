@@ -14803,17 +14803,31 @@ xorriso/make_xorriso_standalone.sh
 xorriso/xorriso_makefile_am.txt
 Integrating frontend/sh_on_named_pipes.sh into docs and delivery system
 
+2013.07.05.072400  [5106]
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+05 Jul 2013 []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Corrected a typo in change logs
+
+------------------------------------ cycle  - xorriso-1.3.1 - 2013.07.05.072400
+* New -format mode "without_spare" (for BD-RE)
+* New command -named_pipe_loop
+* New -msg_op opcodes "parse_silently" and "parse_bulk_silently"
+
+
   []
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.3.1 - 2013.07.05.072400
-* New -format mode "without_spare" (for BD-RE)
-* New command -named_pipe_loop
-* New -msg_op opcdoes "parse_silently" and "parse_bulk_silently"
-
+------------------------------------ cycle  - xorriso-1.3.1 - 
 
   []
 ChangeLog
