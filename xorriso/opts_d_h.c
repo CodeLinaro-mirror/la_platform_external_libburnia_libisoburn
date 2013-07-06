@@ -2263,7 +2263,7 @@ ex:;
 /* Option -history */
 int Xorriso_option_history(struct XorrisO *xorriso, char *line, int flag)
 {
- Xorriso_dialog_input(xorriso,line,strlen(line)+1,2);
+ Xorriso_dialog_input(xorriso, line, strlen(line) + 1, 2 | 32);
  return(1);
 }
 
