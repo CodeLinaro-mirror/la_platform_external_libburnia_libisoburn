@@ -14809,7 +14809,7 @@ xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
-05 Jul 2013 []
+05 Jul 2013 [5107]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
@@ -14819,6 +14819,29 @@ Corrected a typo in change logs
 * New -format mode "without_spare" (for BD-RE)
 * New command -named_pipe_loop
 * New -msg_op opcodes "parse_silently" and "parse_bulk_silently"
+
+
+2013.07.05.164001  [5108]
+xorriso/xorriso.h
+xorriso/opts_i_o.c
+Bug fix: Missing or empty parameter with -dus was interpreted as "*" rather than "."
+
+2013.07.06.110101  [5109]
+xorriso/opts_d_h.c
+xorriso/text_io.c
+Bug fix: readline history was spammed by -msg_op parsing and pipe loops
+
+
+2013.07.22.202742  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.3.1 - 2013.07.22.202742
+* Bug fix: Missing or empty parameter with -dus was interpreted as "*" rather than "."
+* Bug fix: readline history was spammed by -msg_op parsing and pipe loops
+* Bug fix: (libburn) xorriso aborted on SIGCONT, SIGTSTP, SIGTTIN, SIGTTOU
 
 
   []
@@ -14848,12 +14871,6 @@ Important: When adding a public API function then add its name to file
                                     TODO
 ===============================================================================
 
-
->>> xorriso as slave process accumulates command history
-    Does this make any sense ?
-
->>>  -dus ""  lists all items of the current directory
-              rather than the current directory itself
 
 
 - GRUB2 patching

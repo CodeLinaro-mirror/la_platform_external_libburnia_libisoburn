@@ -3,6 +3,11 @@ SVN trunk (to become libisoburn-1.3.2.tar.gz or higher)
 * Bug fix: -find -exec "sort_weight" did not mark the image as having
            pending changes
 * Bug fix: -backslash_codes "with_program_arguments" was interpreted too late
+* Bug fix: Missing or empty parameter with -dus was interpreted as "*" rather
+           than "."
+* Bug fix: readline history was spammed by -msg_op parsing and pipe loops
+* Bug fix: xorriso aborted on SIGCONT, SIGTSTP, SIGTTIN, SIGTTOU
+* Improved granularity of SCSI log time measurement, now with timestamp
 * New -pacifier behavior code "interval="
 * New -as mkisofs options --sort-weight-list and --sort-weight-patterns
 * New -format mode "without_spare" (for BD-RE)
