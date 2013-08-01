@@ -2236,9 +2236,9 @@ It will also boot from optical media.
 @*
 @sp 1
   $ xorrisofs -o output.iso \
-@*  
+@*
       -b isolinux/isolinux.bin -c isolinux/boot.cat \
-@*  
+@*
       -no-emul-boot -boot-load-size 4 -boot-info-table \
 @*
       -isohybrid-mbr /usr/lib/syslinux/isohdpfx.bin \

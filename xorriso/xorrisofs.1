@@ -1686,7 +1686,9 @@ and its first parttion will start at hard disk block 64.
 It will also boot from optical media.
 .br
   $ xorrisofs \-o output.iso \\
+.br
       \-b isolinux/isolinux.bin \-c isolinux/boot.cat \\
+.br
       \-no\-emul\-boot \-boot\-load\-size 4 \-boot\-info\-table \\
 .br
       \-isohybrid\-mbr /usr/lib/syslinux/isohdpfx.bin \\
