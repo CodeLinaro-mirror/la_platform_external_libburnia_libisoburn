@@ -838,6 +838,19 @@ characters from at most 3 characters.
      search --fs-uuid --set YYYY-MM-DD-hh-mm-ss-cc
      E.g. 2010040711405800 is 7 Apr 2010 11:40:58 (+0 centiseconds).
 
+--application_use character|0xXY|disk_path
+     Specify the content of the Application Use field which can take at
+     most 512 bytes.
+     If the parameter of this command is empty, then the field is filled
+     with 512 0-bytes. If it is a single character, then it gets
+     repeated 512 times.  If it begins by "0x" followed by two hex
+     digits [0-9a-fA-F], then the digits are read as byte value which
+     gets repeated 512 times.
+     Any other parameter text is used as disk_path to open a data file
+     and to read up to 512 bytes from it. If the file is smaller than
+     512 bytes, then the remaining bytes in the field get set to binary
+     0.
+
 
 File: xorrisofs.info,  Node: Bootable,  Next: SystemArea,  Prev: ImageId,  Up: Options
 
@@ -1766,6 +1779,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * Menu:
 
 * --acl   Recording of ACLs:             SetExtras.           (line  71)
+* --application_use  set Application Use field: ImageId.      (line  90)
 * --boot-catalog-hide   Hide El Torito boot catalog: Bootable.
                                                               (line 114)
 * --efi-boot   El Torito EFI boot image: Bootable.            (line  58)
@@ -2095,6 +2109,8 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * ISO file names, very relaxed rules, -U, -untranslated-filenames: SetCompl.
                                                               (line  29)
 * ISO image size, predict, -print-size:  Miscellaneous.       (line   8)
+* ISO image, set Application Use field, --application_use: ImageId.
+                                                              (line  90)
 * ISO image, set timestamps, --modification-date=: ImageId.   (line  82)
 * ISO level 1, enforce directory names, -disallow_dir_id_ext: SetCompl.
                                                               (line  24)
@@ -2181,24 +2197,24 @@ Node: SetCompl19092
 Node: SetExtras21688
 Node: SetHide30097
 Node: ImageId31405
-Node: Bootable34910
-Node: SystemArea39904
-Node: Charset50201
-Node: Jigdo51227
-Node: Miscellaneous55494
-Node: Examples57138
-Node: ExSimple57624
-Node: ExGraft58103
-Node: ExMkisofs59350
-Node: ExGrowisofs60603
-Node: ExIncBackup61775
-Node: ExIncBckAcc64883
-Node: ExBootable66559
-Node: Files68651
-Node: Seealso69725
-Node: Bugreport70381
-Node: Legal70962
-Node: CommandIdx71857
-Node: ConceptIdx86413
+Node: Bootable35573
+Node: SystemArea40567
+Node: Charset50864
+Node: Jigdo51890
+Node: Miscellaneous56157
+Node: Examples57801
+Node: ExSimple58287
+Node: ExGraft58766
+Node: ExMkisofs60013
+Node: ExGrowisofs61266
+Node: ExIncBackup62438
+Node: ExIncBckAcc65546
+Node: ExBootable67222
+Node: Files69314
+Node: Seealso70388
+Node: Bugreport71044
+Node: Legal71625
+Node: CommandIdx72520
+Node: ConceptIdx87149
 
 End Tag Table

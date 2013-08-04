@@ -587,7 +587,8 @@ int Xorriso_genisofs_count_args(struct XorrisO *xorriso, int argc, char **argv,
     ""
  };
  static char arg1_options[][41]= {
-    "-abstract", "-A", "-appid", "-biblio", "-b", "-B", "-boot-load-seg",
+    "-abstract", "-A", "-appid", "--application_use",
+    "-biblio", "-b", "-B", "-boot-load-seg",
     "-boot-load-size", "-C", "-c", "-check-session", "-copyright",
     "-dir-mode", "-eltorito-id", "-eltorito-selcrit",
     "-file-mode", "-G", "-gid", "-hide", "-hide-list",
@@ -793,6 +794,7 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 "  -abstract FILE              Set Abstract filename",
 "  -biblio FILE                Set Bibliographic filename",
 "  -copyright FILE             Set Copyright filename",
+"  --application_use CHAR|PATH  Set content of Application Use field",
 "  -jigdo-jigdo FILE           Produce a jigdo .jigdo file as well as the .iso",
 "  -jigdo-template FILE        Produce a jigdo .template file as well as the .iso",
 "  -jigdo-min-file-size SIZE   Minimum size for a file to be listed in the jigdo file", 
@@ -1665,6 +1667,7 @@ not_enough_args:;
              strcmp(argpt, "-p")==0 || strcmp(argpt, "-preparer")==0 ||
              strcmp(argpt, "-P")==0 || strcmp(argpt, "-publisher")==0 ||
              strcmp(argpt, "-A")==0 || strcmp(argpt, "-appid")==0 ||
+             strcmp(argpt, "--application_use")==0 ||
              strcmp(argpt, "-sysid")==0 ||
              strcmp(argpt, "-biblio")==0 ||
              strcmp(argpt, "-copyright")==0 ||
@@ -1693,6 +1696,8 @@ not_enough_args:;
        ret= Xorriso_option_copyright_file(xorriso, argv[i], 0);
      else if(strcmp(argpt, "-abstract")==0)
        ret= Xorriso_option_abstract_file(xorriso, argv[i], 0);
+     else if(strcmp(argpt, "--application_use")==0)
+       ret= Xorriso_option_application_use(xorriso, argv[i], 0);
      if(ret<=0)
        goto problem_handler_2;
    } else if(strcmp(argpt, "-m")==0 || strcmp(argpt, "-exclude")==0 ||
