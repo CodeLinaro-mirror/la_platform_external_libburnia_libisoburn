@@ -146,6 +146,7 @@ Xorriso_option_add_plainly;
 Xorriso_option_alter_date;
 Xorriso_option_append_partition;
 Xorriso_option_application_id;
+Xorriso_option_application_use;
 Xorriso_option_as;
 Xorriso_option_assert_volid;
 Xorriso_option_auto_charset;

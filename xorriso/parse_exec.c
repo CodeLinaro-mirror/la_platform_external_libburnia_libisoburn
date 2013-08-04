@@ -499,8 +499,8 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     ""
  };
  static char arg1_commands[][40]= {
-    "abort_on","acl","add_plainly","application_id","auto_charset",
-    "abstract_file",
+    "abort_on","acl","add_plainly","application_id","application_use",
+    "auto_charset","abstract_file",
     "backslash_codes","blank","biblio_file",
     "calm_drive","cd","cdi","cdx","changes_pending","charset",
     "close","close_damaged",
@@ -707,8 +707,8 @@ int Xorriso_cmd_sorting_rank(struct XorrisO *xorriso,
    "rockridge", "joliet", "hfsplus","compliance", "rr_reloc_dir",
    "volid", "volset_id", "publisher",
    "application_id", "system_id", "volume_date", "copyright_file",
-   "abstract_file", "biblio_file", "preparer_id", "out_charset",
-   "read_mkisofsrc",
+   "abstract_file", "biblio_file", "preparer_id", "application_use",
+   "out_charset", "read_mkisofsrc",
    "uid", "gid", "zisofs", "speed", "stream_recording", "dvd_obs",
    "stdio_sync", "dummy", "fs", "close", "padding", "write_type",
    "grow_blindly", "pacifier", "scdbackup_tag",
@@ -1019,6 +1019,10 @@ next_command:;
  } else if(strcmp(cmd,"application_id")==0) {
    (*idx)++;
    ret= Xorriso_option_application_id(xorriso, arg1, 0);
+
+ } else if(strcmp(cmd,"application_use") == 0) {
+   (*idx)++;
+   ret= Xorriso_option_application_use(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"as")==0) {
    ret= Xorriso_option_as(xorriso, argc, argv, idx, 0);
