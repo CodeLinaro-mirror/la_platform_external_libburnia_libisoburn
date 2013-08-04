@@ -14831,8 +14831,7 @@ xorriso/opts_d_h.c
 xorriso/text_io.c
 Bug fix: readline history was spammed by -msg_op parsing and pipe loops
 
-
-2013.07.22.202742  []
+22 Jul 2013  [5113]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
@@ -14842,6 +14841,52 @@ Updated change log and web page
 * Bug fix: Missing or empty parameter with -dus was interpreted as "*" rather than "."
 * Bug fix: readline history was spammed by -msg_op parsing and pipe loops
 * Bug fix: (libburn) xorriso aborted on SIGCONT, SIGTSTP, SIGTTIN, SIGTTOU
+
+
+01 Aug 2013  [5115]
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.1
+Corrected line breaks in man xorrisofs example about isohybrid
+
+2013.08.04.101212  [5117]
+configure.ac
+xorriso/configure_ac.txt
+Adapted text output of configure option --enable-dvd-obs-64k
+
+2013.08.04.102038  [5118]
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/base_obj.c
+xorriso/parse_exec.c
+xorriso/opts_a_c.c
+xorriso/opts_d_h.c
+xorriso/write_run.c
+xorriso/text_io.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+libisoburn/libisoburn.ver
+New command -application_use
+
+2013.08.04.102243  [5119]
+xorriso/emulators.c
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.info
+xorriso/xorrisofs.1
+New -as mkisofs option --application_use
+
+2013.08.04.102419  [5120]
+xorriso/emulators.c
+Bug fix: -as mkisofs -help in dialog mode with pager did not end on request
+
+  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.3.1 - 2013.08.04.102419
+* New command -application_use and new -as mkisofs option --application_use
 
 
   []
@@ -14870,7 +14915,6 @@ Important: When adding a public API function then add its name to file
 ===============================================================================
                                     TODO
 ===============================================================================
-
 
 
 - GRUB2 patching
