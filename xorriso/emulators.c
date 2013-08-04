@@ -881,7 +881,7 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
  Xorriso_option_report_about(xorriso, "NOTE", 0);
  for(i= 0; strcmp(helptext[i], "@End_of_helptexT@")!=0; i++) {
    sprintf(xorriso->info_text, "%s\n", helptext[i]);
-   Xorriso_info(xorriso, 1);
+   Xorriso_info(xorriso, 1 | 2);
  }
  Xorriso_option_report_about(xorriso, ra_text, 0);
  return(1);
