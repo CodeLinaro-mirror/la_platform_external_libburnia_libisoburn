@@ -302,14 +302,14 @@ AC_SUBST(LFRONT_SUID_DEF)
 
 
 AC_ARG_ENABLE(dvd-obs-64k,
-[  --enable-dvd-obs-64k            64 KB default size for xorriso DVD/BD writing, default=no],
+[  --enable-dvd-obs-64k            64 KB default size for xorriso DVD writing, default=no],
                , enable_dvd_obs_64=no)
 if test x$enable_dvd_obs_64k = xyes; then
     XORRISO_DVD_OBS_64K="-DXorriso_dvd_obs_default_64K"
-    echo "enabled  xorriso write size default 64 KB on DVD and BD"
+    echo "enabled  xorriso write size default 64 KB on DVD"
 else
     XORRISO_DVD_OBS_64K=
-    echo "disabled xorriso write size default 64 KB on DVD and BD"
+    echo "disabled xorriso write size default 64 KB on DVD"
 fi
 AC_SUBST(XORRISO_DVD_OBS_64K)
 
