@@ -249,8 +249,12 @@ no_track:;
    Xorriso_process_msg_queues(xorriso,0);
    sprintf(xorriso->info_text,"Image size %ds exceeds free space on media %ds",
            img_sectors + padding, media_space);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
-   {ret= 0; goto ex;}
+   if(flag & 1) {
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
+   } else {
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+     {ret= 0; goto ex;}
+   }
  }
  if(flag&1) {
    ret= multi_emul_blocks + img_sectors + padding;
