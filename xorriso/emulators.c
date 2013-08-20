@@ -2464,6 +2464,7 @@ ex:;
    free(weight_list);
  if(delay_opt_list != NULL)
    free(delay_opt_list);
+ Xorriso_free_meM(sort_file);
  Xorriso_free_meM(sfe);
  Xorriso_free_meM(adr);
  Xorriso_free_meM(pathspec);
