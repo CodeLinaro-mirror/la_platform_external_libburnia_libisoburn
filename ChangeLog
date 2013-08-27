@@ -1,6 +1,6 @@
 SVN trunk (to become libisoburn-1.3.4.tar.gz or higher)
 ===============================================================================
-- no novelties yet -
+* Bug fix: Command -blank "as_needed" formatted blank BD-R.
 
 
 libisoburn-1.3.2.tar.gz  Wed Aug 07 2013
