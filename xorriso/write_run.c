@@ -1194,6 +1194,8 @@ ex:;
 
    /* >>> ??? revive discarded boot image */;
 
+   /* suppress automatic -commit at program end */
+   xorriso->volset_change_pending= 3;
  }
  if(disc!=NULL)
    burn_disc_free(disc);
