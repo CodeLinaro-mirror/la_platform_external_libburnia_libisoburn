@@ -2043,6 +2043,9 @@ rr_reloc_dir:;
      Xorriso_relax_compliance(xorriso, "deep_paths_off:long_paths_off", 0);
 
    } else if(strcmp(argpt, "-log-file") == 0) {
+     if(i + 1 >= argc)
+       goto not_enough_args;
+     i+= 1;
      /* was already handled before this loop */;
 
    } else if(strcmp(argpt, "-gui") == 0) {
