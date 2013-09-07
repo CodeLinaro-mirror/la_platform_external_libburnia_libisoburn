@@ -3031,7 +3031,7 @@ int Xorriso_findi(struct XorrisO *xorriso, struct FindjoB *job,
  char *name;
  off_t mem;
  IsoNode **node_array= NULL;
- int node_count, node_idx;
+ int node_count= 0, node_idx;
  char *path= NULL, *abs_path= NULL;
 
  if(xorriso->request_to_abort)
