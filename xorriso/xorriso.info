@@ -1772,7 +1772,7 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Commands
           block address. This shall keep them roughly in the same order
           if the write method of modifying is applied.
           Data files which are added by other commands get an initial
-          weight of 0.
+          weight of 0.  Boot image files have a default weight of 2.
           E.g.: -exec sort_weight 3 --
     show_stream
           shows the content stream chain of a data file.
@@ -5328,43 +5328,43 @@ Node: Insert46505
 Node: SetInsert56704
 Node: Manip65281
 Node: CmdFind74790
-Node: Filter89786
-Node: Writing94342
-Node: SetWrite104039
-Node: Bootable123506
-Node: Jigdo139896
-Node: Charset144143
-Node: Exception146905
-Node: DialogCtl153025
-Node: Inquiry155623
-Node: Navigate161940
-Node: Verify170238
-Node: Restore179270
-Node: Emulation186357
-Node: Scripting196659
-Node: Frontend204430
-Node: Examples214037
-Node: ExDevices215215
-Node: ExCreate215874
-Node: ExDialog217159
-Node: ExGrowing218424
-Node: ExModifying219229
-Node: ExBootable219733
-Node: ExCharset220285
-Node: ExPseudo221106
-Node: ExCdrecord222004
-Node: ExMkisofs222321
-Node: ExGrowisofs223661
-Node: ExException224796
-Node: ExTime225250
-Node: ExIncBackup225709
-Node: ExRestore229689
-Node: ExRecovery230622
-Node: Files231192
-Node: Seealso232491
-Node: Bugreport233214
-Node: Legal233795
-Node: CommandIdx234806
-Node: ConceptIdx251395
+Node: Filter89832
+Node: Writing94388
+Node: SetWrite104085
+Node: Bootable123552
+Node: Jigdo139942
+Node: Charset144189
+Node: Exception146951
+Node: DialogCtl153071
+Node: Inquiry155669
+Node: Navigate161986
+Node: Verify170284
+Node: Restore179316
+Node: Emulation186403
+Node: Scripting196705
+Node: Frontend204476
+Node: Examples214083
+Node: ExDevices215261
+Node: ExCreate215920
+Node: ExDialog217205
+Node: ExGrowing218470
+Node: ExModifying219275
+Node: ExBootable219779
+Node: ExCharset220331
+Node: ExPseudo221152
+Node: ExCdrecord222050
+Node: ExMkisofs222367
+Node: ExGrowisofs223707
+Node: ExException224842
+Node: ExTime225296
+Node: ExIncBackup225755
+Node: ExRestore229735
+Node: ExRecovery230668
+Node: Files231238
+Node: Seealso232537
+Node: Bugreport233260
+Node: Legal233841
+Node: CommandIdx234852
+Node: ConceptIdx251441
 
 End Tag Table
