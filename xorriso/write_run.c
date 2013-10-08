@@ -129,7 +129,8 @@ int Xorriso_make_write_options(
  drive_role= burn_drive_get_drive_role(drive);
  burn_write_opts_set_multi(*burn_options,
                        !(xorriso->do_close || drive_role==0 || drive_role==3));
- burn_drive_set_speed(drive, xorriso->speed, xorriso->speed);
+ if(xorriso->write_speed != -2)
+   burn_drive_set_speed(drive, 0, xorriso->write_speed);
  if(xorriso->do_stream_recording == 1)
    stream_mode= 1;
  else if(xorriso->do_stream_recording == 2)

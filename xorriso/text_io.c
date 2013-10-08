@@ -2439,6 +2439,25 @@ int Xorriso_boot_status_sysarea(struct XorrisO *xorriso, char *filter,
 }
 
 
+static char *Xorriso__speedname(int speed)
+{
+ static char name[64];
+
+ if(speed > 0) {
+   sprintf(name, "%dkB/s", speed);
+   return(name);
+ } else if(speed == 0) {
+   return("max");
+ } else if(speed == -1) {
+   return("min");
+ } else if(speed == -2) {
+   return("none");
+ }
+ sprintf(name, "%d", speed);
+ return(name);
+}
+
+
 int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
 /*
  bit0= do only report non-default settings
@@ -3042,8 +3061,8 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
- is_default= (xorriso->speed==0);
- sprintf(line,"-speed %dkB/s\n", xorriso->speed);
+ is_default= (xorriso->write_speed==0);
+ sprintf(line,"-speed %s\n", Xorriso__speedname(xorriso->write_speed));
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
@@ -3359,6 +3378,11 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
      Xorriso_status_result(xorriso,filter,fp,flag&2);
    }
  }
+
+ is_default= (xorriso->read_speed == -2);
+ sprintf(line,"-read_speed %s\n", Xorriso__speedname(xorriso->read_speed));
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
 
  do_single= 0;
  dev_filter= filter;
