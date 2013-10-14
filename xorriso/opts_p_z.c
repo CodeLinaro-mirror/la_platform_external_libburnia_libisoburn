@@ -2099,7 +2099,9 @@ int Xorriso_option_zisofs(struct XorrisO *xorriso, char *mode, int flag)
      xorriso->zlib_level= num;
 
    } else if(strncmp(cpt, "ziso_used=", 10) == 0 ||
-             strncmp(cpt, "osiz_used=", 10) == 0) {
+             strncmp(cpt, "osiz_used=", 10) == 0 ||
+             strncmp(cpt, "gzip_used=", 10) == 0 ||
+             strncmp(cpt, "gunzip_used=", 12) == 0) {
      /* (ignored info from -status) */;
 
    } else if(strncmp(cpt, "block_size=", 11)==0) {
