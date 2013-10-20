@@ -3045,8 +3045,14 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
- is_default= !xorriso->do_close;
- sprintf(line,"-close %s\n",(xorriso->do_close ? "on" : "off"));
+ is_default= (xorriso->read_speed == -2);
+ sprintf(line,"-read_speed %s\n", Xorriso__speedname(xorriso->read_speed));
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
+ is_default= !(xorriso->auto_close || xorriso->do_close);
+ sprintf(line,"-close %s\n",xorriso->auto_close ? "as_needed" :
+                            xorriso->do_close ? "on" : "off");
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
@@ -3378,11 +3384,6 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
      Xorriso_status_result(xorriso,filter,fp,flag&2);
    }
  }
-
- is_default= (xorriso->read_speed == -2);
- sprintf(line,"-read_speed %s\n", Xorriso__speedname(xorriso->read_speed));
- if(!(is_default && no_defaults))
-   Xorriso_status_result(xorriso,filter,fp,flag&2);
 
  do_single= 0;
  dev_filter= filter;
