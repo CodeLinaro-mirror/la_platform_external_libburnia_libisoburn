@@ -335,8 +335,9 @@ blank=mode
      appendable after the current session has been written.  Without it
      the disc gets closed and may not be written any more  - unless it
      is a -RW and gets blanked, which causes loss of its content.
-     This option cannot be applied to DVD-R DL and DVD-RW which were
-     blanked by type deformat_quickest.
+     This option cannot be applied to DVD-R DL or to DVD-RW which were
+     blanked by mode "deformat_quickest". Option -multi_if_possible may
+     automatically recognize and handle this situation.
      In order to have all filesystem content accessible, the eventual
      ISO-9660 filesystem of a follow-up session needs to be prepared in
      a special way by the filesystem formatter program. mkisofs,
@@ -532,6 +533,14 @@ File: xorrecord.info,  Node: NonCdrecord,  Next: ExDevices,  Prev: Verbous,  Up:
      options -msinfo and -toc will work.  -toc will always show a
      single session with its size increasing with every added ISO 9660
      image.
+
+--multi_if_possible
+     Apply option -multi if the medium is suitable. Not suitable are
+     DVD-R DL and DVD-RW, which were blanked with mode
+     "deformat_quickest".
+     Not all drives correctly recognize such fast-blanked DVD-RW which
+     need "on".  If there is well founded suspicion that a burn run
+     failed due to -multi, then this causes a re-try without -multi.
 
 stream_recording="on"|"off"|number
      Mode "on" requests that compliance to the desired speed setting is
@@ -828,42 +837,44 @@ File: xorrecord.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * --devices   get list of drives:        DriveAddr.           (line   8)
 * --grow_overwriteable_iso   emulate ISO 9660 multi-session: NonCdrecord.
                                                               (line  13)
+* --multi_if_possible   apply -multi if medium is suitable: NonCdrecord.
+                                                              (line  35)
 * --no_rc   do not execute xorriso startup files: NonCdrecord.
                                                               (line   8)
 * -atip   inquire medium state:          Inquire.             (line  16)
 * -checkdrive   inquire drive CD capabilities: Inquire.       (line  12)
-* -dao   explicitely set write type SAO/DAO: SetBurn.         (line 177)
-* -data   explicitely announce a data track: SetBurn.         (line 159)
-* -dummy   control write simulation:     SetBurn.             (line 101)
-* -eject   finally eject drive tray:     SetBurn.             (line 213)
+* -dao   explicitely set write type SAO/DAO: SetBurn.         (line 178)
+* -data   explicitely announce a data track: SetBurn.         (line 160)
+* -dummy   control write simulation:     SetBurn.             (line 102)
+* -eject   finally eject drive tray:     SetBurn.             (line 214)
 * -help   print sparse overview of options: Verbous.          (line  33)
 * -inq   inquire drive identifiers:      Inquire.             (line   8)
 * -isosize   obtain track size from ISO 9660 superblock: SetBurn.
-                                                              (line 135)
+                                                              (line 136)
 * -msinfo   retrieve multi-session info: Inquire.             (line  48)
 * -multi   keep media appendable after burn run: SetBurn.     (line  84)
-* -nopad   disable adding of bytes to end of track: SetBurn.  (line 151)
-* -pad   add 15 blocks to end of track:  SetBurn.             (line 154)
-* -sao   explicitely set write type SAO/DAO: SetBurn.         (line 172)
-* -tao   explicitely set write type TAO: SetBurn.             (line 165)
+* -nopad   disable adding of bytes to end of track: SetBurn.  (line 152)
+* -pad   add 15 blocks to end of track:  SetBurn.             (line 155)
+* -sao   explicitely set write type SAO/DAO: SetBurn.         (line 173)
+* -tao   explicitely set write type TAO: SetBurn.             (line 166)
 * -toc   inquire medium content:         Inquire.             (line  25)
 * -v   increase program verbosity:       Verbous.             (line  17)
 * -V   log SCSI command transactions to stderr: Verbous.      (line  22)
 * -version   report emulation and xorriso version: Verbous.   (line   8)
 * -waiti   access drive only after stdin delivers data: SetBurn.
-                                                              (line 109)
+                                                              (line 110)
 * blank=   make media re-usabable or format media: SetBurn.   (line  27)
 * dev=   address the drive to be used:   DriveAddr.           (line  22)
-* dvd_obs=   set write transaction payload size: NonCdrecord. (line  46)
-* fs=   set program fifo size:           SetBurn.             (line 180)
-* padsize=   add bytes to end of track:  SetBurn.             (line 143)
-* speed=   set write speed:              SetBurn.             (line 196)
-* stdio_sync=   control stdio buffer:    NonCdrecord.         (line  61)
+* dvd_obs=   set write transaction payload size: NonCdrecord. (line  54)
+* fs=   set program fifo size:           SetBurn.             (line 181)
+* padsize=   add bytes to end of track:  SetBurn.             (line 144)
+* speed=   set write speed:              SetBurn.             (line 197)
+* stdio_sync=   control stdio buffer:    NonCdrecord.         (line  69)
 * stream_recording=   try to get full speed on DVD-RAM, BD: NonCdrecord.
-                                                              (line  35)
-* tsize=   set a fixed track size:       SetBurn.             (line 123)
+                                                              (line  43)
+* tsize=   set a fixed track size:       SetBurn.             (line 124)
 * write_start_address=   set block address for write start: NonCdrecord.
-                                                              (line  54)
+                                                              (line  62)
 
 
 File: xorrecord.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
@@ -874,22 +885,23 @@ File: xorrecord.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
  [index ]
 * Menu:
 
-* Accessing drive, wait for stdin, -waiti: SetBurn.           (line 109)
+* Accessing drive, wait for stdin, -waiti: SetBurn.           (line 110)
 * Bugs, reporting:                       Bugreport.           (line   6)
-* Data track, announce, -data:           SetBurn.             (line 159)
-* Defect management, control, stream_recording=: NonCdrecord. (line  35)
+* Data track, announce, -data:           SetBurn.             (line 160)
+* Defect management, control, stream_recording=: NonCdrecord. (line  43)
 * Drive, address, dev=:                  DriveAddr.           (line  22)
 * Drive, get list of, --devices:         DriveAddr.           (line   8)
 * Drive, inquire CD capabilities, -checkdrive: Inquire.       (line  12)
 * Drive, inquire identifiers, -inq:      Inquire.             (line   8)
-* Eject, the tray, -eject:               SetBurn.             (line 213)
+* Eject, the tray, -eject:               SetBurn.             (line 214)
 * Examples:                              Examples.            (line   6)
-* Fifo, set size, fs=:                   SetBurn.             (line 180)
+* Fifo, set size, fs=:                   SetBurn.             (line 181)
 * Full speed, on DVD-RAM and BD, stream_recording=: NonCdrecord.
-                                                              (line  35)
+                                                              (line  43)
 * Media types, _definiton:               Standards.           (line  23)
 * Media, blank, blank=:                  SetBurn.             (line  27)
 * Media, format, blank=:                 SetBurn.             (line  27)
+* Media, keep appendable, --multi_if_possible: NonCdrecord.   (line  35)
 * Media, keep appendable, -multi:        SetBurn.             (line  84)
 * Media, make re-usable, blank=:         SetBurn.             (line  27)
 * medium content, inquire, -toc:         Inquire.             (line  25)
@@ -900,30 +912,30 @@ File: xorrecord.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
                                                               (line  13)
 * Options, overview, -help:              Verbous.             (line  33)
 * Overwritable media, _definiton:        Standards.           (line  30)
-* Padding, at end of track, padsize=:    SetBurn.             (line 143)
-* Padding, disable, -nopad:              SetBurn.             (line 151)
-* Padding, insufficient old, -pad:       SetBurn.             (line 154)
+* Padding, at end of track, padsize=:    SetBurn.             (line 144)
+* Padding, disable, -nopad:              SetBurn.             (line 152)
+* Padding, insufficient old, -pad:       SetBurn.             (line 155)
 * Problems, reporting:                   Bugreport.           (line   6)
 * SCSI commands, log, -V:                Verbous.             (line  22)
 * Sequentially recordable media, _definiton: Standards.       (line  25)
 * Session, _definiton:                   Standards.           (line  12)
-* Speed, set for writing, speed=:        SetBurn.             (line 196)
+* Speed, set for writing, speed=:        SetBurn.             (line 197)
 * Startup files, do not execute, --no_rc: NonCdrecord.        (line   8)
-* Track size, obtain from ISO 9660, -isosize: SetBurn.        (line 135)
-* Track size, set fixed, tsize=:         SetBurn.             (line 123)
+* Track size, obtain from ISO 9660, -isosize: SetBurn.        (line 136)
+* Track size, set fixed, tsize=:         SetBurn.             (line 124)
 * Track, _definiton:                     Standards.           (line  13)
-* Transaction size, set, dvd_obs=:       NonCdrecord.         (line  46)
-* Tray, eject, -eject:                   SetBurn.             (line 213)
+* Transaction size, set, dvd_obs=:       NonCdrecord.         (line  54)
+* Tray, eject, -eject:                   SetBurn.             (line 214)
 * Verbosity, increase, -v:               Verbous.             (line  17)
 * Verbosity, SCSI commands, -V:          Verbous.             (line  22)
 * Version, report, -version:             Verbous.             (line   8)
-* Write simulation , control, -dummy:    SetBurn.             (line 101)
+* Write simulation , control, -dummy:    SetBurn.             (line 102)
 * Write start address, set, write_start_address=: NonCdrecord.
-                                                              (line  54)
-* Write type, SAO/DAO, -dao:             SetBurn.             (line 177)
-* Write type, SAO/DAO, -sao:             SetBurn.             (line 172)
-* Write type, TAO, -tao:                 SetBurn.             (line 165)
-* Write, buffer syncing, stdio_sync=:    NonCdrecord.         (line  61)
+                                                              (line  62)
+* Write type, SAO/DAO, -dao:             SetBurn.             (line 178)
+* Write type, SAO/DAO, -sao:             SetBurn.             (line 173)
+* Write type, TAO, -tao:                 SetBurn.             (line 166)
+* Write, buffer syncing, stdio_sync=:    NonCdrecord.         (line  69)
 * xorriso, mkisofs emulation:            Xorriso.             (line   6)
 * xorriso, options:                      Options.             (line   6)
 
@@ -939,23 +951,23 @@ Node: Options5872
 Node: DriveAddr6240
 Node: Inquire7566
 Node: SetBurn10436
-Node: Verbous20646
-Node: NonCdrecord22196
-Node: Examples25362
-Node: ExDevices26023
-Node: ExMedium26241
-Node: ExBlank26504
-Node: ExFormat26725
-Node: ExDeformat27239
-Node: ExIsoSingle27506
-Node: ExIsoMulti27790
-Node: ExIsoFly29396
-Node: ExAfio30059
-Node: Files31040
-Node: Seealso31587
-Node: Bugreport31952
-Node: Legal32533
-Node: CommandIdx33460
-Node: ConceptIdx36446
+Node: Verbous20736
+Node: NonCdrecord22286
+Node: Examples25831
+Node: ExDevices26492
+Node: ExMedium26710
+Node: ExBlank26973
+Node: ExFormat27194
+Node: ExDeformat27708
+Node: ExIsoSingle27975
+Node: ExIsoMulti28259
+Node: ExIsoFly29865
+Node: ExAfio30528
+Node: Files31509
+Node: Seealso32056
+Node: Bugreport32421
+Node: Legal33002
+Node: CommandIdx33929
+Node: ConceptIdx37061
 
 End Tag Table
