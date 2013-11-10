@@ -3255,7 +3255,7 @@ int Xorriso_pretend_full_disc(struct XorrisO *xorriso, int flag)
                 "on attempt to let libburn pretend having a closed medium", 2);
  if(ret<=0)
    return(ret);
- ret= burn_disc_pretend_full(drive);
+ ret= burn_disc_pretend_full_uncond(drive);
  Xorriso_process_msg_queues(xorriso,0);
  if(ret <= 0) {
    sprintf(xorriso->info_text,
