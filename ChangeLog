@@ -3,7 +3,11 @@ SVN trunk (to become libisoburn-1.3.4.tar.gz or higher)
 * Bug fix: Command -blank "as_needed" formatted blank BD-R.
 * Bug fix: -as mkisofs option -log-file put the log file into the image
 * Bug fix: -cut_out did not add x-permission to r-permission of directory
+* Bug fix: Command -zisofs did not accept all options emitted by
+           -status -zisofs
+* Bug fix: -blank force:... failed on appendable or closed media
 * New command -read_speed
+* New -close mode "as_needed", new -as cdrecord option --multi_if_possible
 
 
 libisoburn-1.3.2.tar.gz  Wed Aug 07 2013
