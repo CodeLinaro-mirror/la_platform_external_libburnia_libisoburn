@@ -1974,7 +1974,7 @@ int Xorriso_option_close_filter_list(struct XorrisO *xorriso, int flag)
 */
 int Xorriso_option_commit(struct XorrisO *xorriso, int flag)
 {
- int ret, eternal_problem_status_mem;
+ int ret;
  char eternal_problem_status_text_mem[80];
 
  if(!Xorriso_change_is_pending(xorriso, 0)) {
@@ -1989,8 +1989,7 @@ int Xorriso_option_commit(struct XorrisO *xorriso, int flag)
      {ret= 2; goto ex;}
  }
  Xorriso_process_errfile(xorriso, 0, "burn session start", 0, 1);
- eternal_problem_status_mem= Xorriso_get_problem_status(xorriso,
-                                           eternal_problem_status_text_mem, 1);
+ Xorriso_get_problem_status(xorriso, eternal_problem_status_text_mem, 1);
  ret= Xorriso_write_session(xorriso, 0);
  if(ret == 2) {
    if(Xorriso__severity_cmp("WARNING", eternal_problem_status_text_mem) > 0)
