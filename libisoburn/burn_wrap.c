@@ -375,7 +375,10 @@ static int isoburn_welcome_media(struct isoburn **o, struct burn_drive *d,
    readonly= 1;
  if(flag & 128)
    flag = (flag & ~ 16) | 8;
-   
+
+ ret= isoburn_find_emulator(o, d, 0);
+ if(ret >= 0 && *o != NULL)
+   isoburn_destroy(o, 0);
  ret= isoburn_new(o, 0);
  if(ret<=0)
    goto ex;
