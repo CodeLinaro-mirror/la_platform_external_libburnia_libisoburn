@@ -1470,8 +1470,13 @@ whether they stem from the loaded image or were newly inserted.
      \XYZ by their octal 8-bit code XYZ.  Use code \000 for 0-bytes.
 
 -alter_date type timestring iso_rr_path [***]
-     Alter the date entries of a file in the ISO image. type is one of
-     "a", "m", "b" for access time, modification time, both times.
+     Alter the date entries of files in the ISO image. type may be one
+     of the following:
+     "a" sets access time, updates ctime.
+     "m" sets modification time, updates ctime.
+     "b" sets access time and modification time, updates ctime.
+     "a-c", "m-c", and "b-c" set the times without updating ctime.
+     "c" sets the ctime.
      timestring may be in the following formats (see also section
      EXAMPLES):
      As expected by program date:  MMDDhhmm[[CC]YY][.ss]]
@@ -1494,6 +1499,8 @@ whether they stem from the loaded image or were newly inserted.
      timezone conversion. E.g. 2013010720574700, 2013010720574700LOC.
      The last two digits cc (centiseconds) will be ignored, but must be
      present in order to make the format recognizable.
+     Example:
+     -alter_date m-c 2013.11.27.103951 /file1 /file2 -
 
 -alter_date_r type timestring iso_rr_path [***]
      Like -alter_date but affecting all files below eventual
@@ -4418,15 +4425,16 @@ File: xorriso.info,  Node: ExCharset,  Next: ExPseudo,  Prev: ExBootable,  Up: E
 
 This example assumes that the existing ISO image was written with
 character set ISO-8859-1 but that the readers expected UTF-8. Now a new
-session with the same files gets added with converted file names.  In
-order to avoid any weaknesses of the local character set, this command
-pretends that it uses already the final target set UTF-8.  Therefore
-strange file names may appear in messages, which will be made
+session gets added with converted file names.  Command -changes_pending
+"yes" enables writing despite the lack of any manipulation command.
+In order to avoid any weaknesses of the local character set, this
+command pretends that it uses already the final target set UTF-8.
+Therefore strange file names may appear in messages, which will be made
 terminal-safe by command -backslash_codes.
 
 $ xorriso -in_charset ISO-8859-1 -local_charset UTF-8 \
 -out_charset UTF-8 -backslash_codes on -dev /dev/sr0 \
--alter_date m +0 / -- -commit -eject all
+-changes_pending yes -commit -eject all
 
 
 File: xorriso.info,  Node: ExPseudo,  Next: ExCdrecord,  Prev: ExCharset,  Up: Examples
@@ -4843,7 +4851,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -add   inserts one or more paths:      Insert.              (line  46)
 * -add_plainly   inserts one or more paths: Insert.           (line  65)
 * -alter_date   sets timestamps in ISO image: Manip.          (line 154)
-* -alter_date_r   sets timestamps in ISO image: Manip.        (line 180)
+* -alter_date_r   sets timestamps in ISO image: Manip.        (line 187)
 * -append_partition   adds arbitrary file after image end: Bootable.
                                                               (line 249)
 * -application_id   sets application id: SetWrite.            (line 192)
@@ -4931,7 +4939,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -hardlinks   controls handling of hard links: Loading.      (line 134)
 * -help   prints help text:              Scripting.           (line  20)
 * -hfsplus   enables production of HFS+ partition: SetWrite.  (line  14)
-* -hide   excludes file names from directory trees: Manip.    (line 184)
+* -hide   excludes file names from directory trees: Manip.    (line 191)
 * -history   brings text into readline history: Scripting.    (line  44)
 * -in_charset   sets input character set: Loading.            (line 116)
 * -indev   acquires a drive for input:   AqDrive.             (line  24)
@@ -5166,7 +5174,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Hard links, control handling, -hardlinks: Loading.          (line 134)
 * HFS+ allocation block size:            Bootable.            (line 237)
 * HFS+ serial number:                    Bootable.            (line 234)
-* hidden, set in ISO image, -hide:       Manip.               (line 184)
+* hidden, set in ISO image, -hide:       Manip.               (line 191)
 * Image reading, cache size, -data_cache_size: Loading.       (line 296)
 * Image, _definition:                    Model.               (line   9)
 * Image, demand volume ID, -assert_volid: Loading.            (line 108)
@@ -5319,7 +5327,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 238)
 * Table-of-content, show, -toc:          Inquiry.             (line  28)
 * Timestamps, set in ISO image, -alter_date: Manip.           (line 154)
-* Timestamps, set in ISO image, -alter_date_r: Manip.         (line 180)
+* Timestamps, set in ISO image, -alter_date_r: Manip.         (line 187)
 * Tree, disk, traverse, -findx:          Navigate.            (line 106)
 * Tree, ISO, traverse and alter, -find:  CmdFind.             (line   7)
 * Verify, check blocks, -check_media:    Verify.              (line  21)
@@ -5375,44 +5383,44 @@ Node: Loading30836
 Node: Insert47765
 Node: SetInsert57964
 Node: Manip66541
-Node: CmdFind76050
-Node: Filter91092
-Node: Writing95648
-Node: SetWrite105779
-Node: Bootable126104
-Node: Jigdo142494
-Node: Charset146741
-Node: Exception149503
-Node: DialogCtl155623
-Node: Inquiry158221
-Node: Navigate164538
-Node: Verify172836
-Node: Restore181868
-Node: Emulation188955
-Node: Scripting199257
-Node: Frontend207028
-Node: Examples216635
-Node: ExDevices217813
-Node: ExCreate218472
-Node: ExDialog219757
-Node: ExGrowing221022
-Node: ExModifying221827
-Node: ExBootable222331
-Node: ExCharset222883
-Node: ExPseudo223704
-Node: ExCdrecord224602
-Node: ExMkisofs224919
-Node: ExGrowisofs226259
-Node: ExException227394
-Node: ExTime227848
-Node: ExIncBackup228307
-Node: ExRestore232287
-Node: ExRecovery233220
-Node: Files233790
-Node: Seealso235089
-Node: Bugreport235812
-Node: Legal236393
-Node: CommandIdx237404
-Node: ConceptIdx254066
+Node: CmdFind76321
+Node: Filter91363
+Node: Writing95919
+Node: SetWrite106050
+Node: Bootable126375
+Node: Jigdo142765
+Node: Charset147012
+Node: Exception149774
+Node: DialogCtl155894
+Node: Inquiry158492
+Node: Navigate164809
+Node: Verify173107
+Node: Restore182139
+Node: Emulation189226
+Node: Scripting199528
+Node: Frontend207299
+Node: Examples216906
+Node: ExDevices218084
+Node: ExCreate218743
+Node: ExDialog220028
+Node: ExGrowing221293
+Node: ExModifying222098
+Node: ExBootable222602
+Node: ExCharset223154
+Node: ExPseudo224046
+Node: ExCdrecord224944
+Node: ExMkisofs225261
+Node: ExGrowisofs226601
+Node: ExException227736
+Node: ExTime228190
+Node: ExIncBackup228649
+Node: ExRestore232629
+Node: ExRecovery233562
+Node: Files234132
+Node: Seealso235431
+Node: Bugreport236154
+Node: Legal236735
+Node: CommandIdx237746
+Node: ConceptIdx254408
 
 End Tag Table
