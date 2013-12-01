@@ -258,14 +258,17 @@ File: xorriso.info,  Node: Drives,  Next: Extras,  Prev: Methods,  Up: Top
 Input drive, i.e. source of an existing or empty ISO image, can be any
 random access readable libburn drive: optical media with readable data,
 blank optical media, regular files, block devices.
+Output drive, i.e. target for writing, can be any libburn drive.  Some
+drive types do not support the method of growing but only the methods
+of modifying and blind growing. They all are suitable for newly created
+images.
 
-   Output drive, i.e. target for writing, can be any libburn drive.
-Some drive types do not support the method of growing but only the
-methods of modifying and blind growing. They all are suitable for newly
-created images.
-All drive file objects have to offer rw-permission to the user of
+   All drive file objects have to offer rw-permission to the user of
 `xorriso'.  Even those which will not be useable for reading an ISO
 image.
+With any type of drive object, the data are considered to be organized
+in blocks of 2 KiB. Access happens in terms of Logical Block Address
+(*LBA*) which gives the number of a particular data block.
 
    MMC compliant (i.e. optical) drives on GNU/Linux usually get
 addressed by the path of their block device or of their generic
@@ -5373,54 +5376,54 @@ Node: Model3405
 Node: Media6311
 Node: Methods8982
 Node: Drives11557
-Node: Extras14872
-Node: Processing19324
-Node: Dialog22944
-Node: Commands24622
-Node: ArgSort26299
-Node: AqDrive27791
-Node: Loading30836
-Node: Insert47765
-Node: SetInsert57964
-Node: Manip66541
-Node: CmdFind76321
-Node: Filter91363
-Node: Writing95919
-Node: SetWrite106050
-Node: Bootable126375
-Node: Jigdo142765
-Node: Charset147012
-Node: Exception149774
-Node: DialogCtl155894
-Node: Inquiry158492
-Node: Navigate164809
-Node: Verify173107
-Node: Restore182139
-Node: Emulation189226
-Node: Scripting199528
-Node: Frontend207299
-Node: Examples216906
-Node: ExDevices218084
-Node: ExCreate218743
-Node: ExDialog220028
-Node: ExGrowing221293
-Node: ExModifying222098
-Node: ExBootable222602
-Node: ExCharset223154
-Node: ExPseudo224046
-Node: ExCdrecord224944
-Node: ExMkisofs225261
-Node: ExGrowisofs226601
-Node: ExException227736
-Node: ExTime228190
-Node: ExIncBackup228649
-Node: ExRestore232629
-Node: ExRecovery233562
-Node: Files234132
-Node: Seealso235431
-Node: Bugreport236154
-Node: Legal236735
-Node: CommandIdx237746
-Node: ConceptIdx254408
+Node: Extras15072
+Node: Processing19524
+Node: Dialog23144
+Node: Commands24822
+Node: ArgSort26499
+Node: AqDrive27991
+Node: Loading31036
+Node: Insert47965
+Node: SetInsert58164
+Node: Manip66741
+Node: CmdFind76521
+Node: Filter91563
+Node: Writing96119
+Node: SetWrite106250
+Node: Bootable126575
+Node: Jigdo142965
+Node: Charset147212
+Node: Exception149974
+Node: DialogCtl156094
+Node: Inquiry158692
+Node: Navigate165009
+Node: Verify173307
+Node: Restore182339
+Node: Emulation189426
+Node: Scripting199728
+Node: Frontend207499
+Node: Examples217106
+Node: ExDevices218284
+Node: ExCreate218943
+Node: ExDialog220228
+Node: ExGrowing221493
+Node: ExModifying222298
+Node: ExBootable222802
+Node: ExCharset223354
+Node: ExPseudo224246
+Node: ExCdrecord225144
+Node: ExMkisofs225461
+Node: ExGrowisofs226801
+Node: ExException227936
+Node: ExTime228390
+Node: ExIncBackup228849
+Node: ExRestore232829
+Node: ExRecovery233762
+Node: Files234332
+Node: Seealso235631
+Node: Bugreport236354
+Node: Legal236935
+Node: CommandIdx237946
+Node: ConceptIdx254608
 
 End Tag Table
