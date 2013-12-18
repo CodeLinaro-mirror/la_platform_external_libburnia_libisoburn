@@ -647,6 +647,12 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
      Oversized names get truncated. Without this option, oversized
      paths get excluded from the Joliet tree.
 
+-joliet-utf16
+     Encode Joliet file names in UTF-16BE rather than UCS-2.  The
+     difference is with characters which are not present in UCS-2 and
+     get encoded in UTF-16 by 2 words of 16 bit each.  Both words then
+     stem from a reserved subset of UCS-2.
+
 -hfsplus
      Enable the production of an additional HFS+ filesystem inside the
      ISO 9660 image and mark it by Apple Partition Map (APM) entries in
@@ -1869,15 +1875,15 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line  31)
 * -hard-disk-boot   El Torito boot image emulation: Bootable. (line  68)
 * -help   list supported options:        Miscellaneous.       (line  23)
-* -hfs-bless   HFS+ blessing ppc_bootdir: SetExtras.          (line 182)
-* -hfs-bless-by   HFS+ blessing:         SetExtras.           (line 171)
-* -hfsplus   enable production of HFS+ partition: SetExtras.  (line 124)
-* -hfsplus-block-size  set APM block size: SetExtras.         (line 159)
+* -hfs-bless   HFS+ blessing ppc_bootdir: SetExtras.          (line 188)
+* -hfs-bless-by   HFS+ blessing:         SetExtras.           (line 177)
+* -hfsplus   enable production of HFS+ partition: SetExtras.  (line 130)
+* -hfsplus-block-size  set APM block size: SetExtras.         (line 165)
 * -hfsplus-block-size  set HFS+ allocation block size: SetExtras.
-                                                              (line 154)
+                                                              (line 160)
 * -hfsplus-file-creator-type   HFS+ creator-type attribute: SetExtras.
-                                                              (line 167)
-* -hfsplus-serial-no   set HFS+ serial number: SetExtras.     (line 149)
+                                                              (line 173)
+* -hfsplus-serial-no   set HFS+ serial number: SetExtras.     (line 155)
 * -hide   keep matching files invisible in ISO tree: SetHide. (line   8)
 * -hide-hfsplus   keep matching files invisible in HFS+ tree: SetHide.
                                                               (line  29)
@@ -1913,6 +1919,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -joliet   enable production of Joliet directory tree: SetExtras.
                                                               (line 114)
 * -joliet-long   allow longer Joliet names: SetExtras.        (line 117)
+* -joliet-utf16   use UTF-16 with Joliet names: SetExtras.    (line 124)
 * -l   allow 31 characters in ISO file names: SetCompl.       (line  63)
 * -log-file   redirect stderr messages:  Miscellaneous.       (line  35)
 * -m   exclude disk files from inserting: SetInsert.          (line  35)
@@ -2069,14 +2076,14 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Forced output, control, --stdio_sync:  SetProduct.          (line  25)
 * GPT, _definition:                      SystemArea.          (line  13)
 * HFS+, _definition:                     Standards.           (line  32)
-* HFS+, enables production:              SetExtras.           (line 124)
-* HFS+, issue blessing ppc_bootdir, -hfs-bless: SetExtras.    (line 182)
-* HFS+, issue blessing, -hfs-bless-by:   SetExtras.           (line 171)
-* HFS+, set allocation block size:       SetExtras.           (line 154)
-* HFS+, set APM block size:              SetExtras.           (line 159)
+* HFS+, enables production:              SetExtras.           (line 130)
+* HFS+, issue blessing ppc_bootdir, -hfs-bless: SetExtras.    (line 188)
+* HFS+, issue blessing, -hfs-bless-by:   SetExtras.           (line 177)
+* HFS+, set allocation block size:       SetExtras.           (line 160)
+* HFS+, set APM block size:              SetExtras.           (line 165)
 * HFS+, set creator and type of file, -hfsplus-file-creator-type: SetExtras.
-                                                              (line 167)
-* HFS+, set serial number:               SetExtras.           (line 149)
+                                                              (line 173)
+* HFS+, set serial number:               SetExtras.           (line 155)
 * Hiding, from HFS+, -hide-hfsplus:      SetHide.             (line  29)
 * Hiding, from HFS+, -hide-hfsplus-list: SetHide.             (line  33)
 * Hiding, from ISO and Rock Ridge, -hide: SetHide.            (line   8)
@@ -2173,6 +2180,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * System Id, set, -sysid:                ImageId.             (line  49)
 * Table-of-content, emulation off, --no-emul-toc: SetProduct. (line  44)
 * Table-of-content, emulation, --emul-toc: SetProduct.        (line  35)
+* UTF-16, for Joliet paths, -joliet-utf16: SetExtras.         (line 124)
 * Verbosity, high, -v, -verbose:         Miscellaneous.       (line  40)
 * Volume Id, set, -V, -volid:            ImageId.             (line  13)
 * Volume Set Id, set, -volset:           ImageId.             (line  26)
@@ -2196,26 +2204,26 @@ Node: SetInsert9732
 Node: SetProduct14148
 Node: SetCompl19142
 Node: SetExtras21738
-Node: SetHide30147
-Node: ImageId31455
-Node: Bootable35623
-Node: SystemArea40617
-Node: Charset50914
-Node: Jigdo51940
-Node: Miscellaneous56207
-Node: Examples57851
-Node: ExSimple58337
-Node: ExGraft58816
-Node: ExMkisofs60063
-Node: ExGrowisofs61316
-Node: ExIncBackup62488
-Node: ExIncBckAcc65596
-Node: ExBootable67272
-Node: Files69364
-Node: Seealso70438
-Node: Bugreport71094
-Node: Legal71675
-Node: CommandIdx72570
-Node: ConceptIdx87199
+Node: SetHide30412
+Node: ImageId31720
+Node: Bootable35888
+Node: SystemArea40882
+Node: Charset51179
+Node: Jigdo52205
+Node: Miscellaneous56472
+Node: Examples58116
+Node: ExSimple58602
+Node: ExGraft59081
+Node: ExMkisofs60328
+Node: ExGrowisofs61581
+Node: ExIncBackup62753
+Node: ExIncBckAcc65861
+Node: ExBootable67537
+Node: Files69629
+Node: Seealso70703
+Node: Bugreport71359
+Node: Legal71940
+Node: CommandIdx72835
+Node: ConceptIdx87537
 
 End Tag Table
