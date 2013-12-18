@@ -530,6 +530,11 @@ struct isoburn_imgen_opts {
     unsigned int joliet_long_names :1;
 
     /**
+     * Use UTF-16BE rather than its subset UCS-2
+     */
+    unsigned int joliet_utf16 :1;
+
+    /**
      * Store timestamps as GMT rather than in local time.
      */
     unsigned int always_gmt :1;
