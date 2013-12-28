@@ -3,6 +3,7 @@ global:
 isoburn_activate_session;
 isoburn_attach_image;
 isoburn_attach_start_lba;
+isoburn_conv_name_chars;
 isoburn_cancel_prepared_write;
 isoburn_disc_available_space;
 isoburn_disc_erasable;
