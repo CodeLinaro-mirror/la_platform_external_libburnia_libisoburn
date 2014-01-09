@@ -1742,8 +1742,8 @@ int Xorriso_list_speeds_sub(struct XorrisO *xorriso, int flag)
    sprintf(xorriso->info_text,
            "Could not get any %s speed information from drive",
            (flag & 4) ? "write" : "read");
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
-   ret= 0; goto ex;
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
+   ret= 2; goto ex;
  }
  ret= 1;
 ex:;
