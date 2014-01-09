@@ -15319,7 +15319,7 @@ xorriso/xorriso.1
 Clarified in man xorriso the roles of character sets
 
 
-2014.01.05.072818  []
+2014.01.05.072818  [5212] [5213]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
@@ -15332,6 +15332,31 @@ Updated change log and web page
 * New API call isoburn_conv_name_chars()
 * New -find test -bad_outname, new -find action print_outname
 
+
+2014.01.09.154437  [5217]
+xorriso/drive_mgt.c
+Bug fix: -list_speeds did not work any more with old CD drives
+
+2014.01.09.215206  [5219]
+xorriso/drive_mgt.c
+Improved display of -list_speeds
+
+  []
+ChangeLog
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.3.5 - 2014.01.09.215206
+* libburn: Adapted Linux SG_IO adapter to scsi/sg.h of git.kernel.org
+
+
+  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.3.5 - 
 
   []
 ChangeLog
@@ -15351,9 +15376,6 @@ Important: When adding a public API function then add its name to file
 ===============================================================================
                                     TODO
 ===============================================================================
-
-
->>> Shall -list_speeds really throw SORRY if it gets to an old DVD-ROM ?
 
 
 >>> ??? Adjust partition tables after add-on session with
