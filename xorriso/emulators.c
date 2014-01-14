@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2013 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2014 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -635,6 +635,8 @@ int Xorriso_genisofs_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "-rr_reloc_dir", "-hfsplus-serial-no", "-prep-boot-part", "-efi-boot-part",
     "-hfsplus-block-size", "-apm-block-size", "--grub2-mbr",
     "--grub2-sparc-core", "--sort-weight-list", "--sort-weight-patterns",
+    "-hppa-bootloader", "-hppa-cmdline", "-hppa-kernel-32", "-hppa-kernel-64",
+    "-hppa-ramdisk",
     ""
  };
  static char arg2_options[][41]= {
@@ -853,6 +855,11 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 "  -mipsel-boot FILE           Set mipsel boot image name (relative to image root)",
 "  -B FILES, -sparc-boot FILES Set sparc boot image names",
 "  -sparc-label label text     Set sparc boot disk label",
+"  -hppa-cmdline CMDLINE       Set hppa boot command line",
+"  -hppa-kernel-32 FILE        Set hppa 32-bit image name (relative to image root)",
+"  -hppa-kernel-64 FILE        Set hppa 64-bit image name (relative to image root)",
+"  -hppa-bootloader FILE       Set hppa boot loader file name (relative to image root)",
+"  -hppa-ramdisk FILE          Set hppa ramdisk file name (relative to image root)",
 "  --grub2-sparc-core FILE     Set path of core file for disk label patching",
 "  -efi-boot-part DISKFILE|--efi-boot-image",
 "                              Set data source for EFI System Partition",
@@ -1782,7 +1789,8 @@ not_enough_args:;
              strcmp(argpt, "-partition_sec_hd") == 0 ||
              strcmp(argpt, "-partition_cyl_align") == 0 ||
              strcmp(argpt, "-isohybrid-mbr") == 0 ||
-             strcmp(argpt, "--grub2-mbr") == 0) {
+             strcmp(argpt, "--grub2-mbr") == 0 ||
+             strncmp(argpt, "-hppa-", 6) == 0) {
      if(i+1>=argc)
        goto not_enough_args;
      delay_opt_list[delay_opt_count++]= i;
@@ -2409,6 +2417,18 @@ problem_handler_2:;
        goto ex;
 
      ret= Xorriso_option_boot_image(xorriso, "any", sfe, 0);
+     if(ret <= 0)
+       goto problem_handler_boot;
+
+   } else if(strncmp(argpt, "-hppa-", 6) == 0) {
+     if(i + 1 >= argc)
+       goto not_enough_args;
+     i++;
+     sprintf(sfe, "-as mkisofs %s %s", argpt, argv[i]);
+     ret= Xorriso_coordinate_system_area(xorriso, 4, 0, sfe, 0);
+     if(ret <= 0)
+       goto ex;
+     ret= Xorriso_set_hppa_boot_parm(xorriso, argv[i], argpt + 6, 0);
      if(ret <= 0)
        goto problem_handler_boot;
 
