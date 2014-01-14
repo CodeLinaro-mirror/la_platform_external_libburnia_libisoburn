@@ -403,6 +403,7 @@ struct XorrisO { /* the global context of xorriso */
                                                1= MIPS Big Endian Volume Header
                                                2= MIPS Little Endian Boot Block
                                                3= SUN Disk Label for SUN SPARC
+                                               4= HP-PA PALO boot sector
                                          bit8-9= Only with System area type 0
                                                Cylinder alignment mode
                                                0 = auto (align if bit1)

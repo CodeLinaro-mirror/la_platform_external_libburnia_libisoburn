@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.3.5, Jan 02, 2014"
+.TH XORRISO 1 "Version 1.3.5, Jan 14, 2014"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -425,7 +425,7 @@ MBR, GPT and APM are combinable. APM occupies the first 8 bytes of
 MBR boot code. All three do not hamper El Torito booting from CDROM.
 .br
 There is support for further facilities:
-MIPS Big Endian (SGI), MIPS Little Endian (DEC), SUN SPARC.
+MIPS Big Endian (SGI), MIPS Little Endian (DEC), SUN SPARC, HP\-PA.
 Those are mutually not combinable and also not combinable with MBR, GPT,
 or APM.
 .br
@@ -2888,7 +2888,7 @@ can assume overwriteable media.
 There are booting mechanisms which do not use an El Torito record but rather
 start at the first bytes of the image: PC\-BIOS MBR for hard\-disk\-like devices,
 MIPS Volume Header for old SGI computers, DEC Boot Block for old DECstation,
-SUN Disk Label for SPARC machines.
+SUN Disk Label for SPARC machines, HP\-PA boot sector for HP PA\-RISC machines.
 .br
 The boot firmware EFI may use programs which are located in a FAT filesystem
 and announced by an MBR partition table entry.
@@ -3144,10 +3144,24 @@ of the given file to be written after the SUN Disk Label. Both numbers are
 counted in bytes. The address is written as 64 bit big\-endian number to
 byte 0x228. The size is written as 32 bit big\-endian number to byte 0x230.
 .br
-\fBmips_discard\fR and \fBsparc_discard\fR revoke any boot file
-declarations made by mips_path= or mipsel_path=. They also disable production
-of SUN Disk Label.
-This removes the ban on production of other boot blocks.
+\fBhppa_cmdline=\fRtext sets the PALO command line for HP\-PA. Up to 127
+characters are permitted.
+.br
+\fBhppa_bootloader=\fRiso_rr_path designates the given path as HP\-PA
+bootloader file.
+.br
+\fBhppa_kernel_32=\fRiso_rr_path designates the given path as HP\-PA
+32 bit kernel file.
+.br
+\fBhppa_kernel_64=\fRiso_rr_path designates the given path as HP\-PA
+64 bit kernel file.
+.br
+\fBhppa_ramdisk=\fRiso_rr_path designates the given path as HP\-PA
+RAM disk file.
+.br
+\fBmips_discard\fR, \fBsparc_discard\fR, and \fBhppa_discard\fR
+revoke any boot file declarations made for mips or mipsel, resp. sparc,
+resp. hppa. This removes the ban on production of other boot blocks.
 .br
 \fBhfsplus_serial=\fRhexstring sets a string of 16 digits "0" to "9"
 and letters "a" to "f", which will be used as unique serial number of
@@ -5532,7 +5546,7 @@ Thomas Schmitt <scdbackup@gmx.net>
 .br
 for libburnia\-project.org
 .SH COPYRIGHT
-Copyright (c) 2007 \- 2013 Thomas Schmitt
+Copyright (c) 2007 \- 2014 Thomas Schmitt
 .br
 Permission is granted to distribute this text freely. It shall only be
 modified in sync with the technical properties of \fBxorriso\fR.
