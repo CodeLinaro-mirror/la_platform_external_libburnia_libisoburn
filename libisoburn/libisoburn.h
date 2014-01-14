@@ -2,7 +2,7 @@
 /*
   Lower level API definition of libisoburn.
 
-  Copyright 2007-2013 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
+  Copyright 2007-2014 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
                   and Thomas Schmitt <scdbackup@gmx.net>
   Provided under GPL version 2 or later.
 */
@@ -1532,6 +1532,10 @@ int isoburn_igopt_get_scdbackup_tag(struct isoburn_imgen_opts *o,
                              numbers 2 to 8.
                              This will overwrite the first 512 bytes of
                              the submitted data.
+                          @since 1.3.6
+                          4= HP-PA PALO boot sector
+                             Submit all five parameters of 
+                             iso_image_set_hppa_palo() as non-NULL texts.
                     bit8-9= Only with System area type 0 = MBR
                           @since 1.0.4
                           Cylinder alignment mode eventually pads the image
