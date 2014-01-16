@@ -668,6 +668,7 @@ int Xorriso_option_boot_image(struct XorrisO *xorriso, char *form,
                               char *treatment, int flag)
 {
  int was_ok= 1, ret, isolinux_grub= 0, count, bin_count, parm_len;
+ int palohdrversion;
  unsigned int u;
  char *formpt, *treatpt, *eff_path= NULL, *eqpt, parm[20];
  uint8_t sn[8];
@@ -887,7 +888,11 @@ treatment_patch:;
 
  } else if(strncmp(treatpt, "hppa_", 5) == 0) {
    sprintf(eff_path, "-boot_image %s %s", formpt, treatpt);
-   ret= Xorriso_coordinate_system_area(xorriso, 4, 0, eff_path, 0);
+   palohdrversion= (xorriso->system_area_options >> 2) & 0x3f;
+   if(palohdrversion != 4)
+     palohdrversion= 5;
+   ret= Xorriso_coordinate_system_area(xorriso, palohdrversion, 0, eff_path,
+                                       0);
    if(ret <= 0)
      goto ex;
    eqpt= strchr(treatpt, '=');

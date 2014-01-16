@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.3.5, Jan 14, 2014"
+.TH XORRISO 1 "Version 1.3.5, Jan 15, 2014"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -3144,8 +3144,11 @@ of the given file to be written after the SUN Disk Label. Both numbers are
 counted in bytes. The address is written as 64 bit big\-endian number to
 byte 0x228. The size is written as 32 bit big\-endian number to byte 0x230.
 .br
-\fBhppa_cmdline=\fRtext sets the PALO command line for HP\-PA. Up to 127
-characters are permitted.
+\fBhppa_cmdline=\fRtext sets the PALO command line for HP\-PA. Up to 1023
+characters are permitted by default. With hppa_hdrversion=4 the limit is 127.
+.br
+Note that the first five hppa_ bootspecs are mandatory, if any of the
+hppa_ bootspecs is used. Only hppa_hdrversion= is allowed to be missing.
 .br
 \fBhppa_bootloader=\fRiso_rr_path designates the given path as HP\-PA
 bootloader file.
@@ -3158,6 +3161,10 @@ bootloader file.
 .br
 \fBhppa_ramdisk=\fRiso_rr_path designates the given path as HP\-PA
 RAM disk file.
+.br
+\fBhppa_hdrversion=\fRnumber chooses between PALO header version 5 (default)
+and version 4.
+For the appropriate value see in PALO source code: PALOHDRVERSION.
 .br
 \fBmips_discard\fR, \fBsparc_discard\fR, and \fBhppa_discard\fR
 revoke any boot file declarations made for mips or mipsel, resp. sparc,
