@@ -3496,7 +3496,7 @@ transmission errors.
      time_limit=28800 item_limit=100000 data_to=" event=ALL
      abort_file=/var/opt/xorriso/do_abort_check_media
      sector_map=" map_with_volid=off patch_lba0=off report=blocks
-     bad_limit=valid slow_limit=1.0 chunk_size=0s async_chunks=0
+     bad_limit=invalid slow_limit=1.0 chunk_size=0s async_chunks=0
      Option "reset=now" restores these startup defaults.
      Non-default options are:
 
@@ -3562,6 +3562,10 @@ transmission errors.
           whenever the drive is lucky enough to produce them. The
           stored file contains a human readable TOC of tracks and their
           start block addresses, followed by binary bitmap data.
+          By default, untested blocks are not considered bad, but
+          rather as intentionally unread. If you expect time_limit= or
+          item_limit= to abort the run, then consider to use
+          bad_limit="untested".
     map_with_volid="on"
           examines tracks whether they are ISO images and prints their
           volume IDs into the human readable TOC of sector_map=.
@@ -4931,8 +4935,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -cdx   sets working directory on disk: Navigate.            (line  16)
 * -changes_pending   overrides change status: Writing.        (line  13)
 * -charset   sets input/output character set: Charset.        (line  54)
-* -check_md5   verifies file checksum:   Verify.              (line 154)
-* -check_md5_r   verifies file tree checksums: Verify.        (line 170)
+* -check_md5   verifies file checksum:   Verify.              (line 158)
+* -check_md5_r   verifies file tree checksums: Verify.        (line 174)
 * -check_media   reads media block by block: Verify.          (line  21)
 * -check_media_defaults   sets -check_media options: Verify.  (line  41)
 * -chgrp   sets group in ISO image:      Manip.               (line  57)
@@ -5402,8 +5406,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Verify, compare ISO and disk file, -compare: Navigate.      (line 146)
 * Verify, compare ISO and disk tree, -compare_r: Navigate.    (line 159)
 * Verify, compare ISO and disk, -compare_l: Navigate.         (line 164)
-* Verify, file checksum, -check_md5:     Verify.              (line 154)
-* Verify, file tree checksums, -check_md5_r: Verify.          (line 170)
+* Verify, file checksum, -check_md5:     Verify.              (line 158)
+* Verify, file tree checksums, -check_md5_r: Verify.          (line 174)
 * Verify, preset -check_media, -check_media_defaults: Verify. (line  41)
 * Write, block size, -dvd_obs:           SetWrite.            (line 333)
 * Write, bootability, -boot_image:       Bootable.            (line  27)
@@ -5463,32 +5467,32 @@ Node: DialogCtl159366
 Node: Inquiry161964
 Node: Navigate168281
 Node: Verify176579
-Node: Restore185611
-Node: Emulation192698
-Node: Scripting203000
-Node: Frontend210771
-Node: Examples220378
-Node: ExDevices221556
-Node: ExCreate222215
-Node: ExDialog223500
-Node: ExGrowing224765
-Node: ExModifying225570
-Node: ExBootable226074
-Node: ExCharset226626
-Node: ExPseudo227518
-Node: ExCdrecord228416
-Node: ExMkisofs228733
-Node: ExGrowisofs230073
-Node: ExException231208
-Node: ExTime231662
-Node: ExIncBackup232121
-Node: ExRestore236101
-Node: ExRecovery237034
-Node: Files237604
-Node: Seealso238903
-Node: Bugreport239626
-Node: Legal240207
-Node: CommandIdx241218
-Node: ConceptIdx257880
+Node: Restore185843
+Node: Emulation192930
+Node: Scripting203232
+Node: Frontend211003
+Node: Examples220610
+Node: ExDevices221788
+Node: ExCreate222447
+Node: ExDialog223732
+Node: ExGrowing224997
+Node: ExModifying225802
+Node: ExBootable226306
+Node: ExCharset226858
+Node: ExPseudo227750
+Node: ExCdrecord228648
+Node: ExMkisofs228965
+Node: ExGrowisofs230305
+Node: ExException231440
+Node: ExTime231894
+Node: ExIncBackup232353
+Node: ExRestore236333
+Node: ExRecovery237266
+Node: Files237836
+Node: Seealso239135
+Node: Bugreport239858
+Node: Legal240439
+Node: CommandIdx241450
+Node: ConceptIdx258112
 
 End Tag Table

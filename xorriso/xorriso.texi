@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.3.5, Jan 15, 2014"
+@c man .TH XORRISO 1 "Version 1.3.5, Jan 20, 2014"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -4679,7 +4679,7 @@ abort_file=/var/opt/xorriso/do_abort_check_media
 @*
 sector_map='' map_with_volid=off patch_lba0=off report=blocks
 @*
-bad_limit=valid slow_limit=1.0 chunk_size=0s async_chunks=0
+bad_limit=invalid slow_limit=1.0 chunk_size=0s async_chunks=0
 @*
 Option "reset=now" restores these startup defaults.
 @*
@@ -4756,6 +4756,10 @@ It allows to do several scans on the same medium, even with intermediate
 eject, in order to collect readable blocks whenever the drive is lucky enough
 to produce them. The stored file contains a human readable TOC of tracks
 and their start block addresses, followed by binary bitmap data.
+@*
+By default, untested blocks are not considered bad, but rather as intentionally
+unread. If you expect time_limit= or item_limit= to abort the run, then
+consider to use bad_limit="untested".
 @*
 @item map_with_volid="on"
 examines tracks whether they are ISO images and
