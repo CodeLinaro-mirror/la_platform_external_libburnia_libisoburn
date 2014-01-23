@@ -144,10 +144,6 @@ struct CheckmediajoB {
                                a read operation is considered slow. This does
                                not apply to thr first read of an interval.
                              */
-
- int untested_valid; /* 1= mark untested data blocks as valid when calling
-                           Xorriso_spotlist_to_sectormap()
-                      */
 };
 
 int Checkmediajob_new(struct CheckmediajoB **o, int flag);

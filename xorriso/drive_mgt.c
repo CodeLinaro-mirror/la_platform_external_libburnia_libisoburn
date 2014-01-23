@@ -3240,7 +3240,7 @@ ex:;
  
  if(ret > 0) {
    ret= Xorriso_spotlist_to_sectormap(xorriso, *spotlist, read_chunk,
-                                    &(job->sector_map), !!job->untested_valid);
+                                      &(job->sector_map), 2);
    if(ret > 0 && job->sector_map_path[0]) {
      ret= Sectorbitmap_to_file(job->sector_map, job->sector_map_path, toc_info,
                                xorriso->info_text, &os_errno, 0);
