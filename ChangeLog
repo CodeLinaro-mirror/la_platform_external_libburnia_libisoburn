@@ -4,12 +4,13 @@ SVN trunk (to become libisoburn-1.3.6.tar.gz or higher)
                      for overwritable media.
 * Bug fix: -list_speeds did not work any more with old CD drives.
            Regression introduced by release 1.3.4
+* Bug fix: -check_media marked untested sectors in sector map as valid
 * New isoburn_igopt_set_relaxed() relaxation isoburn_igopt_joliet_utf16
 * New -compliance rule joliet_utf16, new -as mkisofs option -joliet-utf16
 * New -find test -bad_outname, new -find action print_outname
-* New -boot_image settings hppa_cmdline=, hppa_bootloader=, 
+* New -boot_image settings hppa_cmdline=, hppa_bootloader=, hppa_hdrversion=,
                            hppa_kernel_32=, hppa_kernel_64=, hppa_ramdisk=
-* New -as mkisofs options -hppa-cmdline, -hppa-bootloader, 
+* New -as mkisofs options -hppa-cmdline, -hppa-bootloader, -hppa-hdrversion,
                           -hppa-kernel-32, -hppa-kernel-64, -hppa-ramdisk
 * New API call isoburn_conv_name_chars()
 

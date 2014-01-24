@@ -15373,7 +15373,7 @@ xorriso/xorrisofs.info
 xorriso/xorrisofs.1
 New -as mkisofs options -hppa-cmdline, -hppa-bootloader, -hppa-kernel-32, -hppa-kernel-64, -hppa-ramdisk
 
-  []
+14 Jan 2014  [5224]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
@@ -15386,6 +15386,57 @@ Updated change log and web page
                           -hppa-kernel-32, -hppa-kernel-64, -hppa-ramdisk
 
 
+2014.01.16.112242  [5227]
+libisoburn/libisoburn.h
+Mentioned system area type 5 for HP-PA version 5
+
+2014.01.16.113247  [5228]
+xorriso/xorriso_private.h
+xorriso/opts_a_c.c
+xorriso/iso_img.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+New -boot_image setting hppa_hdrversion=
+
+2014.01.16.113503  [5229]
+xorriso/emulators.c
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.info
+xorriso/xorrisofs.1
+New -as mkisofs option -hppa-hdrversion
+
+20 Jan 2014  [5230]
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+Corrected a wrong statement in man xorriso about -check_media bad_limit=
+
+2014.01.23.200641  [5231]
+xorriso/drive_mgt.c
+xorriso/check_media.h
+xorriso/check_media.c
+Bug fix: -check_media marked untested sectors in sector map as valid
+
+24 Jan 2014  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.3.5 - 
+* Bug fix: -check_media marked untested sectors in sector map as valid
+* New -boot_image setting hppa_hdrversion=
+* New -as mkisofs option -hppa-hdrversion
+
+
+  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.3.5 - 
 
   []
 ChangeLog
