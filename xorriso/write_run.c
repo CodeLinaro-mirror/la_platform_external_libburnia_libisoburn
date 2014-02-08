@@ -1131,7 +1131,7 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
                     &value_length, &value, 2 | 8);
  }
 
- ret= Xorriso_make_iso_write_opts(xorriso, image, sopts, 0);
+ ret= Xorriso_make_iso_write_opts(xorriso, image, sopts, flag & 1);
  if(ret <= 0)
    goto ex;
 
