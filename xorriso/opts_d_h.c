@@ -1684,8 +1684,14 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "              |\"efi_boot_part=\"|\"efi_boot_part=--efi-boot-image\"",
 "              |\"mips_path=\"|\"mipsel_path=\"|\"mips_discard\"",
 "              |\"sparc_label=\"|\"grub2_sparc_core=\"|\"sparc_discard\"",
+
+#ifdef Libisofs_enable_unreleased_hppa_palO
+
 "              |\"hppa_cmdline=\"|\"hppa_bootloader=\"|\"hppa_kernel_32\"",
-"              |\"hppa_kernel_64=\"|\"hppa_ramdisk=\"",
+"              |\"hppa_kernel_64=\"|\"hppa_ramdisk=\"|\"hppa_hdrversion\"",
+
+#endif
+
 "              |\"hfsplus_serial=\"|\"hfsplus_block_size=\"",
 "              |\"apm_block_size=\"|\"show_status\"",
 "                 Whether to discard or keep an exiting El Torito boot image.",

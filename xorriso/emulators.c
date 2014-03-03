@@ -635,8 +635,7 @@ int Xorriso_genisofs_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "-rr_reloc_dir", "-hfsplus-serial-no", "-prep-boot-part", "-efi-boot-part",
     "-hfsplus-block-size", "-apm-block-size", "--grub2-mbr",
     "--grub2-sparc-core", "--sort-weight-list", "--sort-weight-patterns",
-    "-hppa-bootloader", "-hppa-cmdline", "-hppa-kernel-32", "-hppa-kernel-64",
-    "-hppa-ramdisk", "-hppa-hdrversion",
+    "-hppa-hdrversion",
     ""
  };
  static char arg2_options[][41]= {
@@ -855,12 +854,18 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 "  -mipsel-boot FILE           Set mipsel boot image name (relative to image root)",
 "  -B FILES, -sparc-boot FILES Set sparc boot image names",
 "  -sparc-label label text     Set sparc boot disk label",
+
+#ifdef Libisofs_enable_unreleased_hppa_palO
+
 "  -hppa-cmdline CMDLINE       Set hppa boot command line",
 "  -hppa-kernel-32 FILE        Set hppa 32-bit image name (relative to image root)",
 "  -hppa-kernel-64 FILE        Set hppa 64-bit image name (relative to image root)",
 "  -hppa-bootloader FILE       Set hppa boot loader file name (relative to image root)",
 "  -hppa-ramdisk FILE          Set hppa ramdisk file name (relative to image root)",
 "  -hppa-hdrversion NUMBER     Set hppa PALO header version to 4 or 5",
+
+#endif /* Libisofs_enable_unreleased_hppa_palO */
+
 "  --grub2-sparc-core FILE     Set path of core file for disk label patching",
 "  -efi-boot-part DISKFILE|--efi-boot-image",
 "                              Set data source for EFI System Partition",

@@ -1183,29 +1183,6 @@ and also not combinable with MBR, GPT, or APM.
      number to byte 0x228.  The size is written as 32 bit big-endian
      number to byte 0x230.
 
--hppa-cmdline text
-     Set the PALO command line for HP-PA. Up to 1023 characters are
-     permitted by default. With -hppa-hdrversion 4 the limit is 127.
-     Note that the first five -hppa options are mandatory, if any of
-     the -hppa options is given. Only option -hppa-hdrversion is
-     allowed to be missing.
-
--hppa-bootloader iso_rr_path
-     Designate the given path as HP-PA bootloader file.
-
--hppa-kernel-32 iso_rr_path
-     Designate the given path as HP-PA 32 bit kernel file.
-
--hppa-kernel-64 iso_rr_path
-     Designate the given path as HP-PA 64 bit kernel file.
-
--hppa-ramdisk iso_rr_path
-     Designate the given path as HP-PA RAM disk file.
-
--hppa-hdrversion number
-     Choose between PALO header version 5 (default) and version 4.  For
-     the appropriate value see in PALO source code: PALOHDRVERSION.
-
 
 File: xorrisofs.info,  Node: Charset,  Next: Jigdo,  Prev: SystemArea,  Up: Options
 
@@ -1920,12 +1897,6 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line  16)
 * -hide-rr-moved   set deep directory relocation target: SetExtras.
                                                               (line  64)
-* -hppa-bootloader   HP-PA bootloader file: SystemArea.       (line 216)
-* -hppa-cmdline   HP-PA PALO command line: SystemArea.        (line 209)
-* -hppa-hdrversion   HP-PA PALO header version: SystemArea.   (line 228)
-* -hppa-kernel_32   HP-PA kernel_32 file: SystemArea.         (line 219)
-* -hppa-kernel_64   HP-PA kernel_64 file: SystemArea.         (line 222)
-* -hppa-ramdisk   HP-PA ramdisk file:    SystemArea.          (line 225)
 * -input-charset   set character set of disk file names: Charset.
                                                               (line  17)
 * -iso-level   define ISO 9660 limitations: SetCompl.         (line   7)
@@ -2055,12 +2026,6 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Bootability, control, -b, -eltorito-boot: Bootable.         (line  32)
 * Bootability, control, -B, -sparc-boot: SystemArea.          (line 184)
 * Bootability, control, -e:              Bootable.            (line  50)
-* Bootability, control, -hppa-bootloader: SystemArea.         (line 216)
-* Bootability, control, -hppa-cmdline:   SystemArea.          (line 209)
-* Bootability, control, -hppa-hdrversion: SystemArea.         (line 228)
-* Bootability, control, -hppa-kernel_32: SystemArea.          (line 219)
-* Bootability, control, -hppa-kernel_64: SystemArea.          (line 222)
-* Bootability, control, -hppa-ramdisk:   SystemArea.          (line 225)
 * Bootability, control, -mips-boot:      SystemArea.          (line 171)
 * Bootability, control, -mipsel-boot:    SystemArea.          (line 178)
 * Bootability, El Torito section id string, -eltorito-id: Bootable.
@@ -2243,22 +2208,22 @@ Node: SetHide30412
 Node: ImageId31720
 Node: Bootable35888
 Node: SystemArea40882
-Node: Charset52006
-Node: Jigdo53032
-Node: Miscellaneous57299
-Node: Examples58943
-Node: ExSimple59429
-Node: ExGraft59908
-Node: ExMkisofs61155
-Node: ExGrowisofs62408
-Node: ExIncBackup63580
-Node: ExIncBckAcc66688
-Node: ExBootable68364
-Node: Files70456
-Node: Seealso71530
-Node: Bugreport72186
-Node: Legal72767
-Node: CommandIdx73662
-Node: ConceptIdx88802
+Node: Charset51179
+Node: Jigdo52205
+Node: Miscellaneous56472
+Node: Examples58116
+Node: ExSimple58602
+Node: ExGraft59081
+Node: ExMkisofs60328
+Node: ExGrowisofs61581
+Node: ExIncBackup62753
+Node: ExIncBckAcc65861
+Node: ExBootable67537
+Node: Files69629
+Node: Seealso70703
+Node: Bugreport71359
+Node: Legal71940
+Node: CommandIdx72835
+Node: ConceptIdx87537
 
 End Tag Table
