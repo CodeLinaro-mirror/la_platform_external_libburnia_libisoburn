@@ -1499,7 +1499,7 @@ int Xorriso_list_formats(struct XorrisO *xorriso, int flag)
                              &num_formats);
  if(ret<=0) {
    sprintf(xorriso->info_text, "Cannot obtain format list info");
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
    ret= 0; goto ex;
  }
  ret= Xorriso_toc(xorriso, 3);
