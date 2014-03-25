@@ -1,7 +1,15 @@
 SVN trunk (to become libisoburn-1.3.8 or higher)
 ===============================================================================
+- no novelties yet -
+
+libisoburn-1.3.6.pl01.tar.gz  Tue Mar 18 2014
+===============================================================================
 * Bug fix: Command -status produced FAILURE event if no drive was acquired
            Regression introduced by release 1.3.6
+* Bug fix: libburn : Compilation warning for unsupported systems mutated 
+                     into an error. Regression introduced by release 1.3.6.
+* Bug fix: libburn : CD TAO with add-on sessions could cause a buffer overrun.
+                     Introduced 7 years ago by release 0.3.2.
 
 
 libisoburn-1.3.6.tar.gz  Tue Mar 04 2014
