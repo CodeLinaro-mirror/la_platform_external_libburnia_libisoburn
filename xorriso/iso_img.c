@@ -651,7 +651,7 @@ int Xorriso_boot_image_status(struct XorrisO *xorriso, char *filter, FILE *fp,
                               int flag)
 {
  int ret, i, num_boots, hflag;
- int bin_path_in_use= 0, is_default, no_defaults;
+ int is_default, no_defaults;
  char *path= NULL, *form= "any", *line, *hpt;
  struct burn_drive_info *dinfo;
  struct burn_drive *drive;
@@ -696,9 +696,6 @@ no_image:;
       Xorriso_status_result(xorriso,filter,fp,flag&2); 
    goto report_open_item;
  }
-
- if(xorriso->boot_image_bin_path[0] || xorriso->boot_count > 0)
-   bin_path_in_use= 1;
 
  is_default= (xorriso->boot_image_cat_path[0] == 0);
  sprintf(line,"-boot_image %s cat_path=", form);
