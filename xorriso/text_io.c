@@ -2434,6 +2434,9 @@ int Xorriso_boot_status_sysarea(struct XorrisO *xorriso, char *filter,
      spec= "grub2_mbr=";
  } else if(xorriso->system_area_options & 2) {
    form= "isolinux";
+ } if(xorriso->system_area_options & (1 << 14)) {
+   form= "grub";
+   spec= "grub2_mbr=";
  }
  sprintf(line, "-boot_image %s %s", form, spec);
  Text_shellsafe(xorriso->system_area_disk_path, line, 1);
