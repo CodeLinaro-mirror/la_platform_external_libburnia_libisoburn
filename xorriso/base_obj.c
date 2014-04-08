@@ -239,6 +239,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->do_stream_recording= 0;
  m->dvd_obs= 0;
  m->stdio_sync= 0;
+ m->stdio_sync_is_default= 1;
  m->keep_boot_image= 0;
  m->boot_image_cat_path[0]= 0;
  m->boot_image_cat_hidden= 0;
