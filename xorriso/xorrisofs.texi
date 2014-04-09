@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.3.7, Apr 07, 2014"
+@c man .TH XORRISOFS 1 "Version 1.3.7, Apr 09, 2014"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1386,7 +1386,7 @@ MBR, GPT and APM are combinable. APM occupies the first 8 bytes of
 MBR boot code. All three do not hamper El Torito booting from CDROM.
 @*
 @command{xorrisofs} supports further boot facilities:
-MIPS Big Endian (SGI), MIPS Little Endian (DEC), SUN SPARC.
+MIPS Big Endian (SGI), MIPS Little Endian (DEC), SUN SPARC, HP-PA.
 Those are mutually not combinable and also not combinable with MBR, GPT,
 or APM.
 @*
@@ -1625,6 +1625,41 @@ Cause the content address and size of the given data file in the image
 to be written after the SUN Disk Label. Both numbers are counted in bytes.
 The address is written as 64 bit big-endian number to byte 0x228.
 The size is written as 32 bit big-endian number to byte 0x230.
+@c man .TP
+@item -hppa-cmdline text  
+@kindex -hppa-cmdline   HP-PA PALO command line
+@cindex Bootability, control, -hppa-cmdline
+Set the PALO command line for HP-PA. Up to 1023 characters are permitted
+by default. With -hppa-hdrversion 4 the limit is 127.
+@*
+Note that the first five -hppa options are mandatory, if any of the -hppa
+options is given. Only option -hppa-hdrversion is allowed to be missing.
+@c man .TP
+@item -hppa-bootloader iso_rr_path
+@kindex -hppa-bootloader   HP-PA bootloader file
+@cindex Bootability, control, -hppa-bootloader
+Designate the given path as HP-PA bootloader file. 
+@c man .TP
+@item -hppa-kernel-32 iso_rr_path
+@kindex -hppa-kernel_32   HP-PA kernel_32 file
+@cindex Bootability, control, -hppa-kernel_32
+Designate the given path as HP-PA 32 bit kernel file.
+@c man .TP
+@item -hppa-kernel-64 iso_rr_path
+@kindex -hppa-kernel_64   HP-PA kernel_64 file
+@cindex Bootability, control, -hppa-kernel_64
+Designate the given path as HP-PA 64 bit kernel file.
+@c man .TP
+@item -hppa-ramdisk iso_rr_path
+@kindex -hppa-ramdisk   HP-PA ramdisk file
+@cindex Bootability, control, -hppa-ramdisk
+Designate the given path as HP-PA RAM disk file.
+@c man .TP
+@item -hppa-hdrversion number
+@kindex -hppa-hdrversion   HP-PA PALO header version
+@cindex Bootability, control, -hppa-hdrversion
+Choose between PALO header version 5 (default) and version 4.
+For the appropriate value see in PALO source code: PALOHDRVERSION.
 @end table
 @c man .TP
 @c man .B Character sets:

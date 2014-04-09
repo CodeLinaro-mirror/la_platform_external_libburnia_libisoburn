@@ -1684,14 +1684,8 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "              |\"efi_boot_part=\"|\"efi_boot_part=--efi-boot-image\"",
 "              |\"mips_path=\"|\"mipsel_path=\"|\"mips_discard\"",
 "              |\"sparc_label=\"|\"grub2_sparc_core=\"|\"sparc_discard\"",
-
-#ifdef Libisofs_enable_unreleased_hppa_palO
-
-"              |\"hppa_cmdline=\"|\"hppa_bootloader=\"|\"hppa_kernel_32\"",
-"              |\"hppa_kernel_64=\"|\"hppa_ramdisk=\"|\"hppa_hdrversion\"",
-
-#endif
-
+"              |\"hppa_cmdline=\"|\"hppa_bootloader=\"|\"hppa_kernel_32=\"",
+"              |\"hppa_kernel_64=\"|\"hppa_ramdisk=\"|\"hppa_hdrversion=\"",
 "              |\"hfsplus_serial=\"|\"hfsplus_block_size=\"",
 "              |\"apm_block_size=\"|\"show_status\"",
 "                 Whether to discard or keep an exiting El Torito boot image.",
@@ -1706,8 +1700,9 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 efi_boot_part= is for booting EFI systems from USB stick.",
 "                 mips_path= adds Big Endian MIPS boot files. mipsel_path=",
 "                 sets one Little Endian MIPS boot file. sparc_label=",
-"                 activates SUN Disk Label. All three are mutually exclusive",
-"                 and exclusive to MBR production.",
+"                 activates SUN Disk Label. hppa_* is for HP PA-RISC via PALO.",
+"                 All four are mutually exclusive and exclusive to production",
+"                 of MBR and to booting via EFI from USB stick.",
 "  -append_partition partition_number type_code disk_path",
 "                 Append a prepared filesystem image after the end of the",
 "                 ISO image. Caution: Will be overwritten by multi-session.",
