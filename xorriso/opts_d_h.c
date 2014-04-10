@@ -1686,7 +1686,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "              |\"sparc_label=\"|\"grub2_sparc_core=\"|\"sparc_discard\"",
 "              |\"hppa_cmdline=\"|\"hppa_bootloader=\"|\"hppa_kernel_32=\"",
 "              |\"hppa_kernel_64=\"|\"hppa_ramdisk=\"|\"hppa_hdrversion=\"",
-"              |\"hfsplus_serial=\"|\"hfsplus_block_size=\"",
+"              |\"hppa_discard\"|\"hfsplus_serial=\"|\"hfsplus_block_size=\"",
 "              |\"apm_block_size=\"|\"show_status\"",
 "                 Whether to discard or keep an exiting El Torito boot image.",
 "                 ISOLINUX can be made bootable by dir=/ or dir=/isolinux",
