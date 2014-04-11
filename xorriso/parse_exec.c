@@ -531,7 +531,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "pacifier","padding","path_list","pathspecs","pkt_output",
     "preparer_id","print","print_info","print_mark","prompt",
     "prog","prog_help","publisher","quoted_not_list","quoted_path_list",
-    "read_speed","reassure","report_about","rockridge",
+    "read_speed","reassure","report_about","report_system_area","rockridge",
     "rom_toc_scan","rr_reloc_dir","scsi_log",
     "session_log","sh_style_result","signal_handling","sleep",
     "speed","split_size","status","status_history_max",
@@ -679,7 +679,7 @@ int Xorriso_cmd_sorting_rank(struct XorrisO *xorriso,
 
    "* Drive and media related inquiry actions (2):",
    "list_profiles", "list_formats", "list_speeds",
-   "toc", "toc_of", "pvd_info",
+   "toc", "toc_of", "pvd_info", "report_system_area",
 
    "* Settings for file insertion:",
    "file_size_limit", "not_mgt", "not_paths", "not_leaf", "not_list",
@@ -1639,6 +1639,10 @@ next_command:;
  } else if(strcmp(cmd,"report_about")==0) {
    (*idx)++;
    ret= Xorriso_option_report_about(xorriso, arg1, 0);
+
+ } else if(strcmp(cmd,"report_system_area")==0) {
+   (*idx)++;
+   ret= Xorriso_option_report_system_area(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"return_with")==0) {
    (*idx)+= 2;

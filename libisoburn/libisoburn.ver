@@ -264,6 +264,7 @@ Xorriso_option_pwdx;
 Xorriso_option_read_mkisofsrc;
 Xorriso_option_reassure;
 Xorriso_option_report_about;
+Xorriso_report_system_area;
 Xorriso_option_return_with;
 Xorriso_option_rmi;
 Xorriso_option_rockridge;

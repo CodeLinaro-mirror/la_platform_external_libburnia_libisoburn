@@ -3265,6 +3265,16 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Comm
      The ones for new images may be set by command -volume_date.  See
      there for the meaning of the particular timestamps.
 
+-report_system_area "plain"|"help"
+     With parameter "plain" print a report about the information found
+     in the System Area of the loaded ISO image. The report consists of
+     zero to many lines with a header text, a colon, and information
+     text.
+     With parameter "help" print a text which explains the meaning of
+     the lines. You probably will have to look for more documentation
+     which explains the technical properties of the mentioned boot
+     facilities.
+
 
 File: xorriso.info,  Node: Navigate,  Next: Verify,  Prev: Inquiry,  Up: Commands
 
@@ -5090,6 +5100,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -read_speed   set read speed:          Loading.             (line  11)
 * -reassure   enables confirmation question: DialogCtl.       (line  32)
 * -report_about   controls verbosity:    Exception.           (line  55)
+* -report_system_area  show MBR, GPT, and alike: Inquiry.     (line 124)
 * -return_with   controls exit value:    Exception.           (line  39)
 * -rm   deletes files from ISO image:    Manip.               (line  21)
 * -rm_r   deletes trees from ISO image:  Manip.               (line  28)
@@ -5268,6 +5279,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Image, set volume set id, -volset_id:  SetWrite.            (line 185)
 * Image, set volume timestamp, -volume_date: SetWrite.        (line 212)
 * Image, show id strings, -pvd_info:     Inquiry.             (line 115)
+* Image, show MBR, GPT, and alike, -pvd_info: Inquiry.        (line 124)
 * Input Character Set, _definition:      Charset.             (line  25)
 * Insert, enable overwriting, -overwrite: SetInsert.          (line 127)
 * Insert, file exclusion absolute, -not_paths: SetInsert.     (line  55)
@@ -5473,34 +5485,34 @@ Node: Charset150178
 Node: Exception153493
 Node: DialogCtl159613
 Node: Inquiry162211
-Node: Navigate168528
-Node: Verify176826
-Node: Restore186090
-Node: Emulation193177
-Node: Scripting203565
-Node: Frontend211336
-Node: Examples220943
-Node: ExDevices222121
-Node: ExCreate222787
-Node: ExDialog224072
-Node: ExGrowing225337
-Node: ExModifying226142
-Node: ExBootable226646
-Node: ExCharset227198
-Node: ExPseudo228090
-Node: ExCdrecord228988
-Node: ExMkisofs229305
-Node: ExGrowisofs230645
-Node: ExException231780
-Node: ExTime232234
-Node: ExIncBackup232693
-Node: ExRestore236673
-Node: ExRecovery237606
-Node: Files238176
-Node: Seealso239475
-Node: Bugreport240198
-Node: Legal240779
-Node: CommandIdx241790
-Node: ConceptIdx258452
+Node: Navigate169011
+Node: Verify177309
+Node: Restore186573
+Node: Emulation193660
+Node: Scripting204048
+Node: Frontend211819
+Node: Examples221426
+Node: ExDevices222604
+Node: ExCreate223270
+Node: ExDialog224555
+Node: ExGrowing225820
+Node: ExModifying226625
+Node: ExBootable227129
+Node: ExCharset227681
+Node: ExPseudo228573
+Node: ExCdrecord229471
+Node: ExMkisofs229788
+Node: ExGrowisofs231128
+Node: ExException232263
+Node: ExTime232717
+Node: ExIncBackup233176
+Node: ExRestore237156
+Node: ExRecovery238089
+Node: Files238659
+Node: Seealso239958
+Node: Bugreport240681
+Node: Legal241262
+Node: CommandIdx242273
+Node: ConceptIdx259008
 
 End Tag Table

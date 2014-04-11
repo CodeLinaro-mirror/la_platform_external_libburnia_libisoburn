@@ -1795,6 +1795,10 @@ int Xorriso_option_reassure(struct XorrisO *xorriso, char *mode, int flag);
 int Xorriso_option_report_about(struct XorrisO *xorriso, char *severity, 
                                 int flag);
 
+/* Command -report_system_area */
+int Xorriso_option_report_system_area(struct XorrisO *xorriso,
+                                      char *form, int flag);
+
 /* Command -return_with */
 int Xorriso_option_return_with(struct XorrisO *xorriso, char *severity,
                                int exit_value, int flag);

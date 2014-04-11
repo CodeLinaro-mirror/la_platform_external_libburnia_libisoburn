@@ -491,6 +491,17 @@ int Xorriso_option_report_about(struct XorrisO *xorriso, char *in_severity,
 }
 
 
+/* Command -report_system_area */
+int Xorriso_option_report_system_area(struct XorrisO *xorriso,
+                                      char *form, int flag)
+{
+ int ret;
+
+ ret= Xorriso_report_system_area(xorriso, form, 0);
+ return(ret);
+}
+
+
 /* Option -return_with */
 int Xorriso_option_return_with(struct XorrisO *xorriso, char *in_severity,
                                int exit_value, int flag)
