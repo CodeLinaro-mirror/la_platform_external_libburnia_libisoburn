@@ -3265,7 +3265,7 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Comm
      The ones for new images may be set by command -volume_date.  See
      there for the meaning of the particular timestamps.
 
--report_system_area "plain"|"help"
+-report_system_area "plain"|"help"|"gpt_crc_of:"disk_path
      With parameter "plain" print a report about the information found
      in the System Area of the loaded ISO image. The report consists of
      zero to many lines with a header text, a colon, and information
@@ -3274,6 +3274,11 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Comm
      the lines. You probably will have to look for more documentation
      which explains the technical properties of the mentioned boot
      facilities.
+     With parameter "gpt_crc_of:"disk_path read up to 32 KiB from the
+     disk file with the path given after the colon. Compute the GPT
+     compliant CRC number and print it to the result channel. The
+     number is shown like "0x690fd979".  The special disk_path "-"
+     causes reading from standard input.
 
 
 File: xorriso.info,  Node: Navigate,  Next: Verify,  Prev: Inquiry,  Up: Commands
@@ -5485,34 +5490,34 @@ Node: Charset150178
 Node: Exception153493
 Node: DialogCtl159613
 Node: Inquiry162211
-Node: Navigate169011
-Node: Verify177309
-Node: Restore186573
-Node: Emulation193660
-Node: Scripting204048
-Node: Frontend211819
-Node: Examples221426
-Node: ExDevices222604
-Node: ExCreate223270
-Node: ExDialog224555
-Node: ExGrowing225820
-Node: ExModifying226625
-Node: ExBootable227129
-Node: ExCharset227681
-Node: ExPseudo228573
-Node: ExCdrecord229471
-Node: ExMkisofs229788
-Node: ExGrowisofs231128
-Node: ExException232263
-Node: ExTime232717
-Node: ExIncBackup233176
-Node: ExRestore237156
-Node: ExRecovery238089
-Node: Files238659
-Node: Seealso239958
-Node: Bugreport240681
-Node: Legal241262
-Node: CommandIdx242273
-Node: ConceptIdx259008
+Node: Navigate169346
+Node: Verify177644
+Node: Restore186908
+Node: Emulation193995
+Node: Scripting204383
+Node: Frontend212154
+Node: Examples221761
+Node: ExDevices222939
+Node: ExCreate223605
+Node: ExDialog224890
+Node: ExGrowing226155
+Node: ExModifying226960
+Node: ExBootable227464
+Node: ExCharset228016
+Node: ExPseudo228908
+Node: ExCdrecord229806
+Node: ExMkisofs230123
+Node: ExGrowisofs231463
+Node: ExException232598
+Node: ExTime233052
+Node: ExIncBackup233511
+Node: ExRestore237491
+Node: ExRecovery238424
+Node: Files238994
+Node: Seealso240293
+Node: Bugreport241016
+Node: Legal241597
+Node: CommandIdx242608
+Node: ConceptIdx259343
 
 End Tag Table
