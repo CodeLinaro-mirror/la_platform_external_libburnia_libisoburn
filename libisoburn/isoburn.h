@@ -166,6 +166,9 @@ struct isoburn {
 
  /* Forwarding an image generation option to the burn wrapper */
  int do_tao;
+
+ /* Forwarding an image generation option to the burn wrapper */
+ int do_fsync;
  
 };
 
@@ -704,6 +707,9 @@ struct isoburn_imgen_opts {
      *  -1 = SAO, DAO, RESERVE TRACK
      */
     int do_tao;
+
+    /* Whether to fsync() stdio_drives after isoburn_activate_session() */
+    int do_fsync;
 
 };
 
