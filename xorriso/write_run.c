@@ -890,6 +890,9 @@ fprintf(stderr, "XORRISO_DEBUG: isoburn_igopt_set_tail_blocks(%d)\n",
  ret = isoburn_igopt_set_write_type(sopts, xorriso->do_tao);
  if(ret <= 0)
    goto ex;
+ ret = isoburn_igopt_set_stdio_endsync(sopts, xorriso->stdio_sync >= 0);
+ if(ret <= 0)
+   goto ex;
 
  ret= 1;
 ex:;
