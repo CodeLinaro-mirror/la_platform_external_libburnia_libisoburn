@@ -1629,6 +1629,18 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Commands
           If this test is reached and the tested file is a directory
           then -find will not dive into that directory. This test
           itself does always match.
+    -use_pattern "on"|"off" :
+          This pseudo test controls the interpretation of wildcards
+          with tests -name, -wholename, and -disk_name. Default is
+          "on". If interpretation is disabled by "off", then the
+          parameters of -name, -wholename, and -disk_name have to match
+          literally rather than as regular expression.  This test
+          itself does always match.
+    -or_use_pattern "on"|"off" :
+          Like -use_pattern, but automatically appending the test by
+          -or rather than by -and. Further the test itself does never
+          match. So a subsequent test -or will cause its other operand
+          to be performed.
     -decision "yes"|"no" :
           If this test is reached then the evaluation ends immediately
           and action is performed if the decision is "yes" or "true".
@@ -5481,43 +5493,43 @@ Node: Insert47999
 Node: SetInsert58213
 Node: Manip66790
 Node: CmdFind76570
-Node: Filter93171
-Node: Writing97727
-Node: SetWrite107858
-Node: Bootable128564
-Node: Jigdo145931
-Node: Charset150178
-Node: Exception153493
-Node: DialogCtl159613
-Node: Inquiry162211
-Node: Navigate169346
-Node: Verify177644
-Node: Restore186908
-Node: Emulation193995
-Node: Scripting204383
-Node: Frontend212154
-Node: Examples221761
-Node: ExDevices222939
-Node: ExCreate223605
-Node: ExDialog224890
-Node: ExGrowing226155
-Node: ExModifying226960
-Node: ExBootable227464
-Node: ExCharset228016
-Node: ExPseudo228908
-Node: ExCdrecord229806
-Node: ExMkisofs230123
-Node: ExGrowisofs231463
-Node: ExException232598
-Node: ExTime233052
-Node: ExIncBackup233511
-Node: ExRestore237491
-Node: ExRecovery238424
-Node: Files238994
-Node: Seealso240293
-Node: Bugreport241016
-Node: Legal241597
-Node: CommandIdx242608
-Node: ConceptIdx259343
+Node: Filter93845
+Node: Writing98401
+Node: SetWrite108532
+Node: Bootable129238
+Node: Jigdo146605
+Node: Charset150852
+Node: Exception154167
+Node: DialogCtl160287
+Node: Inquiry162885
+Node: Navigate170020
+Node: Verify178318
+Node: Restore187582
+Node: Emulation194669
+Node: Scripting205057
+Node: Frontend212828
+Node: Examples222435
+Node: ExDevices223613
+Node: ExCreate224279
+Node: ExDialog225564
+Node: ExGrowing226829
+Node: ExModifying227634
+Node: ExBootable228138
+Node: ExCharset228690
+Node: ExPseudo229582
+Node: ExCdrecord230480
+Node: ExMkisofs230797
+Node: ExGrowisofs232137
+Node: ExException233272
+Node: ExTime233726
+Node: ExIncBackup234185
+Node: ExRestore238165
+Node: ExRecovery239098
+Node: Files239668
+Node: Seealso240967
+Node: Bugreport241690
+Node: Legal242271
+Node: CommandIdx243282
+Node: ConceptIdx260017
 
 End Tag Table

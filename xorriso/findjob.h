@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2012 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2014 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -50,6 +50,8 @@ struct ExprtesT {
   19= -has_hfs_bless int bless_index
   20= -disk_path char *arg1
   21= -bad_outname int namespace
+  22= -use_pattern char *arg1 ("on" [or "ls"], "off")
+  23= -or_use_pattern char *arg1 ("on" [or "ls"], "off")
  */
  int test_type;
 
@@ -172,6 +174,7 @@ struct FindjoB {
  */
  int action;
  int prune;
+ int use_pattern;
 
  /* action specific parameters */
  char *target;
@@ -241,7 +244,7 @@ int Findjob_set_bless_filter(struct XorrisO *xorriso, struct FindjoB *o,
                              char *blessing, int flag);
 
 
-int Findjob_set_decision(struct FindjoB *o, char *decision, int flag);
+int Findjob_set_arg1(struct FindjoB *o, int test_type, char *arg1, int flag);
 
 int Findjob_open_bracket(struct FindjoB *job, int flag);
 
