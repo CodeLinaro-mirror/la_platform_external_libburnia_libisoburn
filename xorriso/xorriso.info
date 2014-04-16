@@ -1634,8 +1634,8 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Commands
           with tests -name, -wholename, and -disk_name. Default is
           "on". If interpretation is disabled by "off", then the
           parameters of -name, -wholename, and -disk_name have to match
-          literally rather than as regular expression.  This test
-          itself does always match.
+          literally rather than as search pattern.  This test itself
+          does always match.
     -or_use_pattern "on"|"off" :
           Like -use_pattern, but automatically appending the test by
           -or rather than by -and. Further the test itself does never
@@ -5493,43 +5493,43 @@ Node: Insert47999
 Node: SetInsert58213
 Node: Manip66790
 Node: CmdFind76570
-Node: Filter93845
-Node: Writing98401
-Node: SetWrite108532
-Node: Bootable129238
-Node: Jigdo146605
-Node: Charset150852
-Node: Exception154167
-Node: DialogCtl160287
-Node: Inquiry162885
-Node: Navigate170020
-Node: Verify178318
-Node: Restore187582
-Node: Emulation194669
-Node: Scripting205057
-Node: Frontend212828
-Node: Examples222435
-Node: ExDevices223613
-Node: ExCreate224279
-Node: ExDialog225564
-Node: ExGrowing226829
-Node: ExModifying227634
-Node: ExBootable228138
-Node: ExCharset228690
-Node: ExPseudo229582
-Node: ExCdrecord230480
-Node: ExMkisofs230797
-Node: ExGrowisofs232137
-Node: ExException233272
-Node: ExTime233726
-Node: ExIncBackup234185
-Node: ExRestore238165
-Node: ExRecovery239098
-Node: Files239668
-Node: Seealso240967
-Node: Bugreport241690
-Node: Legal242271
-Node: CommandIdx243282
-Node: ConceptIdx260017
+Node: Filter93841
+Node: Writing98397
+Node: SetWrite108528
+Node: Bootable129234
+Node: Jigdo146601
+Node: Charset150848
+Node: Exception154163
+Node: DialogCtl160283
+Node: Inquiry162881
+Node: Navigate170016
+Node: Verify178314
+Node: Restore187578
+Node: Emulation194665
+Node: Scripting205053
+Node: Frontend212824
+Node: Examples222431
+Node: ExDevices223609
+Node: ExCreate224275
+Node: ExDialog225560
+Node: ExGrowing226825
+Node: ExModifying227630
+Node: ExBootable228134
+Node: ExCharset228686
+Node: ExPseudo229578
+Node: ExCdrecord230476
+Node: ExMkisofs230793
+Node: ExGrowisofs232133
+Node: ExException233268
+Node: ExTime233722
+Node: ExIncBackup234181
+Node: ExRestore238161
+Node: ExRecovery239094
+Node: Files239664
+Node: Seealso240963
+Node: Bugreport241686
+Node: Legal242267
+Node: CommandIdx243278
+Node: ConceptIdx260013
 
 End Tag Table
