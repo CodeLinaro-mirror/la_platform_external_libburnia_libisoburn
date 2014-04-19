@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.3.7, Apr 16, 2014"
+@c man .TH XORRISO 1 "Version 1.3.7, Apr 19, 2014"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -4753,10 +4753,15 @@ omits all blocks with addresses lower than limit.
 @item max_lba=limit
 switches to what=disc and omits all blocks above limit.
 @*
+@item chunk_size=size
+sets the number of bytes to be read in one low-level read operation.
+This gets rounded down to full blocks of 2048 bytes. 0 means automatic size.
+@*
 @item retry="on"
-forces read retries with single blocks when the normal read
-chunk produces a read error. By default, retries are only enabled with CD
-media. "retry=off" forbits retries for all media types. 
+forces read retries with minimal senseful chunk size when the normal read
+chunk produces a read error. This size is 1s with CD and stdio files,
+16s with DVD (1 ECC Block), and 32s with BD (1 Cluster).
+By default, retries are only enabled with CD media. "retry=off" forbits retries for all media types. 
 @*
 @item abort_file=disk_path
 gives the path of the file which may abort a scan run. Abort
@@ -4822,13 +4827,16 @@ sets the highest quality which shall be considered as damage.
 Choose one of "good", "md5_match", "slow", "partial", "valid", "untested",
 "invalid", "tao_end", "off_track", "md5_mismatch", "unreadable".
 @*
+"valid" and "invalid" are qualities imported from a sector_map file.
+"tao_end" and "off_track" are intentionally not readable, but not bad either.
+"partial" are blocks retrieved from a partially readable chunk. They are
+supposed to be ok but stem from a suspicious neighborhood.
+@*
+"md5_match" and "md5_mismatch" regions overlap with regions of other quality.
+@*
 @item slow_limit=threshold
 sets the time threshold for a single read chunk to be considered
 slow. This may be a fractional number like 0.1 or 1.5.
-@*
-@item chunk_size=size
-sets the number of bytes to be read in one read operation.
-This gets rounded down to full blocks of 2048 bytes. 0 means automatic size.
 @*
 @item async_chunks=number
 enables asynchronous MD5 processing if number is 2 or larger.
