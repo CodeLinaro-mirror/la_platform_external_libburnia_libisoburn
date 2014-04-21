@@ -1921,9 +1921,10 @@ there are many small files.
      the filter is not applied to any file in the ISO image.
 
 -close_filter_list
-     Irrevocably ban commands -external_filter and -unregister_filter,
-     but not -set_filter. Use this to prevent external filtering in
-     general or when all intended filters are registered.  External
+     Irrevocably ban commands -concat "pipe", -external_filter, and
+     -unregister_filter, but not -set_filter. Use this to prevent
+     external filtering in general or when all intended filters are
+     registered and -concat mode "pipe" shall be disallowed.  External
      filters may also be banned totally at compile time of `xorriso'.
      By default they are banned if `xorriso' runs under setuid
      permission.
@@ -3790,6 +3791,30 @@ The directory permissions on disk have to allow rwx.
      on disk beginning at the byte_offset. Write at most byte_count
      bytes.  This is the inverse of command -cut_out.
 
+-concat mode [target | lim prog [args [...]] lim] iso_rr_path [***]
+     Copy the data content of one or more data files of the ISO image
+     into a disk file object, into a file descriptor, or start a
+     program and copy the data into its standard input.  The latter is
+     subject to the security restrictions for external filters.
+     Modes *overwrite* and *append* write into the target which is
+     given by the second parameter. This may be the path to a disk file
+     object, or "-" which means standard output, or a text of the form
+     /dev/fd/number, where number is an open file descriptor (e.g.
+     standard error is /dev/fd/2).  An existing target file is not
+     removed before writing begins. If it is not able to take content
+     data, then this command fails.  Mode overwrite truncates regular
+     data files to 0 size before writing into them.  Example:  -concat
+     append /home/me/accumulated_text /my/iso/text -
+     Mode *pipe* expects as second parameter a delimiter word which
+     shall mark the end of the program argument list. The third
+     argument is the disk_path to the program. It must contain at least
+     one '/'. $PATH is not applied.  Further parameters up to the
+     announced delimiter word are used as arguments with the program
+     start. Example:
+     -concat pipe + /usr/bin/wc + /my/iso/files* -
+     The further parameters in all modes are the iso_rr_paths of data
+     files.  Their content gets concatenated in the copy.
+
 -mount drive entity id path
      Produce the same line as -mount_cmd and then execute it as
      external program run after giving up the depicted drive. See also
@@ -4998,6 +5023,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -compare_l   reports ISO/disk differences: Navigate.        (line 164)
 * -compare_r   reports ISO/disk differences: Navigate.        (line 159)
 * -compliance   controls standard compliance: SetWrite.       (line  58)
+* -concat   copies ISO file content:     Restore.             (line 129)
 * -copyright_file   sets copyright file name: SetWrite.       (line 231)
 * -cp_clone   copies ISO directory tree: Insert.              (line 193)
 * -cp_rx   copies file trees to disk:    Restore.             (line 111)
@@ -5082,7 +5108,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -mark   sets synchronizing message:    Frontend.            (line  25)
 * -md5   controls handling of MD5 sums:  Loading.             (line 183)
 * -mkdir   creates ISO directory:        Insert.              (line 171)
-* -mount   issues mount command for ISO session: Restore.     (line 129)
+* -mount   issues mount command for ISO session: Restore.     (line 153)
 * -mount_cmd   composes mount command line: Inquiry.          (line  52)
 * -mount_cmd   controls mount command:   Inquiry.             (line  68)
 * -msg_op   perform operations on program messages: Frontend. (line  30)
@@ -5141,8 +5167,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -scsi_log   reports SCSI commands:     Scripting.           (line 158)
 * -session_log   logs written sessions:  Scripting.           (line 149)
 * -session_string   composes session info line: Inquiry.      (line  78)
-* -set_filter   applies filter to file:  Filter.              (line  60)
-* -set_filter_r   applies filter to file tree: Filter.        (line  89)
+* -set_filter   applies filter to file:  Filter.              (line  61)
+* -set_filter_r   applies filter to file tree: Filter.        (line  90)
 * -setfacl   sets ACL in ISO image:      Manip.               (line  80)
 * -setfacl_list   sets ACL in ISO image: Manip.               (line 108)
 * -setfacl_r   sets ACL in ISO image:    Manip.               (line 105)
@@ -5265,9 +5291,10 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Emulation, pacifier form, -pacifier:   Emulation.           (line 165)
 * Examples:                              Examples.            (line   6)
 * extattr, _definition:                  Extras.              (line  65)
+* File content, copy, -concat:           Restore.             (line 129)
 * Filter, _definition:                   Filter.              (line   6)
-* Filter, apply to file tree, -set_filter_r: Filter.          (line  89)
-* Filter, apply to file, -set_filter:    Filter.              (line  60)
+* Filter, apply to file tree, -set_filter_r: Filter.          (line  90)
+* Filter, apply to file, -set_filter:    Filter.              (line  61)
 * Filter, ban registration, -close_filter_list: Filter.       (line  52)
 * Filter, register, -external_filter:    Filter.              (line  20)
 * Filter, show chain, -show_stream:      Navigate.            (line 169)
@@ -5430,7 +5457,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Session, _definition:                  Model.               (line   6)
 * Session, altered start address, -displacement: Loading.     (line  60)
 * Session, info string, -session_string: Inquiry.             (line  78)
-* Session, issue mount command, -mount:  Restore.             (line 129)
+* Session, issue mount command, -mount:  Restore.             (line 153)
 * Session, log when written, -session_log: Scripting.         (line 149)
 * Session, mount command line, -mount_cmd: Inquiry.           (line  52)
 * Session, mount parameters, -mount_opts: Inquiry.            (line  68)
@@ -5502,42 +5529,42 @@ Node: SetInsert58213
 Node: Manip66790
 Node: CmdFind76570
 Node: Filter93841
-Node: Writing98397
-Node: SetWrite108528
-Node: Bootable129234
-Node: Jigdo146601
-Node: Charset150848
-Node: Exception154163
-Node: DialogCtl160283
-Node: Inquiry162881
-Node: Navigate170016
-Node: Verify178314
-Node: Restore188141
-Node: Emulation195228
-Node: Scripting205616
-Node: Frontend213387
-Node: Examples222994
-Node: ExDevices224172
-Node: ExCreate224838
-Node: ExDialog226123
-Node: ExGrowing227388
-Node: ExModifying228193
-Node: ExBootable228697
-Node: ExCharset229249
-Node: ExPseudo230141
-Node: ExCdrecord231039
-Node: ExMkisofs231356
-Node: ExGrowisofs232696
-Node: ExException233831
-Node: ExTime234285
-Node: ExIncBackup234744
-Node: ExRestore238724
-Node: ExRecovery239657
-Node: Files240227
-Node: Seealso241526
-Node: Bugreport242249
-Node: Legal242830
-Node: CommandIdx243841
-Node: ConceptIdx260576
+Node: Writing98463
+Node: SetWrite108594
+Node: Bootable129300
+Node: Jigdo146667
+Node: Charset150914
+Node: Exception154229
+Node: DialogCtl160349
+Node: Inquiry162947
+Node: Navigate170082
+Node: Verify178380
+Node: Restore188207
+Node: Emulation196780
+Node: Scripting207168
+Node: Frontend214939
+Node: Examples224546
+Node: ExDevices225724
+Node: ExCreate226390
+Node: ExDialog227675
+Node: ExGrowing228940
+Node: ExModifying229745
+Node: ExBootable230249
+Node: ExCharset230801
+Node: ExPseudo231693
+Node: ExCdrecord232591
+Node: ExMkisofs232908
+Node: ExGrowisofs234248
+Node: ExException235383
+Node: ExTime235837
+Node: ExIncBackup236296
+Node: ExRestore240276
+Node: ExRecovery241209
+Node: Files241779
+Node: Seealso243078
+Node: Bugreport243801
+Node: Legal244382
+Node: CommandIdx245393
+Node: ConceptIdx262201
 
 End Tag Table

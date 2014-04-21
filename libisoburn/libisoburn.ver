@@ -177,6 +177,7 @@ Xorriso_option_commit;
 Xorriso_option_commit_eject;
 Xorriso_option_compare;
 Xorriso_option_compliance;
+Xorriso_option_concat;
 Xorriso_option_copyright_file;
 Xorriso_option_cp_clone;
 Xorriso_option_cpri;
