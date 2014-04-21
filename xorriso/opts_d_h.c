@@ -1305,17 +1305,19 @@ ex:;
 /* Option -follow */
 int Xorriso_option_follow(struct XorrisO *xorriso, char *mode, int flag)
 {
- int was_fl, was_fm, was_fpr, was_fpt, l;
+ int was_fl, was_fm, was_fpr, was_fpt, was_fc, l;
  double num;
  char *cpt, *npt;
 
  was_fpt= xorriso->do_follow_pattern;
  was_fpr= xorriso->do_follow_param;
  was_fl= xorriso->do_follow_links;
+ was_fc= xorriso->do_follow_concat;
  was_fm= xorriso->do_follow_mount;
  xorriso->do_follow_pattern= 0;
  xorriso->do_follow_param= 0;
  xorriso->do_follow_links= 0;
+ xorriso->do_follow_concat= 0;
  xorriso->do_follow_mount= 0;
  npt= cpt= mode;
  for(cpt= mode; npt!=NULL; cpt= npt+1) {
@@ -1330,16 +1332,19 @@ int Xorriso_option_follow(struct XorrisO *xorriso, char *mode, int flag)
      xorriso->do_follow_pattern= 0;
      xorriso->do_follow_param= 0;
      xorriso->do_follow_links= 0;
+     xorriso->do_follow_concat= 0;
      xorriso->do_follow_mount= 0;
    } else if(strncmp(cpt, "on", l)==0) {
      xorriso->do_follow_pattern= 1;
      xorriso->do_follow_param= 1;
      xorriso->do_follow_links= 1;
+     xorriso->do_follow_concat= 1;
      xorriso->do_follow_mount= 1;
    } else if(strncmp(cpt, "default", l)==0) {
      xorriso->do_follow_pattern= 1;
      xorriso->do_follow_param= 0;
      xorriso->do_follow_links= 0;
+     xorriso->do_follow_concat= 0;
      xorriso->do_follow_mount= 1;
      xorriso->follow_link_limit= 100;
    } else if(strncmp(cpt, "link", l)==0 || strncmp(cpt,"links", l)==0) {
@@ -1350,6 +1355,8 @@ int Xorriso_option_follow(struct XorrisO *xorriso, char *mode, int flag)
      xorriso->do_follow_param= 1;
    } else if(strncmp(cpt, "pattern", l)==0) {
      xorriso->do_follow_pattern= 1;
+   } else if(strncmp(cpt, "concat", l)==0) {
+     xorriso->do_follow_concat= 1;
    } else if(strncmp(cpt, "limit=", 6)==0) {
      sscanf(cpt+6, "%lf", &num);
      if(num<=0 || num>1.0e6) {
@@ -1369,6 +1376,7 @@ sorry_ex:
      xorriso->do_follow_pattern= was_fpt;
      xorriso->do_follow_param= was_fpr;
      xorriso->do_follow_links= was_fl;
+     xorriso->do_follow_concat= was_fc;
      xorriso->do_follow_mount= was_fm;
      return(0);
    }
@@ -1927,7 +1935,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 Like -not_list but with line rules as -dialog \"on\".",
 "  -not_mgt \"reset\"|\"on\"|\"off\"|\"param_on\"|\"subtree_on\"|\"ignore_on\"",
 "                 Control effect of exclusion lists.",
-"  -follow \"on\"|\"pattern:param:link:mount:limit=#\"|\"default\"|\"off\"",
+"  -follow \"on\"|\"pattern:param:link:concat:mount:limit=#\"|\"default\"|\"off\"",
 "                 Follow symbolic links and mount points within disk_path.",
 "  -overwrite \"on\"|\"nondir\"|\"off\"",
 "                 Allow or disallow to overwrite existing files in ISO image.",

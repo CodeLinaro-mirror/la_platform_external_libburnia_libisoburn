@@ -2003,15 +2003,13 @@ int Xorriso_is_concat_target(struct XorrisO *xorriso,  char *target,
  }
 
  if(*ftype == 3) {
-
-   /* >>>
-     if follow_links is enabled : obtain target type 
-       *ftype= Sfile_type(target, 1 | 4 | 8);
-     else
-   */
-
-   why= "May not follow symbolic link.";
-   goto not_usable;
+   if(!xorriso->do_follow_concat) {
+     why= "May not follow symbolic link. No -follow \"...:concat:...\".";
+     goto not_usable;
+   }
+   *ftype= Sfile_type(target, 1 | 4 | 8);
+   if(*ftype == -1)
+     return(2); /* not yet existing regular */
  }
  if(*ftype == 2) {
    why= "May not write data into a directory.";

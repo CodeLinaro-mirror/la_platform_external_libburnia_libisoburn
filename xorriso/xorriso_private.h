@@ -192,6 +192,7 @@ struct XorrisO { /* the global context of xorriso */
  int follow_link_limit;
  int resolve_link_rec_count;
  int resolve_link_rec_limit;
+ int do_follow_concat;
  int do_follow_mount;
  int do_global_uid;
  uid_t global_uid;

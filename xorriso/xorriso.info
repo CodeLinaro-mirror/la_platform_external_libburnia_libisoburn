@@ -1231,33 +1231,37 @@ File: xorriso.info,  Node: SetInsert,  Next: Manip,  Prev: Insert,  Up: Commands
 -follow occasion[:occasion[...]]
      Enable or disable resolution of symbolic links and mountpoints
      under disk_paths. This applies to actions -add, -du*x, -ls*x,
-     -findx, and to -disk_pattern expansion.
-     There are two kinds of follow decisison to be made:
-     "link" is the hop from a symbolic link to its target file object.
-     If enabled then symbolic links are handled as their target file
+     -findx, -concat, and to -disk_pattern expansion.
+     There are three kinds of follow decisison to be made:
+     *link* is the hop from a symbolic link to its target file object
+     for the purpose of reading. I.e. not for command -concat.  If
+     enabled then symbolic links are handled as their target file
      objects, else symbolic links are handled as themselves.
-     "mount" is the hop from one filesystem to another subordinate
+     *mount* is the hop from one filesystem to another subordinate
      filesystem.  If enabled then mountpoint directories are handled as
      any other directory, else mountpoints are handled as empty
      directories if they are encountered in directory tree traversals.
+     *concat* is the hop from a symbolic link to its target file object
+     for the purpose of writing. I.e. for command -concat. This is a
+     security risk !
      Less general than above occasions:
-     "pattern" is mount and link hopping, but only during -disk_pattern
+     *pattern* is mount and link hopping, but only during -disk_pattern
      expansion.
-     "param" is link hopping for parameter words (after eventual
-     pattern expansion).  If enabled then -ls*x will show the link
-     targets rather than the links themselves. -du*x, -findx, and -add
-     will process the link targets but not follow links in an eventual
+     *param* is link hopping for parameter words (after eventual pattern
+     expansion).  If enabled then -ls*x will show the link targets
+     rather than the links themselves. -du*x, -findx, and -add will
+     process the link targets but not follow links in an eventual
      directory tree below the targets (unless "link" is enabled).
      Occasions can be combined in a colon separated list. All occasions
      mentioned in the list will then lead to a positive follow decision.
-     "off" prevents any positive follow decision. Use it if no other
+     *off* prevents any positive follow decision. Use it if no other
      occasion applies.
      Shortcuts:
-     "default" is equivalent to "pattern:mount:limit=100".
-     "on" always decides positive. Equivalent to "link:mount".
+     *default* is equivalent to "pattern:mount:limit=100".
+     *on* always decides positive. Equivalent to "link:mount:concat".
 
      Not an occasion but an optional setting is:
-     "limit="<number> which sets the maximum number of link hops.  A
+     *limit=*<number> which sets the maximum number of link hops.  A
      link hop consists of a sequence of symbolic links and a final
      target of different type. Nevertheless those hops can loop.
      Example:
@@ -5124,13 +5128,13 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -osirrox   enables ISO-to-disk copying: Restore.            (line  18)
 * -out_charset   sets output character set: SetWrite.         (line 276)
 * -outdev   acquires a drive for output: AqDrive.             (line  31)
-* -overwrite   enables overwriting in ISO: SetInsert.         (line 127)
+* -overwrite   enables overwriting in ISO: SetInsert.         (line 131)
 * -pacifier   controls pacifier text form: Emulation.         (line 165)
 * -padding   sets amount or mode of image padding: SetWrite.  (line 384)
 * -page   set terminal geometry:         DialogCtl.           (line  19)
 * -paste_in   copies file into disk file: Restore.            (line 124)
 * -path_list   inserts paths from disk file: Insert.          (line  80)
-* -pathspecs   sets meaning of = with -add: SetInsert.        (line 118)
+* -pathspecs   sets meaning of = with -add: SetInsert.        (line 122)
 * -pkt_output   consolidates text output: Frontend.           (line   7)
 * -preparer_id   sets preparer id:       SetWrite.            (line 250)
 * -print   prints result text line:      Scripting.           (line 110)
@@ -5183,7 +5187,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
                                                               (line  69)
 * -sleep   waits for a given time span:  Scripting.           (line 125)
 * -speed   set write speed:              SetWrite.            (line 302)
-* -split_size   enables large file splitting: SetInsert.      (line 140)
+* -split_size   enables large file splitting: SetInsert.      (line 144)
 * -status   shows current settings:      Scripting.           (line  47)
 * -status_history_max   curbs -status history: Scripting.     (line  56)
 * -stdio_sync   controls stdio buffer:   SetWrite.            (line 340)
@@ -5333,7 +5337,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Image, show id strings, -pvd_info:     Inquiry.             (line 115)
 * Image, show MBR, GPT, and alike, -pvd_info: Inquiry.        (line 124)
 * Input Character Set, _definition:      Charset.             (line  25)
-* Insert, enable overwriting, -overwrite: SetInsert.          (line 127)
+* Insert, enable overwriting, -overwrite: SetInsert.          (line 131)
 * Insert, file exclusion absolute, -not_paths: SetInsert.     (line  55)
 * Insert, file exclusion from file, -not_list: SetInsert.     (line  67)
 * Insert, file exclusion pattern, -not_leaf: SetInsert.       (line  62)
@@ -5342,10 +5346,10 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Insert, if different, -update:         Insert.              (line 104)
 * Insert, if different, -update_l:       Insert.              (line 126)
 * Insert, if different, -update_r:       Insert.              (line 115)
-* Insert, large file splitting, -split_size: SetInsert.       (line 140)
+* Insert, large file splitting, -split_size: SetInsert.       (line 144)
 * Insert, limit data file size, -file_size_limit: SetInsert.  (line   7)
 * Insert, links or mount points, -follow: SetInsert.          (line  76)
-* Insert, meaning of = with -add, -pathspecs: SetInsert.      (line 118)
+* Insert, meaning of = with -add, -pathspecs: SetInsert.      (line 122)
 * Insert, non-dashed arguments, -add_plainly: Insert.         (line  66)
 * Insert, path, -map:                    Insert.              (line  90)
 * Insert, path, -map_single:             Insert.              (line  95)
@@ -5398,7 +5402,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Ownership, in ISO image, -chown_r:     Manip.               (line  54)
 * Partition offset, _definition:         Bootable.            (line 180)
 * Partition table, _definition:          Bootable.            (line 141)
-* Pathspec, _definition:                 SetInsert.           (line 120)
+* Pathspec, _definition:                 SetInsert.           (line 124)
 * Pattern expansion, _definition:        Processing.          (line  24)
 * Pattern expansion, for disk paths, -disk_pattern: Insert.   (line  36)
 * Pattern expansion, for ISO paths, -iso_rr_pattern: Manip.   (line  10)
@@ -5526,45 +5530,45 @@ Node: AqDrive28025
 Node: Loading31070
 Node: Insert47999
 Node: SetInsert58213
-Node: Manip66790
-Node: CmdFind76570
-Node: Filter93841
-Node: Writing98463
-Node: SetWrite108594
-Node: Bootable129300
-Node: Jigdo146667
-Node: Charset150914
-Node: Exception154229
-Node: DialogCtl160349
-Node: Inquiry162947
-Node: Navigate170082
-Node: Verify178380
-Node: Restore188207
-Node: Emulation196780
-Node: Scripting207168
-Node: Frontend214939
-Node: Examples224546
-Node: ExDevices225724
-Node: ExCreate226390
-Node: ExDialog227675
-Node: ExGrowing228940
-Node: ExModifying229745
-Node: ExBootable230249
-Node: ExCharset230801
-Node: ExPseudo231693
-Node: ExCdrecord232591
-Node: ExMkisofs232908
-Node: ExGrowisofs234248
-Node: ExException235383
-Node: ExTime235837
-Node: ExIncBackup236296
-Node: ExRestore240276
-Node: ExRecovery241209
-Node: Files241779
-Node: Seealso243078
-Node: Bugreport243801
-Node: Legal244382
-Node: CommandIdx245393
-Node: ConceptIdx262201
+Node: Manip67033
+Node: CmdFind76813
+Node: Filter94084
+Node: Writing98706
+Node: SetWrite108837
+Node: Bootable129543
+Node: Jigdo146910
+Node: Charset151157
+Node: Exception154472
+Node: DialogCtl160592
+Node: Inquiry163190
+Node: Navigate170325
+Node: Verify178623
+Node: Restore188450
+Node: Emulation197023
+Node: Scripting207411
+Node: Frontend215182
+Node: Examples224789
+Node: ExDevices225967
+Node: ExCreate226633
+Node: ExDialog227918
+Node: ExGrowing229183
+Node: ExModifying229988
+Node: ExBootable230492
+Node: ExCharset231044
+Node: ExPseudo231936
+Node: ExCdrecord232834
+Node: ExMkisofs233151
+Node: ExGrowisofs234491
+Node: ExException235626
+Node: ExTime236080
+Node: ExIncBackup236539
+Node: ExRestore240519
+Node: ExRecovery241452
+Node: Files242022
+Node: Seealso243321
+Node: Bugreport244044
+Node: Legal244625
+Node: CommandIdx245636
+Node: ConceptIdx262444
 
 End Tag Table

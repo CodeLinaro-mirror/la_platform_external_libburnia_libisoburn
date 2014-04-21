@@ -3022,7 +3022,8 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
 
  is_default= (xorriso->do_follow_pattern && (!xorriso->do_follow_param)
               && xorriso->do_follow_mount && (!xorriso->do_follow_links)
-              && xorriso->follow_link_limit==100);
+              && xorriso->follow_link_limit==100
+              && (!xorriso->do_follow_concat));
  mode[0]= 0;
  if(xorriso->do_follow_pattern &&
     !(xorriso->do_follow_links && xorriso->do_follow_mount))
@@ -3031,6 +3032,8 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
    strcat(mode,":param");
  if(xorriso->do_follow_links)
    strcat(mode,":link");
+ if(xorriso->do_follow_concat)
+   strcat(mode,":concat");
  if(xorriso->do_follow_mount)
    strcat(mode,":mount");
  if(mode[0]==0)
