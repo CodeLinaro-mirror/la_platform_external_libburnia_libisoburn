@@ -5047,16 +5047,25 @@ An existing target file is not removed before writing begins. If it is not
 able to take content data, then this command fails.
 Mode overwrite truncates regular data files to 0 size before writing into them.
 Example:
+@*
+@sp 1
  -concat append /home/me/accumulated_text /my/iso/text --
 @*
+@sp 1
+
 Mode @strong{pipe} expects as second parameter a delimiter word which shall
 mark the end of the program argument list. The third argument is the disk_path
 to the program. It must contain at least one '/'. $PATH is not applied.
 Further parameters up to the announced delimiter
 word are used as arguments with the program start. Example:
 @*
- -concat pipe + /usr/bin/wc + /my/iso/files* --
+@sp 1
+ -iso_rr_pattern on \
 @*
+ -concat pipe + /usr/bin/wc + "/my/iso/files*" --
+@*
+@sp 1
+
 The further parameters in all modes are the iso_rr_paths of data files.
 Their content gets concatenated in the copy.
 @c man .TP

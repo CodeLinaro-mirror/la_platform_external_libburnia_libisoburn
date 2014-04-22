@@ -3807,15 +3807,20 @@ The directory permissions on disk have to allow rwx.
      standard error is /dev/fd/2).  An existing target file is not
      removed before writing begins. If it is not able to take content
      data, then this command fails.  Mode overwrite truncates regular
-     data files to 0 size before writing into them.  Example:  -concat
-     append /home/me/accumulated_text /my/iso/text -
+     data files to 0 size before writing into them.  Example:
+
+     -concat append /home/me/accumulated_text /my/iso/text -
+
      Mode *pipe* expects as second parameter a delimiter word which
      shall mark the end of the program argument list. The third
      argument is the disk_path to the program. It must contain at least
      one '/'. $PATH is not applied.  Further parameters up to the
      announced delimiter word are used as arguments with the program
      start. Example:
-     -concat pipe + /usr/bin/wc + /my/iso/files* -
+
+     -iso_rr_pattern on \
+     -concat pipe + /usr/bin/wc + "/my/iso/files*" -
+
      The further parameters in all modes are the iso_rr_paths of data
      files.  Their content gets concatenated in the copy.
 
@@ -5112,7 +5117,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -mark   sets synchronizing message:    Frontend.            (line  25)
 * -md5   controls handling of MD5 sums:  Loading.             (line 183)
 * -mkdir   creates ISO directory:        Insert.              (line 171)
-* -mount   issues mount command for ISO session: Restore.     (line 153)
+* -mount   issues mount command for ISO session: Restore.     (line 158)
 * -mount_cmd   composes mount command line: Inquiry.          (line  52)
 * -mount_cmd   controls mount command:   Inquiry.             (line  68)
 * -msg_op   perform operations on program messages: Frontend. (line  30)
@@ -5461,7 +5466,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Session, _definition:                  Model.               (line   6)
 * Session, altered start address, -displacement: Loading.     (line  60)
 * Session, info string, -session_string: Inquiry.             (line  78)
-* Session, issue mount command, -mount:  Restore.             (line 153)
+* Session, issue mount command, -mount:  Restore.             (line 158)
 * Session, log when written, -session_log: Scripting.         (line 149)
 * Session, mount command line, -mount_cmd: Inquiry.           (line  52)
 * Session, mount parameters, -mount_opts: Inquiry.            (line  68)
@@ -5544,31 +5549,31 @@ Node: Inquiry163190
 Node: Navigate170325
 Node: Verify178623
 Node: Restore188450
-Node: Emulation197023
-Node: Scripting207411
-Node: Frontend215182
-Node: Examples224789
-Node: ExDevices225967
-Node: ExCreate226633
-Node: ExDialog227918
-Node: ExGrowing229183
-Node: ExModifying229988
-Node: ExBootable230492
-Node: ExCharset231044
-Node: ExPseudo231936
-Node: ExCdrecord232834
-Node: ExMkisofs233151
-Node: ExGrowisofs234491
-Node: ExException235626
-Node: ExTime236080
-Node: ExIncBackup236539
-Node: ExRestore240519
-Node: ExRecovery241452
-Node: Files242022
-Node: Seealso243321
-Node: Bugreport244044
-Node: Legal244625
-Node: CommandIdx245636
-Node: ConceptIdx262444
+Node: Emulation197054
+Node: Scripting207442
+Node: Frontend215213
+Node: Examples224820
+Node: ExDevices225998
+Node: ExCreate226664
+Node: ExDialog227949
+Node: ExGrowing229214
+Node: ExModifying230019
+Node: ExBootable230523
+Node: ExCharset231075
+Node: ExPseudo231967
+Node: ExCdrecord232865
+Node: ExMkisofs233182
+Node: ExGrowisofs234522
+Node: ExException235657
+Node: ExTime236111
+Node: ExIncBackup236570
+Node: ExRestore240550
+Node: ExRecovery241483
+Node: Files242053
+Node: Seealso243352
+Node: Bugreport244075
+Node: Legal244656
+Node: CommandIdx245667
+Node: ConceptIdx262475
 
 End Tag Table
