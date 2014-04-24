@@ -3282,16 +3282,20 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Comm
      The ones for new images may be set by command -volume_date.  See
      there for the meaning of the particular timestamps.
 
--report_system_area "plain"|"help"|"gpt_crc_of:"disk_path
-     With parameter "plain" print a report about the information found
+-report_system_area "plain"|"el_torito"|"help"|"gpt_crc_of:"disk_path
+     With parameter *plain* print a report about the information found
      in the System Area of the loaded ISO image. The report consists of
      zero to many lines with a header text, a colon, and information
      text.
-     With parameter "help" print a text which explains the meaning of
-     the lines. You probably will have to look for more documentation
-     which explains the technical properties of the mentioned boot
-     facilities.
-     With parameter "gpt_crc_of:"disk_path read up to 32 KiB from the
+     With parameter *el_torito* print a report about the information
+     found in the El Torito boot catalog of the loaded ISO image. The
+     boot catalog is not actually a part of the system area. But its
+     data serve a similar purpose.
+     With parameter *help* print a text which explains the meaning of
+     the lines put out by "plain" and "el_torito". You probably will
+     have to look for more documentation which explains the technical
+     details of the mentioned boot facilities.
+     With parameter *gpt_crc_of:*disk_path read up to 32 KiB from the
      disk file with the path given after the colon. Compute the GPT
      compliant CRC number and print it to the result channel. The
      number is shown like "0x690fd979".  The special disk_path "-"
@@ -5546,34 +5550,34 @@ Node: Charset151157
 Node: Exception154472
 Node: DialogCtl160592
 Node: Inquiry163190
-Node: Navigate170325
-Node: Verify178623
-Node: Restore188450
-Node: Emulation197054
-Node: Scripting207442
-Node: Frontend215213
-Node: Examples224820
-Node: ExDevices225998
-Node: ExCreate226664
-Node: ExDialog227949
-Node: ExGrowing229214
-Node: ExModifying230019
-Node: ExBootable230523
-Node: ExCharset231075
-Node: ExPseudo231967
-Node: ExCdrecord232865
-Node: ExMkisofs233182
-Node: ExGrowisofs234522
-Node: ExException235657
-Node: ExTime236111
-Node: ExIncBackup236570
-Node: ExRestore240550
-Node: ExRecovery241483
-Node: Files242053
-Node: Seealso243352
-Node: Bugreport244075
-Node: Legal244656
-Node: CommandIdx245667
-Node: ConceptIdx262475
+Node: Navigate170612
+Node: Verify178910
+Node: Restore188737
+Node: Emulation197341
+Node: Scripting207729
+Node: Frontend215500
+Node: Examples225107
+Node: ExDevices226285
+Node: ExCreate226951
+Node: ExDialog228236
+Node: ExGrowing229501
+Node: ExModifying230306
+Node: ExBootable230810
+Node: ExCharset231362
+Node: ExPseudo232254
+Node: ExCdrecord233152
+Node: ExMkisofs233469
+Node: ExGrowisofs234809
+Node: ExException235944
+Node: ExTime236398
+Node: ExIncBackup236857
+Node: ExRestore240837
+Node: ExRecovery241770
+Node: Files242340
+Node: Seealso243639
+Node: Bugreport244362
+Node: Legal244943
+Node: CommandIdx245954
+Node: ConceptIdx262762
 
 End Tag Table
