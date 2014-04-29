@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.3.7, Apr 23, 2014"
+@c man .TH XORRISO 1 "Version 1.3.7, Apr 29, 2014"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -4373,19 +4373,25 @@ The timestamps get not automatically propagated from loaded image to newly
 written image. The ones for new images may be set by command -volume_date.
 See there for the meaning of the particular timestamps.
 @c man .TP
-@item -report_system_area "plain"|"el_torito"|"help"|"gpt_crc_of:"disk_path
-@kindex -report_system_area  show MBR, GPT, and alike
+@item -report_el_torito "plain"|"help"
+@kindex -report_el_torito  shows Boot Catalog
+@cindex Image, show Boot Catalog
+@*
+With parameter @strong{plain} print a report about the information found
+in the El Torito boot catalog of the loaded ISO image.
+@*
+With parameter @strong{help} print a text which explains the meaning of the
+lines put out by "plain".
+@c man .TP
+@item -report_system_area "plain"|"help"|"gpt_crc_of:"disk_path
+@kindex -report_system_area  shows MBR, GPT, and alike
 @cindex Image, show MBR, GPT, and alike, -pvd_info
 With parameter @strong{plain} print a report about the information found in
 the System Area of the loaded ISO image. The report consists of zero to
 many lines with a header text, a colon, and information text.
 @*
-With parameter @strong{el_torito} print a report about the information found
-in the El Torito boot catalog of the loaded ISO image. The boot catalog is
-not actually a part of the system area. But its data serve a similar purpose.
-@*
 With parameter @strong{help} print a text which explains the meaning of the
-lines put out by "plain" and "el_torito". You probably will have to look
+lines put out by "plain". You probably will have to look
 for more documentation which explains the technical details of the
 mentioned boot facilities.
 @*

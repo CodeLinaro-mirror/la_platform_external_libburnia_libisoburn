@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.3.7, Apr 23, 2014"
+.TH XORRISO 1 "Version 1.3.7, Apr 29, 2014"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -3760,17 +3760,21 @@ The timestamps get not automatically propagated from loaded image to newly
 written image. The ones for new images may be set by command \-volume_date.
 See there for the meaning of the particular timestamps.
 .TP
-\fB\-report_system_area\fR "plain"|"el_torito"|"help"|"gpt_crc_of:"disk_path
+\fB\-report_el_torito\fR "plain"|"help"
+.br
+With parameter \fBplain\fR print a report about the information found
+in the El Torito boot catalog of the loaded ISO image.
+.br
+With parameter \fBhelp\fR print a text which explains the meaning of the
+lines put out by "plain".
+.TP
+\fB\-report_system_area\fR "plain"|"help"|"gpt_crc_of:"disk_path
 With parameter \fBplain\fR print a report about the information found in
 the System Area of the loaded ISO image. The report consists of zero to
 many lines with a header text, a colon, and information text.
 .br
-With parameter \fBel_torito\fR print a report about the information found
-in the El Torito boot catalog of the loaded ISO image. The boot catalog is
-not actually a part of the system area. But its data serve a similar purpose.
-.br
 With parameter \fBhelp\fR print a text which explains the meaning of the
-lines put out by "plain" and "el_torito". You probably will have to look
+lines put out by "plain". You probably will have to look
 for more documentation which explains the technical details of the
 mentioned boot facilities.
 .br

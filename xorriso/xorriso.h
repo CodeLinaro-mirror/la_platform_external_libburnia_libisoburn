@@ -1800,6 +1800,10 @@ int Xorriso_option_reassure(struct XorrisO *xorriso, char *mode, int flag);
 int Xorriso_option_report_about(struct XorrisO *xorriso, char *severity, 
                                 int flag);
 
+/* Command -report_el_torito */
+int Xorriso_option_report_el_torito(struct XorrisO *xorriso,
+                                    char *form, int flag);
+
 /* Command -report_system_area */
 int Xorriso_option_report_system_area(struct XorrisO *xorriso,
                                       char *form, int flag);

@@ -3282,19 +3282,21 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Comm
      The ones for new images may be set by command -volume_date.  See
      there for the meaning of the particular timestamps.
 
--report_system_area "plain"|"el_torito"|"help"|"gpt_crc_of:"disk_path
+-report_el_torito "plain"|"help"
+     With parameter *plain* print a report about the information found
+     in the El Torito boot catalog of the loaded ISO image.
+     With parameter *help* print a text which explains the meaning of
+     the lines put out by "plain".
+
+-report_system_area "plain"|"help"|"gpt_crc_of:"disk_path
      With parameter *plain* print a report about the information found
      in the System Area of the loaded ISO image. The report consists of
      zero to many lines with a header text, a colon, and information
      text.
-     With parameter *el_torito* print a report about the information
-     found in the El Torito boot catalog of the loaded ISO image. The
-     boot catalog is not actually a part of the system area. But its
-     data serve a similar purpose.
      With parameter *help* print a text which explains the meaning of
-     the lines put out by "plain" and "el_torito". You probably will
-     have to look for more documentation which explains the technical
-     details of the mentioned boot facilities.
+     the lines put out by "plain". You probably will have to look for
+     more documentation which explains the technical details of the
+     mentioned boot facilities.
      With parameter *gpt_crc_of:*disk_path read up to 32 KiB from the
      disk file with the path given after the colon. Compute the GPT
      compliant CRC number and print it to the result channel. The
@@ -5164,7 +5166,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -read_speed   set read speed:          Loading.             (line  11)
 * -reassure   enables confirmation question: DialogCtl.       (line  32)
 * -report_about   controls verbosity:    Exception.           (line  55)
-* -report_system_area  show MBR, GPT, and alike: Inquiry.     (line 124)
+* -report_el_torito  shows Boot Catalog: Inquiry.             (line 124)
+* -report_system_area  shows MBR, GPT, and alike: Inquiry.    (line 130)
 * -return_with   controls exit value:    Exception.           (line  39)
 * -rm   deletes files from ISO image:    Manip.               (line  21)
 * -rm_r   deletes trees from ISO image:  Manip.               (line  28)
@@ -5343,8 +5346,9 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Image, set volume id, -volid:          SetWrite.            (line 164)
 * Image, set volume set id, -volset_id:  SetWrite.            (line 185)
 * Image, set volume timestamp, -volume_date: SetWrite.        (line 212)
+* Image, show Boot Catalog:              Inquiry.             (line 124)
 * Image, show id strings, -pvd_info:     Inquiry.             (line 115)
-* Image, show MBR, GPT, and alike, -pvd_info: Inquiry.        (line 124)
+* Image, show MBR, GPT, and alike, -pvd_info: Inquiry.        (line 130)
 * Input Character Set, _definition:      Charset.             (line  25)
 * Insert, enable overwriting, -overwrite: SetInsert.          (line 131)
 * Insert, file exclusion absolute, -not_paths: SetInsert.     (line  55)
@@ -5550,34 +5554,34 @@ Node: Charset151157
 Node: Exception154472
 Node: DialogCtl160592
 Node: Inquiry163190
-Node: Navigate170612
-Node: Verify178910
-Node: Restore188737
-Node: Emulation197341
-Node: Scripting207729
-Node: Frontend215500
-Node: Examples225107
-Node: ExDevices226285
-Node: ExCreate226951
-Node: ExDialog228236
-Node: ExGrowing229501
-Node: ExModifying230306
-Node: ExBootable230810
-Node: ExCharset231362
-Node: ExPseudo232254
-Node: ExCdrecord233152
-Node: ExMkisofs233469
-Node: ExGrowisofs234809
-Node: ExException235944
-Node: ExTime236398
-Node: ExIncBackup236857
-Node: ExRestore240837
-Node: ExRecovery241770
-Node: Files242340
-Node: Seealso243639
-Node: Bugreport244362
-Node: Legal244943
-Node: CommandIdx245954
-Node: ConceptIdx262762
+Node: Navigate170611
+Node: Verify178909
+Node: Restore188736
+Node: Emulation197340
+Node: Scripting207728
+Node: Frontend215499
+Node: Examples225106
+Node: ExDevices226284
+Node: ExCreate226950
+Node: ExDialog228235
+Node: ExGrowing229500
+Node: ExModifying230305
+Node: ExBootable230809
+Node: ExCharset231361
+Node: ExPseudo232253
+Node: ExCdrecord233151
+Node: ExMkisofs233468
+Node: ExGrowisofs234808
+Node: ExException235943
+Node: ExTime236397
+Node: ExIncBackup236856
+Node: ExRestore240836
+Node: ExRecovery241769
+Node: Files242339
+Node: Seealso243638
+Node: Bugreport244361
+Node: Legal244942
+Node: CommandIdx245953
+Node: ConceptIdx262834
 
 End Tag Table
