@@ -47,10 +47,12 @@ else
  mkdir "${GEN_DATA_DIR}"
 fi
 
+INCLUDE_DIRS="-I../ -I../../libburn -I../../libisofs -I/usr/local/include -I/usr/pkg/include"
+
 # process sample code tests
  for SMPL in `ls "${SAMPLE_CODE_DIR}"/*.cpp`; do
    # CMD_CPL="${CC} -I../ -L ../libisoburn/.libs/ ${CFLAGS} -lisoburn -o ${SMPL}.obj ${SMPL}"
-   CMD_CPL="${CC} -c -I../ -I../../libburn -I../../libisofs ${CFLAGS} -o ${SMPL}.obj ${SMPL}"
+   CMD_CPL="${CC} -c ${INCLUDE_DIRS} ${CFLAGS} -o ${SMPL}.obj ${SMPL}"
    printf "${SELF}: ${CMD_CPL}"
    set +e
    ${CMD_CPL}

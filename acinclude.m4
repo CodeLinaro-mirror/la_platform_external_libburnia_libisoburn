@@ -1,9 +1,13 @@
 AC_DEFUN([LIBBURNIA_SET_FLAGS],
 [
 case $target_os in
-freebsd* | netbsd*)
+freebsd*)
         LDFLAGS="$LDFLAGS -L/usr/local/lib"
         CPPFLAGS="$CPPFLAGS -I/usr/local/include"
+        ;;
+netbsd*)
+        LDFLAGS="$LDFLAGS -L/usr/local/lib -L/usr/pkg/lib"
+        CPPFLAGS="$CPPFLAGS -I/usr/local/include -I/usr/pkg/include"
         ;;
 solaris*)
         LDFLAGS="$LDFLAGS -L/usr/local/lib"
