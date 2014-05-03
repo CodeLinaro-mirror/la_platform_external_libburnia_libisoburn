@@ -933,7 +933,7 @@ not_enough_arguments:;
        goto not_enough_arguments;
      i++;
      ret= Findjob_set_arg1(job,
-                           22 + (strcmp(argv[i], "-or_use_pattern") == 0),
+                           22 + (strcmp(argv[i - 1], "-or_use_pattern") == 0),
                            argv[i], 0);
      if(ret <= 0)
        goto ex;
