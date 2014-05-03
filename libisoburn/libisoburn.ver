@@ -10,6 +10,7 @@ isoburn_disc_erasable;
 isoburn_disc_erase;
 isoburn_disc_get_msc1;
 isoburn_disc_get_status;
+isoburn_disc_pretend_full_uncond;
 isoburn_disc_track_lba_nwa;
 isoburn_disc_write;
 isoburn_drive_aquire;

@@ -6,7 +6,7 @@
 */
 /* libburn wrappers for libisoburn 
 
-   Copyright 2007 - 2011  Thomas Schmitt, <scdbackup@gmx.net> 
+   Copyright 2007 - 2014  Thomas Schmitt, <scdbackup@gmx.net> 
    Provided under GPL version 2 or later.
 */
 
@@ -657,6 +657,19 @@ enum burn_disc_status isoburn_disc_get_status(struct burn_drive *drive)
  if(o->nwa>o->zero_nwa)
    return(BURN_DISC_APPENDABLE);
  return(BURN_DISC_BLANK);
+}
+
+
+int isoburn_disc_pretend_full_uncond(struct burn_drive *drive)
+{
+ int ret;
+ struct isoburn *o;
+
+ ret= isoburn_find_emulator(&o, drive, 0);
+ if(ret > 0 && o != NULL)
+   o->fabricated_disc_status= BURN_DISC_FULL;
+ ret= burn_disc_pretend_full_uncond(drive);
+ return(ret);
 }
 
 
