@@ -1092,7 +1092,7 @@ int Xorriso_mount(struct XorrisO *xorriso, char *dev, int adr_mode,
  if(strstr(devadr, "mmc:") == devadr)
    devadr+= 4;
  ret= Xorriso_make_mount_cmd(xorriso, cmd, lba, track, session, volid, devadr,
-                             mount_command, flag & (2 | 4));
+                          mount_command, (flag & (2 | 4)) | ((flag & 4) << 1));
  if(ret <= 0)
    goto ex;
  if(ret == 2)

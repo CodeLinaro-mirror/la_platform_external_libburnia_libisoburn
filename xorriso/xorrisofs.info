@@ -998,8 +998,8 @@ Macs for booting and for mounting.
 MBR, GPT and APM are combinable. APM occupies the first 8 bytes of MBR
 boot code. All three do not hamper El Torito booting from CDROM.
 `xorrisofs' supports further boot facilities: MIPS Big Endian (SGI),
-MIPS Little Endian (DEC), SUN SPARC.  Those are mutually not combinable
-and also not combinable with MBR, GPT, or APM.
+MIPS Little Endian (DEC), SUN SPARC, HP-PA.  Those are mutually not
+combinable and also not combinable with MBR, GPT, or APM.
 
 -G disk_path
      Copy at most 32768 bytes from the given disk file to the very
@@ -1184,6 +1184,29 @@ and also not combinable with MBR, GPT, or APM.
      counted in bytes.  The address is written as 64 bit big-endian
      number to byte 0x228.  The size is written as 32 bit big-endian
      number to byte 0x230.
+
+-hppa-cmdline text
+     Set the PALO command line for HP-PA. Up to 1023 characters are
+     permitted by default. With -hppa-hdrversion 4 the limit is 127.
+     Note that the first five -hppa options are mandatory, if any of
+     the -hppa options is given. Only option -hppa-hdrversion is
+     allowed to be missing.
+
+-hppa-bootloader iso_rr_path
+     Designate the given path as HP-PA bootloader file.
+
+-hppa-kernel-32 iso_rr_path
+     Designate the given path as HP-PA 32 bit kernel file.
+
+-hppa-kernel-64 iso_rr_path
+     Designate the given path as HP-PA 64 bit kernel file.
+
+-hppa-ramdisk iso_rr_path
+     Designate the given path as HP-PA RAM disk file.
+
+-hppa-hdrversion number
+     Choose between PALO header version 5 (default) and version 4.  For
+     the appropriate value see in PALO source code: PALOHDRVERSION.
 
 
 File: xorrisofs.info,  Node: Charset,  Next: Jigdo,  Prev: SystemArea,  Up: Options
@@ -1543,9 +1566,9 @@ If inode numbers on disk are not persistent, then use option
 MD5 sums against the current file content on hard disk.
 
 With *mount* option *-o "sbsector="* on GNU/Linux resp. *-s* on FreeBSD
-it is possible to access the session trees which represent the older
-backup versions. With CD media, GNU/Linux mount accepts session numbers
-directly by its option "session=".
+or NetBSD it is possible to access the session trees which represent
+the older backup versions. With CD media, GNU/Linux mount accepts
+session numbers directly by its option "session=".
 Multi-session media and most overwriteable media written by xorriso can
 tell the sbsectors of their sessions by xorriso option -toc:
 
@@ -1899,6 +1922,12 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line  16)
 * -hide-rr-moved   set deep directory relocation target: SetExtras.
                                                               (line  64)
+* -hppa-bootloader   HP-PA bootloader file: SystemArea.       (line 216)
+* -hppa-cmdline   HP-PA PALO command line: SystemArea.        (line 209)
+* -hppa-hdrversion   HP-PA PALO header version: SystemArea.   (line 228)
+* -hppa-kernel_32   HP-PA kernel_32 file: SystemArea.         (line 219)
+* -hppa-kernel_64   HP-PA kernel_64 file: SystemArea.         (line 222)
+* -hppa-ramdisk   HP-PA ramdisk file:    SystemArea.          (line 225)
 * -input-charset   set character set of disk file names: Charset.
                                                               (line  17)
 * -iso-level   define ISO 9660 limitations: SetCompl.         (line   7)
@@ -2028,6 +2057,12 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Bootability, control, -b, -eltorito-boot: Bootable.         (line  32)
 * Bootability, control, -B, -sparc-boot: SystemArea.          (line 184)
 * Bootability, control, -e:              Bootable.            (line  50)
+* Bootability, control, -hppa-bootloader: SystemArea.         (line 216)
+* Bootability, control, -hppa-cmdline:   SystemArea.          (line 209)
+* Bootability, control, -hppa-hdrversion: SystemArea.         (line 228)
+* Bootability, control, -hppa-kernel_32: SystemArea.          (line 219)
+* Bootability, control, -hppa-kernel_64: SystemArea.          (line 222)
+* Bootability, control, -hppa-ramdisk:   SystemArea.          (line 225)
 * Bootability, control, -mips-boot:      SystemArea.          (line 171)
 * Bootability, control, -mipsel-boot:    SystemArea.          (line 178)
 * Bootability, El Torito section id string, -eltorito-id: Bootable.
@@ -2210,22 +2245,22 @@ Node: SetHide30591
 Node: ImageId31899
 Node: Bootable36067
 Node: SystemArea41061
-Node: Charset51358
-Node: Jigdo52384
-Node: Miscellaneous56651
-Node: Examples58295
-Node: ExSimple58781
-Node: ExGraft59260
-Node: ExMkisofs60507
-Node: ExGrowisofs61760
-Node: ExIncBackup62932
-Node: ExIncBckAcc66040
-Node: ExBootable67716
-Node: Files69808
-Node: Seealso70882
-Node: Bugreport71538
-Node: Legal72119
-Node: CommandIdx73014
-Node: ConceptIdx87716
+Node: Charset52192
+Node: Jigdo53218
+Node: Miscellaneous57485
+Node: Examples59129
+Node: ExSimple59615
+Node: ExGraft60094
+Node: ExMkisofs61341
+Node: ExGrowisofs62594
+Node: ExIncBackup63766
+Node: ExIncBckAcc66884
+Node: ExBootable68560
+Node: Files70652
+Node: Seealso71726
+Node: Bugreport72382
+Node: Legal72963
+Node: CommandIdx73858
+Node: ConceptIdx88998
 
 End Tag Table

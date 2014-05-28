@@ -3213,7 +3213,7 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Comm
 -mount_cmd drive entity id path
      Emit an appropriate command line for mounting the ISO session
      indicated by drive, entity and id.  The result will be different
-     on GNU/Linux and on FreeBSD.
+     on GNU/Linux and on FreeBSD or NetBSD.
      drive can be "indev" or "outdev" to indicate already acquired
      drives, or it can be the path of a not yet acquired drive.  Prefix
      "stdio:" for non-MMC drives is not mandatory.
@@ -4779,9 +4779,9 @@ match recorded MD5 sums against the current file content on hard disk.
 This is usually much faster than the default which compares both
 contents directly.
 With *mount* option *-o "sbsector="* on GNU/Linux resp. *-s* on FreeBSD
-it is possible to access the session trees which represent the older
-backup versions. With CD media, GNU/Linux mount accepts session numbers
-directly by its option "session=".
+or NetBSD it is possible to access the session trees which represent
+the older backup versions. With CD media, GNU/Linux mount accepts
+session numbers directly by its option "session=".
 Multi-session media and most overwriteable media written by `xorriso'
 can tell the sbsectors of their sessions by `xorriso' command -toc.
 Used after -commit the following command prints the matching mount
@@ -5554,34 +5554,34 @@ Node: Charset151157
 Node: Exception154472
 Node: DialogCtl160592
 Node: Inquiry163190
-Node: Navigate170611
-Node: Verify178909
-Node: Restore188736
-Node: Emulation197340
-Node: Scripting207728
-Node: Frontend215499
-Node: Examples225106
-Node: ExDevices226284
-Node: ExCreate226950
-Node: ExDialog228235
-Node: ExGrowing229500
-Node: ExModifying230305
-Node: ExBootable230809
-Node: ExCharset231361
-Node: ExPseudo232253
-Node: ExCdrecord233151
-Node: ExMkisofs233468
-Node: ExGrowisofs234808
-Node: ExException235943
-Node: ExTime236397
-Node: ExIncBackup236856
-Node: ExRestore240836
-Node: ExRecovery241769
-Node: Files242339
-Node: Seealso243638
-Node: Bugreport244361
-Node: Legal244942
-Node: CommandIdx245953
-Node: ConceptIdx262834
+Node: Navigate170621
+Node: Verify178919
+Node: Restore188746
+Node: Emulation197350
+Node: Scripting207738
+Node: Frontend215509
+Node: Examples225116
+Node: ExDevices226294
+Node: ExCreate226960
+Node: ExDialog228245
+Node: ExGrowing229510
+Node: ExModifying230315
+Node: ExBootable230819
+Node: ExCharset231371
+Node: ExPseudo232263
+Node: ExCdrecord233161
+Node: ExMkisofs233478
+Node: ExGrowisofs234818
+Node: ExException235953
+Node: ExTime236407
+Node: ExIncBackup236866
+Node: ExRestore240856
+Node: ExRecovery241789
+Node: Files242359
+Node: Seealso243658
+Node: Bugreport244381
+Node: Legal244962
+Node: CommandIdx245973
+Node: ConceptIdx262854
 
 End Tag Table

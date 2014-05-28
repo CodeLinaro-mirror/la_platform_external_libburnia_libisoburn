@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.3.7, Apr 29, 2014"
+@c man .TH XORRISO 1 "Version 1.3.7, May 18, 2014"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -4288,7 +4288,7 @@ if the desired drive is not aquired.
 @cindex Session, mount command line, -mount_cmd
 Emit an appropriate command line for mounting the ISO session
 indicated by drive, entity and id.
-The result will be different on GNU/Linux and on FreeBSD.
+The result will be different on GNU/Linux and on FreeBSD or NetBSD.
 @*
 drive can be "indev" or "outdev" to indicate already acquired drives,
 or it can be the path of a not yet acquired drive.
@@ -6419,7 +6419,7 @@ sums against the current file content on hard disk. This is usually much faster
 than the default which compares both contents directly.
 @*
 With @strong{mount} option @strong{-o "sbsector="} on GNU/Linux
-resp. @strong{-s} on FreeBSD
+resp. @strong{-s} on FreeBSD or NetBSD
 it is possible to access the session trees which represent the older backup
 versions. With CD media, GNU/Linux mount accepts session numbers directly by
 its option "session=".
