@@ -2835,7 +2835,7 @@ int Xorriso_execv(struct XorrisO *xorriso, char *cmd,
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    ret= 0; goto ex;
  }
- if((flag & 1) && has_slash) {
+ if((flag & 1) && !has_slash) {
      if(env_path == NULL)
        env_path= "/bin:/sbin";
      else if(env_path[0] == 0)
