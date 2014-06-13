@@ -1939,6 +1939,7 @@ int Xorriso_read_file_data(struct XorrisO *xorriso, IsoNode *node,
  int lba, count, blocks, quality, spot, bad_extract= 0;
  off_t size= 0, file_base_bytes= 0, file_processed_bytes= 0, img_adr;
  off_t new_file_base_bytes, upto_file_bytes, start_byte= 0;
+ off_t *section_sizes = NULL;
  struct SpotlisT *spotlist= NULL;
  struct CheckmediajoB *job= NULL;
 
@@ -1952,8 +1953,8 @@ int Xorriso_read_file_data(struct XorrisO *xorriso, IsoNode *node,
    ret= 0; goto ex;
  }
 
- ret= Xorriso__start_end_lbas(node, &lba_count, &start_lbas, &end_lbas, &size,
-                              0);
+ ret= Xorriso__start_end_lbas(node, &lba_count, &start_lbas, &end_lbas,
+                              &section_sizes,  &size, 0);
  if(ret <= 0) {
    Xorriso_process_msg_queues(xorriso,0);
    sprintf(xorriso->info_text, "File object ");
@@ -2058,6 +2059,8 @@ ex:;
    free((char *) start_lbas);
  if(end_lbas != NULL)
    free((char *) end_lbas);
+ if(section_sizes != NULL)
+   free((char *) section_sizes);
  Spotlist_destroy(&spotlist, 0);
  Checkmediajob_destroy(&job, 0);
  return(ret);

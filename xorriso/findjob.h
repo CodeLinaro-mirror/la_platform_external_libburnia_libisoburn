@@ -171,6 +171,7 @@ struct FindjoB {
    48= get_hfs_bless
    49= internal: update creator, type, and blessings from persistent isofs.*
    50= print_outname namespace
+   51= report_sections
  */
  int action;
  int prune;

@@ -1746,8 +1746,12 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Commands
           prints files which are associated to image data blocks.  It
           tells the logical block address, the block number, the byte
           size, and the path of each file. There may be reported more
-          than one line per file if the file is very large. In this
-          case each line has a different extent number in column "xt".
+          than one line per file if the file has more than one section.
+          In this case each line has a different extent number in
+          column "xt".
+    report_sections
+          like report_lba but telling the byte sizes of the particular
+          sections rather than the overall byte size of the file.
     getfacl
           prints access permissions in ACL text form to the result
           channel.
@@ -5545,43 +5549,43 @@ Node: Insert47999
 Node: SetInsert58213
 Node: Manip67033
 Node: CmdFind76813
-Node: Filter94084
-Node: Writing98706
-Node: SetWrite108837
-Node: Bootable129543
-Node: Jigdo146910
-Node: Charset151157
-Node: Exception154472
-Node: DialogCtl160592
-Node: Inquiry163190
-Node: Navigate170621
-Node: Verify178919
-Node: Restore188746
-Node: Emulation197350
-Node: Scripting207738
-Node: Frontend215509
-Node: Examples225116
-Node: ExDevices226294
-Node: ExCreate226960
-Node: ExDialog228245
-Node: ExGrowing229510
-Node: ExModifying230315
-Node: ExBootable230819
-Node: ExCharset231371
-Node: ExPseudo232263
-Node: ExCdrecord233161
-Node: ExMkisofs233478
-Node: ExGrowisofs234818
-Node: ExException235953
-Node: ExTime236407
-Node: ExIncBackup236866
-Node: ExRestore240856
-Node: ExRecovery241789
-Node: Files242359
-Node: Seealso243658
-Node: Bugreport244381
-Node: Legal244962
-Node: CommandIdx245973
-Node: ConceptIdx262854
+Node: Filter94263
+Node: Writing98885
+Node: SetWrite109016
+Node: Bootable129722
+Node: Jigdo147089
+Node: Charset151336
+Node: Exception154651
+Node: DialogCtl160771
+Node: Inquiry163369
+Node: Navigate170800
+Node: Verify179098
+Node: Restore188925
+Node: Emulation197529
+Node: Scripting207917
+Node: Frontend215688
+Node: Examples225295
+Node: ExDevices226473
+Node: ExCreate227139
+Node: ExDialog228424
+Node: ExGrowing229689
+Node: ExModifying230494
+Node: ExBootable230998
+Node: ExCharset231550
+Node: ExPseudo232442
+Node: ExCdrecord233340
+Node: ExMkisofs233657
+Node: ExGrowisofs234997
+Node: ExException236132
+Node: ExTime236586
+Node: ExIncBackup237045
+Node: ExRestore241035
+Node: ExRecovery241968
+Node: Files242538
+Node: Seealso243837
+Node: Bugreport244560
+Node: Legal245141
+Node: CommandIdx246152
+Node: ConceptIdx263033
 
 End Tag Table

@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.3.7, May 18, 2014"
+.TH XORRISO 1 "Version 1.3.7, Jun 13, 2014"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1956,8 +1956,12 @@ path of the file.
 prints files which are associated to image data blocks.
 It tells the logical block address, the block number, the byte size,
 and the path of each file. There may be reported more than one
-line per file if the file is very large. In this case each line has a
-different extent number in column "xt".
+line per file if the file has more than one section.
+In this case each line has a different extent number in column "xt".
+.br
+\fBreport_sections\fR
+like report_lba but telling the byte sizes of the particular sections rather
+than the overall byte size of the file.
 .br
 \fBgetfacl\fR
 prints access permissions in ACL text form to the result channel.
