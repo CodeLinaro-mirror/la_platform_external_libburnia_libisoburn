@@ -240,6 +240,11 @@ info_TEXINFOS = \
 	xorriso/xorrisofs.texi \
 	xorriso/xorrecord.texi
 
+# To have a file in releng_generated_data. If the directory itself is listed
+# in Makefile.am EXTRA_DIST, then its .svn subdir gets into the tarball.
+releng/releng_generated_data/placeholder:
+	touch releng/releng_generated_data/placeholder
+
 EXTRA_DIST = \
 	bootstrap \
 	libisoburn-1.pc.in \
@@ -278,7 +283,7 @@ EXTRA_DIST = \
 	releng/manual_burn \
 	releng/manual_devices \
 	releng/manual_isojigdo \
-	releng/releng_generated_data \
+	releng/releng_generated_data/placeholder \
 	releng/run_all_auto \
 	releng/template_new \
 	$(man_MANS)
