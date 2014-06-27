@@ -1039,7 +1039,7 @@ combinable and also not combinable with MBR, GPT, or APM.
      -efi-boot-part. It cannot be combined with -efi-boot-part or
      -hfsplus.
      The first three boot images which are marked by GPT will also show
-     up as partition entries of type 0xfe in MBR.  The MBR partition
+     up as partition entries of type 0xef in MBR.  The MBR partition
      for PC-BIOS gets type 0x00 rather than 0x17 in this case.  Often
      the further MBR entries are the ones which actually get used by
      EFI.
