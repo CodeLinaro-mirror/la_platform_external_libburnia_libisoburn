@@ -1,6 +1,6 @@
 SVN trunk (to become libisoburn-1.3.8 or higher)
 ===============================================================================
-- no novelties yet -
+* Bug fix: -dev or -indev of medium with non-ISO data caused SIGSEGV by NULL
 
 
 libisoburn-1.3.8.tar.gz  Sat Jun 28 2014
