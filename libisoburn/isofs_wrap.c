@@ -470,7 +470,7 @@ static int isoburn_inspect_partition(struct isoburn *o, uint32_t img_size,
 
  /* Is there a PVD at the partition start ? */
  ret = burn_read_data(o->drive, (off_t) (offst + 16) * (off_t) 2048,
-                      (char*) buf, 2048, &data_count, 2);
+                      (char*) buf, 2048, &data_count, 32);
  if(ret <= 0)
    {ret= 2; goto ex;}
  pvm = (struct ecma119_pri_vol_desc *) buf;
@@ -565,7 +565,7 @@ int isoburn_start_emulation(struct isoburn *o, int flag)
    if(capacity > 0 && (off_t) capacity * (off_t) 2048 < to_read)
      to_read = (off_t) capacity * (off_t) 2048;
    ret = burn_read_data(drive, (off_t) 0, (char*)o->target_iso_head, 
-                        to_read, &data_count, 2 | 8);
+                        to_read, &data_count, 32 | 8);
    if (ret <= 0) {
      /* an error means a disc with no ISO image */
      o->media_read_error= 1;
