@@ -716,7 +716,7 @@ treatment_patch:;
 
  } else if(strcmp(treatpt, "discard")==0) {
    xorriso->keep_boot_image= 0;
-   xorriso->patch_isolinux_image= (xorriso->patch_isolinux_image & ~3) | 0;
+   xorriso->patch_isolinux_image= (xorriso->patch_isolinux_image & ~0x3ff) | 0;
    xorriso->boot_image_bin_path[0]= 0;
    xorriso->patch_system_area= 0;
    if((xorriso->system_area_options & 0xfc ) == 0)
@@ -981,6 +981,26 @@ treatment_patch:;
        ret= Xorriso_coordinate_system_area(xorriso, 0, 1, eff_path, 0);
      if(ret <= 0)
        goto ex;
+   } else
+     was_ok= 0;
+ } else if(strncmp(treatpt, "partition_entry=", 16)==0) {
+   if(strcmp(formpt, "isolinux") != 0) {
+     sprintf(xorriso->info_text,
+        "-boot_image %s partition_entry=%s : Wrong type. Need \"isolinux\".",
+             formpt, treatpt + 16);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+     {ret= 0; goto ex;}
+   }
+   if(strcmp(treatpt + 16, "gpt_basdat") == 0) {
+     xorriso->patch_isolinux_image = (xorriso->patch_isolinux_image & ~0x0fc) |
+                                     (1 << 2);
+   } else if(strcmp(treatpt + 16, "gpt_hfsplus") == 0) {
+     xorriso->patch_isolinux_image = (xorriso->patch_isolinux_image & ~0x0fc) |
+                                     (2 << 2);
+   } else if(strcmp(treatpt + 16, "apm_hfsplus") == 0) {
+     xorriso->patch_isolinux_image = xorriso->patch_isolinux_image | (1 << 8);
+   } else if(strcmp(treatpt + 16, "off") == 0) {
+     xorriso->patch_isolinux_image = (xorriso->patch_isolinux_image & ~0x1fc);
    } else
      was_ok= 0;
 
