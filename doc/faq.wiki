@@ -83,7 +83,7 @@ user-readable manner.
 
 Up to then, the GUI demo [http://svn.libburnia-project.org/libisoburn/trunk/frontend/README-tcltk xorriso-tcltk]
 ([http://www.gnu.org/software/xorriso/xorriso-tcltk-screen.gif screenshot])
-may serve as interactive exploration tool. It needs xorriso >= 1.2.4, Tcl,
+may serve as interactive exploration tool. It needs xorriso >= 1.2.6, Tcl,
 Tk >= 8.4, optionally Tcl / Tk package "BWidget".
 {{{
   xorriso-tcltk --script_log_file -
