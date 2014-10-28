@@ -441,7 +441,8 @@ struct XorrisO { /* the global context of xorriso */
  int patch_system_area;               /* Bits as of system_area_options.
                                          to be applied to the loaded system
                                          area of the image, if no 
-                                         system_area_disk_path is set.
+                                         system_area_disk_path and no
+                                         system_area_options are set.
                                        */
 
  /* The number of unclaimed 2K blocks before start of partition 1 as of
