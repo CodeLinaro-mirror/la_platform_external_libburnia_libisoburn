@@ -384,7 +384,7 @@ int Xorriso_set_system_area(struct XorrisO *xorriso, struct burn_drive *drive,
  sa_loaded= iso_image_get_system_area(img, buf, &options, 0);
  if(sa_loaded < 0) {
    Xorriso_process_msg_queues(xorriso,0);
-   Xorriso_report_iso_error(xorriso, "", ret,
+   Xorriso_report_iso_error(xorriso, "", sa_loaded,
                      "Error when inquiring System Area data of ISO 9660 image",
                      0, "FAILURE", 1);
    {ret= 0; goto ex;}
