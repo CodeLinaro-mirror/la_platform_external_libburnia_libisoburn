@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.3.9, Oct 28, 2014"
+@c man .TH XORRISO 1 "Version 1.3.9, Nov 04, 2014"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2488,6 +2488,9 @@ E.g.: -exec sort_weight 3 @minus{}@minus{}
 @*
 @item show_stream
 shows the content stream chain of a data file.
+@item show_stream_id
+is like show_stream, but also prints between stream type and first ":"
+in square brackets libisofs id numbers: [fs_id,dev_id,ino_id].
 @*
 @item hide
 brings the file into one of the hide states "on", "iso_rr", "joliet",

@@ -2610,8 +2610,8 @@ int Xorriso_findi_action(struct XorrisO *xorriso, struct FindjoB *job,
                               target, strlen(text_2), text_2, 0);
  } else if(action == 28) { /* set_filter */
    ret= Xorriso_set_filter(xorriso, (void *) node, show_path, target, 1 | 2);
- } else if(action == 29) { /* show_stream */
-   ret= Xorriso_show_stream(xorriso, (void *) node, show_path, 1 | 2);
+ } else if(action == 29 || action == 52) { /* show_stream , show_stream_id */
+   ret= Xorriso_show_stream(xorriso, (void *) node, show_path, (action == 52));
  } else if(action == 30) { /* internal: count */
    xorriso->node_counter++;
  } else if(action == 31) { /* internal: register */

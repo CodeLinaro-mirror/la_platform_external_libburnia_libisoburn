@@ -1847,6 +1847,11 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Commands
           E.g.: -exec sort_weight 3 --
     show_stream
           shows the content stream chain of a data file.
+
+    show_stream_id
+          is like show_stream, but also prints between stream type and
+          first ":" in square brackets libisofs id numbers:
+          [fs_id,dev_id,ino_id].
     hide
           brings the file into one of the hide states "on", "iso_rr",
           "joliet", "hfsplus", "off". They may be combined. E.g.:
@@ -5572,43 +5577,43 @@ Node: Insert47999
 Node: SetInsert58213
 Node: Manip67033
 Node: CmdFind76813
-Node: Filter94263
-Node: Writing98885
-Node: SetWrite109016
-Node: Bootable129722
-Node: Jigdo148520
-Node: Charset152767
-Node: Exception156082
-Node: DialogCtl162202
-Node: Inquiry164800
-Node: Navigate172231
-Node: Verify180529
-Node: Restore190356
-Node: Emulation198960
-Node: Scripting209348
-Node: Frontend217119
-Node: Examples226726
-Node: ExDevices227904
-Node: ExCreate228570
-Node: ExDialog229855
-Node: ExGrowing231120
-Node: ExModifying231925
-Node: ExBootable232429
-Node: ExCharset232981
-Node: ExPseudo233873
-Node: ExCdrecord234771
-Node: ExMkisofs235088
-Node: ExGrowisofs236428
-Node: ExException237563
-Node: ExTime238017
-Node: ExIncBackup238476
-Node: ExRestore242466
-Node: ExRecovery243399
-Node: Files243969
-Node: Seealso245268
-Node: Bugreport245991
-Node: Legal246572
-Node: CommandIdx247583
-Node: ConceptIdx264464
+Node: Filter94447
+Node: Writing99069
+Node: SetWrite109200
+Node: Bootable129906
+Node: Jigdo148704
+Node: Charset152951
+Node: Exception156266
+Node: DialogCtl162386
+Node: Inquiry164984
+Node: Navigate172415
+Node: Verify180713
+Node: Restore190540
+Node: Emulation199144
+Node: Scripting209532
+Node: Frontend217303
+Node: Examples226910
+Node: ExDevices228088
+Node: ExCreate228754
+Node: ExDialog230039
+Node: ExGrowing231304
+Node: ExModifying232109
+Node: ExBootable232613
+Node: ExCharset233165
+Node: ExPseudo234057
+Node: ExCdrecord234955
+Node: ExMkisofs235272
+Node: ExGrowisofs236612
+Node: ExException237747
+Node: ExTime238201
+Node: ExIncBackup238660
+Node: ExRestore242650
+Node: ExRecovery243583
+Node: Files244153
+Node: Seealso245452
+Node: Bugreport246175
+Node: Legal246756
+Node: CommandIdx247767
+Node: ConceptIdx264648
 
 End Tag Table
