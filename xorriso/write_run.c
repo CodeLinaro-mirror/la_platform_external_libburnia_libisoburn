@@ -1122,6 +1122,8 @@ int Xorriso_write_session(struct XorrisO *xorriso, int flag)
      sprintf(xorriso->info_text, "Discarded boot image from old session");
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
    }
+   /* hardcoded and regardless whether a catalog will get written */
+   iso_image_set_boot_catalog_weight(image, 1000000000);
  }
  
  if((xorriso->do_aaip & 16) || !(xorriso->ino_behavior & 2)) {
