@@ -1786,9 +1786,11 @@ static int Xorriso_scan_report_lines(struct XorrisO *xorriso,
      Text_shellsafe(textpt, buf, 1);
 
    } else if(strcmp(name, "SPARC GRUB2 path   :") == 0) {
-     if(mkisofs)
+     if(mkisofs) {
+       sprintf(buf, "-B ,");
+       Xorriso_record_cmd_linE
        sprintf(buf, "--grub2-sparc-core ");
-     else
+     } else
        sprintf(buf, "-boot_image grub grub2_sparc_core=");
      Text_shellsafe(textpt, buf, 1);
 
