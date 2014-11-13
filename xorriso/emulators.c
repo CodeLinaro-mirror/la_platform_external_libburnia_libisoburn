@@ -2014,8 +2014,10 @@ not_enough_args:;
      if(i+1>=argc)
        goto not_enough_args;
      i++;
-     strncpy(xorriso->ascii_disc_label, argv[i], Xorriso_disc_label_sizE - 1);
-     xorriso->ascii_disc_label[Xorriso_disc_label_sizE - 1] = 0;
+     sprintf(sfe, "sparc_label=%s", argv[i]);
+     ret= Xorriso_option_boot_image(xorriso, "any", sfe, 0);
+     if(ret <= 0)
+       goto problem_handler_2;
 
    } else if(strcmp(argpt, "--grub2-sparc-core") == 0) {
      if(i+1>=argc)
