@@ -5,7 +5,7 @@
   To compare tree /media/dvd and /original/dir :
       find /media/dvd -exec compare_file '{}' /media/dvd /original/dir ';'
 
-  Copyright 2008 - 2010 Thomas Schmitt, <scdbackup@gmx.net>
+  Copyright 2008 - 2014 Thomas Schmitt, <scdbackup@gmx.net>
 
   Provided under GPL version 2 or later.
 
@@ -28,6 +28,10 @@
 #include <string.h>
 #include <time.h>
 
+/* O_BINARY is needed for Cygwin but undefined elsewhere */
+#ifndef O_BINARY
+#define O_BINARY 0
+#endif
 
 /* @param flag bit0= single letters */
 char *Ftypetxt(mode_t st_mode, int flag)
@@ -180,12 +184,12 @@ int Compare_2_files(char *adr1, char *adr2, char *adrc, int flag)
    }
  }
  if(S_ISREG(s1.st_mode) && S_ISREG(s2.st_mode)) {
-   fd1= open(adr1, O_RDONLY);
+   fd1= open(adr1, O_RDONLY | O_BINARY);
    if(fd1==-1) {
      printf("- %s : cannot open() : %s\n", adr1, strerror(errno));
      return(0);
    }
-   fd2= open(adr2, O_RDONLY);
+   fd2= open(adr2, O_RDONLY | O_BINARY);
    if(fd2==-1) {
      printf("- %s : cannot open() : %s\n", adr2, strerror(errno));
      close(fd1);

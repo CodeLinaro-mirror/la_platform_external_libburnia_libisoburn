@@ -34,6 +34,12 @@
 #endif
 #endif
 
+/* O_BINARY is needed for Cygwin but undefined elsewhere */
+#ifndef O_BINARY
+#define O_BINARY 0
+#endif
+
+
 #ifdef Xorriso_standalonE
 
 #ifdef Xorriso_with_libjtE
@@ -2025,7 +2031,7 @@ int Xorriso_burn_track(struct XorrisO *xorriso, off_t write_start_address,
    if(xorriso->fs >= 64)
      fd= burn_os_open_track_src(track_source, O_RDONLY, 0);
    else
-     fd= open(track_source, O_RDONLY);
+     fd= open(track_source, O_RDONLY | O_BINARY);
    if(fd>=0)
      if(fstat(fd,&stbuf)!=-1)
        if((stbuf.st_mode&S_IFMT)==S_IFREG)
