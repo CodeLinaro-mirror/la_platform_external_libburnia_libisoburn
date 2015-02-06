@@ -6,7 +6,7 @@
 /*
   Class core of libisoburn.
 
-  Copyright 2007 - 2012 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
+  Copyright 2007 - 2015 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
                         Thomas Schmitt <scdbackup@gmx.net>
 
   Provided under GPL version 2 or later.
@@ -548,6 +548,7 @@ int isoburn_make_iso_write_opts(struct isoburn *out_o,
      {ret= -1; goto ex;}
    }
  }
+ iso_write_opts_set_appended_as_gpt(wopts, opts->appended_as_gpt);
  iso_write_opts_set_disc_label(wopts, opts->ascii_disc_label);
 
  ret= 1;
@@ -1671,6 +1672,21 @@ int isoburn_igopt_get_partition_img(struct isoburn_imgen_opts *opts,
    max_entry= i + 1;
  }
  return(max_entry);
+}
+
+
+int isoburn_igopt_set_appended_as_gpt(struct isoburn_imgen_opts *opts, int gpt)
+{
+ opts->appended_as_gpt= !!gpt;
+ return(1);
+}
+
+
+int isoburn_igopt_get_appended_as_gpt(struct isoburn_imgen_opts *opts,
+                                      int *gpt)
+{
+ *gpt= opts->appended_as_gpt;
+ return(1);
 }
 
 
