@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.3.9, Oct 28, 2014"
+@c man .TH XORRISOFS 1 "Version 1.3.9, Feb 06, 2015"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1553,6 +1553,19 @@ The type_code may be "FAT12", "FAT16", "Linux",
 or a hexadecimal number between 0x00 and 0xff. Not all those numbers will
 yield usable results. For a list of codes search the Internet for
 "Partition Types" or run fdisk command "L".
+@*
+If some other command causes the production of GPT, then the appended
+partitions will be mentioned there too.
+@c man .TP
+@item -appended_part_as_gpt
+@kindex -appended_part_as_gpt   Appended partitions in GPT
+@cindex GPT, mark appended partitions, -appended_part_as_gpt
+Marks partitions from -append_partition in GPT rather than in MBR.
+In this case the MBR shows a single partition
+of type 0xee which covers the whole output data.
+@*
+By default, appended partitions get marked in GPT only if GPT is produced
+because of other options.
 @c man .TP
 @item -efi-boot-part disk_path
 @kindex -efi-boot-part   EFI boot partition

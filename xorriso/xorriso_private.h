@@ -2,7 +2,7 @@
 /* Command line oriented batch and dialog tool which creates, loads,
    manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2013 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2015 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -462,6 +462,9 @@ struct XorrisO { /* the global context of xorriso */
  /* Path and type of image files to be appended as MBR partitions */
  char *appended_partitions[Xorriso_max_appended_partitionS];
  uint8_t appended_part_types[Xorriso_max_appended_partitionS];
+ /* If 1: With appended partitions: create protective MBR and mark by GPT */
+ int appended_as_gpt;
+
 
  /* Eventual name of the non-ISO aspect of the image. E.g. SUN ASCII label.
  */

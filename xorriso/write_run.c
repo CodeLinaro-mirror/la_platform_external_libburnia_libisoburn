@@ -2,7 +2,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2014 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2015 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -835,6 +835,7 @@ int Xorriso_make_iso_write_opts(struct XorrisO *xorriso, IsoImage *image,
    isoburn_igopt_set_partition_img(sopts, i + 1,
                                   xorriso->appended_part_types[i], part_image);
  }
+ isoburn_igopt_set_appended_as_gpt(sopts, xorriso->appended_as_gpt);
  isoburn_igopt_set_disc_label(sopts, xorriso->ascii_disc_label); 
  isoburn_igopt_set_hfsp_serial_number(sopts, xorriso->hfsp_serial_number);
  isoburn_igopt_set_hfsp_block_size(sopts, xorriso->hfsp_block_size,
