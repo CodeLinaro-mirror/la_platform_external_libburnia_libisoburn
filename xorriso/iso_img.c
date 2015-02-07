@@ -1641,7 +1641,7 @@ static int Xorriso_scan_report_lines(struct XorrisO *xorriso,
        if(mkisofs)
          sprintf(buf, "-isohybrid-mbr .");
        else
-         sprintf(buf, "-boot_image isolinux partition_table=on");
+         sprintf(buf, "-boot_image isolinux system_area=.");
        Xorriso_record_cmd_linE
      }
      if(strstr(textpt, "grub2-mbr") != NULL) {
