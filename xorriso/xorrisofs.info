@@ -1000,8 +1000,8 @@ Macs for booting and for mounting.
 MBR, GPT and APM are combinable. APM occupies the first 8 bytes of MBR
 boot code. All three do not hamper El Torito booting from CDROM.
 `xorrisofs' supports further boot facilities: MIPS Big Endian (SGI),
-MIPS Little Endian (DEC), SUN SPARC, HP-PA.  Those are mutually not
-combinable and also not combinable with MBR, GPT, or APM.
+MIPS Little Endian (DEC), SUN SPARC, HP-PA, DEC Alpha.  Those are
+mutually not combinable and also not combinable with MBR, GPT, or APM.
 
 -G disk_path
      Copy at most 32768 bytes from the given disk file to the very
@@ -1226,6 +1226,12 @@ combinable and also not combinable with MBR, GPT, or APM.
 -hppa-hdrversion number
      Choose between PALO header version 5 (default) and version 4.  For
      the appropriate value see in PALO source code: PALOHDRVERSION.
+
+-alpha-boot iso_rr_path
+     Declare a data file in the image to be the DEC Alpha SRM Secondary
+     Bootstrap Loader and cause production of a boot sector which
+     points to it.  This is mutually exclusive with production of other
+     boot blocks like MBR.
 
 
 File: xorrisofs.info,  Node: Charset,  Next: Jigdo,  Prev: SystemArea,  Up: Options
@@ -1870,6 +1876,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -A   set Application Id:               ImageId.             (line  38)
 * -abstract   set Abstract File path:    ImageId.             (line  66)
 * -allow-lowercase   lowercase in ISO file names: SetCompl.   (line  46)
+* -alpha-boot   DEC Alpha SRM bootloader: SystemArea.         (line 249)
 * -append_partition   Append MBR partition after image: SystemArea.
                                                               (line 132)
 * -appended_part_as_gpt   Appended partitions in GPT: SystemArea.
@@ -2076,6 +2083,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
                                                               (line  95)
 * Bootability, control,  --grub2-sparc-core: SystemArea.      (line 219)
 * Bootability, control, --efi-boot:      Bootable.            (line  58)
+* Bootability, control, -alpha-boot:     SystemArea.          (line 249)
 * Bootability, control, -b, -eltorito-boot: Bootable.         (line  32)
 * Bootability, control, -B, -sparc-boot: SystemArea.          (line 201)
 * Bootability, control, -e:              Bootable.            (line  50)
@@ -2269,22 +2277,22 @@ Node: SetHide30591
 Node: ImageId31899
 Node: Bootable36067
 Node: SystemArea41247
-Node: Charset53165
-Node: Jigdo54191
-Node: Miscellaneous58458
-Node: Examples60102
-Node: ExSimple60588
-Node: ExGraft61067
-Node: ExMkisofs62314
-Node: ExGrowisofs63567
-Node: ExIncBackup64739
-Node: ExIncBckAcc67857
-Node: ExBootable69533
-Node: Files71625
-Node: Seealso72699
-Node: Bugreport73355
-Node: Legal73936
-Node: CommandIdx74831
-Node: ConceptIdx90183
+Node: Charset53438
+Node: Jigdo54464
+Node: Miscellaneous58731
+Node: Examples60375
+Node: ExSimple60861
+Node: ExGraft61340
+Node: ExMkisofs62587
+Node: ExGrowisofs63840
+Node: ExIncBackup65012
+Node: ExIncBckAcc68130
+Node: ExBootable69806
+Node: Files71898
+Node: Seealso72972
+Node: Bugreport73628
+Node: Legal74209
+Node: CommandIdx75104
+Node: ConceptIdx90529
 
 End Tag Table

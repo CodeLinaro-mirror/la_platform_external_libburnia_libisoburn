@@ -626,6 +626,7 @@ int Xorriso_genisofs_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "-volid", "-old-exclude",
     "-alpha-boot", "-hppa-cmdline", "-hppa-kernel-32", "-hppa-kernel-64",
     "-hppa-bootloader", "-hppa-ramdisk", "-mips-boot", "-mipsel-boot",
+    "-alpha-boot",
     "-jigdo-jigdo", "-jigdo-template", "-jigdo-min-file-size",
     "-jigdo-force-md5", "-jigdo-exclude", "-jigdo-map", "-md5-list",
     "-jigdo-template-compress",
@@ -861,6 +862,7 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 "  -hppa-bootloader FILE       Set hppa boot loader file name (relative to image root)",
 "  -hppa-ramdisk FILE          Set hppa ramdisk file name (relative to image root)",
 "  -hppa-hdrversion NUMBER     Set hppa PALO header version to 4 or 5",
+"  -alpha-boot FILE            Set alpha boot image name (relative to image root)",
 "  --grub2-sparc-core FILE     Set path of core file for disk label patching",
 "  -efi-boot-part DISKFILE|--efi-boot-image",
 "                              Set data source for EFI System Partition",
@@ -1797,7 +1799,8 @@ not_enough_args:;
              strcmp(argpt, "-partition_cyl_align") == 0 ||
              strcmp(argpt, "-isohybrid-mbr") == 0 ||
              strcmp(argpt, "--grub2-mbr") == 0 ||
-             strncmp(argpt, "-hppa-", 6) == 0) {
+             strncmp(argpt, "-hppa-", 6) == 0 ||
+             strcmp(argpt, "-alpha-boot") == 0) {
      if(i+1>=argc)
        goto not_enough_args;
      delay_opt_list[delay_opt_count++]= i;
@@ -2451,6 +2454,16 @@ problem_handler_2:;
      ret= Xorriso_set_hppa_boot_parm(xorriso, argv[i], argpt + 6, 0);
      if(ret <= 0)
        goto problem_handler_boot;
+
+   } else if(strcmp(argpt, "-alpha-boot") == 0) {
+     if(i + 1 >= argc)
+       goto not_enough_args;
+     i++;
+     sprintf(sfe, "-as mkisofs %s %s", argpt, argv[i]);
+     ret= Xorriso_coordinate_system_area(xorriso, 6, 0, sfe, 0);
+     if(ret <= 0)
+       goto ex;
+     ret= Xorriso_set_alpha_boot(xorriso, argv[i], 0);
 
    } else if(strcmp(argpt, "-hfs-bless") == 0) {
      static char *bless_arg_data[6]= {
