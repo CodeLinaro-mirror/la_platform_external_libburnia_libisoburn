@@ -114,7 +114,7 @@ int Xorriso_auto_driveadr(struct XorrisO *xorriso, char *adr, char *result,
        strcat(xorriso->info_text, "not MMC");
      else
        strcat(xorriso->info_text, "not existing");
-     strcat(xorriso->info_text, " and -drive_class 'risky' ");
+     strcat(xorriso->info_text, " and -drive_class 'caution' ");
      Text_shellsafe(Xorriso_get_pattern(xorriso,xorriso->drive_greylist,
                                         ret - 1, 0),
                     xorriso->info_text, 1);
