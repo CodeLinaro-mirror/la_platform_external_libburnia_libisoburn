@@ -280,6 +280,7 @@ displacement_rollover:;
  iso_read_opts_set_input_charset(ropts, read_opts->input_charset);
  iso_read_opts_auto_input_charset(ropts, read_opts->auto_input_charset);
  iso_read_opts_load_system_area(ropts, 1);
+ iso_read_opts_keep_import_src(ropts, 1);
 
  ds = isoburn_data_source_new(d, read_opts->displacement,
                          read_opts->displacement_sign,
