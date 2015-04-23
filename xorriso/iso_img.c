@@ -336,9 +336,11 @@ int Xorriso_set_volid(struct XorrisO *xorriso, char *volid, int flag)
  ret= Xorriso_get_volume(xorriso, &volume, 0);
  if(ret<=0)
    return(ret);
+ if(iso_image_get_volume_id(volume) == NULL ||
+    strcmp(iso_image_get_volume_id(volume), volid) != 0)
+   if(!(flag&1))
+     Xorriso_set_change_pending(xorriso, 1);
  iso_image_set_volume_id(volume, volid);
- if(!(flag&1))
-   Xorriso_set_change_pending(xorriso, 1);
  Xorriso_process_msg_queues(xorriso,0);
  sprintf(xorriso->info_text,"Volume ID: '%s'",iso_image_get_volume_id(volume));
  Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
