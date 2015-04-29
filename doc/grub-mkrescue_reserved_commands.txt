@@ -1,4 +1,4 @@
-The commands listed here have been reserved by Vladimir Serbinenko
+The argument names listed here have been reserved by Vladimir Serbinenko
 for grub-mkrescue.
 Do not use them as options of -as mkisofs or as generic commands.
 Keep in mind with generic commands:
