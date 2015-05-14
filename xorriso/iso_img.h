@@ -36,8 +36,8 @@ int Xorriso__append_boot_params(char *line, ElToritoBootImage *bootimg,
 int Xorriso_get_volume(struct XorrisO *xorriso, IsoImage **volume,
                        int flag);
 
-
-
+int Xorriso_record_cmd_line(struct XorrisO *xorriso, char *buf,
+                            char **cmds, int *cmd_count, int flag);
 
 
 #endif /* ! Xorriso_pvt_iso_img_includeD */

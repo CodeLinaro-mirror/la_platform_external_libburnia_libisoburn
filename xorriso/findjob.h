@@ -173,6 +173,7 @@ struct FindjoB {
    50= print_outname namespace
    51= report_sections
    52= show_stream_id
+   53= internal: show_hfs_cmd , controlled by xorriso->show_hfs_cmd*
  */
  int action;
  int prune;
