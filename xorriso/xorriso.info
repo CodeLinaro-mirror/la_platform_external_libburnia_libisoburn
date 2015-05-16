@@ -3368,38 +3368,41 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Comm
      The ones for new images may be set by command -volume_date.  See
      there for the meaning of the particular timestamps.
 
--report_el_torito "plain"|"help"
-     With parameter *plain* print a report about the information found
-     in the El Torito boot catalog of the loaded ISO image.
-     With parameter *help* print a text which explains the meaning of
-     the lines put out by "plain".
-     Parameter *cmd* tries to print the *xorriso* commands which are
-     necessary to produce the found El Torito equipment and System Area.
+-report_el_torito mode
+     With mode *plain* print a report about the information found in
+     the El Torito boot catalog of the loaded ISO image.
+     With mode *help* print a text which explains the meaning of the
+     lines put out by "plain".
+     Mode *cmd* tries to print the *xorriso* commands which are
+     necessary to produce the found boot equipment: disk identifiers,
+     El Torito boot images, and System Area. Disk identifiers are
+     strings which the booting operating system might use to find the
+     ISO filesystem from where it comes. Currently known is the use of
+     volume id and modification date.
      The intended use case is modification of the filesystem by having
      -indev and -outdev pointing to different images or drives.  The
      result might be insufficient, if the found equipment cannot be
-     produced by xorriso.
-     Parameter *as_mkisofs* tries to print the *xorriso -as mkisofs*
+     produced by xorriso. Various SORRY events may arise in this case,
+     but it is not guaranteed that xorriso recognizes all its
+     insufficiencies.
+     Mode *as_mkisofs* tries to print the *xorriso -as mkisofs*
      options, which are necessary to produce the found equipment.  The
      intended use case is to use the mounted filesystem as input tree
-     together with the printed options. In some cases (e.g.
-     -isohybrid-mbr) it might be necessary to extract data from ISO to
-     hard disk in order to use the hard disk files as arguments of -as
-     mkisofs options.
+     together with the printed options.
 
--report_system_area "plain"|"help"|"gpt_crc_of:"disk_path
-     With parameter *plain* print a report about the information found
-     in the System Area of the loaded ISO image. The report consists of
+-report_system_area mode
+     With mode *plain* print a report about the information found in
+     the System Area of the loaded ISO image. The report consists of
      zero to many lines with a header text, a colon, and information
      text.
-     With parameter *help* print a text which explains the meaning of
-     the lines put out by "plain". You probably will have to look for
-     more documentation which explains the technical details of the
+     With mode *help* print a text which explains the meaning of the
+     lines put out by "plain". You probably will have to look for more
+     documentation which explains the technical details of the
      mentioned boot facilities.
-     Parameters *cmd* and *as_mkisofs* work like with command
+     Modes *cmd* and *as_mkisofs* work like with command
      -report_el_torito. See above.
-     With parameter *gpt_crc_of:*disk_path read up to 32 KiB from the
-     disk file with the path given after the colon. Compute the GPT
+     With mode *gpt_crc_of:*disk_path read up to 32 KiB from the disk
+     file with the path given after the colon. Compute the GPT
      compliant CRC number and print it to the result channel. The
      number is shown like "0x690fd979".  The special disk_path "-"
      causes reading from standard input.
@@ -5268,7 +5271,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -reassure   enables confirmation question: DialogCtl.       (line  32)
 * -report_about   controls verbosity:    Exception.           (line  55)
 * -report_el_torito  shows Boot Catalog: Inquiry.             (line 124)
-* -report_system_area  shows MBR, GPT, and alike: Inquiry.    (line 143)
+* -report_system_area  shows MBR, GPT, and alike: Inquiry.    (line 146)
 * -return_with   controls exit value:    Exception.           (line  39)
 * -rm   deletes files from ISO image:    Manip.               (line  21)
 * -rm_r   deletes trees from ISO image:  Manip.               (line  28)
@@ -5451,7 +5454,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Image, set volume timestamp, -volume_date: SetWrite.        (line 212)
 * Image, show Boot Catalog:              Inquiry.             (line 124)
 * Image, show id strings, -pvd_info:     Inquiry.             (line 115)
-* Image, show MBR, GPT, and alike, -pvd_info: Inquiry.        (line 143)
+* Image, show MBR, GPT, and alike, -pvd_info: Inquiry.        (line 146)
 * Input Character Set, _definition:      Charset.             (line  25)
 * Insert, enable overwriting, -overwrite: SetInsert.          (line 131)
 * Insert, file exclusion absolute, -not_paths: SetInsert.     (line  55)
@@ -5658,34 +5661,34 @@ Node: Charset156003
 Node: Exception159318
 Node: DialogCtl165438
 Node: Inquiry168036
-Node: Navigate176374
-Node: Verify184672
-Node: Restore194499
-Node: Emulation203103
-Node: Scripting213491
-Node: Frontend221262
-Node: Examples230869
-Node: ExDevices232047
-Node: ExCreate232713
-Node: ExDialog233998
-Node: ExGrowing235263
-Node: ExModifying236068
-Node: ExBootable236572
-Node: ExCharset237124
-Node: ExPseudo238016
-Node: ExCdrecord238914
-Node: ExMkisofs239231
-Node: ExGrowisofs240571
-Node: ExException241706
-Node: ExTime242160
-Node: ExIncBackup242619
-Node: ExRestore246609
-Node: ExRecovery247542
-Node: Files248112
-Node: Seealso249411
-Node: Bugreport250134
-Node: Legal250715
-Node: CommandIdx251726
-Node: ConceptIdx268607
+Node: Navigate176478
+Node: Verify184776
+Node: Restore194603
+Node: Emulation203207
+Node: Scripting213595
+Node: Frontend221366
+Node: Examples230973
+Node: ExDevices232151
+Node: ExCreate232817
+Node: ExDialog234102
+Node: ExGrowing235367
+Node: ExModifying236172
+Node: ExBootable236676
+Node: ExCharset237228
+Node: ExPseudo238120
+Node: ExCdrecord239018
+Node: ExMkisofs239335
+Node: ExGrowisofs240675
+Node: ExException241810
+Node: ExTime242264
+Node: ExIncBackup242723
+Node: ExRestore246713
+Node: ExRecovery247646
+Node: Files248216
+Node: Seealso249515
+Node: Bugreport250238
+Node: Legal250819
+Node: CommandIdx251830
+Node: ConceptIdx268711
 
 End Tag Table
