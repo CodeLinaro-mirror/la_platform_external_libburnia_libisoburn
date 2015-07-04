@@ -2476,7 +2476,7 @@ static void Xorriso_report_lines(struct XorrisO *xorriso,
 */
 int Xorriso_report_system_area(struct XorrisO *xorriso, char *form, int flag)
 {
- int ret, line_count, cmd_count, et_line_count= 0, sa_line_count= 0;
+ int ret, line_count, cmd_count= 0, et_line_count= 0, sa_line_count= 0;
  int do_cmd= 0, as_mkisofs= 0;
  char **lines = NULL, **et_lines= NULL, **sa_lines= NULL, **cmds= NULL;
  IsoImage *image;
