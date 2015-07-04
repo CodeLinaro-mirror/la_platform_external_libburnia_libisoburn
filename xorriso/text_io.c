@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2014 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2015 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -2126,9 +2126,9 @@ int Xorriso_sieve_big(struct XorrisO *xorriso, int flag)
  };
 
  struct Xorriso_sieve_big_filteR *f;
- int ret, i, num_filters= 1000;
+ int ret, i;
 
- for(i= 0; i < num_filters; i++) {
+ for(i= 0; ; i++) {
    f= &(filters[i]);
    if(strcmp(f->name, "@") == 0)
  break;
