@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2013 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2015 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -526,7 +526,8 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "iso_rr_pattern","follow","format","fs","gid","grow_blindly","hardlinks",
     "hfsplus","history","indev","in_charset","joliet",
     "list_delimiter","list_extras","list_profiles","local_charset",
-    "mark","md5","mount_opts","not_leaf","not_list","not_mgt",
+    "mark","md5","mount_opts","modesty_on_drive",
+    "not_leaf","not_list","not_mgt",
     "options_from_file","osirrox","outdev","out_charset","overwrite",
     "pacifier","padding","path_list","pathspecs","pkt_output",
     "preparer_id","print","print_info","print_mark","prompt",
@@ -728,6 +729,7 @@ int Xorriso_cmd_sorting_rank(struct XorrisO *xorriso,
    "abstract_file", "biblio_file", "preparer_id", "application_use",
    "out_charset", "read_mkisofsrc",
    "uid", "gid", "zisofs", "speed", "stream_recording", "dvd_obs",
+   "modesty_on_drive",
    "stdio_sync", "dummy", "fs", "close", "padding", "write_type",
    "grow_blindly", "pacifier", "scdbackup_tag",
 
@@ -1456,6 +1458,13 @@ next_command:;
    (*idx)++;
    ret= Xorriso_option_md5(xorriso, arg1, 0);
 
+ } else if(strcmp(cmd,"mkdir")==0 || strcmp(cmd,"mkdiri")==0) {
+   ret= Xorriso_option_mkdiri(xorriso, argc, argv, idx, 0);
+
+ } else if(strcmp(cmd, "modesty_on_drive")==0) {
+   (*idx)++;
+   ret= Xorriso_option_modesty_on_drive(xorriso, arg1, 0);
+
  } else if(strcmp(cmd, "mount") == 0 || strcmp(cmd, "mount_cmd") == 0) {
    (*idx)+= 4;
    if((*idx)>argc) {
@@ -1483,9 +1492,6 @@ next_command:;
 
  } else if(strcmp(cmd,"mv")==0 || strcmp(cmd,"mvi")==0) {
    ret= Xorriso_option_mvi(xorriso, argc, argv, idx, 0);
-
- } else if(strcmp(cmd,"mkdir")==0 || strcmp(cmd,"mkdiri")==0) {
-   ret= Xorriso_option_mkdiri(xorriso, argc, argv, idx, 0);
 
  } else if(strcmp(cmd,"named_pipe_loop")==0) {
    if((*idx) + 3 < argc)
