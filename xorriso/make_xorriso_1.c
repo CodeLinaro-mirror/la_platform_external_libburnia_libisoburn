@@ -3,8 +3,9 @@
   ( cd xorriso ; cc -g -Wall -o make_xorriso_1 make_xorriso_1.c )
 */
 /*
-   Specialized converter from xorriso/xorriso.texi to xorriso/xorriso.1
-   resp. from xorriso/xorrisofs.texi to xorriso/xorrisofs.1
+   Specialized converter from xorriso/xorriso.texi to xorriso/xorriso.1,
+   or from xorriso/xorrisofs.texi to xorriso/xorrisofs.1,
+   or from xorriso/xorrecord.texi to xorriso/xorrecord.1.
 
    The conversion rules are described at the beginning of xorriso/xorriso.texi
 

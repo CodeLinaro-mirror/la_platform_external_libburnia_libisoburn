@@ -560,10 +560,10 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
 --xattr
 
      Enable recording and loading of GNU/Linux or FreeBSD extended
-     attributes in user namespace (see man getfattr, man attr, resp.
-     man getextattr, man 9 extattr).  They will not be in effect with
-     mounted ISO images.  But xorriso can restore them on the same
-     systems when extracting files from the ISO image.
+     attributes in user namespace (see man getfattr and man attr, man
+     getextattr and man 9 extattr, respectively).  They will not be in
+     effect with mounted ISO images.  But xorriso can restore them on
+     the same systems when extracting files from the ISO image.
 --md5
 
      Enable recording of MD5 checksums for the overall ISO image and for
@@ -586,7 +586,7 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
      disk_path is not an empty string, then append a scdbackup checksum
      record to the end of this file.  record_name is a word that gets
      part of tag and record.
-     Program scdbackup_verify will recognize and verify tag resp.
+     Program scdbackup_verify will recognize and verify tag and file
      record.
 -J
 
@@ -1502,10 +1502,10 @@ failure will not spoil the old medium, of course.
 --old-root-no-ino .  In this case an update run will compare recorded
 MD5 sums against the current file content on hard disk.
 
-   With *mount* option *-o "sbsector="* on GNU/Linux resp.  *-s* on
-FreeBSD or NetBSD it is possible to access the session trees which
-represent the older backup versions.  With CD media, GNU/Linux mount
-accepts session numbers directly by its option "session=".
+   With *mount* option *-o "sbsector="* on GNU/Linux or *-s* on FreeBSD
+or NetBSD it is possible to access the session trees which represent the
+older backup versions.  With CD media, GNU/Linux mount accepts session
+numbers directly by its option "session=".
 Multi-session media and most overwriteable media written by xorriso can
 tell the sbsectors of their sessions by xorriso option -toc:
 
@@ -1741,8 +1741,8 @@ please send electronic mail to the public list <bug-xorriso@gnu.org>.
 If more privacy is desired, mail to <scdbackup@gmx.net>.
 
    Please describe what you expect 'xorriso' to do, the program
-arguments resp.  commands by which you tried to achieve it, the messages
-of 'xorriso', and the undesirable outcome of your program run.
+arguments or dialog commands by which you tried to achieve it, the
+messages of 'xorriso', and the undesirable outcome of your program run.
 
    Expect to get asked more questions before solutions can be proposed.
 
@@ -2218,26 +2218,26 @@ Node: SetInsert9752
 Node: SetProduct14161
 Node: SetCompl19331
 Node: SetExtras21923
-Node: SetHide30601
-Node: ImageId31905
-Node: Bootable36076
-Node: SystemArea41243
-Node: Charset55815
-Node: Jigdo56840
-Node: Miscellaneous61117
-Node: Examples62762
-Node: ExSimple63256
-Node: ExGraft63739
-Node: ExMkisofs65039
-Node: ExGrowisofs66305
-Node: ExIncBackup67495
-Node: ExIncBckAcc70660
-Node: ExBootable72349
-Node: Files76531
-Node: Seealso77626
-Node: Bugreport78275
-Node: Legal78863
-Node: CommandIdx79760
-Node: ConceptIdx94555
+Node: SetHide30618
+Node: ImageId31922
+Node: Bootable36093
+Node: SystemArea41260
+Node: Charset55832
+Node: Jigdo56857
+Node: Miscellaneous61134
+Node: Examples62779
+Node: ExSimple63273
+Node: ExGraft63756
+Node: ExMkisofs65056
+Node: ExGrowisofs66322
+Node: ExIncBackup67512
+Node: ExIncBckAcc70673
+Node: ExBootable72362
+Node: Files76544
+Node: Seealso77639
+Node: Bugreport78288
+Node: Legal78879
+Node: CommandIdx79776
+Node: ConceptIdx94571
 
 End Tag Table

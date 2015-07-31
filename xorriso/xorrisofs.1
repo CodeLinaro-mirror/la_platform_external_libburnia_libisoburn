@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISOFS 1 "Version 1.4.1, Jun 30, 2015"
+.TH XORRISOFS 1 "Version 1.4.1, Jul 30, 2015"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -607,8 +607,8 @@ restore them on the same systems when extracting files from the ISO image.
 \fB--xattr\fR
 .br
 Enable recording and loading of GNU/Linux or FreeBSD extended attributes in
-user namespace (see man getfattr, man attr,
-resp. man getextattr, man 9 extattr).
+user namespace (see man getfattr and man attr,
+man getextattr and man 9 extattr, respectively).
 They will not be in effect with mounted ISO images. But xorriso can
 restore them on the same systems when extracting files from the ISO image.
 .TP
@@ -639,7 +639,7 @@ If disk_path is not an empty string, then append a scdbackup checksum record
 to the end of this file. record_name is a word that gets part of tag
 and record.
 .br
-Program scdbackup_verify will recognize and verify tag resp. record.
+Program scdbackup_verify will recognize and verify tag and file record.
 .TP
 \fB\-J\fR
 .br
@@ -1706,7 +1706,7 @@ sums against the current file content on hard disk.
 .br
 .sp 1
 With \fBmount\fR option \fB\-o "sbsector="\fR on GNU/Linux
-resp. \fB\-s\fR on FreeBSD or NetBSD
+or \fB\-s\fR on FreeBSD or NetBSD
 it is possible to access the session trees which represent the older backup
 versions. With CD media, GNU/Linux mount accepts session numbers directly by
 its option "session=".
@@ -1988,7 +1988,7 @@ please send electronic mail to the public list <bug\-xorriso@gnu.org>.
 If more privacy is desired, mail to <scdbackup@gmx.net>.
 .br
 Please describe what you expect \fBxorriso\fR to do,
-the program arguments resp. commands by which you tried to achieve it,
+the program arguments or dialog commands by which you tried to achieve it,
 the messages of \fBxorriso\fR, and the undesirable outcome of your
 program run.
 .br
