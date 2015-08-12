@@ -1,7 +1,8 @@
 #!/bin/sh
 
 # compile_xorriso.sh
-# Copyright 2005 - 2010 Thomas Schmitt, scdbackup@gmx.net, GPL version 2
+# Copyright 2005 - 2015 Thomas Schmitt, scdbackup@gmx.net
+# GPL version 2 or later
 #
 # Not intended for general use in production installations !
 # Rather use:  ./bootstrap ; ./configure ; make
@@ -217,6 +218,14 @@ if test "$do_strip" = 1
 then
   echo "stripping result $xorr/xorriso"
   strip "$xorr"/xorriso
+fi
+
+if test -x $xorr/unite_html_b_line
+then
+  dummy=dummy
+else
+  echo "compiling helper program $xorr/unite_html_b_line"
+  ( cd $xorr && cc -g -Wall -o unite_html_b_line unite_html_b_line.c )
 fi
 
 echo 'done.'
