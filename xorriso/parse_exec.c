@@ -522,7 +522,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "close","close_damaged",
     "commit_eject","compliance","copyright_file",
     "dev","dialog","disk_dev_ino","disk_pattern","displacement",
-    "dummy","dvd_obs","early_stdio_test", "eject",
+    "dummy","dvd_obs","early_stdio_test","ecma119_map","eject",
     "iso_rr_pattern","follow","format","fs","gid","grow_blindly","hardlinks",
     "hfsplus","history","indev","in_charset","joliet",
     "list_delimiter","list_extras","list_profiles","local_charset",
@@ -670,6 +670,7 @@ int Xorriso_cmd_sorting_rank(struct XorrisO *xorriso,
    "read_speed", "load", "displacement",
    "drive_class", "assert_volid", "in_charset",
    "auto_charset", "hardlinks", "acl", "xattr", "md5", "for_backup",
+   "ecma119_map",
    "disk_dev_ino", "rom_toc_scan", "calm_drive", "ban_stdio_write",
    "early_stdio_test", "data_cache_size",
 
@@ -1251,6 +1252,10 @@ next_command:;
  } else if(strcmp(cmd,"early_stdio_test")==0) {
    (*idx)++;
    ret= Xorriso_option_early_stdio_test(xorriso, arg1, 0);
+
+ } else if(strcmp(cmd,"ecma119_map")==0) {
+   (*idx)++;
+   ret= Xorriso_option_ecma119_map(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"eject")==0) {
    (*idx)++;

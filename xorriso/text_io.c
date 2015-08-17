@@ -3596,6 +3596,19 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
+ is_default= (xorriso->ecma119_map == 1);
+ sprintf(line, "-ecma119_map ");
+ if(xorriso->ecma119_map == 0)
+   strcat(line, "unmapped\n");
+ else if(xorriso->ecma119_map == 2)
+   strcat(line, "uppercase\n");
+ else if(xorriso->ecma119_map == 3)
+   strcat(line, "lowercase\n");
+ else
+   strcat(line, "stripped\n"); 
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
  is_default= (xorriso->scdbackup_tag_name[0] == 0 &&
               xorriso->scdbackup_tag_listname[0] == 0);
  sprintf(line, "-scdbackup_tag ");

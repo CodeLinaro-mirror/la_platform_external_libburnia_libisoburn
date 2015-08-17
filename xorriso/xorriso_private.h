@@ -146,6 +146,7 @@ struct XorrisO { /* the global context of xorriso */
  int do_fat;
  int do_rockridge;
  int do_iso1999;
+ int ecma119_map;     /* 0=unmapped , 1=stripped , 2=uppercase , 3=lowercase */
 
  int do_aaip; /* bit0= ACL in
                  bit1= ACL out
