@@ -75,6 +75,7 @@ libisoburn_libisoburn_la_SOURCES = \
 	xorriso/xorriso_buildstamp.h
 
 libisoburn_libisoburn_la_LIBADD = \
+	$(THREAD_LIBS) \
 	-lisofs \
 	-lburn
 
