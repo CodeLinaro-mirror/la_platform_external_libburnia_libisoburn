@@ -244,10 +244,10 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->do_stream_recording= 0;
  m->dvd_obs= 0;
  m->modesty_on_drive= 0;
- m->min_buffer_usec= -1;
- m->max_buffer_usec= -1;
- m->buffer_timeout_sec= -1;
- m->min_buffer_percent= 65;
+ m->min_buffer_usec= 5000;
+ m->max_buffer_usec= 25000;
+ m->buffer_timeout_sec= 120;
+ m->min_buffer_percent= 90;
  m->max_buffer_percent= 95;
  m->stdio_sync= 0;
  m->stdio_sync_is_default= 1;

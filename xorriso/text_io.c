@@ -3350,10 +3350,10 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
  is_default= (xorriso->modesty_on_drive == 0 &&
-              xorriso->min_buffer_usec == -1 &&
-              xorriso->max_buffer_usec == -1 &&
-              xorriso->buffer_timeout_sec == -1 &&
-              xorriso->min_buffer_percent == 65 &&
+              xorriso->min_buffer_usec == 5000 &&
+              xorriso->max_buffer_usec == 25000 &&
+              xorriso->buffer_timeout_sec == 120 &&
+              xorriso->min_buffer_percent == 90 &&
               xorriso->max_buffer_percent == 95);
  if(xorriso->modesty_on_drive == 0)
    strcpy(mode, "off");
