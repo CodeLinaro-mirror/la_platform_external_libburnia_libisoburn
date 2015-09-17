@@ -3095,6 +3095,11 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
    } 
  }
 
+ is_default= (xorriso->file_name_limit == 255);
+ sprintf(line, "-file_name_limit %d\n", xorriso->file_name_limit);
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
  is_default= (xorriso->file_size_limit ==
               Xorriso_default_file_size_limiT);
  if(xorriso->file_size_limit <= 0)
