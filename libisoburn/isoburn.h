@@ -354,7 +354,7 @@ struct isoburn_read_opts {
      * Enable or disable methods to automatically choose an input charset.
      * This eventually overrides input_charset.
      *
-     * bit0= allow to set the input character set automatically from
+     * bit0= set the input character set automatically from
      *       attribute "isofs.cs" of root directory
      */
     int auto_input_charset;

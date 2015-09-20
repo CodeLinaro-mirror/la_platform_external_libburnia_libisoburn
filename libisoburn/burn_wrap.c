@@ -58,7 +58,7 @@
 extern struct isoburn *isoburn_list_start; /* in isoburn.c */
 
 /* Default values for application provided msgs_submit methods.
-   To be attached to newly aquired drives.
+   To be attached to newly acquired drives.
    Storage location is isoburn.c
 */
 extern int (*libisoburn_default_msgs_submit)

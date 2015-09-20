@@ -45,7 +45,7 @@
 
 
 /* Default values for application provided msgs_submit methods.
-   To be attached to newly aquired drives.
+   To be attached to newly acquired drives.
 */
 int (*libisoburn_default_msgs_submit)
     (void *handle, int error_code, char msg_text[],

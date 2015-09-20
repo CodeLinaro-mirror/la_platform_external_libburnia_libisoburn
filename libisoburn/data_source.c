@@ -88,7 +88,7 @@ int ds_read_block(IsoDataSource *src, uint32_t lba, uint8_t *buffer)
  struct isoburn_cached_drive *icd;
 
  if(src == NULL || buffer == NULL)
-   /* It is not required by the specs of libisofs but implicitely assumed
+   /* It is not required by the specs of libisofs but implicitly assumed
       by its current implementation that a data source read result <0 is
       a valid libisofs error code.
    */
