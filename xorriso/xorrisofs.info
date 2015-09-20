@@ -351,8 +351,8 @@ File: xorrisofs.info,  Node: SetProduct,  Next: SetCompl,  Prev: SetInsert,  Up:
      Write a second superblock with the first session into random-access
      files.  If further sessions get appended and the first superblock
      gets updated, then the second superblock will not be overwritten.
-     This allows to still mount the first session and to find the start
-     blocks of the further sessions.
+     So it is still possible to mount the first session and to find the
+     start blocks of the further sessions.
      The price is 64 KiB extra space consumption.  If -partition_offset
      is non-zero, then it is 128 KiB plus twice the partition setup.
 --no-emul-toc
@@ -537,7 +537,7 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
 
      Option -D disables this deep directory relocation, and thus
      violates ISO 9660 specs.
-     xorrisofs has -D set by default.  If given explicitely then it
+     xorrisofs has -D set by default.  If given explicitly then it
      overrides the options -rr_reloc_dir and -hide-rr-moved.
 -disable-deep-relocation
      Alias of -D.
@@ -825,7 +825,7 @@ FreeBSD AvgLiveCD wiki.
 
    For CD booting via boot facilities other than PC-BIOS and EFI, and
 for booting from USB sticks or hard disks, see the next section about
-the Sytem Area.
+the System Area.
 
 -b iso_rr_path
      Specify the boot image file which shall be mentioned in the current
@@ -1037,8 +1037,8 @@ Examples:
      Set the number of sectors per head for the MBR partition table.  0
      chooses a default value.  Maximum is 63.
      The product partition_sec_hd * partition_hd_cyl * 512 is the
-     cylinder size.  It should be divisible by 2048 in order to allow
-     exact alignment.  With appended partitions and
+     cylinder size.  It should be divisible by 2048 in order to make
+     exact alignment possible.  With appended partitions and
      -appended_part_as_gpt there is no limit for the number of
      cylinders.  Else there may be at most 1024 of them.  If the
      cylinder size is too small to stay below the limit, then
@@ -2229,28 +2229,28 @@ Node: Options6725
 Node: Loading7452
 Node: SetInsert9752
 Node: SetProduct14161
-Node: SetCompl19331
-Node: SetExtras21923
-Node: SetHide31287
-Node: ImageId32591
-Node: Bootable36762
-Node: SystemArea41929
-Node: Charset56501
-Node: Jigdo57526
-Node: Miscellaneous61803
-Node: Examples63448
-Node: ExSimple63942
-Node: ExGraft64425
-Node: ExMkisofs65725
-Node: ExGrowisofs66991
-Node: ExIncBackup68181
-Node: ExIncBckAcc71342
-Node: ExBootable73031
-Node: Files77213
-Node: Seealso78308
-Node: Bugreport78957
-Node: Legal79548
-Node: CommandIdx80445
-Node: ConceptIdx95313
+Node: SetCompl19337
+Node: SetExtras21929
+Node: SetHide31292
+Node: ImageId32596
+Node: Bootable36767
+Node: SystemArea41935
+Node: Charset56515
+Node: Jigdo57540
+Node: Miscellaneous61817
+Node: Examples63462
+Node: ExSimple63956
+Node: ExGraft64439
+Node: ExMkisofs65739
+Node: ExGrowisofs67005
+Node: ExIncBackup68195
+Node: ExIncBckAcc71356
+Node: ExBootable73045
+Node: Files77227
+Node: Seealso78322
+Node: Bugreport78971
+Node: Legal79562
+Node: CommandIdx80459
+Node: ConceptIdx95327
 
 End Tag Table

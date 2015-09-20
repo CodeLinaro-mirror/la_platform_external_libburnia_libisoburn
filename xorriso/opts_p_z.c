@@ -1608,21 +1608,22 @@ int Xorriso_option_toc_of(struct XorrisO *xorriso, char *which, int flag)
    toc_flag|= 1;
  if(strncmp(which, "in", 2) == 0) {
    if(xorriso->indev[0] == 0) {
-     Xorriso_msgs_submit(xorriso, 0, "-toc_of 'in' : No input drive aquired",
+     Xorriso_msgs_submit(xorriso, 0, "-toc_of 'in' : No input drive acquired",
                          0, "NOTE", 0);
      return(2);
    }
    ret= Xorriso_toc(xorriso, toc_flag | 0);
  } else if(strncmp(which, "out", 3) == 0) {
    if(xorriso->outdev[0] == 0) {
-     Xorriso_msgs_submit(xorriso, 0, "-toc_of 'out' : No output drive aquired",
+     Xorriso_msgs_submit(xorriso, 0,
+                         "-toc_of 'out' : No output drive acquired",
                          0, "NOTE", 0);
      return(2);
    }
    ret= Xorriso_toc(xorriso, toc_flag | 2);
  } else if(strncmp(which, "all", 3) == 0) {
    if(xorriso->indev[0] == 0 && xorriso->outdev[0] == 0) {
-     Xorriso_msgs_submit(xorriso, 0, "-toc_of 'all' : No drive aquired",
+     Xorriso_msgs_submit(xorriso, 0, "-toc_of 'all' : No drive acquired",
                          0, "NOTE", 0);
      return(2);
    }

@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRECORD 1 "Version 1.4.1, Jul 30, 2015"
+.TH XORRECORD 1 "Version 1.4.1, Sep 20, 2015"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -412,18 +412,18 @@ The same as padsize=15s. This was once sufficient with older GNU/Linux
 kernels. Meanwhile one should at least use padsize=128k, if not padsize=300k.
 .TP
 \fB\-data\fR
-Explicitely announce that the track source shall be recorded as data track,
+Explicitly announce that the track source shall be recorded as data track,
 and not as audio track. This option has no effect with \fBxorrecord\fR,
 because there is no support for other track formats anyway.
 .TP
 \fB\-tao\fR
-Explicitely demand that write type TAO shall be used for CD, or Incremental
+Explicitly demand that write type TAO shall be used for CD, or Incremental
 for DVD\-R. Normally the program will choose the write type according to the
 given medium state, option \-multi, and track source. Demanding it explicitely
 prevents the start of a write run, if it is not appropriate to the situation.
 .TP
 \fB\-sao\fR
-Explicitely demand that write type SAO shall be used for CD, or DAO for DVD\-R.
+Explicitly demand that write type SAO shall be used for CD, or DAO for DVD\-R.
 This might prevent the write run, if it is not appropriate to the situation.
 .TP
 \fB\-dao\fR
@@ -607,15 +607,20 @@ E.g.: modesty_on_drive=75
 .br
 The optimal values depend on the buffer behavior of the drive.
 .br
-There are also timing parameters "timeout_sec=", "min_usec=", "max_usec=".
-Read the description of burn_drive_set_buffer_waiting() in libburn.h,
-before setting them to non\-default values.
+Parameter "timeout_sec=" defines after which time of unsuccessful waiting
+the modesty shall be disabled because it does not work.
+.br
+Parameter "min_usec=" defines the initial sleeping period in microseconds.
+If the drive buffer appears to be too full for sending more data, the
+program will wait the given time and inquire the buffer fill state again.
+If repeated inquiry shows not enough free space, the sleep time will
+slowly be increased to what parameter "max_usec=" defines.
 .br
 Parameters, which are not mentioned with a modesty_on_drive= option,
 stay unchanged.
 Default is:
 .br
-  modesty_on_drive=off:min_percent=65:max_percent=95
+  modesty_on_drive=off:min_percent=90:max_percent=95:timeout_sec=120:min_usec=5000:max_usec=25000
 .TP
 \fBwrite_start_address=value\fR
 Set the block address on overwritable media where to start writing the track.

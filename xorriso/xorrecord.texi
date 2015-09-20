@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRECORD 1 "Version 1.4.1, Aug 29, 2015"
+@c man .TH XORRECORD 1 "Version 1.4.1, Sep 20, 2015"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -579,14 +579,14 @@ kernels. Meanwhile one should at least use padsize=128k, if not padsize=300k.
 @item -data
 @kindex -data   explicitely announce a data track
 @cindex Data track, announce, -data 
-Explicitely announce that the track source shall be recorded as data track,
+Explicitly announce that the track source shall be recorded as data track,
 and not as audio track. This option has no effect with @command{xorrecord},
 because there is no support for other track formats anyway.
 @c man .TP
 @item -tao
 @kindex -tao   explicitely set write type TAO
 @cindex Write type, TAO, -tao
-Explicitely demand that write type TAO shall be used for CD, or Incremental
+Explicitly demand that write type TAO shall be used for CD, or Incremental
 for DVD-R. Normally the program will choose the write type according to the
 given medium state, option -multi, and track source. Demanding it explicitely
 prevents the start of a write run, if it is not appropriate to the situation.
@@ -594,7 +594,7 @@ prevents the start of a write run, if it is not appropriate to the situation.
 @item -sao
 @kindex -sao   explicitely set write type SAO/DAO
 @cindex Write type, SAO/DAO, -sao
-Explicitely demand that write type SAO shall be used for CD, or DAO for DVD-R.
+Explicitly demand that write type SAO shall be used for CD, or DAO for DVD-R.
 This might prevent the write run, if it is not appropriate to the situation.
 @c man .TP
 @item -dao

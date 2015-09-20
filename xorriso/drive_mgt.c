@@ -290,7 +290,7 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, char *show_adr,
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FATAL", 0);
      {ret= 0; goto ex;}
    } else {
-     sprintf(xorriso->info_text, "No drive aquired on re-assessment");
+     sprintf(xorriso->info_text, "No drive acquired on re-assessment");
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FATAL", 0);
      {ret= 0; goto ex;}
    }
@@ -716,7 +716,7 @@ int Xorriso_give_up_drive(struct XorrisO *xorriso, int flag)
      do_eject= !!(flag&4);
      if((flag & 4) && !xorriso->indev_is_exclusive) {
        sprintf(xorriso->info_text,
-              "Will not eject medium in non-exclusively aquired input drive.");
+             "Will not eject medium in non-exclusively acquired input drive.");
        Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
        do_eject= 0;
      }
@@ -748,7 +748,7 @@ int Xorriso_give_up_drive(struct XorrisO *xorriso, int flag)
    do_eject= !!(flag&4);
    if((flag & 4) && !xorriso->outdev_is_exclusive) {
      sprintf(xorriso->info_text,
-             "Will not eject medium in non-exclusively aquired drive.");
+             "Will not eject medium in non-exclusively acquired drive.");
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
      do_eject= 0;
    }
@@ -784,7 +784,7 @@ int Xorriso_may_burn(struct XorrisO *xorriso, int flag)
 
  if(xorriso->outdev_is_exclusive)
    return(1);
- sprintf(xorriso->info_text, "The output drive was not aquired exclusively.");
+ sprintf(xorriso->info_text, "The output drive was not acquired exclusively.");
  Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
  sprintf(xorriso->info_text, "A possible remedy is: -osirrox 'o_excl_on'");
  if(xorriso->outdev[0]) {
@@ -906,7 +906,7 @@ int Xorriso_toc_line(struct XorrisO *xorriso, int flag)
 /* @param flag
                bit1=report about output drive
                bit3=report to info channel (else to result channel)
-               bit4=do no report failure if no drive aquired
+               bit4=do no report failure if no drive acquired
 */
 int Xorriso_media_product(struct XorrisO *xorriso, int flag)
 {
@@ -957,7 +957,7 @@ int Xorriso_media_product(struct XorrisO *xorriso, int flag)
                bit1=report about output drive
                bit2=do not try to read ISO heads
                bit3=report to info channel (else to result channel)
-               bit4=do no report failure if no drive aquired
+               bit4=do no report failure if no drive acquired
                bit5=only report "Drive current" and "Drive type"
                bit6=report "Media product" with bit0
                bit7=only report "Drive current"
@@ -1841,7 +1841,7 @@ int Xorriso_list_speeds(struct XorrisO *xorriso, int flag)
 
  if(xorriso->out_drive_handle == NULL && xorriso->in_drive_handle == NULL) {
    Xorriso_msgs_submit(xorriso, 0,
-                "No drive aquired on attempt to list speeds", 0, "FAILURE", 0);
+               "No drive acquired on attempt to list speeds", 0, "FAILURE", 0);
    return(0);
  }
  if(xorriso->in_drive_handle != NULL) {
@@ -3314,7 +3314,7 @@ int Xorriso_get_drive_handles(struct XorrisO *xorriso,
    *dinfo= (struct burn_drive_info *) xorriso->in_drive_handle;
  if(*dinfo==NULL && !(flag & 16)) {
    Xorriso_process_msg_queues(xorriso,0);
-   sprintf(xorriso->info_text, "No %s drive aquired %s",
+   sprintf(xorriso->info_text, "No %s drive acquired %s",
            (flag&2 ? "output" : "input"), attempt);
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
  }

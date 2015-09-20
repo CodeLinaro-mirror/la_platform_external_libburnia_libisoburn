@@ -129,7 +129,7 @@ char *Sfile_datestr(time_t tim, short int flag);
                 The scope of a backslash (0 to 3 characters) is not affected.
    @param eaten returns the difference in length between input and output
    @param flag bit0= only determine *eaten, do not convert
-               bit1= allow to convert \000 to binary 0
+               bit1= convert \000 to binary 0
 */
 int Sfile_bsl_interpreter(char *text, int upto, int *eaten, int flag);
 
