@@ -533,7 +533,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "pacifier","padding","path_list","pathspecs","pkt_output",
     "preparer_id","print","print_info","print_mark","prompt",
     "prog","prog_help","publisher","quoted_not_list","quoted_path_list",
-    "read_speed","reassure","report_about",
+    "read_fs","read_speed","reassure","report_about",
     "report_el_torito","report_system_area","rockridge",
     "rom_toc_scan","rr_reloc_dir","scsi_log",
     "session_log","sh_style_result","signal_handling","sleep",
@@ -668,7 +668,7 @@ int Xorriso_cmd_sorting_rank(struct XorrisO *xorriso,
    "mount_opts", "mount_cmd", "session_string",
 
    "* Influencing the behavior of image loading:",
-   "read_speed", "load", "displacement",
+   "read_speed", "load", "displacement", "read_fs",
    "drive_class", "assert_volid", "in_charset",
    "auto_charset", "hardlinks", "acl", "xattr", "md5", "for_backup",
    "ecma119_map",
@@ -1645,6 +1645,10 @@ next_command:;
  } else if(strcmp(cmd,"quoted_path_list")==0) {
    (*idx)++;
    ret= Xorriso_option_path_list(xorriso, arg1, 1);
+
+ } else if(strcmp(cmd,"read_fs")==0) {
+   (*idx)++;
+   ret= Xorriso_option_read_fs(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"read_mkisofsrc")==0) {
    ret= Xorriso_option_read_mkisofsrc(xorriso, 0);

@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.4.1, Sep 20, 2015"
+@c man .TH XORRISO 1 "Version 1.4.1, Sep 22, 2015"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1040,6 +1040,21 @@ Startup Files.
 Note: This is not a security feature but rather a bumper for the superuser to
 prevent inadverted mishaps. For reliably blocking access to a device file you
 have to deny its rw-permissions in the filesystem.
+@c man .TP
+@item -read_fs "any"|"norock"|"nojoliet"|"ecma119" 
+@kindex -read_fs   filesystem type for image loading
+@cindex Image, filesystem to load, -read_fs
+Specify which kind of filesystem tree to load if present. If the wish cannot
+be fulfilled, then ECMA-119 names are loaded and converted according
+to -ecma119_map.
+@*
+"any" first tries to read Rock Ridge. If not present, Joliet is tried.
+@*
+"norock" does not try Rock Ridge.
+@*
+"nojoliet" does not try Joliet.
+@*
+"ecma119" tries neither Rock Ridge nor Joliet.
 @c man .TP
 @item -assert_volid pattern severity
 @kindex -assert_volid   rejects undesired images
@@ -3910,7 +3925,7 @@ Only a single boot file can be declared by mipsel_path=.
 @*
 @cindex SUN Disk Label, production
 @strong{sparc_label=}text causes the production of a SUN Disk Label with the
-given text as ASCII label. Partitions 2 to 8 may occupied by appended images.
+given text as ASCII label. Partitions 2 to 8 may be occupied by appended images.
 Partition 1 will always be the ISO image. See command -append_partition.
 The first 512 bytes of any data provided by system_area= will be overwritten.
 @*

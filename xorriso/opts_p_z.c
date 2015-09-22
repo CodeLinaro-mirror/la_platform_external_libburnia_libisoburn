@@ -439,6 +439,26 @@ int Xorriso_option_pwdx(struct XorrisO *xorriso, int flag)
 }
 
 
+/* Command -read_fs */
+int Xorriso_option_read_fs(struct XorrisO *xorriso, char *mode, int flag)
+{
+ if(strcmp(mode, "any") == 0) {
+   xorriso->read_fs= 0;
+ } else if(strcmp(mode, "norock") == 0) {
+   xorriso->read_fs= 1;
+ } else if(strcmp(mode, "nojoliet") == 0) {
+   xorriso->read_fs= 2;
+ } else if(strcmp(mode, "ecma119") == 0) {
+   xorriso->read_fs= 3;
+ } else {
+   sprintf(xorriso->info_text, "-read_fs: unknown mode '%s'", mode);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+   return(0);
+ }
+ return(1);
+}
+
+
 int Xorriso_option_read_mkisofsrc(struct XorrisO *xorriso, int flag)
 {
  int ret;

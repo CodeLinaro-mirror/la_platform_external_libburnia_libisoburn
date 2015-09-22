@@ -274,6 +274,7 @@ Xorriso_option_publisher;
 Xorriso_option_pvd_info;
 Xorriso_option_pwdi;
 Xorriso_option_pwdx;
+Xorriso_option_read_fs;
 Xorriso_option_read_mkisofsrc;
 Xorriso_option_reassure;
 Xorriso_option_report_about;

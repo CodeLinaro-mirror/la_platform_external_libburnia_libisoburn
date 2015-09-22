@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.4.1, Sep 20, 2015"
+.TH XORRISO 1 "Version 1.4.1, Sep 22, 2015"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -813,6 +813,19 @@ Startup Files.
 Note: This is not a security feature but rather a bumper for the superuser to
 prevent inadverted mishaps. For reliably blocking access to a device file you
 have to deny its rw\-permissions in the filesystem.
+.TP
+\fB\-read_fs\fR "any"|"norock"|"nojoliet"|"ecma119" 
+Specify which kind of filesystem tree to load if present. If the wish cannot
+be fulfilled, then ECMA\-119 names are loaded and converted according
+to \-ecma119_map.
+.br
+"any" first tries to read Rock Ridge. If not present, Joliet is tried.
+.br
+"norock" does not try Rock Ridge.
+.br
+"nojoliet" does not try Joliet.
+.br
+"ecma119" tries neither Rock Ridge nor Joliet.
 .TP
 \fB\-assert_volid\fR pattern severity
 Refuse to load ISO images with volume IDs which do not match the given
@@ -3367,7 +3380,7 @@ It will overwrite the first 512 bytes of any data provided by system_area=.
 Only a single boot file can be declared by mipsel_path=.
 .br
 \fBsparc_label=\fRtext causes the production of a SUN Disk Label with the
-given text as ASCII label. Partitions 2 to 8 may occupied by appended images.
+given text as ASCII label. Partitions 2 to 8 may be occupied by appended images.
 Partition 1 will always be the ISO image. See command \-append_partition.
 The first 512 bytes of any data provided by system_area= will be overwritten.
 .br

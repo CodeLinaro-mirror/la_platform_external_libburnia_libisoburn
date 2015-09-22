@@ -1703,6 +1703,8 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 When loading ISO tree or reading data files compensate a",
 "                 displacement versus the start address for which the image",
 "                 was prepared.",
+"  -read_fs \"any\"|\"norock\"|\"nojoliet\"|\"ecma119\"",
+"                 Specify which kind of filesystem tree to load if present.",
 "  -rom_toc_scan \"on\"|\"force\"|\"off\"[:\"emul_on\"|\"emul_off\"]",
 "                [:\"emul_wide\"|\"emul_narrow\"]",
 "                 Enable scanning for ISO sessions on read-only drives/media",
