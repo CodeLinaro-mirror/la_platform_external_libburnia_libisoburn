@@ -1477,7 +1477,7 @@ int Xorriso_option_fs(struct XorrisO *xorriso, char *size, int flag)
 }
 
 
-/* Optionis -getfacl alias -getfacli, -getfacl_r alias -getfacl_ri
+/* Commands -getfacl alias -getfacli, -getfacl_r alias -getfacl_ri
             -getfattr alias getfattri
 */
 /* @param flag bit0= recursive -getfacl_r

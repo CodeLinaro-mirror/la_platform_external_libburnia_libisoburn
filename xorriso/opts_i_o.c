@@ -502,7 +502,7 @@ ex:;
 /* Option -map , -map_single */
 /* @param flag bit0=do not report the added item
                bit1=do not reset pacifier, no final pacifier message
-               bit5=eventually do not insert directory tree
+               bit5= -map_single: do not insert directory tree
 */
 int Xorriso_option_map(struct XorrisO *xorriso, char *disk_path,
                        char *iso_path, int flag)
