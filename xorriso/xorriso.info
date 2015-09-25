@@ -886,7 +886,7 @@ activate them only after image loading.
      with -disk_dev_ino "on" too.
      Note that -disk_dev_ino "off" is totally in effect only if
      -hardlinks is "off", too.
--file_name_limit number
+-file_name_limit [+]number
      Set the maximum permissible length for file names in the range of
      64 to 255.  Path components which are longer than the given number
      will get truncated and have their last 33 bytes overwritten by a
@@ -895,18 +895,25 @@ activate them only after image loading.
      characters will get their leading bytes replaced by '_'.
      iso_rr_paths with the long components will still be able to access
      the file paths with truncated components.  To avoid confusion by
-     having both truncated and untrancated names in the same directory,
-     it is not possible to change this setting after a drive was
-     acquired.  All file names get truncated by the same length.
+     having both truncated and untruncated names in the same directory,
+     it is highly deprecated to change this setting after a drive was
+     acquired.  All file names must get truncated by the same length.
+     Normally this command will produce a SORRY event if it is executed
+     while a drive is aquired.  One may override this ban by prepending
+     the character "+" to the argument of -file_name_limit.
+     If writing of xattr is enabled, then the length will be stored in
+     "isofs.nt" of the root directory.  If reading of xattr is enabled
+     and "isofs.nt" is found, then the found length will get into effect
+     if it is smaller than the current setting of -file_name_limit.
      File name patterns will only work if they match the truncated name.
      This might change in future.
+     Files with truncated names get deleted and re-added unconditionally
+     during -update and -update_r.  This might change in future.
      Linux kernels up to at least 4.1 misrepresent names of length 254
      and 255.  If you expect such names in or under disk_paths and plan
      to mount the ISO by such Linux kernels, consider to set
      -file_name_limit 253.  Else just avoid names longer than 253
      characters.
-     Files with truncated names get deleted and re-added unconditionally
-     during -update and -update_r.  This might change in future.
 -rom_toc_scan "on"|"force"|"off"[:"emul_off"][:"emul_wide"]
      Read-only drives do not tell the actual media type but show any
      media as ROM (e.g.  as DVD-ROM). The session history of MMC
@@ -5026,11 +5033,11 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -assert_volid rejects undesired images: Loading.            (line 111)
 * -auto_charset learns character set from image: Loading.     (line 123)
 * -backslash_codes enables backslash conversion: Scripting.   (line  71)
-* -ban_stdio_write demands real drive:   Loading.             (line 305)
+* -ban_stdio_write demands real drive:   Loading.             (line 312)
 * -biblio_file sets biblio file name:    SetWrite.            (line 234)
 * -blank erases media:                   Writing.             (line  57)
 * -boot_image controls bootability:      Bootable.            (line  65)
-* -calm_drive reduces drive activity:    Loading.             (line 295)
+* -calm_drive reduces drive activity:    Loading.             (line 302)
 * -cd sets working directory in ISO:     Navigate.            (line   7)
 * -cdx sets working directory on disk:   Navigate.            (line  15)
 * -changes_pending overrides change status: Writing.          (line  12)
@@ -5064,7 +5071,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -cp_rx copies file trees to disk:      Restore.             (line 103)
 * -cp_rx copies file trees to disk <1>:  Restore.             (line 111)
 * -cut_out inserts piece of data file:   Insert.              (line 118)
-* -data_cache_size adjusts read cache size: Loading.          (line 321)
+* -data_cache_size adjusts read cache size: Loading.          (line 328)
 * -dev acquires one drive for input and output: AqDrive.      (line  12)
 * -devices gets list of drives:          Inquiry.             (line   7)
 * -device_links gets list of drives:     Inquiry.             (line  17)
@@ -5080,7 +5087,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -dusx show directory size on disk:     Navigate.            (line  85)
 * -dux show directory size on disk:      Navigate.            (line  81)
 * -dvd_obs set write block size:         SetWrite.            (line 314)
-* -early_stdio_test classifies stdio drives: Loading.         (line 309)
+* -early_stdio_test classifies stdio drives: Loading.         (line 316)
 * -ecma119_map names w/o Rock Ridge, Joliet: Loading.         (line 214)
 * -eject ejects drive tray:              Writing.             (line  50)
 * -end writes pending session and ends program: Scripting.    (line 151)
@@ -5197,7 +5204,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
                                                               (line  51)
 * -rollback discards pending changes:    Writing.             (line   9)
 * -rollback_end ends program without writing: Scripting.      (line 154)
-* -rom_toc_scan searches for sessions:   Loading.             (line 267)
+* -rom_toc_scan searches for sessions:   Loading.             (line 274)
 * -rr_reloc_dir sets name of relocation directory: SetWrite.  (line 144)
 * -scdbackup_tag enables scdbackup checksum tag: Emulation.   (line 179)
 * -scsi_log reports SCSI commands:       Scripting.           (line 143)
@@ -5304,8 +5311,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Directory, delete, -rmdir:             Manip.               (line  29)
 * disk_path, _definition:                Insert.              (line   6)
 * Drive, accessability, -drive_class:    Loading.             (line  73)
-* Drive, classify stdio, -early_stdio_test: Loading.          (line 309)
-* Drive, demand real MMC, -ban_stdio_write: Loading.          (line 305)
+* Drive, classify stdio, -early_stdio_test: Loading.          (line 316)
+* Drive, demand real MMC, -ban_stdio_write: Loading.          (line 312)
 * Drive, eject tray, -eject:             Writing.             (line  50)
 * Drive, for input and output, -dev:     AqDrive.             (line  12)
 * Drive, for input, -indev:              AqDrive.             (line  23)
@@ -5313,7 +5320,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, get drive list, -devices:       Inquiry.             (line   7)
 * Drive, get drive list, -device_links:  Inquiry.             (line  17)
 * Drive, list supported media, -list_profiles: Writing.       (line 177)
-* Drive, reduce activity, -calm_drive:   Loading.             (line 295)
+* Drive, reduce activity, -calm_drive:   Loading.             (line 302)
 * Drive, report SCSI commands, -scsi_log: Scripting.          (line 143)
 * Drive, write and eject, -commit_eject: Writing.             (line  53)
 * Drive, _definition:                    Drives.              (line   6)
@@ -5352,7 +5359,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * HFS+ serial number:                    Bootable.            (line 339)
 * hidden, set in ISO image, -hide:       Manip.               (line 171)
 * HP-PA boot sector, production:         Bootable.            (line 314)
-* Image reading, cache size, -data_cache_size: Loading.       (line 321)
+* Image reading, cache size, -data_cache_size: Loading.       (line 328)
 * Image, demand volume ID, -assert_volid: Loading.            (line 111)
 * Image, discard pending changes, -rollback: Writing.         (line   9)
 * Image, filesystem to load, -read_fs:   Loading.             (line 102)
@@ -5510,7 +5517,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * SUN SPARC boot images, activation:     Bootable.            (line 377)
 * Symbolic link, create, -lns:           Insert.              (line 160)
 * System area, _definition:              Bootable.            (line 184)
-* Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 267)
+* Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 274)
 * Table-of-content, show, -toc:          Inquiry.             (line  27)
 * Timestamps, set in ISO image, -alter_date: Manip.           (line 136)
 * Timestamps, set in ISO image, -alter_date_r: Manip.         (line 168)
@@ -5568,47 +5575,47 @@ Node: Commands24952
 Node: ArgSort26629
 Node: AqDrive28123
 Node: Loading31178
-Node: Insert50599
-Node: SetInsert60824
-Node: Manip69675
-Node: CmdFind79458
-Node: Filter97553
-Node: Writing102175
-Node: SetWrite112330
-Node: Bootable135274
-Node: Jigdo157802
-Node: Charset162061
-Node: Exception165388
-Node: DialogCtl171517
-Node: Inquiry174119
-Node: Navigate182569
-Node: Verify190864
-Node: Restore200741
-Node: Emulation209354
-Node: Scripting219764
-Node: Frontend227546
-Node: Examples237181
-Node: ExDevices238359
-Node: ExCreate239020
-Node: ExDialog240320
-Node: ExGrowing241591
-Node: ExModifying242400
-Node: ExBootable242910
-Node: ExCharset243465
-Node: ExPseudo244361
-Node: ExCdrecord245288
-Node: ExMkisofs245608
-Node: ExGrowisofs246965
-Node: ExException248119
-Node: ExTime248577
-Node: ExIncBackup249035
-Node: ExRestore253061
-Node: ExRecovery254007
-Node: Files254579
-Node: Seealso255913
-Node: Bugreport256628
-Node: Legal257219
-Node: CommandIdx258231
-Node: ConceptIdx275273
+Node: Insert51099
+Node: SetInsert61324
+Node: Manip70175
+Node: CmdFind79958
+Node: Filter98053
+Node: Writing102675
+Node: SetWrite112830
+Node: Bootable135774
+Node: Jigdo158302
+Node: Charset162561
+Node: Exception165888
+Node: DialogCtl172017
+Node: Inquiry174619
+Node: Navigate183069
+Node: Verify191364
+Node: Restore201241
+Node: Emulation209854
+Node: Scripting220264
+Node: Frontend228046
+Node: Examples237681
+Node: ExDevices238859
+Node: ExCreate239520
+Node: ExDialog240820
+Node: ExGrowing242091
+Node: ExModifying242900
+Node: ExBootable243410
+Node: ExCharset243965
+Node: ExPseudo244861
+Node: ExCdrecord245788
+Node: ExMkisofs246108
+Node: ExGrowisofs247465
+Node: ExException248619
+Node: ExTime249077
+Node: ExIncBackup249535
+Node: ExRestore253561
+Node: ExRecovery254507
+Node: Files255079
+Node: Seealso256413
+Node: Bugreport257128
+Node: Legal257719
+Node: CommandIdx258731
+Node: ConceptIdx275773
 
 End Tag Table
