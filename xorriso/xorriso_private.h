@@ -736,6 +736,10 @@ struct XorrisO { /* the global context of xorriso */
                                bit2= seen data file without MD5
                                bit3= seen match
                              */
+ int find_unique_trunc_result; /* 0= some names are not uniquely truncatable
+                                  1= all names are uniquely truncatable
+                                  2= no names need truncation
+                                */
 
  double last_abort_file_time; /* most recent check for aborting -check_md5 */
 

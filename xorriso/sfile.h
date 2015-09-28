@@ -139,5 +139,7 @@ int Sfile_home_adr_s(char *filename, char *fileadr, int fa_size, int flag);
 
 int Sfile_get_dev_fd_no(char *filename, int flag);
 
+int Sfile_flatten_utf8_heads(char *name, int idx, int flag);
+
 #endif /* ! Xorriso_pvt_sfile_includeD */
 
