@@ -2198,6 +2198,8 @@ int Xorriso_sieve_filter_msg(struct XorrisO *xorriso, char *msg, int flag)
      if(strncmp(prefix, msg, strlen(prefix)) != 0)
  continue;
 
+   if (to_parse != NULL)
+     free(to_parse);
    to_parse= strdup(msg);
    if(to_parse == NULL)
      goto no_mem;
