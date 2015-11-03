@@ -463,7 +463,7 @@ cannot_open_dir:;
    if(hide_attrs != 3) {
      ret= Xorriso_path_is_hidden(xorriso, disk_path, 0);
      if(ret<0)
-       return(ret);
+       goto ex;
      if(ret>=0)
        hide_attrs|= ret;
    }
