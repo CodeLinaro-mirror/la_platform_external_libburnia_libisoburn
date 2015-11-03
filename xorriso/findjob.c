@@ -483,6 +483,7 @@ int Findjob_new_node(struct FindjoB *job, struct ExprnodE **fnode,
        job->errn= -2;
        sprintf(job->errmsg,
                "Program error while parsing -job : sub branch overwrite");
+       Exprnode_destroy(fnode, 0);
        return(0);
      } else
        job->cursor->sub= f;
