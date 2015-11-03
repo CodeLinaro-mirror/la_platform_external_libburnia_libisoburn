@@ -393,7 +393,7 @@ no_memory:;
  if((flag & 1) && !(xorriso->ino_behavior & 32)) {
    ret= Xorriso_make_hln_array(xorriso, 0); /* for stbuf.st_nlink */
    if(ret < 0)
-     return(ret);
+     goto ex;
  }
  if(flag&2) {
    ret= Xorriso_ls_filev(xorriso, xorriso->wdi, nump, argv + (*idx), mem,
