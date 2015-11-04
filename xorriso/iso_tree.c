@@ -2084,7 +2084,7 @@ int Xorriso_expand_pattern(struct XorrisO *xorriso,
  if(ret<=0)
    goto ex;
  count+= extra_filec;
- mem+= extra_filec*sizeof(char *);
+ (*mem)+= extra_filec * sizeof(char *);
  if(count<=0)
    {ret= 0; goto ex;}
  ret= Xorriso_alloc_pattern_mem(xorriso, *mem, count, filev, !!(flag & 4));
