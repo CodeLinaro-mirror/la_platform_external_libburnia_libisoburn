@@ -347,7 +347,7 @@ int Xorriso_dialog_input(struct XorrisO *xorriso, char line[], int linesize,
 
 get_single:;
 
- if(xorriso->buffered_dialog != NULL && !(flag & 16)) {
+ if(xorriso->buffered_dialog != NULL && !(flag & (16 | 2))) {
    /* Consume next buffered line */
    next_lst= Xorriso_lst_get_next(xorriso->buffered_dialog, 0);
    strcpy(line, Xorriso_lst_get_text(xorriso->buffered_dialog, 0));
