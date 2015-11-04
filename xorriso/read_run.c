@@ -671,7 +671,7 @@ int Xorriso_tree_restore_node(struct XorrisO *xorriso, IsoNode *node,
    if(write_fd != -1)
      close(write_fd);
    write_fd= -1;
-   if(todo > 0 && xorriso->extract_error_mode == 2 && open_path_pt != NULL) {
+   if(todo > 0 && xorriso->extract_error_mode == 2) {
      unlink(open_path_pt);
      target_deleted= 1;
    }
