@@ -2116,8 +2116,7 @@ int Xorriso_expand_pattern(struct XorrisO *xorriso,
  ret= 1;
 ex:;
  if(ret<=0) {
-   if(filev!=NULL)
-     Sfile_destroy_argv(&count, filev, 0);
+   Sfile_destroy_argv(&count, filev, 0);
    *filec= 0;
  }
  return(ret);
