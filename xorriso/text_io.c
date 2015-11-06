@@ -4467,7 +4467,7 @@ int Xorriso_named_pipe_loop(struct XorrisO *xorriso,
          if(lst_ret <= 0) {
            Xorriso_msgs_submit(xorriso, 0,
              "-named_pipe_loop: Cannot buffer all input lines", 0, "FATAL", 0);
-           ret= -1;
+           ret= -1; goto ex;
          } else {
            if(xorriso->buffered_dialog == NULL)
              xorriso->buffered_dialog= prev_lst;
