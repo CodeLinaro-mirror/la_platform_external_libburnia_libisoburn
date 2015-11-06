@@ -3478,9 +3478,9 @@ int Xorriso_findi_sorted(struct XorrisO *xorriso, struct FindjoB *job,
  char *abs_path= NULL;
  off_t mem_needed= 0;
 
- Xorriso_alloc_meM(abs_path, char, SfileadrL);
-
  array_job.start_path= NULL;
+
+ Xorriso_alloc_meM(abs_path, char, SfileadrL);
 
  if(job->action == 14 || job->action == 17)
    find_flag|= 4;
