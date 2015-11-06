@@ -2481,6 +2481,8 @@ int Xorriso_read_as_mkisofsrc(struct XorrisO *xorriso, char *path, int flag)
      /* >>> ??? complain ? abort reading ? */;
 
    }
+   if(ret <= 0)
+     goto ex;
  }
  xorriso->mkisofsrc_done= 1;
  ret= 1;
