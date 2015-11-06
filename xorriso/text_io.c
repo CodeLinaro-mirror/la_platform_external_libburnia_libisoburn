@@ -4381,6 +4381,9 @@ int Xorriso_named_pipe_loop(struct XorrisO *xorriso,
                        "standard input", "standard output", "standard error" };
  char mem_text[80], limit_text[80];
 
+ for(i= 0; i < 3; i++ )
+   mem_fds[i]= pipe_fds[i]= -1;
+
  if(xorriso->tolerate_stdin_eof) {
    sprintf(xorriso->info_text,
     "Already in -named_pipe_loop. Ignoring further -named_pipe_loop command.");
@@ -4389,8 +4392,6 @@ int Xorriso_named_pipe_loop(struct XorrisO *xorriso,
  }
 
  Xorriso_alloc_meM(line, char, SfileadrL);
- for(i= 0; i < 3; i++ )
-   mem_fds[i]= pipe_fds[i]= -1;
 
  /* Memorize stdin, stdout, and stderr. Close originals. */
  for(i= 0; i < 3; i++ ) {
