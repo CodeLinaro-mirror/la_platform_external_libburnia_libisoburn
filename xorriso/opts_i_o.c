@@ -1337,9 +1337,9 @@ int Xorriso_option_not_list(struct XorrisO *xorriso, char *adr, int flag)
  }
  ret= 1;
 ex:;
+ Xorriso_read_lines(xorriso, fp, &linecount, &argc, &argv, 2);
  if(fp != NULL && fp != stdin)
    fclose(fp);
- Xorriso_read_lines(xorriso, fp, &linecount, &argc, &argv, 2);
  if(ret<=0) {
    sprintf(xorriso->info_text, "Aborted reading of file ");
    Text_shellsafe(adr, xorriso->info_text, 1);
