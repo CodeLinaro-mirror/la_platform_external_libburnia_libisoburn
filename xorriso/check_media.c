@@ -922,11 +922,13 @@ ex:;
  strcat(report, " ");
  strcat(report, xorriso->list_delimiter);
  Checkmediajob_destroy(&dflt, 0);
- sprintf(default_report, "-check_media_defaults reset=now %s",
-         xorriso->list_delimiter);
+ if(default_report != NULL) {
+   sprintf(default_report, "-check_media_defaults reset=now %s",
+           xorriso->list_delimiter);
+   if(ret > 0 && strcmp(report, default_report) == 0)
+     ret= 2;
+ }
  Xorriso_free_meM(default_report);
- if(ret > 0 && strcmp(report, default_report) == 0)
-   return(2);
  return(ret);
 }
 
