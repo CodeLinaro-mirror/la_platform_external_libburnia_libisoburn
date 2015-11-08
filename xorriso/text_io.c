@@ -4168,10 +4168,6 @@ int Xorriso_launch_frontend(struct XorrisO *xorriso, int argc, char **argv,
 
    /* Add a NULL pointer for execv() */
    Xorriso_alloc_meM(exec_argv, char *, argc + 1);
-   if(exec_argv == NULL) {
-     Xorriso_no_malloc_memory(xorriso, NULL, 0);
-     ret= -1; goto ex;
-   }
    for(i= 0; i < argc; i++)
      exec_argv[i]= argv[i];
    exec_argv[argc]= NULL;
