@@ -539,8 +539,8 @@ int Xorriso_process_msg_queues(struct XorrisO *xorriso, int flag)
    while(1) {
      tunneled= 0;
      if(pass==0) {
-       ret= 0;
 #ifdef Xorriso_with_libjtE
+       ret= 0;
        if(xorriso->libjte_handle != NULL) {
          msg= libjte_get_next_message(xorriso->libjte_handle);
          if(msg != NULL) {
@@ -552,7 +552,9 @@ int Xorriso_process_msg_queues(struct XorrisO *xorriso, int flag)
            ret= 1;
          }
        }
-#endif /* Xorriso_with_libjtE */
+#else
+   break;
+#endif /* ! Xorriso_with_libjtE */
 
      } else if(pass==1)
        ret= iso_obtain_msgs("ALL", &error_code, &imgid, text, severity);
@@ -576,10 +578,14 @@ int Xorriso_process_msg_queues(struct XorrisO *xorriso, int flag)
      else if(error_code==0x51001)
        strcpy(severity, "ERRFILE");
 
+#ifdef Xorriso_with_libjtE
      if(pass == 0)
        name_prefix_code= 0;
      else
        name_prefix_code= pass + tunneled;
+#else
+     name_prefix_code= pass + tunneled;
+#endif /* Xorriso_with_libjtE */
      Xorriso_msgs_submit(xorriso, error_code, text, os_errno, 
                          severity, name_prefix_code << 2);
      count++;
