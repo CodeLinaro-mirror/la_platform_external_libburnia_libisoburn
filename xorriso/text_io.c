@@ -324,11 +324,12 @@ int Xorriso_dialog_input(struct XorrisO *xorriso, char line[], int linesize,
  bit5= write to history in any case (if it is enabled at compile time)
 */
 {
- char *cpt= NULL, **argv= NULL, *linept, *why_append= "";
+ char **argv= NULL, *linept, *why_append= "";
  int ret, argc= 0, base_length= 0, l, append_line;
 #ifdef Xorriso_with_line_editoR
  static char last_input[SfileadrL]= {""};
  int no_history= 0;
+ char *cpt= NULL;
 #endif /* Xorriso_with_line_editoR */
  double tdiff;
  struct timeval tv;
@@ -478,8 +479,12 @@ put_into_history:;
 
  ret= 1;
 ex:;
+
+#ifdef Xorriso_with_line_editoR
  if(cpt!=NULL)
    free(cpt);
+#endif
+
  gettimeofday(&tv,&tz);
  xorriso->idle_time+= tv.tv_sec+(1.e-6*(double) tv.tv_usec)-tdiff;
  return(ret);
