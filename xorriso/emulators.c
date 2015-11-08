@@ -983,8 +983,6 @@ int Xorriso_genisofs_hide_list(struct XorrisO *xorriso, char *whom,
  ret= Xorriso_afile_fopen(xorriso, adr, "rb", &fp, 0);
  if(ret <= 0)
    return(0);
- if(ret <= 0)
-   return(0);
  while(1) {
    ret= Xorriso_read_lines(xorriso, fp, &linecount, &argc, &argv,
                            4 | (flag & 1) );
