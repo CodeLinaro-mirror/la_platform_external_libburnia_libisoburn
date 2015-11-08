@@ -1142,7 +1142,7 @@ int Xorriso_mount(struct XorrisO *xorriso, char *dev, int adr_mode,
    burn_drive_info_free(dinfo);
    drive= NULL;
  } else if(give_up > 0 && !((flag & 1) || (xorriso->mount_opts_flag & 1))) {
-   Xorriso_give_up_drive(xorriso, give_up);
+   ret= Xorriso_give_up_drive(xorriso, give_up);
    if(ret <= 0)
      goto ex;
  }
