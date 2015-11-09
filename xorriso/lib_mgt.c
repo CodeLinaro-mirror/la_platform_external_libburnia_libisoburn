@@ -474,14 +474,14 @@ int Xorriso_set_local_charset(struct XorrisO *xorriso, char *name, int flag)
  nl_charset= nl_langinfo(CODESET);
  if(name == NULL)
    name= nl_charset;
+ if(name == NULL)
+   goto cannot;
 
- if(name != NULL) {
-   iconv_ret= iconv_open(nl_charset, name);
-   if(iconv_ret == (iconv_t) -1)
-     goto cannot;
-   else
-     iconv_close(iconv_ret);
- }
+ iconv_ret= iconv_open(nl_charset, name);
+ if(iconv_ret == (iconv_t) -1)
+   goto cannot;
+ else
+   iconv_close(iconv_ret);
  ret= iso_set_local_charset(name, 0);
  if(ret <= 0) {
 cannot:;
