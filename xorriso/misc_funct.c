@@ -1203,11 +1203,12 @@ int Xorriso__bourne_to_reg(char bourne_expr[], char reg_expr[], int flag)
         *(wpt++)= '!';
       }
     break;case '^':
-      if(in_square_brackets)
+      if(in_square_brackets) {
         *(wpt++)= '^';
-      else
+      } else {
         *(wpt++)= '\\';
         *(wpt++)= '^';
+      }
     break;case '$':
       *(wpt++)= '\\';
       *(wpt++)= '$';
