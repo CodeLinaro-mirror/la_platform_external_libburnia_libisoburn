@@ -2609,6 +2609,8 @@ ex:;
 int Xorriso__wait_chunk_md5(struct xorriso_md5_state *state,
                             int u_wait, int flag)
 {
+ if(state->chunk_state == NULL)
+   return(1);
  while(state->chunk_state[state->chunk_w_idx] == 1) {
 
      /* >>> have a timeout ? */;
