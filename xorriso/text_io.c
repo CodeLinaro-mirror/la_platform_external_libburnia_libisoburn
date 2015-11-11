@@ -2847,7 +2847,7 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
  for(i=0;i<4;i++) {
-   is_default= (xorriso->logfile[i]!=0);
+   is_default= (xorriso->logfile[i][0] == 0);
    sprintf(line,"-logfile %s %s\n",
            channel_prefixes[i],Text_shellsafe(xorriso->logfile[i],sfe,0));
    if(!(is_default && no_defaults))
