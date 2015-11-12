@@ -2443,7 +2443,8 @@ int Xorriso_process_errfile(struct XorrisO *xorriso,
    Xorriso_result(xorriso, 1);
    return(1);
  }
- if(strcmp(xorriso->errfile_log, "-I")==0) {
+ if(strcmp(xorriso->errfile_log, "-I") == 0 &&
+    xorriso->info_text != msg_text) { /* (Beware of stepping on own foot) */
    if(purpose==1)
      sprintf(xorriso->info_text, "ERRFILE_MARK=%s  %s\n",
              msg_text, Ftimetxt(time(0), ttx, 1));
