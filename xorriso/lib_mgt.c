@@ -487,7 +487,10 @@ int Xorriso_set_local_charset(struct XorrisO *xorriso, char *name, int flag)
 cannot:;
    sprintf(xorriso->info_text,
            "-local_charset: Cannot assume as local character set: ");
-   Text_shellsafe(name, xorriso->info_text, 1);
+   if(name != NULL)
+     Text_shellsafe(name, xorriso->info_text, 1);
+   else
+     Text_shellsafe("(NULL-pointer)", xorriso->info_text, 1);
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
    return(0);
  }
