@@ -478,7 +478,8 @@ int Xorriso_set_system_area(struct XorrisO *xorriso, struct burn_drive *drive,
        system_area_options= 0;
      } else if(xorriso->patch_system_area & 2) { /* isohybrid patching */
        /* Check whether bytes 432-345 point to ElTorito LBA */
-       hd_lba= ub[432] | (ub[433] << 8) | (ub[434] << 16) | (ub[435] << 24);
+       hd_lba= ub[432] | (ub[433] << 8) | (ub[434] << 16) |
+               (((unsigned int) ub[435]) << 24);
        ret= iso_image_get_boot_image(img, &bootimg, &bootimg_node, NULL);
        if(ret != 1) {
          system_area_options= 0;
