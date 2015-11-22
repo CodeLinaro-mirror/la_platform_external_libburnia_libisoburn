@@ -140,7 +140,7 @@ buildstamp:
 	date -u '+#define Xorriso_build_timestamP "%Y.%m.%d.%H%M%S"' >xorriso/xorriso_buildstamp.h
 	cat xorriso/xorriso_buildstamp.h
 
-# For now   make buildstamped  has to be performed explicitely.
+# For now   make buildstamped  has to be performed explicitly.
 buildstamped: buildstamp
 	make
 
@@ -259,6 +259,7 @@ EXTRA_DIST = \
 	frontend/README-tcltk \
 	frontend/xorriso-tcltk \
 	frontend/sh_on_named_pipes.sh \
+	frontend/xorriso_broker.sh \
 	README \
 	AUTHORS \
 	CONTRIBUTORS \

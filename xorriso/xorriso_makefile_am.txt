@@ -338,6 +338,7 @@ EXTRA_DIST = \
 	frontend/README-tcltk \
 	frontend/xorriso-tcltk \
 	frontend/sh_on_named_pipes.sh \
+	frontend/xorriso_broker.sh \
 	libisofs/aaip-os-dummy.c \
 	libisofs/aaip-os-linux.c \
 	libisofs/aaip-os-freebsd.c \
