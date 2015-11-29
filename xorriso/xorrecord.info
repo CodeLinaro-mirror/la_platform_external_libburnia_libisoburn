@@ -405,8 +405,8 @@ padsize=size
      Explicitly demand that write type TAO shall be used for CD, or
      Incremental for DVD-R. Normally the program will choose the write
      type according to the given medium state, option -multi, and track
-     source.  Demanding it explicitely prevents the start of a write
-     run, if it is not appropriate to the situation.
+     source.  Demanding it explicitly prevents the start of a write run,
+     if it is not appropriate to the situation.
 -sao
      Explicitly demand that write type SAO shall be used for CD, or DAO
      for DVD-R. This might prevent the write run, if it is not
@@ -856,8 +856,8 @@ File: xorrecord.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * --no_rc do not execute xorriso startup files: NonCdrecord.  (line   8)
 * -atip inquire medium state:            Inquire.             (line  14)
 * -checkdrive inquire drive CD capabilities: Inquire.         (line  11)
-* -dao explicitely set write type SAO/DAO: SetBurn.           (line 172)
-* -data explicitely announce a data track: SetBurn.           (line 157)
+* -dao explicitly set write type SAO/DAO: SetBurn.            (line 172)
+* -data explicitly announce a data track: SetBurn.            (line 157)
 * -dummy control write simulation:       SetBurn.             (line 106)
 * -eject finally eject drive tray:       SetBurn.             (line 211)
 * -help print sparse overview of options: Verbous.            (line  30)
@@ -870,8 +870,8 @@ File: xorrecord.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -multi keep media appendable after burn run: SetBurn.       (line  89)
 * -nopad disable adding of bytes to end of track: SetBurn.    (line 151)
 * -pad add 15 blocks to end of track:    SetBurn.             (line 153)
-* -sao explicitely set write type SAO/DAO: SetBurn.           (line 168)
-* -tao explicitely set write type TAO:   SetBurn.             (line 162)
+* -sao explicitly set write type SAO/DAO: SetBurn.            (line 168)
+* -tao explicitly set write type TAO:    SetBurn.             (line 162)
 * -toc inquire medium content:           Inquire.             (line  22)
 * -v increase program verbosity:         Verbous.             (line  16)
 * -V log SCSI command transactions to stderr: Verbous.        (line  20)
@@ -970,23 +970,23 @@ Node: Options5885
 Node: DriveAddr6253
 Node: Inquire7618
 Node: SetBurn10487
-Node: Verbous20937
-Node: NonCdrecord22487
-Node: Examples28241
-Node: ExDevices28902
-Node: ExMedium29120
-Node: ExBlank29383
-Node: ExFormat29604
-Node: ExDeformat30122
-Node: ExIsoSingle30389
-Node: ExIsoMulti30673
-Node: ExIsoFly32307
-Node: ExAfio32978
-Node: Files33976
-Node: Seealso34532
-Node: Bugreport34895
-Node: Legal35486
-Node: CommandIdx36415
-Node: ConceptIdx39691
+Node: Verbous20936
+Node: NonCdrecord22486
+Node: Examples28240
+Node: ExDevices28901
+Node: ExMedium29119
+Node: ExBlank29382
+Node: ExFormat29603
+Node: ExDeformat30121
+Node: ExIsoSingle30388
+Node: ExIsoMulti30672
+Node: ExIsoFly32306
+Node: ExAfio32977
+Node: Files33975
+Node: Seealso34531
+Node: Bugreport34894
+Node: Legal35485
+Node: CommandIdx36414
+Node: ConceptIdx39690
 
 End Tag Table
