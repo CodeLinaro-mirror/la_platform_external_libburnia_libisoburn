@@ -576,7 +576,8 @@ modesty_on_drive=parameter[:parameters]
      parameter "max_usec=" defines.
      Parameters, which are not mentioned with a modesty_on_drive=
      option, stay unchanged.  Default is:
-     modesty_on_drive=off:min_percent=90:max_percent=95:timeout_sec=120:min_usec=5000:max_usec=25000
+     modesty_on_drive=off:min_percent=90:max_percent=95:
+     timeout_sec=120:min_usec=5000:max_usec=25000
 write_start_address=value
      Set the block address on overwritable media where to start writing
      the track.  With DVD+RW, DVD-RAM or BD-RE, byte_offset must be
@@ -885,12 +886,12 @@ File: xorrecord.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * minbuf= keep drive buffer hungry:      SetBurn.             (line 205)
 * padsize= add bytes to end of track:    SetBurn.             (line 144)
 * speed= set write speed:                SetBurn.             (line 189)
-* stdio_sync= control stdio buffer:      NonCdrecord.         (line  97)
+* stdio_sync= control stdio buffer:      NonCdrecord.         (line  98)
 * stream_recording= try to get full speed on DVD-RAM, BD: NonCdrecord.
                                                               (line  39)
 * tsize= set a fixed track size:         SetBurn.             (line 126)
 * write_start_address= set block address for write start: NonCdrecord.
-                                                              (line  91)
+                                                              (line  92)
 
 
 File: xorrecord.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
@@ -947,11 +948,11 @@ File: xorrecord.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Version, report, -version:             Verbous.             (line   8)
 * Write simulation , control, -dummy:    SetBurn.             (line 106)
 * Write start address, set, write_start_address=: NonCdrecord.
-                                                              (line  91)
+                                                              (line  92)
 * Write type, SAO/DAO, -dao:             SetBurn.             (line 172)
 * Write type, SAO/DAO, -sao:             SetBurn.             (line 168)
 * Write type, TAO, -tao:                 SetBurn.             (line 162)
-* Write, buffer syncing, stdio_sync=:    NonCdrecord.         (line  97)
+* Write, buffer syncing, stdio_sync=:    NonCdrecord.         (line  98)
 * Write, drive buffer, -immed:           SetBurn.             (line 208)
 * Write, drive buffer, minbuf=:          SetBurn.             (line 205)
 * Write, drive buffer, modesty_on_drive=: NonCdrecord.        (line  56)
@@ -972,21 +973,21 @@ Node: Inquire7618
 Node: SetBurn10487
 Node: Verbous20936
 Node: NonCdrecord22486
-Node: Examples28240
-Node: ExDevices28901
-Node: ExMedium29119
-Node: ExBlank29382
-Node: ExFormat29603
-Node: ExDeformat30121
-Node: ExIsoSingle30388
-Node: ExIsoMulti30672
-Node: ExIsoFly32306
-Node: ExAfio32977
-Node: Files33975
-Node: Seealso34531
-Node: Bugreport34894
-Node: Legal35485
-Node: CommandIdx36414
-Node: ConceptIdx39690
+Node: Examples28246
+Node: ExDevices28907
+Node: ExMedium29125
+Node: ExBlank29388
+Node: ExFormat29609
+Node: ExDeformat30127
+Node: ExIsoSingle30394
+Node: ExIsoMulti30678
+Node: ExIsoFly32312
+Node: ExAfio32983
+Node: Files33981
+Node: Seealso34537
+Node: Bugreport34900
+Node: Legal35491
+Node: CommandIdx36420
+Node: ConceptIdx39696
 
 End Tag Table

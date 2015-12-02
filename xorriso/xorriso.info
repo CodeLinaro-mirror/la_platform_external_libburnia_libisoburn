@@ -2501,8 +2501,8 @@ according to the setting of command -acl.
      parameter "max_usec=" defines.
      Parameters, which are not mentioned with a -modesty_on_drive
      command, stay unchanged.  Default is:
-     -modesty_on_drive
-     off:min_percent=90:max_percent=95:timeout_sec=120:min_usec=5000:max_usec=25000
+     -modesty_on_drive off:min_percent=90:max_percent=95:
+     timeout_sec=120:min_usec=5000:max_usec=25000
 -stdio_sync "on"|"off"|"end"|number
      Set the number of bytes after which to force output to stdio:
      pseudo drives.  This forcing keeps the memory from being clogged
@@ -5590,40 +5590,40 @@ Node: CmdFind80142
 Node: Filter98445
 Node: Writing103067
 Node: SetWrite113222
-Node: Bootable136166
-Node: Jigdo158694
-Node: Charset162953
-Node: Exception166280
-Node: DialogCtl172409
-Node: Inquiry175011
-Node: Navigate183461
-Node: Verify191756
-Node: Restore201633
-Node: Emulation210246
-Node: Scripting220656
-Node: Frontend228438
-Node: Examples238073
-Node: ExDevices239251
-Node: ExCreate239912
-Node: ExDialog241212
-Node: ExGrowing242483
-Node: ExModifying243292
-Node: ExBootable243802
-Node: ExCharset244357
-Node: ExPseudo245253
-Node: ExCdrecord246180
-Node: ExMkisofs246500
-Node: ExGrowisofs247857
-Node: ExException249011
-Node: ExTime249469
-Node: ExIncBackup249927
-Node: ExRestore253953
-Node: ExRecovery254899
-Node: Files255471
-Node: Seealso256805
-Node: Bugreport257520
-Node: Legal258111
-Node: CommandIdx259123
-Node: ConceptIdx276165
+Node: Bootable136167
+Node: Jigdo158695
+Node: Charset162954
+Node: Exception166281
+Node: DialogCtl172410
+Node: Inquiry175012
+Node: Navigate183462
+Node: Verify191757
+Node: Restore201634
+Node: Emulation210247
+Node: Scripting220657
+Node: Frontend228439
+Node: Examples238074
+Node: ExDevices239252
+Node: ExCreate239913
+Node: ExDialog241213
+Node: ExGrowing242484
+Node: ExModifying243293
+Node: ExBootable243803
+Node: ExCharset244358
+Node: ExPseudo245254
+Node: ExCdrecord246181
+Node: ExMkisofs246501
+Node: ExGrowisofs247858
+Node: ExException249012
+Node: ExTime249470
+Node: ExIncBackup249928
+Node: ExRestore253954
+Node: ExRecovery254900
+Node: Files255472
+Node: Seealso256806
+Node: Bugreport257521
+Node: Legal258112
+Node: CommandIdx259124
+Node: ConceptIdx276166
 
 End Tag Table

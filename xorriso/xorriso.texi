@@ -3460,7 +3460,8 @@ Parameters, which are not mentioned with a -modesty_on_drive command,
 stay unchanged. 
 Default is:
 @*
-  -modesty_on_drive off:min_percent=90:max_percent=95:timeout_sec=120:min_usec=5000:max_usec=25000
+  -modesty_on_drive off:min_percent=90:max_percent=95:
+  timeout_sec=120:min_usec=5000:max_usec=25000
 @c man .TP
 @item -stdio_sync "on"|"off"|"end"|number
 @kindex -stdio_sync   controls stdio buffer
