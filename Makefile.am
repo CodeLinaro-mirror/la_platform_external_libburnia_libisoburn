@@ -151,6 +151,9 @@ buildstamped: buildstamp
 clean-local:
 	-rm -rf test/.libs
 
+# Will be executed by "make check"
+check-local:
+	xorriso/xorriso -no_rc -version -list_extras
 
 ## Build companion applications
 noinst_PROGRAMS = \
