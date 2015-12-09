@@ -146,7 +146,8 @@ int Xorriso_option_add(struct XorrisO *xorriso, int argc, char **argv,
    strcpy(source, optv[i]);
    split= 0;
    if(xorriso->allow_graft_points) {
-     ret= Fileliste__target_source_limit(target, '=', &ept, 0);
+     ret= Fileliste__target_source_limit(target, '=', &ept,
+                                         !(xorriso->allow_graft_points & 2));
      if(ret>0) {
        *ept= 0;
        strcpy(source, ept+1);
