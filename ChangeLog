@@ -1,7 +1,9 @@
 
 SVN trunk (to become libisoburn-1.4.4 or higher)
 ===============================================================================
-- no novelties yet -
+* Bug fix: -as mkisofs did not unescape "\=" in the source part of pathspecs
+* Bug fix: -pathspecs "on" did not properly handle "\\="
+* New -pathspecs mode "as_mkisofs"
 
 
 libisoburn-1.4.2.tar.gz  Sat Nov 28 2015

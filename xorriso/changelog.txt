@@ -17072,12 +17072,56 @@ xorriso/xorrecord.1
 xorriso/xorrecord.info
 Version leap to libisoburn-1.4.3
 
-29 Nov 2015  []
+29 Nov 2015  [5626]
 ChangeLog
 xorriso/changelog.txt
 Documented changes and release timestamp
 
 ------------------------------------ cycle  - xorriso-1.4.3 - 2015.11.29.082702
+
+
+29 Nov 2015  [5627]
+svn move -m 'Promoted branch to tag' \
+    http://svn.libburnia-project.org/libisoburn/branches/1.4.2 \
+    http://svn.libburnia-project.org/libisoburn/tags/1.4.2
+
+29 Nov 2015  [5628]
+xorriso/xorrecord.texi
+xorriso/xorrecord.info
+xorriso/xorrecord.1
+Fixed typos in manual of xorrecord
+
+02 Dec 2015  [5629]
+xorriso/xorriso.texi 
+xorriso/xorriso.info 
+xorriso/xorriso.1 
+xorriso/xorrecord.texi
+xorriso/xorrecord.info
+xorriso/xorrecord.1
+Reacted on lintian complaint about oversized lines in man pages
+
+05 Dec 2015  [5630]
+Makefile.am
+xorriso/xorriso_makefile_am.txt
+Letting "make" target "check" run xorriso/xorriso -no_rc -version -list_extras
+
+2015.12.09.132636  [5631]
+xorriso/xorriso_private.h
+xorriso/opts_a_c.c
+xorriso/opts_d_h.c
+xorriso/opts_p_z.c
+xorriso/emulators.c
+xorriso/text_io.c
+xorriso/xorriso.texi 
+xorriso/xorriso.info 
+xorriso/xorriso.1 
+Bug fix: -as mkisofs did not unescape "\=" in the source part of pathspecs
+
+2015.12.09.162402  [5632]
+xorriso/xorriso_private.h
+xorriso/opts_a_c.c
+xorriso/misc_funct.c
+Bug fix: -pathspecs "on" did not properly handle "\\="
 
 
   []
@@ -17087,7 +17131,26 @@ xorriso/changelog.txt
 Updated change log and web page
 
 ------------------------------------ cycle  - xorriso-1.4.3 - 
+* Bug fix: -as mkisofs did not unescape "\=" in the source part of pathspecs
+* Bug fix: -pathspecs "on" did not properly handle "\\="
+* New -pathspecs mode "as_mkisofs"
 
+
+ Dec 2015  []
+configure.ac
+xorriso/configure_ac.txt
+acinclude.m4
+Checking for availability of LIBBURN_ARCH_LIBS
+>>> xorriso must warn like libburn does , >>> *-to-come
+
+
+  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.4.3 - 
 
   []
 ChangeLog
