@@ -477,6 +477,9 @@ then
     AC_DEFINE([Libburn_read_o_direcT], [])
 fi
 
+# Check for system dependent mandatory libraries (LIBBURN_ARCH_LIBS)
+LIBBURNIA_CHECK_ARCH_LIBS(mandatory)
+
 
 # ------- Visible mark in configure : Start of library check
 

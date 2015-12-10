@@ -124,6 +124,9 @@ AC_SUBST(ARCH)
 AC_SUBST(LIBBURNIA_PKGCONFDIR)
 AC_SUBST(LIBBURN_ARCH_LIBS)
 
+# Do not link libcam or libvolmgt if not available.
+# (They are indirect dependency on FreeBSD or Solaris.)
+LIBBURNIA_CHECK_ARCH_LIBS(optional)
 
 dnl Determine target directory for libisoburn-*.pc
 dnl Important: Must be performed _after_ TARGET_SHIZZLE
