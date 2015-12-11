@@ -635,5 +635,8 @@ int Xorriso_set_file_name_limit(struct XorrisO *xorriso, int value, int flag);
 int Xorriso_truncate_path_comps(struct XorrisO *xorriso, char *path,
                                 char *buffer, char **resultpt, int flag);
 
+int Xorriso_graftable_pathspec(struct XorrisO *xorriso, char *in_pathspec,
+                               char *pathspec, int flag);
+
 #endif /* Xorrisoburn_includeD */
 
