@@ -471,6 +471,8 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, char *show_adr,
  Xorriso_destroy_hln_array(xorriso, 0);
  Xorriso_destroy_di_array(xorriso, 0);
  xorriso->boot_count= 0;
+ xorriso->system_area_clear_loaded=  
+                    (strcmp(xorriso->system_area_disk_path, "/dev/zero") == 0);
 
  /* check for invalid state */
  if(state != BURN_DISC_BLANK && state != BURN_DISC_APPENDABLE &&

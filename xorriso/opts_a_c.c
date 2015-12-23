@@ -1006,6 +1006,8 @@ treatment_patch:;
    if(ret <= 0)
      goto ex;
    xorriso->system_area_options&= ~0x4000;
+   if(strcmp(treatpt + 12, "/dev/zero") == 0)
+     xorriso->system_area_clear_loaded= 1;
 
  } else if(strncmp(treatpt, "partition_table=", 16)==0) {
    if(strcmp(treatpt + 16, "off") == 0) {

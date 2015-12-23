@@ -274,6 +274,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
 
  m->boot_efi_default= 0;
  m->system_area_disk_path[0]= 0;
+ m->system_area_clear_loaded= 0;
  m->system_area_options= 0;
  m->patch_system_area= 0;
  m->partition_offset= 0;
