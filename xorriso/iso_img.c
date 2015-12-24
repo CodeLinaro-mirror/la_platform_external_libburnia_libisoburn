@@ -1667,8 +1667,10 @@ static int Xorriso_scan_report_lines(struct XorrisO *xorriso,
 
  if(elto_count > 0) {
    Xorriso_alloc_meM(et_imgs, struct elto_img_par, elto_count);
-   for(et_idx= 0; et_idx < elto_count; et_idx++)
+   for(et_idx= 0; et_idx < elto_count; et_idx++) {
      et_imgs[et_idx].path= NULL;
+     et_imgs[et_idx].ldsiz= -1;
+   }
  }
  if(mbr_count > 0)
    Xorriso_alloc_meM(mbrpts, struct mbr_par, mbr_count);
@@ -2334,7 +2336,7 @@ static int Xorriso_scan_report_lines(struct XorrisO *xorriso,
    }
    if(buf[0])
      Xorriso_record_cmd_linE
-   if(et_imgs[idx].ldsiz > 0) {
+   if(et_imgs[idx].ldsiz >= 0) {
      if(mkisofs)
        sprintf(buf, "-boot-load-size %d", et_imgs[idx].ldsiz);
      else
