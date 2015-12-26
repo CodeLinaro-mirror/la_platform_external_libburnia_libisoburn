@@ -141,6 +141,11 @@ copy_files \
  "$lone_dir"/libisoburn
 copy_files COPYRIGHT "$lone_dir"/libisoburn
 
+touch \
+ xorriso/man_1_xorriso.html \
+ xorriso/man_1_xorrisofs.html \
+ xorriso/man_1_xorrecord.html 
+
 xorriso/convert_man_to_html.sh
 
 create_dir "$lone_dir"/xorriso
