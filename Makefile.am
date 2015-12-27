@@ -263,6 +263,7 @@ EXTRA_DIST = \
 	frontend/xorriso-tcltk \
 	frontend/sh_on_named_pipes.sh \
 	frontend/xorriso_broker.sh \
+	frontend/grub-mkrescue-sed.sh \
 	README \
 	AUTHORS \
 	CONTRIBUTORS \
