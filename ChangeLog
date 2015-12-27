@@ -2,6 +2,8 @@
 SVN trunk (to become libisoburn-1.4.4 or higher)
 ===============================================================================
 * Bug fix: -as mkisofs did not unescape "\=" in the source part of pathspecs
+* Bug fix: -boot_image "any" "system_area=/dev/zero" did not zeroize loaded
+           data
 * Bug fix: -pathspecs "on" did not properly handle "\\="
 * New -pathspecs mode "as_mkisofs"
 
