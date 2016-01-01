@@ -2862,6 +2862,14 @@ Examples:
      any type.  Mode "all" is like "on" but also pads up partitions from
      -append_partition to an aligned size.
      Mode "off" disables alignment for any type.
+     *mbr_force_bootable=*mode enforces an MBR partition with
+     "bootable/active" flag if options like partition_table= or
+     grub2_mbr= indicate production of a bootable MBR. These options
+     normally cause the flag to be set if there is an MBR partition of
+     type other than 0xee or 0xef.  If no such partition exists, then no
+     bootflag is set, unless mbr_force_bootable= forces creation of a
+     dummy partition of type 0x00 which covers only the first block of
+     the ISO image.
      *mips_path=*iso_rr_path declares a data file in the image to be a
      MIPS Big Endian boot file and causes production of a MIPS Big
      Endian Volume Header.  This is mutually exclusive with production
@@ -5048,7 +5056,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -alter_date sets timestamps in ISO image: Manip.            (line 136)
 * -alter_date_r sets timestamps in ISO image: Manip.          (line 168)
 * -append_partition adds arbitrary file after image end: Bootable.
-                                                              (line 354)
+                                                              (line 362)
 * -application_id sets application id:   SetWrite.            (line 191)
 * -application_use sets application use field: SetWrite.      (line 250)
 * -as emulates mkisofs or cdrecord:      Emulation.           (line  13)
@@ -5288,10 +5296,10 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * ACL, show in ISO image, -getfacl:      Navigate.            (line  60)
 * ACL, show in ISO image, -getfacl_r:    Navigate.            (line  66)
 * ACL, _definition:                      Extras.              (line  50)
-* APM block size:                        Bootable.            (line 345)
+* APM block size:                        Bootable.            (line 353)
 * APM, _definition:                      Extras.              (line  42)
 * Appendable media, _definition:         Media.               (line  38)
-* Appended Filesystem Image, -append_partition: Bootable.     (line 354)
+* Appended Filesystem Image, -append_partition: Bootable.     (line 362)
 * Appended partition, in MBR or GPT:     Bootable.            (line 233)
 * Automatic execution order, of arguments, -x: ArgSort.       (line  16)
 * Backslash Interpretation, _definition: Processing.          (line  53)
@@ -5317,7 +5325,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Cylinder alignment, _definition:       Bootable.            (line 282)
 * Cylinder size, _definition:            Bootable.            (line 267)
 * Damaged track and session, close, -close_damaged: Writing.  (line 164)
-* DEC Alpha SRM boot sector, production: Bootable.            (line 331)
+* DEC Alpha SRM boot sector, production: Bootable.            (line 339)
 * Delete, from ISO image, -rm:           Manip.               (line  20)
 * Delete, from ISO image, -rm_r:         Manip.               (line  26)
 * Delete, ISO directory, -rmdir:         Manip.               (line  29)
@@ -5377,10 +5385,10 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Group, in ISO image, -chgrp_r:         Manip.               (line  53)
 * Growing, _definition:                  Methods.             (line  20)
 * Hard links, control handling, -hardlinks: Loading.          (line 134)
-* HFS+ allocation block size:            Bootable.            (line 342)
-* HFS+ serial number:                    Bootable.            (line 339)
+* HFS+ allocation block size:            Bootable.            (line 350)
+* HFS+ serial number:                    Bootable.            (line 347)
 * hidden, set in ISO image, -hide:       Manip.               (line 171)
-* HP-PA boot sector, production:         Bootable.            (line 314)
+* HP-PA boot sector, production:         Bootable.            (line 322)
 * Image reading, cache size, -data_cache_size: Loading.       (line 332)
 * Image, demand volume ID, -assert_volid: Loading.            (line 111)
 * Image, discard pending changes, -rollback: Writing.         (line   9)
@@ -5433,6 +5441,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * LBA, _definition:                      Drives.              (line  17)
 * List delimiter, _definition:           Processing.          (line   9)
 * Local Character Set, _definition:      Charset.             (line  11)
+* MBR bootable/active flag, enforce:     Bootable.            (line 293)
 * MBR, set, -boot_image system_area=:    Bootable.            (line 184)
 * MBR, _definition:                      Extras.              (line  27)
 * MD5, control handling, -md5:           Loading.             (line 182)
@@ -5440,7 +5449,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Media, format, -format:                Writing.             (line  87)
 * Media, list formats, -list_formats:    Writing.             (line 129)
 * Media, list write speeds, -list_speeds: Writing.            (line 140)
-* MIPS boot file, activation:            Bootable.            (line 293)
+* MIPS boot file, activation:            Bootable.            (line 301)
 * mkisofs, Emulation:                    Emulation.           (line  17)
 * Modifying, _definition:                Methods.             (line  28)
 * Multi-session media, _definition:      Media.               (line   7)
@@ -5535,8 +5544,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Session, select as input, -load:       Loading.             (line  33)
 * Session, _definition:                  Model.               (line   6)
 * Sorting order, for -x, -list_arg_sorting: ArgSort.          (line  26)
-* SUN Disk Label, production:            Bootable.            (line 304)
-* SUN SPARC boot images, activation:     Bootable.            (line 377)
+* SUN Disk Label, production:            Bootable.            (line 312)
+* SUN SPARC boot images, activation:     Bootable.            (line 385)
 * Symbolic link, create, -lns:           Insert.              (line 166)
 * System area, _definition:              Bootable.            (line 184)
 * Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 278)
@@ -5605,39 +5614,39 @@ Node: Filter99272
 Node: Writing103894
 Node: SetWrite114049
 Node: Bootable136994
-Node: Jigdo159522
-Node: Charset163781
-Node: Exception167108
-Node: DialogCtl173237
-Node: Inquiry175839
-Node: Navigate184289
-Node: Verify192584
-Node: Restore202461
-Node: Emulation211074
-Node: Scripting221484
-Node: Frontend229266
-Node: Examples238901
-Node: ExDevices240079
-Node: ExCreate240740
-Node: ExDialog242040
-Node: ExGrowing243311
-Node: ExModifying244120
-Node: ExBootable244630
-Node: ExCharset245185
-Node: ExPseudo246081
-Node: ExCdrecord247008
-Node: ExMkisofs247328
-Node: ExGrowisofs248685
-Node: ExException249839
-Node: ExTime250297
-Node: ExIncBackup250755
-Node: ExRestore254781
-Node: ExRecovery255727
-Node: Files256299
-Node: Seealso257633
-Node: Bugreport258348
-Node: Legal258939
-Node: CommandIdx259951
-Node: ConceptIdx276993
+Node: Jigdo160022
+Node: Charset164281
+Node: Exception167608
+Node: DialogCtl173737
+Node: Inquiry176339
+Node: Navigate184789
+Node: Verify193084
+Node: Restore202961
+Node: Emulation211574
+Node: Scripting221984
+Node: Frontend229766
+Node: Examples239401
+Node: ExDevices240579
+Node: ExCreate241240
+Node: ExDialog242540
+Node: ExGrowing243811
+Node: ExModifying244620
+Node: ExBootable245130
+Node: ExCharset245685
+Node: ExPseudo246581
+Node: ExCdrecord247508
+Node: ExMkisofs247828
+Node: ExGrowisofs249185
+Node: ExException250339
+Node: ExTime250797
+Node: ExIncBackup251255
+Node: ExRestore255281
+Node: ExRecovery256227
+Node: Files256799
+Node: Seealso258133
+Node: Bugreport258848
+Node: Legal259439
+Node: CommandIdx260451
+Node: ConceptIdx277493
 
 End Tag Table

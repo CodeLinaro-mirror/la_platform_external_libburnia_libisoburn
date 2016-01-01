@@ -451,6 +451,11 @@ struct XorrisO { /* the global context of xorriso */
                                                Little-endian 8-byte.
                                                Should be combined with
                                                options bit0.
+                                         bit15= Only with MBR:
+                                               Enforce MBR "bootable/active"
+                                               flag. In worst case by dummy
+                                               partition of type 0x00 which
+                                               occupies block 0.
                                        */
  int patch_system_area;               /* Bits as of system_area_options.
                                          to be applied to the loaded system

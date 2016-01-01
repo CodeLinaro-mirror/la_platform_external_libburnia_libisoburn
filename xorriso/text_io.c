@@ -3036,6 +3036,12 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
      Xorriso_status_result(xorriso,filter,fp,flag&2);
  }
 
+ is_default= ((xorriso->system_area_options & (1 << 15)) == 0);
+ sprintf(line, "-boot_image any mbr_force_bootable=%s\n",
+         (xorriso->system_area_options & (1 << 15)) ? "on" : "off");
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
  ret= ((xorriso->system_area_options & 0x3cfc) == 0x400);
  is_default= (ret == 0);
  sprintf(line, "-boot_image any chrp_boot_part=%s\n",

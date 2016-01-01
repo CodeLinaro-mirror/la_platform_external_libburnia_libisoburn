@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.4.3, Dec 08, 2015"
+.TH XORRISO 1 "Version 1.4.3, Dec 30, 2015"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -3402,6 +3402,15 @@ Mode "all" is like "on" but also pads up partitions from \-append_partition
 to an aligned size.
 .br
 Mode "off" disables alignment for any type.
+.br
+\fBmbr_force_bootable=\fRmode enforces an MBR partition with
+"bootable/active" flag if options like partition_table= or grub2_mbr=
+indicate production of a bootable MBR.
+These options normally cause the flag to be set if there is an
+MBR partition of type other than 0xee or 0xef.
+If no such partition exists, then no bootflag is set, unless
+mbr_force_bootable= forces creation of a dummy partition
+of type 0x00 which covers only the first block of the ISO image.
 .br
 \fBmips_path=\fRiso_rr_path declares a data file in the image to be a
 MIPS Big Endian boot file and causes production of a MIPS Big Endian Volume
