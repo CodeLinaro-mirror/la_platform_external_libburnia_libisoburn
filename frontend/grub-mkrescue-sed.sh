@@ -219,7 +219,7 @@ then
     -e "s/--protective-msdos-label/$protective/" \
      )
 
-elif test x"$mode" = xmbr_only_copy
+elif test x"$mode" = xmbr_hfs_copy
 then
   # Exchange arguments for MBR and HFS+ layout
   x=$(echo " $*" | sed \
