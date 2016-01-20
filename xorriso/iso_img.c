@@ -2342,9 +2342,9 @@ static int Xorriso_scan_report_lines(struct XorrisO *xorriso,
      break;
      if (i < mbr_count) {
        sprintf(app_pseudo_paths[idx],
-               "--interval:appended_partition_%d_start_%lud_size_%lud:all::",
+               "--interval:appended_partition_%d_start_%lus_size_%lud:all::",
                i + 1,
-               (unsigned long) mbrpts[i].start_block,
+               (unsigned long) et_imgs[idx].lba,
                (unsigned long) mbrpts[i].block_count);
        et_imgs[idx].path= app_pseudo_paths[idx];
 
