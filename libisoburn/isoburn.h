@@ -702,6 +702,14 @@ struct isoburn_imgen_opts {
     */
     int appended_as_gpt;
 
+    /* If 1: With appended partitions: mark by APM
+    */
+    int appended_as_apm;
+
+    /* If 1: Apply isohybrid gestures to non-isohybrid situations
+    */
+    int part_like_isohybrid;
+
     /* Eventual name of the non-ISO aspect of the image. E.g. SUN ASCII label.
      */
     char ascii_disc_label[Libisoburn_disc_label_sizE];
