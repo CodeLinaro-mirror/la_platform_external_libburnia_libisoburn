@@ -2,7 +2,7 @@
 /*
   Class struct of libisoburn.
 
-  Copyright 2007 - 2015 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
+  Copyright 2007 - 2016 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
                     and Thomas Schmitt <scdbackup@gmx.net>
   Provided under GPL version 2 or later.
 */
@@ -112,7 +112,7 @@ struct isoburn {
  */
  enum burn_disc_status fabricated_disc_status;
 
- /* To be set if read errors occured during media evaluation.
+ /* To be set if read errors occurred during media evaluation.
  */
  int media_read_error;
 

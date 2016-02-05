@@ -207,7 +207,7 @@ file type of disk_path. Directories get merged with the /-directory of the
 ISO image. Files of other types get copied into the /-directory. 
 @*
 If -graft-points is present then each pathspec gets split at the first
-occurence of the =-character.
+occurrence of the =-character.
 The part before the = is taken as @strong{target}, i.e. the iso_rr_path for
 the file object in the ISO image. The part after the first = is taken
 as @strong{source}, i.e. the disk_path of the input object.
@@ -812,7 +812,7 @@ by such Linux kernels, consider to set -file_name_limit 253.
 The standard ECMA-119 demands that no path in the image shall have more
 than 8 name components or 255 characters. Therefore it would be necessary
 to move deeper directory trees to a higher directory. Rock Ridge offers an
-opportunity to let these relocated directories appear at their orginal
+opportunity to let these relocated directories appear at their original
 deep position, but this feature might not be implemented properly by
 operating systems which mount the image.
 @*

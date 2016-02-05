@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2011 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2016 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -478,7 +478,7 @@ int Xorriso_make_hln_array(struct XorrisO *xorriso, int flag)
  int ret;
 
  if(xorriso->hln_array != NULL && !(flag & 1)) {
-   /* If no fresh image manipulations occured: keep old array */
+   /* If no fresh image manipulations occurred: keep old array */
    if(!xorriso->hln_change_pending)
      return(2);
    ret= Xorriso_remake_hln_array(xorriso, 0);

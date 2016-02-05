@@ -2,7 +2,7 @@
 /* xorriso - libisoburn higher level API which creates, loads, manipulates
              and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2015 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2016 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -568,7 +568,7 @@ char *Xorriso__severity_list(int flag);
     @param xorriso    The environment handle
     @param severity   The severity text matching the current problem status
     @param flag       Unused yet. Submit 0.
-    @return           The severity rank number. 0= no problem occured.
+    @return           The severity rank number. 0= no problem occurred.
 */
 int Xorriso_get_problem_status(struct XorrisO *xorriso, char severity[80],
                                int flag);

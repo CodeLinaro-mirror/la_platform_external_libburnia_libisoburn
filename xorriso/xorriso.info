@@ -659,7 +659,7 @@ activate them only after image loading.
      "min" (or "-1") selects minimum speed as announced by the drive.
      Speed can be given in media dependent numbers or as a desired
      throughput per second in MMC compliant kB (= 1000) or MB (= 1000
-     kB). Media x-speed factor can be set explicity by "c" for CD, "d"
+     kB). Media x-speed factor can be set explicitly by "c" for CD, "d"
      for DVD, "b" for BD, "x" is optional.
      Example speeds:
      706k = 706kB/s = 4c = 4xCD
@@ -689,7 +689,7 @@ activate them only after image loading.
      "sbsector".
      "volid" with a search pattern for a text as of a line "ISO ...",
      column "Volume Id".
-     Adressing a non-existing entity or one which does not represent an
+     Addressing a non-existing entity or one which does not represent an
      ISO image will either abandon -indev or at least lead to a blank
      image.
      If an input drive is set at the moment when -load is executed, then
@@ -2062,7 +2062,7 @@ File: xorriso.info,  Node: Writing,  Next: SetWrite,  Prev: Filter,  Up: Command
      The progress reports issued by some drives while blanking are quite
      unrealistic.  Do not conclude success or failure from the reported
      percentages.  Blanking was successful if no SORRY event or worse
-     occured.
+     occurred.
      Mode may be prepended by "force:" in order to override the
      evaluation of the medium state by libburn.  E.g.  "force:fast".
      Blanking will nevertheless only succeed if the drive is willing to
@@ -2108,7 +2108,7 @@ File: xorriso.info,  Node: Writing,  Next: SetWrite,  Prev: Filter,  Up: Command
      The progress reports issued by some drives while formatting are
      quite unrealistic.  Do not conclude success or failure from the
      reported percentages.  Formatting was successful if no SORRY event
-     or worse occured.  Be patient with apparently frozen progress.
+     or worse occurred.  Be patient with apparently frozen progress.
 -list_formats
      Put out a list of format descriptors as reported by the output
      drive for the current medium.  The list gives the index number
@@ -2454,7 +2454,7 @@ according to the setting of command -acl.
      burning begins.
      Speed can be given in media dependent numbers or as a desired
      throughput per second in MMC compliant kB (= 1000) or MB (= 1000
-     kB). Media x-speed factor can be set explicity by "c" for CD, "d"
+     kB). Media x-speed factor can be set explicitly by "c" for CD, "d"
      for DVD, "b" for BD, "x" is optional.
      Example speeds:
      706k = 706kB/s = 4c = 4xCD
@@ -2498,11 +2498,11 @@ according to the setting of command -acl.
      granularity too coarse in size or time, or expect their buffer to
      be filled to the top before they go to full speed.
      Parameters "off" or "0" disable this feature.
-     The threshhold for beginning to wait is given by parameter
-     "max_percent=".  Parameter "min_percent=" defines the threshhold
-     for resuming transmission.  Percentages are permissible in the
-     range of 25 to 100.  Numbers in this range without a prepended name
-     are interpreted as "on:min_percent=".
+     The threshold for beginning to wait is given by parameter
+     "max_percent=".  Parameter "min_percent=" defines the threshold for
+     resuming transmission.  Percentages are permissible in the range of
+     25 to 100.  Numbers in this range without a prepended name are
+     interpreted as "on:min_percent=".
      E.g.: -modesty_on_drive 75
      The optimal values depend on the buffer behavior of the drive.
      Parameter "timeout_sec=" defines after which time of unsuccessful
@@ -5620,47 +5620,47 @@ Node: Commands24952
 Node: ArgSort26629
 Node: AqDrive28123
 Node: Loading31178
-Node: Insert51283
-Node: SetInsert61867
-Node: Manip71186
-Node: CmdFind80969
-Node: Filter99272
-Node: Writing103894
-Node: SetWrite114049
-Node: Bootable136994
-Node: Jigdo160788
-Node: Charset165047
-Node: Exception168374
-Node: DialogCtl174503
-Node: Inquiry177105
-Node: Navigate185555
-Node: Verify193850
-Node: Restore203727
-Node: Emulation212340
-Node: Scripting222750
-Node: Frontend230532
-Node: Examples240167
-Node: ExDevices241345
-Node: ExCreate242006
-Node: ExDialog243306
-Node: ExGrowing244577
-Node: ExModifying245386
-Node: ExBootable245896
-Node: ExCharset246451
-Node: ExPseudo247347
-Node: ExCdrecord248274
-Node: ExMkisofs248594
-Node: ExGrowisofs249951
-Node: ExException251105
-Node: ExTime251563
-Node: ExIncBackup252021
-Node: ExRestore256047
-Node: ExRecovery256993
-Node: Files257565
-Node: Seealso258899
-Node: Bugreport259614
-Node: Legal260205
-Node: CommandIdx261217
-Node: ConceptIdx278259
+Node: Insert51285
+Node: SetInsert61869
+Node: Manip71188
+Node: CmdFind80971
+Node: Filter99274
+Node: Writing103896
+Node: SetWrite114053
+Node: Bootable136997
+Node: Jigdo160791
+Node: Charset165050
+Node: Exception168377
+Node: DialogCtl174506
+Node: Inquiry177108
+Node: Navigate185558
+Node: Verify193853
+Node: Restore203730
+Node: Emulation212343
+Node: Scripting222753
+Node: Frontend230535
+Node: Examples240170
+Node: ExDevices241348
+Node: ExCreate242009
+Node: ExDialog243309
+Node: ExGrowing244580
+Node: ExModifying245389
+Node: ExBootable245899
+Node: ExCharset246454
+Node: ExPseudo247350
+Node: ExCdrecord248277
+Node: ExMkisofs248597
+Node: ExGrowisofs249954
+Node: ExException251108
+Node: ExTime251566
+Node: ExIncBackup252024
+Node: ExRestore256050
+Node: ExRecovery256996
+Node: Files257568
+Node: Seealso258902
+Node: Bugreport259617
+Node: Legal260208
+Node: CommandIdx261220
+Node: ConceptIdx278262
 
 End Tag Table

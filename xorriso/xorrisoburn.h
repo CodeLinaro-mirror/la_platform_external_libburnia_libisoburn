@@ -4,7 +4,7 @@
    a command line oriented batch and dialog tool which creates, loads,
    manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2015 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2016 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -217,7 +217,7 @@ int Xorriso_set_abort_severity(struct XorrisO *xorriso, int flag);
 int Xorriso_report_lib_versions(struct XorrisO *xorriso, int flag);
 
 /* @return 0= stbuf content is valid ,
-          -1 = path not found , -2 = severe error occured
+          -1 = path not found , -2 = severe error occurred
 */
 int Xorriso_iso_lstat(struct XorrisO *xorriso, char *path, struct stat *stbuf,
                       int flag);

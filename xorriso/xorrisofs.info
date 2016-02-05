@@ -108,7 +108,7 @@ A pathspec depicts an input file object by a disk_path.  If option
 of disk_path.  Directories get merged with the /-directory of the ISO
 image.  Files of other types get copied into the /-directory.
 If -graft-points is present then each pathspec gets split at the first
-occurence of the =-character.  The part before the = is taken as
+occurrence of the =-character.  The part before the = is taken as
 *target*, i.e.  the iso_rr_path for the file object in the ISO image.
 The part after the first = is taken as *source*, i.e.  the disk_path of
 the input object.
@@ -532,7 +532,7 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
      more than 8 name components or 255 characters.  Therefore it would
      be necessary to move deeper directory trees to a higher directory.
      Rock Ridge offers an opportunity to let these relocated directories
-     appear at their orginal deep position, but this feature might not
+     appear at their original deep position, but this feature might not
      be implemented properly by operating systems which mount the image.
 
      Option -D disables this deep directory relocation, and thus
@@ -2257,33 +2257,33 @@ Node: Top391
 Node: Overview1095
 Node: Standards1537
 Node: Insert3734
-Node: Xorriso5579
-Node: Options6725
-Node: Loading7452
-Node: SetInsert9752
-Node: SetProduct14161
-Node: SetCompl19337
-Node: SetExtras21929
-Node: SetHide31292
-Node: ImageId32596
-Node: Bootable36767
-Node: SystemArea41935
-Node: Charset57640
-Node: Jigdo58665
-Node: Miscellaneous62942
-Node: Examples64587
-Node: ExSimple65081
-Node: ExGraft65564
-Node: ExMkisofs66864
-Node: ExGrowisofs68130
-Node: ExIncBackup69320
-Node: ExIncBckAcc72481
-Node: ExBootable74170
-Node: Files78352
-Node: Seealso79447
-Node: Bugreport80096
-Node: Legal80687
-Node: CommandIdx81584
-Node: ConceptIdx96876
+Node: Xorriso5580
+Node: Options6726
+Node: Loading7453
+Node: SetInsert9753
+Node: SetProduct14162
+Node: SetCompl19338
+Node: SetExtras21930
+Node: SetHide31294
+Node: ImageId32598
+Node: Bootable36769
+Node: SystemArea41937
+Node: Charset57642
+Node: Jigdo58667
+Node: Miscellaneous62944
+Node: Examples64589
+Node: ExSimple65083
+Node: ExGraft65566
+Node: ExMkisofs66866
+Node: ExGrowisofs68132
+Node: ExIncBackup69322
+Node: ExIncBckAcc72483
+Node: ExBootable74172
+Node: Files78354
+Node: Seealso79449
+Node: Bugreport80098
+Node: Legal80689
+Node: CommandIdx81586
+Node: ConceptIdx96878
 
 End Tag Table
