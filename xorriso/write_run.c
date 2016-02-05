@@ -951,6 +951,8 @@ int Xorriso_make_iso_write_opts(struct XorrisO *xorriso, IsoImage *image,
    isoburn_igopt_set_part_flag(sopts, i + 1, intvl_string);
  }
  isoburn_igopt_set_appended_as_gpt(sopts, xorriso->appended_as_gpt);
+ isoburn_igopt_set_appended_as_apm(sopts, xorriso->appended_as_apm);
+ isoburn_igopt_set_part_like_isohybrid(sopts, xorriso->part_like_isohybrid);
  isoburn_igopt_set_disc_label(sopts, xorriso->ascii_disc_label); 
  isoburn_igopt_set_hfsp_serial_number(sopts, xorriso->hfsp_serial_number);
  isoburn_igopt_set_hfsp_block_size(sopts, xorriso->hfsp_block_size,

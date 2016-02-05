@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2015 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2016 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -3039,6 +3039,28 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  is_default= ((xorriso->system_area_options & (1 << 15)) == 0);
  sprintf(line, "-boot_image any mbr_force_bootable=%s\n",
          (xorriso->system_area_options & (1 << 15)) ? "on" : "off");
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
+ is_default= (xorriso->appended_as_gpt == 0 && xorriso->appended_as_apm == 0);
+ if(is_default) {
+   sprintf(line, "-boot_image any appended_part_as=mbr\n");
+   if(!no_defaults)
+     Xorriso_status_result(xorriso,filter,fp,flag&2);
+ } else {
+   if(xorriso->appended_as_gpt) {
+     sprintf(line, "-boot_image any appended_part_as=gpt\n");
+     Xorriso_status_result(xorriso,filter,fp,flag&2);
+   }
+   if(xorriso->appended_as_apm) {
+     sprintf(line, "-boot_image any appended_part_as=apm\n");
+     Xorriso_status_result(xorriso,filter,fp,flag&2);
+   }
+ }
+
+ is_default= (xorriso->part_like_isohybrid == 0);
+ sprintf(line, "-boot_image any part_like_isohybrid=%s\n",
+         xorriso->part_like_isohybrid ? "on" : "off");
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
