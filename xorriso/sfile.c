@@ -857,8 +857,8 @@ int Sfile_home_adr_s(char *filename, char *fileadr, int fa_size, int flag)
 double Sfile_microtime(int flag)
 {
  struct timeval tv;
- struct timezone tz;
- gettimeofday(&tv,&tz);
+
+ gettimeofday(&tv, NULL);
  return((double) (tv.tv_sec+1.0e-6*tv.tv_usec));
 }
 
