@@ -1,4 +1,7 @@
 
+#ifndef LIBISOBURN_LIBISOBURN_H_
+#define LIBISOBURN_LIBISOBURN_H_
+
 /*
   Lower level API definition of libisoburn.
 
@@ -6,6 +9,10 @@
                   and Thomas Schmitt <scdbackup@gmx.net>
   Provided under GPL version 2 or later.
 */
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /**                           Overview
 
@@ -2582,4 +2589,10 @@ int isoburn_needs_emulation(struct burn_drive *d);
 /* ---------------------------- Test area ----------------------------- */
 
 /* no tests active, currently */
+
+#ifdef __cplusplus
+} /* extern "C" */
+#endif
+
+#endif /* LIBISOBURN_LIBISOBURN_H_ */
 
