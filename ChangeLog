@@ -18,7 +18,7 @@ SVN trunk (to become libisoburn-1.4.4 or higher)
 * New -pathspecs mode "as_mkisofs"
 * New -boot_image bootspec appended_part_as=apm, part_like_isohybrid=on
 * New -as mkisofs options -appended_part_as_apm, -part_like_isohybrid
-
+* New command -scsi_dev_family, new -as cdrecord option drive_scsi_dev_family=
 
 libisoburn-1.4.2.tar.gz  Sat Nov 28 2015
 ===============================================================================
