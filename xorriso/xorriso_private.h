@@ -282,6 +282,8 @@ struct XorrisO { /* the global context of xorriso */
 
  int drives_exclusive;   /* burn_preset_device_open() param exclusive */
 
+ int linux_scsi_dev_family; /* 0= default, 1= sr, 2= scd, (3= st), 4= sg */
+
  int early_stdio_test;   /* For burn_allow_drive_role_4():
                             bit1= Test whether a stdio drive can be opened for
                                   read-write resp. read-only resp. write only.

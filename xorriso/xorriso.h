@@ -1998,6 +1998,12 @@ int Xorriso_option_rr_reloc_dir(struct XorrisO *xorriso, char *name, int flag);
 /* @since 0.4.4 */
 int Xorriso_option_scdbackup_tag(struct XorrisO *xorriso, char *list_path,
                                  char *record_name, int flag);
+
+/* Command -scsi_dev_family */
+/* @since 1.4.4 */
+int Xorriso_option_scsi_dev_family(struct XorrisO *xorriso, char *mode,
+                                   int flag);
+
 /* Command -scsi_log */
 /* @since 0.5.0 */
 int Xorriso_option_scsi_log(struct XorrisO *xorriso, char *mode, int flag);

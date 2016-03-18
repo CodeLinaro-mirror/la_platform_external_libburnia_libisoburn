@@ -1710,6 +1710,8 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 those lists empty. Defaulty entry in \"risky\" is \"/dev\".",
 "  -grow_blindly \"off\"|predicted_nwa",
 "                 Switch between modifying and blind growing.",
+"  -scsi_dev_family \"default\"|\"sr\"|\"scd\"|\"sg\"",
+"                 Linux specific: Choose device file type.",
 "  -read_speed number[\"k/s\"|\"m/s\"|\"[x]CD\"|\"[x]DVD\"|\"[x]BD\"]",
 "                 Set the read speed. Default is \"none\" = do not set speed",
 "                 before reading.",
