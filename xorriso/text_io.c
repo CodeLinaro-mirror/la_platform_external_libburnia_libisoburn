@@ -3119,7 +3119,7 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso, filter, fp, flag & 2);
 
-   sprintf(line,"-cd ");
+ sprintf(line,"-cd ");
  if(filter != NULL)
    if(strncmp(filter, "-cdi", 4) == 0)
      sprintf(line,"-cdi ");
