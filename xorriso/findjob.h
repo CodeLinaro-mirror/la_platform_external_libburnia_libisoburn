@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2015 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2016 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -181,6 +181,7 @@ struct FindjoB {
                  result delivered in XorrisO.find_unique_trunc_result
    56= like 54 but tolerating existing truncated names
    57= like 55 but tolerating existing truncated names
+   58= internal: last_data_file_block
  */
  int action;
  int prune;
@@ -199,6 +200,7 @@ struct FindjoB {
  off_t estim_upper_size;
  off_t estim_lower_size;
  struct FindjoB *subjob;
+ uint32_t last_data_file_block;
 
  /* Errors */
  char errmsg[4096];
@@ -365,6 +367,9 @@ int Findjob_set_found_path(struct FindjoB *o, char *path, int flag);
 
 int Findjob_get_found_path(struct FindjoB *o, char **path, int flag);
 
+int Findjob_get_last_data_file_block(struct FindjoB *o, uint32_t *lba,
+                                     int flag);
+
 #else /* Xorriso_findjob_on_expR */
 
 
@@ -441,6 +446,9 @@ int Findjob_get_wanted_node(struct FindjoB *o, void **wanted_node, int flag);
 int Findjob_set_found_path(struct FindjoB *o, char *path, int flag);
 
 int Findjob_get_found_path(struct FindjoB *o, char **path, int flag);
+
+int Findjob_get_last_data_file_block(struct FindjoB *o, uint32_t *lba,
+                                     int flag);
 
 #endif /* ! Xorriso_findjob_on_expR */
 

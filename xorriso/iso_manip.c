@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2015 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2016 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -2632,7 +2632,8 @@ int Xorriso_findi_action(struct XorrisO *xorriso, struct FindjoB *job,
  } else if(action == 21) { /* report_damage */
    ret= Xorriso_report_damage(xorriso, show_path, node, 0);
  } else if(action == 22) {
-   ret= Xorriso_report_lba(xorriso, show_path, node, 0);
+   ret= Xorriso_report_lba(xorriso, show_path, node,
+                           &job->last_data_file_block, 0);
  } else if(action == 23) { /* internal: memorize path of last matching node */
    ret= Findjob_set_found_path(job, show_path, 0);
  } else if(action == 24) {
@@ -2813,7 +2814,8 @@ int Xorriso_findi_action(struct XorrisO *xorriso, struct FindjoB *job,
      return(ret);
 
  } else if(action == 51) { /* report_sections */
-   ret= Xorriso_report_lba(xorriso, show_path, node, 1);
+   ret= Xorriso_report_lba(xorriso, show_path, node,
+                           &job->last_data_file_block, 1);
 
  } else if(action == 53) { /* internal: show_hfs_cmd */
    ret= Xorriso_get_blessing(xorriso, node, &bless_idx, bless_code, 0);
@@ -2873,6 +2875,10 @@ int Xorriso_findi_action(struct XorrisO *xorriso, struct FindjoB *job,
                             /* internal: unique_trunc_test length (in type) */
    ret= Xorriso_truncate_uniquely(xorriso, type, node, abs_path, show_path,
                                   1 | (2 * (action == 57)));
+
+ } else if(action == 58) { /* internal: last_data_file_block */
+   ret= Xorriso_report_lba(xorriso, show_path, node,
+                           &job->last_data_file_block, 2);
 
  } else { /* includes : 15 in_iso */
    Xorriso_esc_filepath(xorriso, show_path, xorriso->result_line, 0);
@@ -3287,8 +3293,10 @@ int Xorriso_findi(struct XorrisO *xorriso, struct FindjoB *job,
  action= Findjob_get_action(job, 0);
  if(action<0)
    action= 0;
- if(!(flag & 1))
+ if(!(flag & 1)) {
    Xorriso_findi_headline(xorriso, job, 0);
+   job->last_data_file_block= 0;
+ }
 
  dir_node= (IsoDir *) dir_node_generic;
  if(dir_node==NULL) {

@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2015 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2016 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -1104,6 +1104,14 @@ int Findjob_set_found_path(struct FindjoB *o, char *path, int flag)
 int Findjob_get_found_path(struct FindjoB *o, char **path, int flag)
 {
  *path= o->found_path;
+ return(1);
+}
+
+
+int Findjob_get_last_data_file_block(struct FindjoB *o, uint32_t *lba,
+                                     int flag)
+{
+ *lba= o->last_data_file_block;
  return(1);
 }
 
