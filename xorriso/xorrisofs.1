@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISOFS 1 "Version 1.4.3, Jan 26, 2016"
+.TH XORRISOFS 1 "Version 1.4.3, Apr 27, 2016"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -536,10 +536,15 @@ Alias of \-R.
 .TP
 \fB\-r\fR
 .br
-Set Rock Ridge user and group id of all files in the ISO image to 0.
+Enable Rock Ridge and set user and group id of all files in the ISO image to 0.
 Grant r\-permissions to all. Deny all w\-permissions.
 If any x\-permission is set, grant x\-permission to all.
 Remove s\-bit and t\-bit.
+.br
+These attribute changes stay delayed until mkisofs emulation ends. Within the
+same \-as mkisofs emulation command they can be revoked by a subsequent
+option \-\-norock. For compatibility reasons, option \-R does not
+revoke the changes ordered by \-r.
 .TP
 \fB\-rational-rock\fR
 Alias of \-r.
@@ -549,7 +554,9 @@ Alias of \-r.
 This option disables the production of Rock Ridge extensions for the
 ISO 9660 file objects. The multi\-session capabilities of \fBxorrisofs\fR
 depend much on the naming fidelity of Rock Ridge. So it is strongly
-discouraged to disable it by this option.
+discouraged to disable it by this option, except for the special use case
+to revoke the effect of \-r by :
+ \-\-norock \-R
 .TP
 \fB\-file_name_limit\fR number
 Set the maximum permissible length for file names in the range of 64 to 255.
