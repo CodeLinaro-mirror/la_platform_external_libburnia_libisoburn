@@ -15,6 +15,8 @@ SVN trunk (to become libisoburn-1.4.4 or higher)
            system area data were given by option -G or alike
 * Bug fix: -modesty_on_drive properties timeout_sec, min_usec, max_usec
            read wrong numbers from the parameter text
+* Letting -as mkisofs --norock revoke the special effect of -r
+* Letting -blank on overwritable media invalidate UDF extended descriptors
 * New -pathspecs mode "as_mkisofs"
 * New -boot_image bootspec appended_part_as=apm, part_like_isohybrid=on
 * New -as mkisofs options -appended_part_as_apm, -part_like_isohybrid

@@ -17368,7 +17368,7 @@ xorriso/xorrecord.1
 libisoburn/libisoburn.ver
 New command -scsi_dev_family, new -as cdrecord option drive_scsi_dev_family=
 
-18 Mar 2016  []
+18 Mar 2016  [5683]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
@@ -17377,6 +17377,67 @@ Updated change log and web page
 ------------------------------------ cycle  - xorriso-1.4.3 - 2016.03.18.135548
 * New command -scsi_dev_family, new -as cdrecord option drive_scsi_dev_family=
 
+
+20 Mar 2016  [5684]
+doc/faq.wiki
+Updated answer to "Why is simultaneous burning with multiple drives so slow ?"
+
+2016.03.22.125444  [5685]
+xorriso/text_io.c
+Silenced a warning of gcc on Fedora rawhide s390
+
+8 Apr 2016  [5691]
+frontend/grub-mkrescue-sed.sh
+Optional use of gdb in grub-mkrescue-sed.sh
+
+19 Apr 2016  [5692]
+acinclude.m4
+Makefile.am
+Prevented option --version-script with linker run of xorriso. By Matthias Klose.
+
+2016.04.25.100906  [5694]
+xorriso/iso_img.c
+xorriso/findjob.h
+xorriso/findjob.c
+xorriso/iso_tree.h
+xorriso/iso_tree.c
+xorriso/iso_manip.c
+Improved assessment of appended partitions
+
+2016.04.27.092902  [5695]
+xorriso/emulators.c
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.info
+xorriso/xorrisofs.1
+Letting -as mkisofs --norock revoke the special effect of -r
+
+27 Apr 2016  [5696]
+configure.ac
+xorriso/configure_ac.txt
+Removed option --silent from libtool runs
+
+2016.05.03.075722  [5698]
+libisoburn/isofs_wrap.c
+Letting isoburn_disc_erase() invalidate UDF extended descriptors if present
+
+  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.4.3 - 2016.05.03.075722
+* Letting -as mkisofs --norock revoke the special effect of -r
+* Letting -blank on overwritable media invalidate UDF extended descriptors
+
+
+  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.4.3 - 
 
   []
 ChangeLog
