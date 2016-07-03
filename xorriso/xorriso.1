@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.4.5, Jul 02, 2016"
+.TH XORRISO 1 "Version 1.4.5, Jul 03, 2016"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -3375,7 +3375,7 @@ of type 0xee which covers the whole output data.
 .br
 \fBappended_part_as=mbr\fR is the default. Appended partitions get
 marked in GPT only if GPT is produced because of other settings.
-If given explicitely, this clears setting "gpt" and "apm". Nevertheless "apm"
+If given explicitly, this clears setting "gpt" and "apm". Nevertheless "apm"
 may be added to "mbr".
 .br
 \fBappended_part_as=apm\fR marks partitions from \-append_partition in APM
@@ -3709,10 +3709,10 @@ The default output charset is the local character set of the terminal where
 \fBxorriso\fR runs. So by default no conversion happens between local
 filesystem
 names and emerging Rock Ridge names in the image. The situation stays
-ambigous and the reader has to riddle what character set was used.
+ambiguous and the reader has to riddle what character set was used.
 .br
 By command \-auto_charset it is possible to attribute the output charset name
-to the image. This makes the situation unambigous. But if your terminal
+to the image. This makes the situation unambiguous. But if your terminal
 character set does not match the character set of the local file names,
 then this attribute can become plainly wrong and cause problems at read time.
 To prevent this it is necessary to check whether the terminal properly
@@ -4339,7 +4339,7 @@ correction will fail and the drive is supposed to indicate error.
 .br
 \fBxorriso\fR can scan a medium for readable data blocks, classify them
 according
-to their read speed, save them to a file, and keep track of successfuly saved
+to their read speed, save them to a file, and keep track of successfully saved
 blocks for further tries on the same medium.
 .br
 By command \-md5 checksums may get recorded with data files and whole
@@ -5026,7 +5026,7 @@ prevent the wrapping of file addresses into quotation marks with commands
   \-pwd \-pwdx \-ls \-lsd \-lsl \-lsdl \-lsx \-lsdx \-lslx \-lsdlx
   \-du \-dus \-dux \-dusx \-findx \-find
 .br
-This will make ambigous the representation of file names which contain
+This will make ambiguous the representation of file names which contain
 newline characters. On the other hand it should facilitate integration
 of xorriso into shell scripts which already use the corresponding
 shell commands.

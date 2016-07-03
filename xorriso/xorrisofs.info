@@ -676,9 +676,9 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
      Issue HFS+ blessing "ppc_bootdir" to the directory which stems from
      the directory disk_path in the local filesystem tree.
      This works only if there is at least one data file underneath the
-     directory.  disk_path can become ambigous if files from different
+     directory.  disk_path can become ambiguous if files from different
      local filesystem sub-trees are put into the same sub-tree of the
-     ISO image.  Consider to use -hfs-bless-by "p" for unambigous
+     ISO image.  Consider to use -hfs-bless-by "p" for unambiguous
      addressing via iso_rr_path.
 
 
@@ -2269,26 +2269,26 @@ Node: SetInsert9753
 Node: SetProduct14162
 Node: SetCompl19338
 Node: SetExtras21930
-Node: SetHide31651
-Node: ImageId32955
-Node: Bootable37126
-Node: SystemArea42294
-Node: Charset57999
-Node: Jigdo59024
-Node: Miscellaneous63301
-Node: Examples64946
-Node: ExSimple65440
-Node: ExGraft65923
-Node: ExMkisofs67223
-Node: ExGrowisofs68489
-Node: ExIncBackup69679
-Node: ExIncBckAcc72840
-Node: ExBootable74529
-Node: Files78711
-Node: Seealso79806
-Node: Bugreport80455
-Node: Legal81046
-Node: CommandIdx81943
-Node: ConceptIdx97235
+Node: SetHide31653
+Node: ImageId32957
+Node: Bootable37128
+Node: SystemArea42296
+Node: Charset58001
+Node: Jigdo59026
+Node: Miscellaneous63303
+Node: Examples64948
+Node: ExSimple65442
+Node: ExGraft65925
+Node: ExMkisofs67225
+Node: ExGrowisofs68491
+Node: ExIncBackup69681
+Node: ExIncBckAcc72842
+Node: ExBootable74531
+Node: Files78713
+Node: Seealso79808
+Node: Bugreport80457
+Node: Legal81048
+Node: CommandIdx81945
+Node: ConceptIdx97237
 
 End Tag Table

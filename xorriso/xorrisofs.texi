@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.4.5, Jul 02, 2016"
+@c man .TH XORRISOFS 1 "Version 1.4.5, Jul 03, 2016"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1030,9 +1030,9 @@ Issue HFS+ blessing "ppc_bootdir" to the directory which stems from the
 directory disk_path in the local filesystem tree.
 @*
 This works only if there is at least one data file underneath the directory.
-disk_path can become ambigous if files from different local filesystem
+disk_path can become ambiguous if files from different local filesystem
 sub-trees are put into the same sub-tree of the ISO image.
-Consider to use -hfs-bless-by "p" for unambigous addressing via iso_rr_path.
+Consider to use -hfs-bless-by "p" for unambiguous addressing via iso_rr_path.
 @end table
 @c man .TP
 @c man .B Settings for file hiding:

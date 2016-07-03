@@ -2838,7 +2838,7 @@ Examples:
      partition of type 0xee which covers the whole output data.
      *appended_part_as=mbr* is the default.  Appended partitions get
      marked in GPT only if GPT is produced because of other settings.
-     If given explicitely, this clears setting "gpt" and "apm".
+     If given explicitly, this clears setting "gpt" and "apm".
      Nevertheless "apm" may be added to "mbr".
      *appended_part_as=apm* marks partitions from -append_partition in
      APM additionally to "mbr" or "gpt".
@@ -3117,10 +3117,10 @@ uses UTF-16.
 The default output charset is the local character set of the terminal
 where 'xorriso' runs.  So by default no conversion happens between local
 filesystem names and emerging Rock Ridge names in the image.  The
-situation stays ambigous and the reader has to riddle what character set
-was used.
+situation stays ambiguous and the reader has to riddle what character
+set was used.
 By command -auto_charset it is possible to attribute the output charset
-name to the image.  This makes the situation unambigous.  But if your
+name to the image.  This makes the situation unambiguous.  But if your
 terminal character set does not match the character set of the local
 file names, then this attribute can become plainly wrong and cause
 problems at read time.  To prevent this it is necessary to check whether
@@ -3632,7 +3632,7 @@ of read problems the correction will fail and the drive is supposed to
 indicate error.
 'xorriso' can scan a medium for readable data blocks, classify them
 according to their read speed, save them to a file, and keep track of
-successfuly saved blocks for further tries on the same medium.
+successfully saved blocks for further tries on the same medium.
 By command -md5 checksums may get recorded with data files and whole
 sessions.  These checksums are reachable only via indev and a loaded
 image.  They work independently of the media type and can detect
@@ -4207,7 +4207,7 @@ File: xorriso.info,  Node: Scripting,  Next: Frontend,  Prev: Emulation,  Up: Co
      important effect is to prevent the wrapping of file addresses into
      quotation marks with commands -pwd -pwdx -ls -lsd -lsl -lsdl -lsx
      -lsdx -lslx -lsdlx -du -dus -dux -dusx -findx -find
-     This will make ambigous the representation of file names which
+     This will make ambiguous the representation of file names which
      contain newline characters.  On the other hand it should facilitate
      integration of xorriso into shell scripts which already use the
      corresponding shell commands.
@@ -5655,39 +5655,39 @@ Node: Filter100698
 Node: Writing105320
 Node: SetWrite115477
 Node: Bootable138521
-Node: Jigdo162315
-Node: Charset166574
-Node: Exception169901
-Node: DialogCtl176030
-Node: Inquiry178632
-Node: Navigate187082
-Node: Verify195377
-Node: Restore205254
-Node: Emulation213867
-Node: Scripting224277
-Node: Frontend232059
-Node: Examples241694
-Node: ExDevices242872
-Node: ExCreate243533
-Node: ExDialog244833
-Node: ExGrowing246104
-Node: ExModifying246913
-Node: ExBootable247423
-Node: ExCharset247978
-Node: ExPseudo248874
-Node: ExCdrecord249801
-Node: ExMkisofs250121
-Node: ExGrowisofs251478
-Node: ExException252632
-Node: ExTime253090
-Node: ExIncBackup253548
-Node: ExRestore257574
-Node: ExRecovery258520
-Node: Files259092
-Node: Seealso260426
-Node: Bugreport261141
-Node: Legal261732
-Node: CommandIdx262744
-Node: ConceptIdx279859
+Node: Jigdo162314
+Node: Charset166573
+Node: Exception169902
+Node: DialogCtl176031
+Node: Inquiry178633
+Node: Navigate187083
+Node: Verify195378
+Node: Restore205256
+Node: Emulation213869
+Node: Scripting224279
+Node: Frontend232062
+Node: Examples241697
+Node: ExDevices242875
+Node: ExCreate243536
+Node: ExDialog244836
+Node: ExGrowing246107
+Node: ExModifying246916
+Node: ExBootable247426
+Node: ExCharset247981
+Node: ExPseudo248877
+Node: ExCdrecord249804
+Node: ExMkisofs250124
+Node: ExGrowisofs251481
+Node: ExException252635
+Node: ExTime253093
+Node: ExIncBackup253551
+Node: ExRestore257577
+Node: ExRecovery258523
+Node: Files259095
+Node: Seealso260429
+Node: Bugreport261144
+Node: Legal261735
+Node: CommandIdx262747
+Node: ConceptIdx279862
 
 End Tag Table

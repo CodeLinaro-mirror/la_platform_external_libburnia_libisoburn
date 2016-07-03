@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2014 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2016 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -526,7 +526,7 @@ int Xorriso_process_msg_queues(struct XorrisO *xorriso, int flag)
  ret= pthread_mutex_lock(&(xorriso->lib_msg_queue_lock));
  if(ret != 0) {
    Xorriso_msgs_submit(xorriso, 0,
-              "Cannot aquire mutex lock for processing library message queues",
+             "Cannot acquire mutex lock for processing library message queues",
                ret, "FATAL", 0);
  } else
    locked= 1;
