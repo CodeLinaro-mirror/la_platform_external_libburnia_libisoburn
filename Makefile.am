@@ -153,7 +153,7 @@ clean-local:
 
 # Will be executed by "make check"
 check-local:
-	xorriso/xorriso -no_rc -version -list_extras
+	xorriso/xorriso -no_rc -version -list_extras all
 
 ## Build companion applications
 noinst_PROGRAMS = \
