@@ -3940,7 +3940,7 @@ static int Xorriso_set_hfsplus_crtp(struct XorrisO *xorriso, IsoNode *node,
    goto failure;
  } else if(ret == 0) {
    strcat(xorriso->info_text,
- "Programm error: iso_node_add_xinfo refuses to attach HFS+ creator and type");
+  "Program error: iso_node_add_xinfo refuses to attach HFS+ creator and type");
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
    goto failure;
  }

@@ -584,7 +584,7 @@ klammer_affe:;
    } else {
      Xorriso_dialog_input(xorriso,cpt,strlen(line)+1,2); /* write to history */
      sprintf(xorriso->info_text,
- "--- Unrecognized input beginning with @. Please enter someting else.\n");
+ "--- Unrecognized input beginning with @. Please enter something else.\n");
      Xorriso_info(xorriso,0);
      {ret= 3; goto ex;}
    }
