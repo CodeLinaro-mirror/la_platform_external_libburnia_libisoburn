@@ -132,7 +132,7 @@ then
   do
     echo "$i" >&2
   done
-  echo "##### End of recived arguments" >&2
+  echo "##### End of received arguments" >&2
   echo >&2
 fi
 

@@ -346,7 +346,7 @@ int Xorriso_program_arg_bsl(struct XorrisO *xorriso, int argc, char ***argv,
                         which where set with Xorriso_new(), or argument
                         arranging.
                   bit2= Only execute the one command argv[*idx] and advance
-                        *idx to the next command if sucessful. Then return.
+                        *idx to the next command if successful. Then return.
                         This prevents any argument arranging.
                         @since 1.2.2
                   bit3= With bit1 and not bit2:

@@ -149,12 +149,12 @@ All general options are accepted.
     export LD_LIBRARY_PATH="/usr/local/lib"
 
 ./auto_isocontent -x ../xorriso/xorriso
-  Tests whether xorriso is able to record and restore two familes of
+  Tests whether xorriso is able to record and restore two families of
   hard links.
 
 ./auto_printsize -x ../xorriso/xorriso
   Tests how long xorriso needs to compose a medium sized directory tree.
-  If programs mkisofs and/or genisomage are availaible, then the same test
+  If programs mkisofs and/or genisomage are available, then the same test
   is done with them.
 
 
@@ -279,7 +279,7 @@ for use by the single tests:
                     some safety checks.
 
   boldify           Try to set the terminal mode for future output to a more
-                    noticable style of writing.
+                    noticeable style of writing.
   unboldify         Reset terminal mode to normal style of writing.
 
 

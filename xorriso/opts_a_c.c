@@ -2093,7 +2093,7 @@ int Xorriso_option_close_filter_list(struct XorrisO *xorriso, int flag)
 
 /* Option -commit */
 /* @param flag bit0= leave indrive and outdrive acquired as they were,
-                     i.e. do not aquire outdrive as new in-out-drive
+                     i.e. do not acquire outdrive as new in-out-drive
                bit1= do not perform eventual -reassure
    @return <=0 error , 1 success, 2 revoked by -reassure , 3 no change pending
 */

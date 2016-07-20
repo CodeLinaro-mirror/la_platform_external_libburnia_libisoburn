@@ -124,7 +124,7 @@ int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag)
 
 
 /* First an ugly compile time check for header version compatibility.
-   If everthing matches, then no C code is produced. In case of mismatch,
+   If everything matches, then no C code is produced. In case of mismatch,
    intentionally faulty C code will be inserted.
 */
 

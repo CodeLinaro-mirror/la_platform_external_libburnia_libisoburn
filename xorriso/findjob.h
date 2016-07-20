@@ -176,7 +176,7 @@ struct FindjoB {
    52= show_stream_id
    53= internal: show_hfs_cmd , controlled by xorriso->show_hfs_cmd*
    54= internal: truncate_names
-   55= internal: unique_trunc_test lenght
+   55= internal: unique_trunc_test length
                  test for not uniquely truncatable names,
                  result delivered in XorrisO.find_unique_trunc_result
    56= like 54 but tolerating existing truncated names
