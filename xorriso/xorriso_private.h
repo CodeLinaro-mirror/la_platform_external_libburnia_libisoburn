@@ -34,6 +34,9 @@
 #endif
 #endif
 
+/* for pthread_mutex_t on OpenBSD */
+#include <pthread.h>
+
 
 /** The source code release timestamp */
 #include "xorriso_timestamp.h"
