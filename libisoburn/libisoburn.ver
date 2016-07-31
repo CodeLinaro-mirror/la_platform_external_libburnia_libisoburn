@@ -316,6 +316,7 @@ Xorriso_option_toc_of;
 Xorriso_option_uid;
 Xorriso_option_unregister_filter;
 Xorriso_option_update;
+Xorriso_option_use_immed_bit;
 Xorriso_option_use_readline;
 Xorriso_option_version;
 Xorriso_option_volid;

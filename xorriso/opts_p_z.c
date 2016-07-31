@@ -1939,6 +1939,28 @@ ex:;
 }
 
 
+/* Command -use_immed_bit */
+int Xorriso_option_use_immed_bit(struct XorrisO *xorriso, char *mode,
+                                 int flag)
+{
+ int ret;
+
+ if(strncmp(mode, "default", 7) == 0 || mode[0] == 0) {
+   xorriso->use_immed_bit= 0;
+ } else if(strcmp(mode, "on")==0) {
+   xorriso->use_immed_bit= 1;
+ } else if(strcmp(mode, "off")==0) {
+   xorriso->use_immed_bit= -1;
+ } else {
+   sprintf(xorriso->info_text, "-use_immed_bit: unknown mode '%s'", mode);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+   return(0);
+ }
+ ret= Xorriso_use_immed_bit(xorriso, 0);
+ return(ret);
+}
+
+
 /* Option -use_readline */
 int Xorriso_option_use_readline(struct XorrisO *xorriso, char *mode, int flag)
 {

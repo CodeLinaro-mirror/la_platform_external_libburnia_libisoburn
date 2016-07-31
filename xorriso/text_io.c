@@ -3456,6 +3456,23 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
+ is_default= (xorriso->use_immed_bit == 0);
+ strcpy(line, "-use_immed_bit ");
+ if(xorriso->use_immed_bit == 0) {
+   strcat(line, "default");
+   if(xorriso->use_immed_bit_default > 0)
+     strcat(line, "/on");
+   else if(xorriso->use_immed_bit_default < 0)
+     strcat(line, "/off");
+   strcat(line, "\n");
+ } else if(xorriso->use_immed_bit > 0) {
+   strcat(line, "on\n");
+ } else if(xorriso->use_immed_bit < 0) {
+   strcat(line, "off\n");
+ }
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
  is_default= (xorriso->stdio_sync == 0);
  strcpy(line, "-stdio_sync ");
  if(xorriso->stdio_sync == -1)

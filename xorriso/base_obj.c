@@ -251,6 +251,8 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->buffer_timeout_sec= 120;
  m->min_buffer_percent= 90;
  m->max_buffer_percent= 95;
+ m->use_immed_bit= 0;
+ m->use_immed_bit_default= 0;
  m->stdio_sync= 0;
  m->stdio_sync_is_default= 1;
  m->keep_boot_image= 0;

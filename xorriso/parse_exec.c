@@ -545,7 +545,8 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "session_log","sh_style_result","signal_handling","sleep",
     "speed","split_size","status","status_history_max",
     "stdio_sync","stream_recording","system_id","temp_mem_limit","toc_of",
-    "uid","unregister_filter","use_readline","volid","volset_id",
+    "uid","unregister_filter","use_immed_bit","use_readline",
+    "volid","volset_id",
     "write_type","xattr","zisofs",
     ""
  };
@@ -739,7 +740,7 @@ int Xorriso_cmd_sorting_rank(struct XorrisO *xorriso,
    "abstract_file", "biblio_file", "preparer_id", "application_use",
    "out_charset", "read_mkisofsrc",
    "uid", "gid", "zisofs", "speed", "stream_recording", "dvd_obs",
-   "modesty_on_drive",
+   "modesty_on_drive", "use_immed_bit",
    "stdio_sync", "dummy", "fs", "close", "padding", "write_type",
    "grow_blindly", "pacifier", "scdbackup_tag",
 
@@ -1932,6 +1933,10 @@ if (0) {
  } else if(strcmp(cmd,"update_r")==0) {
    (*idx)+= 2;
    ret= Xorriso_option_update(xorriso, arg1, arg2, 1|8);
+
+ } else if(strcmp(cmd,"use_immed_bit")==0) {
+   (*idx)++;
+   ret= Xorriso_option_use_immed_bit(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"use_readline")==0) {
    (*idx)++;

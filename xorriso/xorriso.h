@@ -2133,6 +2133,11 @@ int Xorriso_option_update(struct XorrisO *xorriso, char *disk_path,
 /* @since 0.1.0 */
 int Xorriso_option_use_readline(struct XorrisO *xorriso, char *mode, int flag);
 
+/* Command -use_immed_bit */
+/* @since 1.4.6 */
+int Xorriso_option_use_immed_bit(struct XorrisO *xorriso, char *mode,
+                                 int flag);
+
 /* Command -version */
 /* @since 0.1.0 */
 int Xorriso_option_version(struct XorrisO *xorriso, int flag);
