@@ -17517,12 +17517,98 @@ Version leap to libisoburn-1.4.5
 xorriso/opts_p_z.c
 Updated copyright year of xorriso -version
 
-  []
+02 Jul 2016  [5713]
 ChangeLog
 xorriso/changelog.txt
 Documented changes and release timestamp
 
------------------------------------- cycle  - xorriso-1.4.5 - 
+------------------------------------ cycle  - xorriso-1.4.5 - 2016.07.02.144635
+
+
+02 Jul 2016  [5714]
+svn move -m Promoted branch to tag
+http://svn.libburnia-project.org/libisoburn/branches/1.4.4
+http://svn.libburnia-project.org/libisoburn/tags/1.4.4
+
+03 Jul 2016  [5715]
+Makefile.am
+xorriso/xorriso_makefile_am.txt
+Added missing parameter "all" to "make check" run of xorriso
+
+2016.07.03.204237  [5717]
+xorriso/lib_mgt.c
+xorriso/iso_manip.c
+xorriso/write_run.c
+xorriso/xorriso.texi 
+xorriso/xorriso.1 
+xorriso/xorriso.info 
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.1
+xorriso/xorrisofs.info
+Corrected spelling errors found by lintian
+
+2016.07.16.111233  [5718]
+xorriso/iso_manip.c
+xorriso/text_io.c
+Corrected spelling errors found by lintian.debian.org
+
+2016.07.20.083654  [5719]
+libisoburn/isoburn.h
+libisoburn/burn_wrap.c
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/lib_mgt.c
+xorriso/parse_exec.c
+xorriso/opts_a_c.c
+xorriso/iso_manip.c
+xorriso/findjob.h
+frontend/sh_on_named_pipes.sh
+frontend/xorriso-tcltk
+frontend/grub-mkrescue-sed.sh
+xorriso/xorriso.texi 
+xorriso/xorriso.1 
+xorriso/xorriso.info 
+releng/README
+Reacted on some of the complaints of codespell
+
+2016.07.21.103607  [5721]
+xorriso/xorriso_private.h
+Including pthread.h in xorriso_private.h to define pthread_mutex_t on OpenBSD
+
+31 Jul 2016  [5729]
+libisoburn/libisoburn.h
+Requiring libburn-1.4.5
+
+2016.07.31.073903  [5730]
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/xorrisoburn.h
+xorriso/base_obj.c
+xorriso/parse_exec.c
+xorriso/opts_d_h.c
+xorriso/opts_p_z.c
+xorriso/emulators.c
+xorriso/drive_mgt.c
+xorriso/write_run.c
+xorriso/text_io.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+xorriso/xorrecord.texi
+xorriso/xorrecord.info
+xorriso/xorrecord.1
+libisoburn/libisoburn.ver
+New command -use_immed_bit, new -as cdrecord option use_immed_bit=
+
+  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.4.5 - 2016.07.31.073903
+* New command -use_immed_bit, new -as cdrecord option use_immed_bit=
+
 
   []
 ChangeLog

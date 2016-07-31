@@ -1,7 +1,7 @@
 
 SVN trunk (to become libisoburn-1.4.6 or higher)
 ===============================================================================
-- no novelties yet -
+* New command -use_immed_bit, new -as cdrecord option use_immed_bit=
 
 libisoburn-1.4.4.tar.gz  Fri Jul 01 2016
 ===============================================================================
