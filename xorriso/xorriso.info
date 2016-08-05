@@ -4152,6 +4152,7 @@ said programs trigger comparable actions.
      the data file given by this path.
      Program scdbackup_verify will recognize and verify tag and file
      record.
+     An empty record_name disables this feature.
 
 
 File: xorriso.info,  Node: Scripting,  Next: Frontend,  Prev: Emulation,  Up: Commands
@@ -5677,30 +5678,30 @@ Node: Navigate187821
 Node: Verify196116
 Node: Restore205994
 Node: Emulation214607
-Node: Scripting225017
-Node: Frontend232800
-Node: Examples242426
-Node: ExDevices243604
-Node: ExCreate244265
-Node: ExDialog245565
-Node: ExGrowing246836
-Node: ExModifying247645
-Node: ExBootable248155
-Node: ExCharset248710
-Node: ExPseudo249606
-Node: ExCdrecord250533
-Node: ExMkisofs250853
-Node: ExGrowisofs252210
-Node: ExException253364
-Node: ExTime253822
-Node: ExIncBackup254280
-Node: ExRestore258306
-Node: ExRecovery259252
-Node: Files259824
-Node: Seealso261158
-Node: Bugreport261873
-Node: Legal262464
-Node: CommandIdx263476
-Node: ConceptIdx280664
+Node: Scripting225066
+Node: Frontend232849
+Node: Examples242475
+Node: ExDevices243653
+Node: ExCreate244314
+Node: ExDialog245614
+Node: ExGrowing246885
+Node: ExModifying247694
+Node: ExBootable248204
+Node: ExCharset248759
+Node: ExPseudo249655
+Node: ExCdrecord250582
+Node: ExMkisofs250902
+Node: ExGrowisofs252259
+Node: ExException253413
+Node: ExTime253871
+Node: ExIncBackup254329
+Node: ExRestore258355
+Node: ExRecovery259301
+Node: Files259873
+Node: Seealso261207
+Node: Bugreport261922
+Node: Legal262513
+Node: CommandIdx263525
+Node: ConceptIdx280713
 
 End Tag Table

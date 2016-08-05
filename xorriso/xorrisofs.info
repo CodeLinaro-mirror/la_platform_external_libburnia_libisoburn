@@ -598,12 +598,13 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
      extracting files from the ISO image.
 --scdbackup_tag disk_path record_name
      Append a scdbackup checksum record to the image.  This works only
-     if the parameter next_writeable_address of option -C is 0.  If
-     disk_path is not an empty string, then append a scdbackup checksum
-     record to the end of this file.  record_name is a word that gets
-     part of tag and record.
+     if the parameter next_writeable_address of option -C is 0 and -md5
+     is enabled.  If disk_path is not an empty string, then append a
+     scdbackup checksum record to the end of this file.  record_name is
+     a word that gets part of tag and record.
      Program scdbackup_verify will recognize and verify tag and file
      record.
+     An empty record_name disables this feature.
 -J
 
      Enable the production of an additional Joliet directory tree along
@@ -1918,15 +1919,15 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line  29)
 * -hard-disk-boot El Torito boot image emulation: Bootable.   (line  63)
 * -help list supported options:          Miscellaneous.       (line  21)
-* -hfs-bless HFS+ blessing ppc_bootdir:  SetExtras.           (line 186)
-* -hfs-bless-by HFS+ blessing:           SetExtras.           (line 176)
-* -hfsplus enable production of HFS+ partition: SetExtras.    (line 135)
-* -hfsplus-block-size set APM block size: SetExtras.          (line 166)
+* -hfs-bless HFS+ blessing ppc_bootdir:  SetExtras.           (line 187)
+* -hfs-bless-by HFS+ blessing:           SetExtras.           (line 177)
+* -hfsplus enable production of HFS+ partition: SetExtras.    (line 136)
+* -hfsplus-block-size set APM block size: SetExtras.          (line 167)
 * -hfsplus-block-size set HFS+ allocation block size: SetExtras.
-                                                              (line 162)
+                                                              (line 163)
 * -hfsplus-file-creator-type HFS+ creator-type attribute: SetExtras.
-                                                              (line 173)
-* -hfsplus-serial-no set HFS+ serial number: SetExtras.       (line 158)
+                                                              (line 174)
+* -hfsplus-serial-no set HFS+ serial number: SetExtras.       (line 159)
 * -hide keep matching files invisible in ISO tree: SetHide.   (line   8)
 * -hide-hfsplus keep matching files invisible in HFS+ tree: SetHide.
                                                               (line  25)
@@ -1954,7 +1955,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -isohybrid-gpt-basdat Mark boot image in GPT: SystemArea.   (line  94)
 * -isohybrid-gpt-hfsplus Mark boot image in GPT: SystemArea.  (line 104)
 * -isohybrid-mbr Install ISOLINUX isohybrid MBR: SystemArea.  (line  83)
-* -J enable production of Joliet directory tree: SetExtras.   (line 118)
+* -J enable production of Joliet directory tree: SetExtras.   (line 119)
 * -jigdo-exclude add exclusion pattern for .md5: Jigdo.       (line  55)
 * -jigdo-force-md5 add check pattern for .md5: Jigdo.         (line  49)
 * -jigdo-jigdo set name of .jigdo file:  Jigdo.               (line  38)
@@ -1964,9 +1965,9 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -jigdo-template-compress choose compression algorithm: Jigdo.
                                                               (line  69)
 * -joliet enable production of Joliet directory tree: SetExtras.
-                                                              (line 122)
-* -joliet-long allow longer Joliet names: SetExtras.          (line 124)
-* -joliet-utf16 use UTF-16 with Joliet names: SetExtras.      (line 130)
+                                                              (line 123)
+* -joliet-long allow longer Joliet names: SetExtras.          (line 125)
+* -joliet-utf16 use UTF-16 with Joliet names: SetExtras.      (line 131)
 * -l allow 31 characters in ISO file names: SetCompl.         (line  56)
 * -log-file redirect stderr messages:    Miscellaneous.       (line  33)
 * -m exclude disk files from inserting:  SetInsert.           (line  31)
@@ -2137,14 +2138,14 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * GPT, mark appended partitions, -appended_part_as_gpt: SystemArea.
                                                               (line 194)
 * GPT, _definition:                      SystemArea.          (line  13)
-* HFS+, enables production:              SetExtras.           (line 135)
-* HFS+, issue blessing ppc_bootdir, -hfs-bless: SetExtras.    (line 186)
-* HFS+, issue blessing, -hfs-bless-by:   SetExtras.           (line 176)
-* HFS+, set allocation block size:       SetExtras.           (line 162)
-* HFS+, set APM block size:              SetExtras.           (line 166)
+* HFS+, enables production:              SetExtras.           (line 136)
+* HFS+, issue blessing ppc_bootdir, -hfs-bless: SetExtras.    (line 187)
+* HFS+, issue blessing, -hfs-bless-by:   SetExtras.           (line 177)
+* HFS+, set allocation block size:       SetExtras.           (line 163)
+* HFS+, set APM block size:              SetExtras.           (line 167)
 * HFS+, set creator and type of file, -hfsplus-file-creator-type: SetExtras.
-                                                              (line 173)
-* HFS+, set serial number:               SetExtras.           (line 158)
+                                                              (line 174)
+* HFS+, set serial number:               SetExtras.           (line 159)
 * HFS+, _definition:                     Standards.           (line  32)
 * Hiding, from HFS+, -hide-hfsplus:      SetHide.             (line  25)
 * Hiding, from HFS+, -hide-hfsplus-list: SetHide.             (line  28)
@@ -2201,8 +2202,8 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Jigdo Template Extraction, -jigdo-template-compress: Jigdo. (line  69)
 * Jigdo Template Extraction, -md5-list:  Jigdo.               (line  67)
 * Jigdo Template Extraction, _definition: Jigdo.              (line   6)
-* Joliet, allows longer names, -joliet-long: SetExtras.       (line 124)
-* Joliet, enable, -J, -joliet:           SetExtras.           (line 118)
+* Joliet, allows longer names, -joliet-long: SetExtras.       (line 125)
+* Joliet, enable, -J, -joliet:           SetExtras.           (line 119)
 * Joliet, _definition:                   Standards.           (line  21)
 * Links, follow on disk, -f, -follow-links: SetInsert.        (line  22)
 * Links, record and load hard links, --hardlinks: SetExtras.  (line 102)
@@ -2245,7 +2246,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * System Id, set, -sysid:                ImageId.             (line  43)
 * Table-of-content, emulation off, --no-emul-toc: SetProduct. (line  41)
 * Table-of-content, emulation, --emul-toc: SetProduct.        (line  33)
-* UTF-16, for Joliet paths, -joliet-utf16: SetExtras.         (line 130)
+* UTF-16, for Joliet paths, -joliet-utf16: SetExtras.         (line 131)
 * Verbosity, high, -v, -verbose:         Miscellaneous.       (line  38)
 * Volume Id, set, -V, -volid:            ImageId.             (line  13)
 * Volume Set Id, set, -volset:           ImageId.             (line  25)
@@ -2269,26 +2270,26 @@ Node: SetInsert9753
 Node: SetProduct14162
 Node: SetCompl19338
 Node: SetExtras21930
-Node: SetHide31653
-Node: ImageId32957
-Node: Bootable37128
-Node: SystemArea42296
-Node: Charset58001
-Node: Jigdo59026
-Node: Miscellaneous63303
-Node: Examples64948
-Node: ExSimple65442
-Node: ExGraft65925
-Node: ExMkisofs67225
-Node: ExGrowisofs68491
-Node: ExIncBackup69681
-Node: ExIncBckAcc72842
-Node: ExBootable74531
-Node: Files78713
-Node: Seealso79808
-Node: Bugreport80457
-Node: Legal81048
-Node: CommandIdx81945
-Node: ConceptIdx97237
+Node: SetHide31722
+Node: ImageId33026
+Node: Bootable37197
+Node: SystemArea42365
+Node: Charset58070
+Node: Jigdo59095
+Node: Miscellaneous63372
+Node: Examples65017
+Node: ExSimple65511
+Node: ExGraft65994
+Node: ExMkisofs67294
+Node: ExGrowisofs68560
+Node: ExIncBackup69750
+Node: ExIncBckAcc72911
+Node: ExBootable74600
+Node: Files78782
+Node: Seealso79877
+Node: Bugreport80526
+Node: Legal81117
+Node: CommandIdx82014
+Node: ConceptIdx97306
 
 End Tag Table
