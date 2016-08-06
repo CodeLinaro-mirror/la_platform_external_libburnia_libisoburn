@@ -22,6 +22,7 @@
 #define Xorriso_relax_compliance_defaulT \
         (isoburn_igopt_allow_deep_paths | isoburn_igopt_allow_longer_paths | \
          isoburn_igopt_always_gmt | isoburn_igopt_dir_rec_mtime | \
+         isoburn_igopt_joliet_rec_mtime | isoburn_igopt_iso1999_rec_mtime | \
          isoburn_igopt_rrip_version_1_10 | isoburn_igopt_aaip_susp_1_10 | \
          isoburn_igopt_only_iso_versions | isoburn_igopt_no_j_force_dots)
 
