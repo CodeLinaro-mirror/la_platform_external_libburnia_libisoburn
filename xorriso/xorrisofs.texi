@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.4.5, Aug 05, 2016"
+@c man .TH XORRISOFS 1 "Version 1.4.5, Aug 06, 2016"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -798,6 +798,21 @@ depend much on the naming fidelity of Rock Ridge. So it is strongly
 discouraged to disable it by this option, except for the special use case
 to revoke the effect of -r by:
  @minus{}@minus{}norock -R
+@c man .TP
+@item @minus{}@minus{}set_all_file_dates timestring
+@kindex @minus{}@minus{}set_all_file_dates  set all file timestamps 
+@cindex File timestamps, set all, @minus{}@minus{}set_all_file_dates
+Set mtime, atime, and ctime of all files and directories to the given time.
+@*
+Valid timestring formats are: 'Nov 8 14:51:13 CET 2007', 110814512007.13,
+2007110814511300. See also @minus{}@minus{}modification-date= and man xorriso,
+Examples of input timestrings.
+@*
+This action stays delayed until mkisofs emulation ends. Up to then it can be
+revoked by @minus{}@minus{}set_all_file_dates with empty timestring.
+In any case files which get into the ISO after mkisofs emulation ended
+will not be affected, unless another mkisofs emulation
+applies @minus{}@minus{}set_all_file_date again.
 @c man .TP
 @item -file_name_limit number
 @kindex -file_name_limit   curbs length of file names
