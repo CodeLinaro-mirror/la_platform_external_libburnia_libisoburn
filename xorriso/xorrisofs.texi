@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.4.5, Aug 06, 2016"
+@c man .TH XORRISOFS 1 "Version 1.4.5, Aug 07, 2016"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -813,6 +813,9 @@ revoked by @minus{}@minus{}set_all_file_dates with empty timestring.
 In any case files which get into the ISO after mkisofs emulation ended
 will not be affected, unless another mkisofs emulation
 applies @minus{}@minus{}set_all_file_date again.
+@*
+The timestamps of the El Torito boot catalog file get refreshed when the ISO
+is produced. They can be influenced by @minus{}@minus{}modification-date=.
 @c man .TP
 @item -file_name_limit number
 @kindex -file_name_limit   curbs length of file names
@@ -1222,6 +1225,9 @@ It is supposed to match this GRUB line:
  search @minus{}@minus{}fs-uuid @minus{}@minus{}set YYYY-MM-DD-hh-mm-ss-cc
 @*
 E.g. 2010040711405800 is 7 Apr 2010 11:40:58 (+0 centiseconds).
+@*
+Among the influenced timestamps are:
+isohybrid MBR id, El Torito boot catalog file, HFS+ superblock.
 @c man .TP
 @item @minus{}@minus{}application_use character|0xXY|disk_path
 @kindex @minus{}@minus{}application_use  set Application Use field
