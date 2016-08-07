@@ -654,6 +654,9 @@ cdrecord and mkisofs.</DT>
 <DD>Bug fixes towards xorriso-1.4.4:
 <UL>
 <LI>
+SAO CD could be perceived 2 blocks too short. Regression in libburn-1.4.4
+</LI>
+<LI>
 The default setting of -compliance did not apply "rec_mtime" to
 Joliet and ISO:1999. mkisofs emulation was not affected by this bug.
 </LI>
@@ -665,6 +668,9 @@ Joliet and ISO:1999. mkisofs emulation was not affected by this bug.
 <DD>Enhancements towards stable version 1.4.4:
 <UL>
 <LI>New command -use_immed_bit, new -as cdrecord option use_immed_bit=</LI>
+<LI>
+New -as mkisofs option --set_all_file_dates
+</LI>
 <!-- 
 <LI>- none yet -</LI>
  -->

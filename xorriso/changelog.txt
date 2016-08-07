@@ -17600,7 +17600,7 @@ xorriso/xorrecord.1
 libisoburn/libisoburn.ver
 New command -use_immed_bit, new -as cdrecord option use_immed_bit=
 
-  []
+31 Jul 2016  [5731]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
@@ -17609,6 +17609,55 @@ Updated change log and web page
 ------------------------------------ cycle  - xorriso-1.4.5 - 2016.07.31.073903
 * New command -use_immed_bit, new -as cdrecord option use_immed_bit=
 
+
+2016.08.04.073312  [5733]
+xorriso/misc_funct.c
+Corrected weekday name in debug message of --modification-date. Thanks to Chris Lamb.
+
+2016.08.05.112045  [5734]
+libisoburn/libisoburn.h
+Mentioned that an empty name with isoburn_igopt_set_scdbackup_tag disables it
+
+05 Aug 2016  [5735]
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.info
+xorriso/xorrisofs.1
+Mentioned that empty record_name disables scdbackup tagging
+
+2016.08.06.111650  [5736]
+xorriso/write_run.h
+xorriso/xorriso_eng.html
+Bug fix: The default setting of -compliance did not apply rec_mtime to Joliet and ISO:1999. mkisofs emulation was not affected by this bug.
+
+2016.08.06.132358  [5737]
+xorriso/emulators.c
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.info
+xorriso/xorrisofs.1
+New -as mkisofs option --set_all_file_dates
+
+07 Aug 2016  [5738]
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.info
+xorriso/xorrisofs.1
+Documented new timestamp behavior of El Torito catalog file
+
+2016.08.07.193333  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.4.5 - 2016.08.07.193333
+* Bug fix: The default setting of -compliance did not apply rec_mtime to
+           Joliet and ISO:1999. mkisofs emulation was not affected by this bug.
+* New -as mkisofs option --set_all_file_dates
 
   []
 ChangeLog
