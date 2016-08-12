@@ -2755,6 +2755,14 @@ int Xorriso_report_system_area(struct XorrisO *xorriso, char *form, int flag)
    ret = Xorriso_gpt_crc(xorriso, form + 11, 0);
    goto ex;
 
+ } else if(strcmp(form, "make_guid") == 0 && !(flag & 1)) {
+   ret= Xorriso_make_guid(xorriso, xorriso->result_line, 0);
+   if(ret < 0)
+     goto ex;
+   strcat(xorriso->result_line, "\n");
+   Xorriso_result(xorriso,0);
+   goto ex;
+
  } else {
    sprintf(xorriso->info_text,
            "%s form parameter not recognized: ",

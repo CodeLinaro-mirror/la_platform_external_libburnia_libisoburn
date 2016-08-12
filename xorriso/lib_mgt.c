@@ -980,3 +980,27 @@ int Xorriso_set_data_cache(struct XorrisO *xorriso, void *o,
 }
 
 
+int Xorriso_make_guid(struct XorrisO *xorriso, char *line, int flag)
+{
+ uint8_t guid[16];
+ int i;
+
+ line[0]= 0;
+ iso_generate_gpt_guid(guid);
+ for(i= 0; i < 4; i++)
+   sprintf(line + strlen(line), "%-2.2x", guid[i]);
+ sprintf(line + strlen(line), "-");
+ for(i= 4; i < 6; i++)
+   sprintf(line + strlen(line), "%-2.2x", guid[i]);
+ sprintf(line + strlen(line), "-");
+ for(i= 6; i < 8; i++)
+   sprintf(line + strlen(line), "%-2.2x", guid[i]);
+ sprintf(line + strlen(line), "-");
+ for(i= 8; i < 10; i++)
+   sprintf(line + strlen(line), "%-2.2x", guid[i]);
+ sprintf(line + strlen(line), "-");
+ for(i= 10; i < 16; i++)
+   sprintf(line + strlen(line), "%-2.2x", guid[i]);
+ return(1);
+}
+

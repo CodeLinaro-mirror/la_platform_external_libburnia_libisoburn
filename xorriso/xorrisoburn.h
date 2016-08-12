@@ -642,5 +642,9 @@ int Xorriso_truncate_path_comps(struct XorrisO *xorriso, char *path,
 int Xorriso_graftable_pathspec(struct XorrisO *xorriso, char *in_pathspec,
                                char *pathspec, int flag);
 
+int Xorriso_parse_gpt_guid(struct XorrisO *xorriso, char *text, int flag);
+
+int Xorriso_make_guid(struct XorrisO *xorriso, char *line, int flag);
+
 #endif /* Xorrisoburn_includeD */
 
