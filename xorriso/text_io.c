@@ -3286,6 +3286,12 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
+ is_default= (xorriso->all_file_dates[0] == 0);
+ sprintf(line,"-volume_date all_file_dates %s\n",
+         Text_shellsafe(xorriso->all_file_dates,sfe,0));
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
  is_default= (xorriso->copyright_file[0] == 0);
  sprintf(line,"-copyright_file %s\n",
         Text_shellsafe(xorriso->copyright_file,sfe,0));

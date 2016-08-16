@@ -304,6 +304,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->vol_expiration_time= 0;
  m->vol_effective_time= 0;
  m->vol_uuid[0]= 0;
+ m->all_file_dates[0]= 0;
 
 #ifdef Xorriso_with_libjtE
  m->libjte_handle= NULL;
