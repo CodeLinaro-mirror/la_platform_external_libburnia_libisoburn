@@ -17691,7 +17691,7 @@ xorriso/xorrisofs.info
 xorriso/xorrisofs.1
 New bootspec "gpt_disk_guid=", new -as mkisofs option --gpt_disk_guid, new -report_system_area mode "make_guid"
 
-12 Aug 2016  []
+12 Aug 2016  [5743]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
@@ -17702,13 +17702,52 @@ Updated change log and web page
 * New -report_system_area mode "make_guid"
 
 
+2016.08.15.102443  [5744]
+xorriso/write_run.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.info
+xorriso/xorrisofs.1
+Corrected interpretation of RFC 4122 UUID strings for GPT. Thanks Andrei Borzenkov.
+
+2016.08.15.175002  [5745]
+xorriso/xorrisoburn.h
+xorriso/lib_mgt.c
+xorriso/iso_img.c
+New -report_system_area mode "gpt_disk_guid"
+
+2016.08.16.131434  [5746]
+xorriso/xorriso_private.h
+xorriso/base_obj.c
+xorriso/opts_p_z.c
+xorriso/emulators.c
+xorriso/write_run.c
+xorriso/text_io.c
+New -volume_date mode "all_file_dates"
+
+2016.08.16.131907  [5747]
+xorriso/parse_exec.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.info
+xorriso/xorrisofs.1
+New environment variable SOURCE_DATE_EPOCH
+
   []
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.4.5 - 
+------------------------------------ cycle  - xorriso-1.4.5 - 2016.08.16.131907
+* New -report_system_area mode "gpt_disk_guid"
+* New -volume_date mode "all_file_dates"
+* New environment variable SOURCE_DATE_EPOCH
+
 
   []
 ChangeLog

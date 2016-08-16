@@ -1,12 +1,14 @@
 
 SVN trunk (to become libisoburn-1.4.6 or higher)
 ===============================================================================
-* New command -use_immed_bit, new -as cdrecord option use_immed_bit=
 * Bug fix: The default setting of -compliance did not apply rec_mtime to
            Joliet and ISO:1999. mkisofs emulation was not affected by this bug.
+* New command -use_immed_bit, new -as cdrecord option use_immed_bit=
+* New -volume_date mode "all_file_dates"
 * New -as mkisofs option --set_all_file_dates
 * New bootspec "gpt_disk_guid=", new -as mkisofs option --gpt_disk_guid
-* New -report_system_area mode "make_guid"
+* New -report_system_area modes "gpt_disk_guid", "make_guid"
+* New environment variable SOURCE_DATE_EPOCH
 
 libisoburn-1.4.4.tar.gz  Fri Jul 01 2016
 ===============================================================================
