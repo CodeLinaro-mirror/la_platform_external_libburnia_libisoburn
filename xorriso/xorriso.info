@@ -1732,16 +1732,18 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Commands
      chown and chown_r
           change the ownership and get the user id as parameter.  E.g.:
           -exec chown thomas --
-     chgrp and Bchgrp_r
+     chgrp and chgrp_r
           change the group attribute and get the group id as parameter.
           E.g.: -exec chgrp_r staff --
      chmod and chmod_r
           change access permissions and get a mode string as parameter.
           E.g.: -exec chmod a-w,a+r --
-     Balter_date and Balter_date_r
+     alter_date and alter_date_r
           change the timestamps.  They get a type character and a
           timestring as parameters.
           E.g.: -exec alter_date "m" "Dec 30 19:34:12 2007" --
+     set_to_mtime
+          sets the ctime and atime to the value found in mtime.
      lsdl
           prints file information like shell command ls -dl.
      compare
@@ -5721,44 +5723,44 @@ Node: Insert52745
 Node: SetInsert63329
 Node: Manip72648
 Node: CmdFind82607
-Node: Filter100910
-Node: Writing105532
-Node: SetWrite115688
-Node: Bootable140273
-Node: Jigdo165009
-Node: Charset169268
-Node: Exception172597
-Node: DialogCtl178726
-Node: Inquiry181328
-Node: Navigate190116
-Node: Verify198411
-Node: Restore208289
-Node: Emulation216902
-Node: Scripting227361
-Node: Frontend235144
-Node: Examples244770
-Node: ExDevices245948
-Node: ExCreate246609
-Node: ExDialog247909
-Node: ExGrowing249180
-Node: ExModifying249989
-Node: ExBootable250499
-Node: ExCharset251054
-Node: ExPseudo251950
-Node: ExCdrecord252877
-Node: ExMkisofs253197
-Node: ExGrowisofs254554
-Node: ExException255708
-Node: ExTime256166
-Node: ExIncBackup256624
-Node: ExRestore260650
-Node: ExRecovery261596
-Node: Files262168
-Node: Environ263502
-Node: Seealso264194
-Node: Bugreport264911
-Node: Legal265502
-Node: CommandIdx266514
-Node: ConceptIdx283702
+Node: Filter100989
+Node: Writing105611
+Node: SetWrite115767
+Node: Bootable140352
+Node: Jigdo165088
+Node: Charset169347
+Node: Exception172676
+Node: DialogCtl178805
+Node: Inquiry181407
+Node: Navigate190195
+Node: Verify198490
+Node: Restore208368
+Node: Emulation216981
+Node: Scripting227440
+Node: Frontend235223
+Node: Examples244849
+Node: ExDevices246027
+Node: ExCreate246688
+Node: ExDialog247988
+Node: ExGrowing249259
+Node: ExModifying250068
+Node: ExBootable250578
+Node: ExCharset251133
+Node: ExPseudo252029
+Node: ExCdrecord252956
+Node: ExMkisofs253276
+Node: ExGrowisofs254633
+Node: ExException255787
+Node: ExTime256245
+Node: ExIncBackup256703
+Node: ExRestore260729
+Node: ExRecovery261675
+Node: Files262247
+Node: Environ263581
+Node: Seealso264273
+Node: Bugreport264990
+Node: Legal265581
+Node: CommandIdx266593
+Node: ConceptIdx283781
 
 End Tag Table

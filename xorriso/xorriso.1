@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.4.5, Aug 15, 2016"
+.TH XORRISO 1 "Version 1.4.5, Aug 20, 2016"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -2026,6 +2026,9 @@ change the timestamps. They get a type
 character and a timestring as parameters.
 .br
 E.g.: \-exec alter_date "m" "Dec 30 19:34:12 2007" \-\-
+.br
+\fBset_to_mtime\fR
+sets the ctime and atime to the value found in mtime.
 .br
 \fBlsdl\fR
 prints file information like shell command ls \-dl.

@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.4.5, Aug 15, 2016"
+@c man .TH XORRISO 1 "Version 1.4.5, Aug 20, 2016"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2417,7 +2417,7 @@ as parameter. E.g.: -exec chown thomas @minus{}@minus{}
 @*
 @c man \fBchgrp\fR and \fBchgrp_r\fR
 @c man-ignore-lines 1
-@item chgrp and Bchgrp_r
+@item chgrp and chgrp_r
 change the group attribute and get the group id
 as parameter. E.g.: -exec chgrp_r staff @minus{}@minus{}
 @*
@@ -2429,11 +2429,16 @@ as parameter.  E.g.: -exec chmod a-w,a+r @minus{}@minus{}
 @*
 @c man \fBalter_date\fR and \fBalter_date_r\fR
 @c man-ignore-lines 1
-@item Balter_date and Balter_date_r
+@item alter_date and alter_date_r
 change the timestamps. They get a type
 character and a timestring as parameters.
 @*
 E.g.: -exec alter_date "m" "Dec 30 19:34:12 2007" @minus{}@minus{}
+@*
+@c man \fBset_to_mtime\fR
+@c man-ignore-lines 1
+@item set_to_mtime
+sets the ctime and atime to the value found in mtime.
 @*
 @item lsdl
 prints file information like shell command ls -dl.

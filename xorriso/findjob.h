@@ -182,6 +182,7 @@ struct FindjoB {
    56= like 54 but tolerating existing truncated names
    57= like 55 but tolerating existing truncated names
    58= internal: last_data_file_block
+   59= set_to_mtime
  */
  int action;
  int prune;
