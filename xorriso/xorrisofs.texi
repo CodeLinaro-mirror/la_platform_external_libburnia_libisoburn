@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.4.5, Aug 15, 2016"
+@c man .TH XORRISOFS 1 "Version 1.4.5, Aug 20, 2016"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -809,9 +809,13 @@ Valid timestring formats are: 'Nov 8 14:51:13 CET 2007', 110814512007.13,
 2007110814511300. See also @minus{}@minus{}modification-date= and man xorriso,
 Examples of input timestrings.
 @*
-This action stays delayed until actual ISO production begins.
-Up to then it can be revoked by @minus{}@minus{}set_all_file_dates
-with empty timestring.
+If the timestring is "set_to_mtime", then the
+atime and ctime of each file and directory get set to the value found in their
+mtime.
+@*
+These actions stay delayed until actual ISO production begins.
+Up to then they can be revoked by @minus{}@minus{}set_all_file_dates
+with empty timestring or timestring "default".
 @*
 The timestamps of the El Torito boot catalog file get refreshed when the ISO
 is produced. They can be influenced by @minus{}@minus{}modification-date=.
