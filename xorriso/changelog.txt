@@ -17737,7 +17737,7 @@ xorriso/xorrisofs.info
 xorriso/xorrisofs.1
 New environment variable SOURCE_DATE_EPOCH
 
-  []
+16 Aug 2016  [5748]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
@@ -17747,6 +17747,39 @@ Updated change log and web page
 * New -report_system_area mode "gpt_disk_guid"
 * New -volume_date mode "all_file_dates"
 * New environment variable SOURCE_DATE_EPOCH
+
+
+2016.08.20.085236  [5749]
+xorriso/opts_d_h.c
+xorriso/findjob.h
+xorriso/iso_manip.c
+xorriso/xorriso.texi
+xorriso/xorriso.1
+xorriso/xorriso.info
+New -find action "set_to_mtime"
+
+2016.08.20.102601  [5750]
+xorriso/xorriso_private.h
+xorriso/opts_p_z.c
+xorriso/emulators.c
+xorriso/write_run.c
+xorriso/xorriso.texi
+xorriso/xorriso.1
+xorriso/xorriso.info
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.info
+xorriso/xorrisofs.1
+New -volume_date "all_file_dates" pseudo-timestamp "set_to_mtime"
+
+20 Aug 2016  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.4.5 - 2016.08.20.102601
+* New -find action "set_to_mtime"
+
 
 
   []

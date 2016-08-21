@@ -9,6 +9,7 @@ SVN trunk (to become libisoburn-1.4.6 or higher)
 * New bootspec "gpt_disk_guid=", new -as mkisofs option --gpt_disk_guid
 * New -report_system_area modes "gpt_disk_guid", "make_guid"
 * New environment variable SOURCE_DATE_EPOCH
+* New -find action "set_to_mtime"
 
 libisoburn-1.4.4.tar.gz  Fri Jul 01 2016
 ===============================================================================
