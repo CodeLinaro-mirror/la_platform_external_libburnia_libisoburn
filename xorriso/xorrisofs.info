@@ -1787,9 +1787,11 @@ MKISOFSRC may be used to point the program to a mkisofs startup file.
 SOURCE_DATE_EPOCH belongs to the specs of reproducible-builds.org.  It
 is supposed to be either undefined or to contain a decimal number which
 tells the seconds since january 1st 1970.  If it contains a number, then
-it is used as time value to set the default of -modification-date=,
--gpt_disk_guid, and -set_all_file_dates.  Startup files and program
-options can override the effect of SOURCE_DATE_EPOCH.
+it is used as time value to set the default of --modification-date=.
+--gpt_disk_guid defaults to "modification-date".  The default of
+--set_all_file_dates is then "set_to_mtime".
+Startup files and program options can override the effect of
+SOURCE_DATE_EPOCH.
 
 
 File: xorrisofs.info,  Node: Seealso,  Next: Bugreport,  Prev: Environ,  Up: Top
@@ -2337,10 +2339,10 @@ Node: ExIncBckAcc74583
 Node: ExBootable76272
 Node: Files80454
 Node: Environ81549
-Node: Seealso82251
-Node: Bugreport82902
-Node: Legal83495
-Node: CommandIdx84392
-Node: ConceptIdx99830
+Node: Seealso82320
+Node: Bugreport82971
+Node: Legal83564
+Node: CommandIdx84461
+Node: ConceptIdx99899
 
 End Tag Table

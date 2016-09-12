@@ -5070,10 +5070,11 @@ HOME is used to find xorriso and mkisofs startup files.
 SOURCE_DATE_EPOCH belongs to the specs of reproducible-builds.org.  It
 is supposed to be either undefined or to contain a decimal number which
 tells the seconds since january 1st 1970.  If it contains a number, then
-it is used as time value to set the default of -volume date "uuid",
--volume_date "all_file_dates", and it sets -boot_image "any"
-"gpt_disk_guid=" to "volume_date_uuid".  Startup files and program
-options can override the effect of SOURCE_DATE_EPOCH.
+it is used as time value to set the default of -volume date "uuid", sets
+-boot_image "any" "gpt_disk_guid=" to "volume_date_uuid", and
+-volume_date "all_file_dates" to "set_to_mtime",
+Startup files and program options can override the effect of
+SOURCE_DATE_EPOCH.
 
 
 File: xorriso.info,  Node: Seealso,  Next: Bugreport,  Prev: Environ,  Up: Top
@@ -5760,10 +5761,10 @@ Node: ExRestore260903
 Node: ExRecovery261849
 Node: Files262421
 Node: Environ263755
-Node: Seealso264447
-Node: Bugreport265164
-Node: Legal265755
-Node: CommandIdx266767
-Node: ConceptIdx283955
+Node: Seealso264461
+Node: Bugreport265178
+Node: Legal265769
+Node: CommandIdx266781
+Node: ConceptIdx283969
 
 End Tag Table
