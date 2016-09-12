@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.4.5, Aug 20, 2016"
+@c man .TH XORRISOFS 1 "Version 1.4.5, Sep 12, 2016"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1273,6 +1273,16 @@ xorriso composes the boot catalog according to the boot image
 files given and structured by options -b, -e, -el-torito-alt-boot,
 and @minus{}@minus{}efi-boot. Often it contains only one entry.
 @*
+Normally the boot images are data files inside the ISO filesystem. By
+special path "--interval:appended_partition_NNN:all::" it is possible to
+refer to an appended partition. The number NNN gives the partition number
+as used with the corresponding option -append_partition.
+E.g.:
+@*
+  -append_partition 2 0xef /tmp/efi.img
+@*
+  -e --interval:appended_partition_2:all::
+@*
 El Torito gets interpreted by boot facilities PC-BIOS and EFI.
 Most bootable GNU/Linux CDs are equipped with ISOLINUX or GRUB boot images
 for PC-BIOS.
@@ -1464,6 +1474,10 @@ The component Flags modifies the further interpretation:
 @*
 "imported_iso" demands to read from the -indev. This works only if -outdev
 is not the same as -indev. The Source component is ignored.
+@*
+"appended_partition_NNN" with a decimal number NNN works only for options
+which announce El Torito boot image paths: -b, -e, --efi-boot. The number gives
+the partition number as used with the corresponding option -append_partition.
 @*
 The component Interval consists of two byte address numbers separated  by a "-" character. E.g. "0-429" means to read bytes 0 to 429.
 @*
