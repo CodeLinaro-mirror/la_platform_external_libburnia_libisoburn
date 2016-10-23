@@ -17889,12 +17889,27 @@ xorriso/xorrecord.1
 xorriso/xorrecord.info
 Version leap to libisoburn-1.4.7
 
-16 Sep 2016  []
+16 Sep 2016  [5773]
 ChangeLog
 xorriso/changelog.txt
 Documented changes and release timestamp
 
 ------------------------------------ cycle  - xorriso-1.4.7 - 2016.09.16.193454
+
+
+17 Sep 2016  [5774]
+svn move -m Promoted branch to tag
+http://svn.libburnia-project.org/libisoburn/branches/1.4.6
+http://svn.libburnia-project.org/libisoburn/tags/1.4.6
+
+
+07 Oct 2016  [5775]
+libisoburn/libisoburn.ver
+Corrected sorting in libisoburn.ver
+
+  [] []
+xorriso/changelog.txt
+A first try to commit to git
 
 
   []
