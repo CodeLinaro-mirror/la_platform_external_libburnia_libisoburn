@@ -17907,10 +17907,24 @@ http://svn.libburnia-project.org/libisoburn/tags/1.4.6
 libisoburn/libisoburn.ver
 Corrected sorting in libisoburn.ver
 
-  [] []
+2016.10.23.095558  [76ac0d8]
 xorriso/changelog.txt
 A first try to commit to git
 
+2016.11.13.101258  [8adbb1d]
+xorriso/xorriso_private.h
+xorriso/base_obj.c
+xorriso/opts_a_c.c
+xorriso/emulators.c
+xorriso/iso_img.c
+xorriso/write_run.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.info
+xorriso/xorrisofs.1
+Bug fix: -as mkisofs -no-emul-boot without -boot-load-size defaulted to size 4
 
   []
 ChangeLog
@@ -17918,7 +17932,14 @@ xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.4.7 - 
+------------------------------------ cycle  - xorriso-1.4.7 - 2016.11.10.134753
+* Bug fix: -as mkisofs -no-emul-boot without -boot-load-size defaulted to size 4
+* Bug fix: -read_fs "norock" did not prevent reading of root Rock Ridge
+
+  []
+>>> doc/faq.wiki
+>>> Prepared some of the documentation for move to dev.lovelyhq.com
+
 
 
   []
