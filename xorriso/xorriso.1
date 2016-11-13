@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.4.7, Sep 16, 2016"
+.TH XORRISO 1 "Version 1.4.7, Nov 13, 2016"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -3324,7 +3324,9 @@ It controls the boot medium emulation code of a boot image.
 The default "no_emulation" is suitable for ISOLINUX, GRUB, FreeBSD cdboot.
 .br
 \fBload_size=\fR is a value which depends on the boot image.
-Default 2048 should be overridden only if a better value is known.
+Default is 2048 which matches the expectations of most boot images.
+The special value "full" means the full size of the boot image file
+rounded up to a multiple of 2048 bytes. Maximum is 33,552,384 bytes.
 .br
 \fBboot_info_table=on\fR causes address patching to bytes 8 to 63
 of the boot image which is given by "any" "bin_path=".

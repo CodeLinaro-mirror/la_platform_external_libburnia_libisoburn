@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.4.7, Sep 16, 2016"
+@c man .TH XORRISO 1 "Version 1.4.7, Nov 13, 2016"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -3865,7 +3865,9 @@ It controls the boot medium emulation code of a boot image.
 The default "no_emulation" is suitable for ISOLINUX, GRUB, FreeBSD cdboot.
 @*
 @strong{load_size=} is a value which depends on the boot image.
-Default 2048 should be overridden only if a better value is known.
+Default is 2048 which matches the expectations of most boot images.
+The special value "full" means the full size of the boot image file
+rounded up to a multiple of 2048 bytes. Maximum is 33,552,384 bytes.
 @*
 @strong{boot_info_table=on} causes address patching to bytes 8 to 63
 of the boot image which is given by "any" "bin_path=".
