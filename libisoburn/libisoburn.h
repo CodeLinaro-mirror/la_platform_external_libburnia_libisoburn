@@ -249,7 +249,7 @@ void isoburn_version(int *major, int *minor, int *micro);
 */
 #define isoburn_libisofs_req_major  1
 #define isoburn_libisofs_req_minor  4
-#define isoburn_libisofs_req_micro  6
+#define isoburn_libisofs_req_micro  7
 
 /** The minimum version of libburn to be used with this version of libisoburn
     at compile time.
@@ -257,7 +257,7 @@ void isoburn_version(int *major, int *minor, int *micro);
 */
 #define isoburn_libburn_req_major  1
 #define isoburn_libburn_req_minor  4
-#define isoburn_libburn_req_micro  6
+#define isoburn_libburn_req_micro  7
 
 /** The minimum compile time requirements of libisoburn towards libjte are
     the same as of a suitable libisofs towards libjte.

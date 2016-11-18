@@ -2982,6 +2982,7 @@ int Xorriso_update_iso_lba0(struct XorrisO *xorriso, int iso_lba, int isosize,
  } else {
    /* This is a regular superblock relocation. Write full 64 kB. */
    to_write= 64 * 1024;
+   burn_drive_reset_simulate(drive, xorriso->do_dummy);
    ret= burn_random_access_write(drive, (off_t) 0, head_buffer, to_write, 1);
    if(ret<=0) {
      Xorriso_process_msg_queues(xorriso,0);
