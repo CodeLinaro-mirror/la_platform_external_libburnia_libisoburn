@@ -1608,6 +1608,14 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Commands
           "pipe", "file", "link", "socket", "eltorito", and "Xotic"
           which matches what is not matched by the other types.
           Only the first letter is interpreted.  E.g.: -find / -type d
+     -maxdepth number :
+          Matches only files which are at most at the given depth level
+          relative to the iso_rr_path where -find starts.  That path
+          itself is at depth 0, its directory children are at 1, their
+          directory children at 2, and so on.
+     -mindepth number :
+          Matches only files which are at least at the given depth
+          level.
      -damaged :
           Matches files which use data blocks marked as damaged by a
           previous run of -check_media.  The damage info vanishes when a
@@ -5740,44 +5748,44 @@ Node: Insert52745
 Node: SetInsert63329
 Node: Manip72648
 Node: CmdFind82607
-Node: Filter100989
-Node: Writing105611
-Node: SetWrite115767
-Node: Bootable140526
-Node: Jigdo166026
-Node: Charset170285
-Node: Exception173614
-Node: DialogCtl179743
-Node: Inquiry182345
-Node: Navigate191133
-Node: Verify199428
-Node: Restore209306
-Node: Emulation217919
-Node: Scripting228378
-Node: Frontend236161
-Node: Examples245787
-Node: ExDevices246965
-Node: ExCreate247626
-Node: ExDialog248926
-Node: ExGrowing250197
-Node: ExModifying251006
-Node: ExBootable251516
-Node: ExCharset252071
-Node: ExPseudo252967
-Node: ExCdrecord253894
-Node: ExMkisofs254214
-Node: ExGrowisofs255571
-Node: ExException256725
-Node: ExTime257183
-Node: ExIncBackup257641
-Node: ExRestore261667
-Node: ExRecovery262613
-Node: Files263185
-Node: Environ264519
-Node: Seealso265225
-Node: Bugreport265942
-Node: Legal266533
-Node: CommandIdx267545
-Node: ConceptIdx284733
+Node: Filter101379
+Node: Writing106001
+Node: SetWrite116157
+Node: Bootable140916
+Node: Jigdo166416
+Node: Charset170675
+Node: Exception174004
+Node: DialogCtl180133
+Node: Inquiry182735
+Node: Navigate191523
+Node: Verify199818
+Node: Restore209696
+Node: Emulation218309
+Node: Scripting228768
+Node: Frontend236551
+Node: Examples246177
+Node: ExDevices247355
+Node: ExCreate248016
+Node: ExDialog249316
+Node: ExGrowing250587
+Node: ExModifying251396
+Node: ExBootable251906
+Node: ExCharset252461
+Node: ExPseudo253357
+Node: ExCdrecord254284
+Node: ExMkisofs254604
+Node: ExGrowisofs255961
+Node: ExException257115
+Node: ExTime257573
+Node: ExIncBackup258031
+Node: ExRestore262057
+Node: ExRecovery263003
+Node: Files263575
+Node: Environ264909
+Node: Seealso265615
+Node: Bugreport266332
+Node: Legal266923
+Node: CommandIdx267935
+Node: ConceptIdx285123
 
 End Tag Table
