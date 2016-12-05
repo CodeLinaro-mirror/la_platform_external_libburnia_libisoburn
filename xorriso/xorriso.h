@@ -1741,6 +1741,7 @@ int Xorriso_option_map(struct XorrisO *xorriso, char *disk_path,
                              1= -compare_l
                              2= -update_l
                              3= -extract_l
+                             4= -update_lxi  @since 1.4.8
 */
 /* @since 0.2.0 */
 int Xorriso_option_map_l(struct XorrisO *xorriso, int argc, char **argv,

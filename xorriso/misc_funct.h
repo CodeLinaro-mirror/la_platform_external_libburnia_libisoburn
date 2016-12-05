@@ -95,5 +95,11 @@ char *Xorriso__hide_mode_text(int hide_mode, int flag);
 */
 int Xorriso__to_upper(char *in, char *out, int out_size, int flag);
 
+/* @param flag bit0= prepend target_prefix even if source_prefix does not get
+                     removed
+*/
+int Xorriso__exchange_prefix(char *source_prefix, char *target_prefix,
+                             char *eff_source, char *eff_target, int flag);
+
 #endif /* ! Xorriso_pvt_misc_includeD */
 
