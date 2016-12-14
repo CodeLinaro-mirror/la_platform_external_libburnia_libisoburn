@@ -1134,6 +1134,10 @@ filesystem.
      Perform -update_r with each of the disk_path parameters.
      iso_rr_path will be composed from disk_path by replacing
      disk_prefix by iso_rr_prefix.
+-update_li iso_rr_prefix disk_prefix iso_rr_path [***]
+     Perform -update_r with each of the iso_rr_path parameters.
+     disk_path will be composed from iso_rr_path by replacing
+     iso_rr_prefix by disk_prefix.
 -update_lxi disk_prefix iso_rr_prefix disk_path [***]
      Perform -update_r with each of the disk_path parameters and with
      iso_rr_paths in the ISO filesystem which are derived from the
@@ -5225,7 +5229,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -chmod_r sets permissions in ISO image: Manip.              (line  66)
 * -chown sets ownership in ISO image:    Manip.               (line  43)
 * -chown_r sets ownership in ISO image:  Manip.               (line  47)
-* -clone copies ISO directory tree:      Insert.              (line 181)
+* -clone copies ISO directory tree:      Insert.              (line 185)
 * -close controls media closing:         SetWrite.            (line 401)
 * -close_damaged closes damaged track and session: Writing.   (line 164)
 * -close_filter_list bans filter registration: Filter.        (line  50)
@@ -5238,12 +5242,12 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -concat copies ISO file content:       Restore.             (line 118)
 * -copyright_file sets copyright file name: SetWrite.         (line 239)
 * -cpax copies files to disk:            Restore.             (line 100)
-* -cpr inserts like with cp -r:          Insert.              (line 160)
+* -cpr inserts like with cp -r:          Insert.              (line 164)
 * -cpx copies files to disk:             Restore.             (line  89)
-* -cp_clone copies ISO directory tree:   Insert.              (line 192)
+* -cp_clone copies ISO directory tree:   Insert.              (line 196)
 * -cp_rx copies file trees to disk:      Restore.             (line 103)
 * -cp_rx copies file trees to disk <1>:  Restore.             (line 111)
-* -cut_out inserts piece of data file:   Insert.              (line 135)
+* -cut_out inserts piece of data file:   Insert.              (line 139)
 * -data_cache_size adjusts read cache size: Loading.          (line 332)
 * -dev acquires one drive for input and output: AqDrive.      (line  12)
 * -devices gets list of drives:          Inquiry.             (line   7)
@@ -5304,7 +5308,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -list_formats lists available formats: Writing.             (line 129)
 * -list_profiles lists supported media:  Writing.             (line 177)
 * -list_speeds lists available write speeds: Writing.         (line 140)
-* -lns creates ISO symbolic link:        Insert.              (line 177)
+* -lns creates ISO symbolic link:        Insert.              (line 181)
 * -load addresses a particular session as input: Loading.     (line  33)
 * -local_charset sets terminal character set: Charset.        (line  57)
 * -logfile logs output channels to file: Frontend.            (line  19)
@@ -5321,7 +5325,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -map_single inserts path:              Insert.              (line  93)
 * -mark sets synchronizing message:      Frontend.            (line  23)
 * -md5 controls handling of MD5 sums:    Loading.             (line 182)
-* -mkdir creates ISO directory:          Insert.              (line 173)
+* -mkdir creates ISO directory:          Insert.              (line 177)
 * -modesty_on_drive keep drive buffer hungry: SetWrite.       (line 336)
 * -mount issues mount command for ISO session: Restore.       (line 146)
 * -mount_cmd composes mount command line: Inquiry.            (line  49)
@@ -5413,7 +5417,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -uid sets global ownership:            SetWrite.            (line 284)
 * -update inserts path if different:     Insert.              (line 100)
 * -update_l inserts paths if different:  Insert.              (line 120)
-* -update_l inserts paths if different <1>: Insert.           (line 124)
+* -update_l inserts paths if different <1>: Insert.           (line 128)
+* -update_li inserts paths if different: Insert.              (line 124)
 * -update_r inserts paths if different:  Insert.              (line 110)
 * -use_immed_bit controls use of Immed bit: SetWrite.         (line 374)
 * -use_readline enables readline for dialog: DialogCtl.       (line  26)
@@ -5483,9 +5488,9 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Dialog, EOF resistant, -named_pipe_loop: Frontend.          (line 119)
 * Dialog, line editing, -use_readline:   DialogCtl.           (line  26)
 * Dialog, terminal geometry, -page:      DialogCtl.           (line  18)
-* Directories, copy, -cp_clone:          Insert.              (line 192)
-* Directory, copy, -clone:               Insert.              (line 181)
-* Directory, create, -mkdir:             Insert.              (line 173)
+* Directories, copy, -cp_clone:          Insert.              (line 196)
+* Directory, copy, -clone:               Insert.              (line 185)
+* Directory, create, -mkdir:             Insert.              (line 177)
 * Directory, delete, -rmdir:             Manip.               (line  29)
 * disk_path, _definition:                Insert.              (line   6)
 * Drive, accessability, -drive_class:    Loading.             (line  73)
@@ -5568,7 +5573,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Insert, file exclusion, -quoted_not_list: SetInsert.        (line  66)
 * Insert, if different, -update:         Insert.              (line 100)
 * Insert, if different, -update_l:       Insert.              (line 120)
-* Insert, if different, -update_lxi:     Insert.              (line 124)
+* Insert, if different, -update_li:      Insert.              (line 124)
+* Insert, if different, -update_lxi:     Insert.              (line 128)
 * Insert, if different, -update_r:       Insert.              (line 110)
 * Insert, large file splitting, -split_size: SetInsert.       (line 143)
 * Insert, limit data file size, -file_size_limit: SetInsert.  (line   7)
@@ -5580,9 +5586,9 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Insert, paths from disk file, -map_l:  Insert.              (line  96)
 * Insert, paths from disk file, -path_list: Insert.           (line  81)
 * Insert, paths from disk file, -quoted_path_list: Insert.    (line  85)
-* Insert, paths, -cpr:                   Insert.              (line 160)
+* Insert, paths, -cpr:                   Insert.              (line 164)
 * Insert, pathspecs, -add:               Insert.              (line  44)
-* Insert, piece of data file, -cut_out:  Insert.              (line 135)
+* Insert, piece of data file, -cut_out:  Insert.              (line 139)
 * Interval reader for system area and partitions: Bootable.   (line  32)
 * ISO 9660, _definition:                 Model.               (line   6)
 * iso_rr_path, _definition:              Insert.              (line   7)
@@ -5697,7 +5703,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Sorting order, for -x, -list_arg_sorting: ArgSort.          (line  26)
 * SUN Disk Label, production:            Bootable.            (line 354)
 * SUN SPARC boot images, activation:     Bootable.            (line 427)
-* Symbolic link, create, -lns:           Insert.              (line 177)
+* Symbolic link, create, -lns:           Insert.              (line 181)
 * System area, _definition:              Bootable.            (line 200)
 * Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 278)
 * Table-of-content, show, -toc:          Inquiry.             (line  27)
@@ -5758,47 +5764,47 @@ Node: ArgSort27030
 Node: AqDrive28524
 Node: Loading32638
 Node: Insert52745
-Node: SetInsert64032
-Node: Manip73351
-Node: CmdFind83310
-Node: Filter102082
-Node: Writing106704
-Node: SetWrite116860
-Node: Bootable141619
-Node: Jigdo167119
-Node: Charset171378
-Node: Exception174707
-Node: DialogCtl180836
-Node: Inquiry183438
-Node: Navigate192226
-Node: Verify200521
-Node: Restore210399
-Node: Emulation219012
-Node: Scripting229471
-Node: Frontend237254
-Node: Examples246880
-Node: ExDevices248058
-Node: ExCreate248719
-Node: ExDialog250019
-Node: ExGrowing251290
-Node: ExModifying252099
-Node: ExBootable252609
-Node: ExCharset253164
-Node: ExPseudo254060
-Node: ExCdrecord254987
-Node: ExMkisofs255307
-Node: ExGrowisofs256664
-Node: ExException257818
-Node: ExTime258276
-Node: ExIncBackup258734
-Node: ExRestore262760
-Node: ExRecovery263706
-Node: Files264278
-Node: Environ265612
-Node: Seealso266318
-Node: Bugreport267035
-Node: Legal267626
-Node: CommandIdx268638
-Node: ConceptIdx285899
+Node: SetInsert64248
+Node: Manip73567
+Node: CmdFind83526
+Node: Filter102298
+Node: Writing106920
+Node: SetWrite117076
+Node: Bootable141835
+Node: Jigdo167335
+Node: Charset171594
+Node: Exception174923
+Node: DialogCtl181052
+Node: Inquiry183654
+Node: Navigate192442
+Node: Verify200737
+Node: Restore210615
+Node: Emulation219228
+Node: Scripting229687
+Node: Frontend237470
+Node: Examples247096
+Node: ExDevices248274
+Node: ExCreate248935
+Node: ExDialog250235
+Node: ExGrowing251506
+Node: ExModifying252315
+Node: ExBootable252825
+Node: ExCharset253380
+Node: ExPseudo254276
+Node: ExCdrecord255203
+Node: ExMkisofs255523
+Node: ExGrowisofs256880
+Node: ExException258034
+Node: ExTime258492
+Node: ExIncBackup258950
+Node: ExRestore262976
+Node: ExRecovery263922
+Node: Files264494
+Node: Environ265828
+Node: Seealso266534
+Node: Bugreport267251
+Node: Legal267842
+Node: CommandIdx268854
+Node: ConceptIdx286188
 
 End Tag Table

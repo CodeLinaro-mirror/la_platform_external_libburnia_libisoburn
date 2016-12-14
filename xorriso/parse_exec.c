@@ -593,7 +593,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "launch_frontend","ls","lsi","lsl","lsli","lsd","lsdi","lsdl","lsdli",
     "lsx","lslx","lsdx","lsdlx","map_l","mv","mvi","mkdir","mkdiri",
     "not_paths","rm","rmi","rm_r","rm_ri","rmdir","rmdiri",
-    "update_l","update_lx","update_lxi",
+    "update_l","update_li","update_lx","update_lxi",
     "setfacl","setfacli","setfacl_list","setfacl_listi",
     "setfacl_r","setfacl_ri","setfattr","setfattri",
     "setfattr_list","setfattr_listi","setfattr_r","setfattr_ri",
@@ -718,7 +718,7 @@ int Xorriso_cmd_sorting_rank(struct XorrisO *xorriso,
    "disk_pattern", "add_plainly",
    "mkdir", "lns", "add", "path_list", "quoted_path_list",
    "map", "map_single", "map_l", "update", "update_r",
-   "update_l", "update_lx", "update_lxi",
+   "update_l", "update_li", "update_lx", "update_lxi",
    "cut_out", "cpr", 
    "clone", "cp_clone",
 
@@ -1943,6 +1943,9 @@ if (0) {
 
  } else if(strcmp(cmd,"update_l") == 0 || strcmp(cmd,"update_lx") == 0) {
    ret= Xorriso_option_map_l(xorriso, argc, argv, idx, 2<<8);
+
+ } else if(strcmp(cmd,"update_li") == 0) {
+   ret= Xorriso_option_map_l(xorriso, argc, argv, idx, 5 << 8);
 
  } else if(strcmp(cmd,"update_lxi") == 0) {
    ret= Xorriso_option_map_l(xorriso, argc, argv, idx, 4 << 8);
