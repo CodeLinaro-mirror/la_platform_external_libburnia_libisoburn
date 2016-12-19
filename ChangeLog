@@ -3,6 +3,11 @@ SVN trunk (to become libisoburn-1.4.8 or higher)
 * Bug fix: -as mkisofs -no-emul-boot without -boot-load-size defaulted to
            size 4, instead of full boot image size
 * Bug fix: -read_fs "norock" did not prevent reading of root Rock Ridge info
+* Bug fix: Mix of absolute and relative disk paths could cause SIGSEGV with
+           pattern expansion
+* New -find tests -maxdepth and -mindepth
+* New commands -update_lxi and -update_li
+
 
 libisoburn-1.4.6.tar.gz  Fri Sep 16 2016
 ===============================================================================
