@@ -311,6 +311,8 @@ then
     AC_DEFINE([LIBJTE_WITH_ZLIB], [])
 fi
 
+# There are Linuxes with no public generic SCSI interface
+LIBBURNIA_CHECK_LINUX_SCSI
 
 # libjte source is included in GNU xorriso. Enable it if zlib is enabled.
 AH_TEMPLATE([Xorriso_with_libjtE],
