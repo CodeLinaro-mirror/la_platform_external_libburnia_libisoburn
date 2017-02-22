@@ -1350,11 +1350,13 @@ File: xorriso.info,  Node: SetInsert,  Next: Manip,  Prev: Insert,  Up: Commands
 -overwrite "on"|"nondir"|"off"
      Allow or disallow overwriting of existing files in the ISO image by
      files with the same name.
-     With setting "off", name collisions cause FAILURE events.  With
-     setting "nondir", only directories are protected by such events,
-     other existing file types get treated with -rm before the new file
-     gets added.  Setting "on" enables automatic -rm_r.  I.e.  a
-     non-directory can replace an existing directory and all its
+     With setting "off", name collisions with at least one non-directory
+     file cause FAILURE events.  Collisions of two directories lead to
+     merging of their file lists.
+     With setting "nondir", only directories are protected by such
+     events, other existing file types get treated with -rm before the
+     new file gets added.  Setting "on" enables automatic -rm_r.  I.e.
+     a non-directory can replace an existing directory and all its
      subordinates.
      If restoring of files is enabled, then the overwrite rule applies
      to the target file objects on disk as well, but "on" is downgraded
@@ -5404,7 +5406,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
                                                               (line  66)
 * -sleep waits for a given time span:    Scripting.           (line 113)
 * -speed set write speed:                SetWrite.            (line 301)
-* -split_size enables large file splitting: SetInsert.        (line 143)
+* -split_size enables large file splitting: SetInsert.        (line 145)
 * -status shows current settings:        Scripting.           (line  44)
 * -status_history_max curbs -status history: Scripting.       (line  52)
 * -stdio_sync controls stdio buffer:     SetWrite.            (line 386)
@@ -5576,7 +5578,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Insert, if different, -update_li:      Insert.              (line 124)
 * Insert, if different, -update_lxi:     Insert.              (line 128)
 * Insert, if different, -update_r:       Insert.              (line 110)
-* Insert, large file splitting, -split_size: SetInsert.       (line 143)
+* Insert, large file splitting, -split_size: SetInsert.       (line 145)
 * Insert, limit data file size, -file_size_limit: SetInsert.  (line   7)
 * Insert, links or mount points, -follow: SetInsert.          (line  69)
 * Insert, meaning of = with -add, -pathspecs: SetInsert.      (line 115)
@@ -5765,46 +5767,46 @@ Node: AqDrive28524
 Node: Loading32638
 Node: Insert52745
 Node: SetInsert64248
-Node: Manip73567
-Node: CmdFind83526
-Node: Filter102298
-Node: Writing106920
-Node: SetWrite117076
-Node: Bootable141835
-Node: Jigdo167335
-Node: Charset171594
-Node: Exception174923
-Node: DialogCtl181052
-Node: Inquiry183654
-Node: Navigate192442
-Node: Verify200737
-Node: Restore210615
-Node: Emulation219228
-Node: Scripting229687
-Node: Frontend237470
-Node: Examples247096
-Node: ExDevices248274
-Node: ExCreate248935
-Node: ExDialog250235
-Node: ExGrowing251506
-Node: ExModifying252315
-Node: ExBootable252825
-Node: ExCharset253380
-Node: ExPseudo254276
-Node: ExCdrecord255203
-Node: ExMkisofs255523
-Node: ExGrowisofs256880
-Node: ExException258034
-Node: ExTime258492
-Node: ExIncBackup258950
-Node: ExRestore262976
-Node: ExRecovery263922
-Node: Files264494
-Node: Environ265828
-Node: Seealso266534
-Node: Bugreport267251
-Node: Legal267842
-Node: CommandIdx268854
-Node: ConceptIdx286188
+Node: Manip73680
+Node: CmdFind83639
+Node: Filter102411
+Node: Writing107033
+Node: SetWrite117189
+Node: Bootable141948
+Node: Jigdo167448
+Node: Charset171707
+Node: Exception175036
+Node: DialogCtl181165
+Node: Inquiry183767
+Node: Navigate192555
+Node: Verify200850
+Node: Restore210728
+Node: Emulation219341
+Node: Scripting229800
+Node: Frontend237583
+Node: Examples247209
+Node: ExDevices248387
+Node: ExCreate249048
+Node: ExDialog250348
+Node: ExGrowing251619
+Node: ExModifying252428
+Node: ExBootable252938
+Node: ExCharset253493
+Node: ExPseudo254389
+Node: ExCdrecord255316
+Node: ExMkisofs255636
+Node: ExGrowisofs256993
+Node: ExException258147
+Node: ExTime258605
+Node: ExIncBackup259063
+Node: ExRestore263089
+Node: ExRecovery264035
+Node: Files264607
+Node: Environ265941
+Node: Seealso266647
+Node: Bugreport267364
+Node: Legal267955
+Node: CommandIdx268967
+Node: ConceptIdx286301
 
 End Tag Table
