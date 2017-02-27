@@ -3065,6 +3065,16 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
+ is_default= (xorriso->iso_mbr_part_type == -1);
+ sprintf(line, "-boot_image any iso_mbr_part_type=");
+ if(xorriso->iso_mbr_part_type == -1)
+   sprintf(line + strlen(line), "default\n");
+ else
+   sprintf(line + strlen(line), "0x%-2.2x\n",
+           (unsigned int) xorriso->iso_mbr_part_type);
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
  is_default= (xorriso->gpt_guid_mode == 0);
  sprintf(line, "-boot_image any gpt_disk_guid=%s",
          xorriso->gpt_guid_mode == 0 ? "random" :

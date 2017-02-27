@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2016 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2017 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -1857,7 +1857,8 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "              |\"partition_cyl_align=\"|\"mbr_force_bootable=\"",
 "              |\"system_area=\"|\"partition_table=on|off\"",
 "              |\"partition_entry=\"|\"appended_part_as=\"",
-"              |\"part_like_isohybrid=\"|\"gpt_disk_guid=\"",
+"              |\"part_like_isohybrid=\"|\"iso_mbr_part_type=\"",
+"              |\"gpt_disk_guid=\"",
 "              |\"chrp_boot_part=on|off=\"|\"prep_boot_part=\"",
 "              |\"efi_boot_part=\"|\"efi_boot_part=--efi-boot-image\"",
 "              |\"mips_path=\"|\"mipsel_path=\"|\"mips_discard\"",

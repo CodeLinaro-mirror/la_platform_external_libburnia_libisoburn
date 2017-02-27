@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.4.7, Feb 22, 2017"
+@c man .TH XORRISO 1 "Version 1.4.7, Feb 26, 2017"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -69,7 +69,7 @@
 xorriso - creates, loads, manipulates and writes ISO 9660 filesystem images
 with Rock Ridge extensions.
 
-Copyright @copyright{} 2007 - 2016 Thomas Schmitt
+Copyright @copyright{} 2007 - 2017 Thomas Schmitt
 
 @quotation
 Permission is granted to distrubute this text freely.
@@ -3982,6 +3982,15 @@ No MBR partition  of type 0xee emerges, even if GPT gets produced.
 Gaps between GPT and APM partitions will not be filled by more partitions.
 Appended partitions get mentioned in APM if other APM partitions emerge.
 @*
+@strong{-boot_image any iso_mbr_part_type=}number sets the partition type
+of the MBR partition which represents the ISO or at least protects it.
+Number may be 0x00 to 0xff. The text "default" re-enables the default types
+of the various occasions to create an ISO MBR partition.
+@*
+This is without effect if no such partition emerges by other settings or
+if the partition type is prescribed mandatorily like 0xee for GPT protective
+MBR or 0x96 for CHRP.
+@*
 @strong{grub2_mbr=}disk_path works like "any" system_area= with additional
 patching for modern GRUB MBRs. The content start address of the first boot
 image is converted to a count of 512 byte blocks, and an offset of 4 is added.
@@ -7164,7 +7173,7 @@ Thomas Schmitt <scdbackup@@gmx.net>
 for libburnia-project.org
 @c man .SH COPYRIGHT
 @section Copyright
-Copyright (c) 2007 - 2016 Thomas Schmitt
+Copyright (c) 2007 - 2017 Thomas Schmitt
 @*
 Permission is granted to distribute this text freely. It shall only be
 modified in sync with the technical properties of @command{xorriso}.
