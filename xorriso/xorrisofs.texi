@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.4.7, Nov 09, 2016"
+@c man .TH XORRISOFS 1 "Version 1.4.7, Feb 26, 2017"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -68,7 +68,7 @@
 @copying
 xorrisofs -  Emulation of ISO 9660 program mkisofs by program xorriso
 
-Copyright @copyright{} 2011 - 2016 Thomas Schmitt
+Copyright @copyright{} 2011 - 2017 Thomas Schmitt
 
 @quotation
 Permission is granted to distrubute this text freely.
@@ -1606,6 +1606,18 @@ No MBR partition of type 0xee emerges, even if GPT gets produced.
 Gaps between GPT and APM partitions will not be filled by more partitions.
 Appended partitions get mentioned in APM if other APM partitions emerge.
 @c man .TP
+@item -iso_mbr_part_type "default"|number
+@kindex -iso_mbr_part_type   Set type of ISO MBR partition
+@cindex Bootability, type of ISO MBR partition, -iso_mbr_part_type
+Set the partition type
+of the MBR partition which represents the ISO or at least protects it.
+Number may be 0x00 to 0xff. The text "default" re-enables the default types
+of the various occasions to create an ISO MBR partition.
+@*
+This is without effect if no such partition emerges by other settings or
+if the partition type is prescribed mandatorily like 0xee for GPT protective
+MBR or 0x96 for CHRP.
+@c man .TP
 @item @minus{}@minus{}protective-msdos-label
 @kindex @minus{}@minus{}protective-msdos-label   Patch System Area partition table
 @cindex Bootability, patch System Area partition table, @minus{}@minus{}protective-msdos-label
@@ -2767,7 +2779,7 @@ Thomas Schmitt <scdbackup@@gmx.net>
 for libburnia-project.org
 @c man .SH COPYRIGHT
 @section Copyright
-Copyright (c) 2011 - 2016 Thomas Schmitt
+Copyright (c) 2011 - 2017 Thomas Schmitt
 @*
 Permission is granted to distribute this text freely. It shall only be
 modified in sync with the technical properties of xorriso. If you make use
