@@ -2003,7 +2003,7 @@ int isoburn_igopt_get_part_like_isohybrid(struct isoburn_imgen_opts *opts,
 int isoburn_igopt_set_iso_mbr_part_type(struct isoburn_imgen_opts *opts,
                                         int part_type);
 
-/** Inquire the current setting of isoburn_igopt_set_part_like_isohybrid().
+/** Inquire the current setting of isoburn_igopt_set_iso_mbr_part_type().
     @since 1.4.8
     @param opts
            The option set to be inquired.
