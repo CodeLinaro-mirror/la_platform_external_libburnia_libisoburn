@@ -17990,36 +17990,116 @@ New command -update_li
 xorriso/xorriso_main.c
 Changed in usage text "option" to "command"
 
-  []
+19 Dec 2016  [85c51db] [5787]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.4.7 - 
+------------------------------------ cycle  - xorriso-1.4.7 - 2016.12.19.195610
 * Bug fix: Mix of absolute and relative disk paths could cause SIGSEGV with
            pattern expansion
 * New -find tests -maxdepth and -mindepth
 * New commands -update_lxi and -update_li
 
 
-  []
+23 Dec 2016  [fa3ee61] [5788]
+frontend/grub-mkrescue-sed.sh
+New grub-mkrescue-sed.sh mode "gpt_appended"
+
+23 Dec 2016  [08b316d] [5789]
+frontend/grub-mkrescue-sed.sh
+Changed default mode of grub-mkrescue-sed.sh to "mbr_only"
+
+23 Dec 2016  [783e706] [5790]
+frontend/grub-mkrescue-sed.sh
+Changed in grub-mkrescue-sed.sh default of MKRESCUE_SED_PROTECTIVE to "no"
+
+27 Jan 2017  [aa34637] [5793]
+acinclude.m4
+xorriso/configure_ac.txt
+COPYRIGHT
+Detecting Linux systems without generic SCSI support by scsi/scsi.h
+
+27 Jan 2017  [3cac9fe] [5794]
+acinclude.m4
+Small adjustement for previous commit
+
+27 Jan 2017  [db36ca5] [5796]
+xorriso/configure_ac.txt
+Disable multi-threading in libjte of GNU xorriso if pthread_cancel() is missing
+
+29 Jan 2017  [9d912df] [5799]
+xorriso/man_xorriso_to_html.sh
+Corrected in HTML man page a flaw with headline about Blind Growing
+
+2017.02.13.145207  [0ec0ba8] [5803]
+xorriso/drive_mgt.c
+xorriso/write_run.c
+Properly refusing on Pseudo Overwritable formatted BD-R
+
+22 Feb 2017  [caedaa8] [5804]
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+Clarified effect of -overwite mode "off"
+
+2017.02.27.091402  [0d07bd1] [5805]
+libisoburn/libisoburn.h
+libisoburn/isoburn.h
+libisoburn/isoburn.c
+libisoburn/libisoburn.ver
+New API calls isoburn_igopt_set_iso_mbr_part_type(), isoburn_igopt_get_iso_mbr_part_type()
+
+2017.02.27.092840  [f3b8515] [5806]
+libisoburn/libisoburn.h
+Corrected an error in description of isoburn_igopt_get_iso_mbr_part_type()
+
+2017.02.27.093756  [3a41524] [5807]
+xorriso/xorriso_private.h
+xorriso/base_obj.c
+xorriso/opts_a_c.c
+xorriso/opts_d_h.c
+xorriso/text_io.c
+xorriso/write_run.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+New -boot_image bootspec iso_mbr_part_type=
+
+2017.02.27.094332  [274715a] [5808]
+xorriso/emulators.c
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.info
+xorriso/xorrisofs.1
+New -as mkisofs option -iso_mbr_part_type
+
+------------------------------------ cycle  - xorriso-1.4.7 - 2017.02.27.094332
+* Properly refusing on Pseudo Overwritable formatted BD-R
+* New API calls isoburn_igopt_set_iso_mbr_part_type(),
+  isoburn_igopt_get_iso_mbr_part_type()
+* New -boot_image bootspec iso_mbr_part_type=
+* New -as mkisofs option -iso_mbr_part_type
+
+  [] []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+  [] []
 >>> doc/faq.wiki
 >>> Prepared some of the documentation for move to dev.lovelyhq.com
 
-  []
+  [] []
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
 ------------------------------------ cycle  - xorriso-1.4.7 - 
-* Bug fix: Mix of absolute and relative disk paths could cause SIGSEGV with
-           pattern expansion
-* New -find tests -maxdepth and -mindepth
 
-
-  []
+  [] []
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt

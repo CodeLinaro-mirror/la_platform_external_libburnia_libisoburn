@@ -7,6 +7,11 @@ SVN trunk (to become libisoburn-1.4.8 or higher)
            pattern expansion
 * New -find tests -maxdepth and -mindepth
 * New commands -update_lxi and -update_li
+* New API calls isoburn_igopt_set_iso_mbr_part_type(),
+  isoburn_igopt_get_iso_mbr_part_type()
+* New -boot_image bootspec iso_mbr_part_type=
+* New -as mkisofs option -iso_mbr_part_type
+* Properly refusing on Pseudo Overwritable formatted BD-R
 
 
 libisoburn-1.4.6.tar.gz  Fri Sep 16 2016
