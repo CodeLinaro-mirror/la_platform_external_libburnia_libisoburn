@@ -339,7 +339,7 @@ AC_ARG_ENABLE(jtethreads,
 if test x$LIBJTE_DEF = xyes
 then
     if test "x$enable_jtethreads" = xyes; then
-        mem_LDFLAGs="$LDFLAGS"
+        mem_LDFLAGS="$LDFLAGS"
         LDFLAGS="$LDFLAGS $THREAD_LIBS"
         AC_MSG_CHECKING([for pthread_cancel()]) 
         AC_TRY_LINK([#include <pthread.h>],
