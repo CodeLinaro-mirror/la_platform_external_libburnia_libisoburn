@@ -181,7 +181,7 @@ See its Tcl code for getting an idea how this gets achieved.
 
 The script is part of the tarball and gets installed by make install. If a
 xorriso distro package does not install it, you may get it directly from
-  http://libburnia-project.org/export/head/libisoburn/trunk/frontend/xorriso-tcltk
+  https://dev.lovelyhq.com/libburnia/libisoburn/blob/master/frontend/xorriso-tcltk
 
 Further there is the C program frontend/frontend_pipes_xorriso.c which
 forks a xorriso process and shows similar communication gestures as
@@ -306,7 +306,7 @@ libburnia-project.org
 By Mario Danic           <mario.danic@gmail.com>,
    Vreixo Formoso        <metalpain2002@yahoo.es>
    Thomas Schmitt        <scdbackup@gmx.net>
-Copyright (C) 2006-2015 Mario Danic, Vreixo Formoso, Thomas Schmitt.
+Copyright (C) 2006-2017 Mario Danic, Vreixo Formoso, Thomas Schmitt.
 
 We will not raise any legal protest to dynamic linking of our libraries
 with applications that are not under GPL, as long as they fulfill
