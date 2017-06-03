@@ -11,6 +11,7 @@ SVN trunk (to become libisoburn-1.4.8 or higher)
   isoburn_igopt_get_iso_mbr_part_type()
 * New -boot_image bootspec iso_mbr_part_type=
 * New -as mkisofs option -iso_mbr_part_type
+* New -as mkisofs option -eltorito-platform
 * Properly refusing on Pseudo Overwritable formatted BD-R
 
 
