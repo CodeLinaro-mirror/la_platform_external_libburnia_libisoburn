@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISOFS 1 "Version 1.4.7, Feb 26, 2017"
+.TH XORRISOFS 1 "Version 1.4.7, Jun 03, 2017"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -987,6 +987,13 @@ options before an eventual \-eltorito\-alt\-boot.
 Perform \-eltorito\-alt\-boot, option \-e with the given
 iso_rr_path, \-no\-emul\-boot, and again \-eltorito\-alt\-boot. This gesture is
 used for achieving EFI\-bootability of the GRUB2 rescue CD.
+.TP
+\fB\-eltorito-platform\fR "x86"|"PPC"|"Mac"|"efi"|0xnn|nnn
+Perform option \-eltorito\-alt\-boot and set the Platform Id number for the next
+option \-b or \-eltorito\-boot. The number may be chosen by a platform name or by
+a number between 0 and 255 (0x00 and 0xFF). "x86" = 0 is for PC\-BIOS,
+"PPC" = 1 for some PowerPC systems, "Mac" = 2 for some MacIntosh systems,
+"efi" = 0xEF for EFI on modern PCs with x86 compatible CPUs or others.
 .TP
 \fB\-boot-load-size\fR number|"full"
 Set the number of 512\-byte blocks to be loaded at boot time

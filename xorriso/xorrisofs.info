@@ -881,6 +881,13 @@ the System Area.
      Perform -eltorito-alt-boot, option -e with the given iso_rr_path,
      -no-emul-boot, and again -eltorito-alt-boot.  This gesture is used
      for achieving EFI-bootability of the GRUB2 rescue CD.
+-eltorito-platform "x86"|"PPC"|"Mac"|"efi"|0xnn|nnn
+     Perform option -eltorito-alt-boot and set the Platform Id number
+     for the next option -b or -eltorito-boot.  The number may be chosen
+     by a platform name or by a number between 0 and 255 (0x00 and
+     0xFF). "x86" = 0 is for PC-BIOS, "PPC" = 1 for some PowerPC
+     systems, "Mac" = 2 for some MacIntosh systems, "efi" = 0xEF for EFI
+     on modern PCs with x86 compatible CPUs or others.
 -boot-load-size number|"full"
      Set the number of 512-byte blocks to be loaded at boot time from
      the boot image in the current catalog entry.
@@ -1897,13 +1904,13 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 
 * --acl Recording of ACLs:               SetExtras.           (line  95)
 * --application_use set Application Use field: ImageId.       (line  79)
-* --boot-catalog-hide Hide El Torito boot catalog: Bootable.  (line 112)
+* --boot-catalog-hide Hide El Torito boot catalog: Bootable.  (line 119)
 * --efi-boot El Torito EFI boot image:   Bootable.            (line  59)
 * --embedded-boot Fill System Area e.g. by MBR: SystemArea.   (line  79)
 * --emul-toc enable table-of-content emulation: SetProduct.   (line  33)
 * --for_backup Enable backup fidelity:   SetExtras.           (line  92)
 * --gpt_disk_guid GPT GUID:              SystemArea.          (line 228)
-* --grub2-boot-info Patch El Torito boot image: Bootable.     (line 100)
+* --grub2-boot-info Patch El Torito boot image: Bootable.     (line 107)
 * --grub2-mbr Install modern GRUB2 MBR:  SystemArea.          (line  81)
 * --grub2-sparc-core SUN SPARC core file: SystemArea.         (line 283)
 * --hardlinks Recording of hardlink relations: SetExtras.     (line 116)
@@ -1949,9 +1956,9 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -b El Torito PC-BIOS boot image:       Bootable.            (line  38)
 * -B SUN SPARC boot images:              SystemArea.          (line 268)
 * -biblio set Biblio File path:          ImageId.             (line  62)
-* -boot-info-table Patch El Torito boot image: Bootable.      (line  95)
-* -boot-load-size El Torito boot image load size: Bootable.   (line  63)
-* -c El Torito boot catalog name:        Bootable.            (line 105)
+* -boot-info-table Patch El Torito boot image: Bootable.      (line 102)
+* -boot-load-size El Torito boot image load size: Bootable.   (line  70)
+* -c El Torito boot catalog name:        Bootable.            (line 112)
 * -C set load address and write address offset: Loading.      (line  25)
 * -cdrecord-params set load address and write address offset: Loading.
                                                               (line  46)
@@ -1973,10 +1980,11 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -efi-boot-part EFI boot partition:     SystemArea.          (line 218)
 * -eltorito-alt-boot begin next boot catalog entry: Bootable. (line  47)
 * -eltorito-boot El Torito PC-BIOS boot image: Bootable.      (line  45)
-* -eltorito-catalog El Torito boot catalog name: Bootable.    (line 110)
-* -eltorito-id El Torito boot section id string: Bootable.    (line  84)
+* -eltorito-catalog El Torito boot catalog name: Bootable.    (line 117)
+* -eltorito-id El Torito boot section id string: Bootable.    (line  91)
+* -eltorito-platform El Torito Platform Id: Bootable.         (line  63)
 * -eltorito-selcrit El Torito boot selection criteria: Bootable.
-                                                              (line  91)
+                                                              (line  98)
 * -exclude exclude disk files from inserting: SetInsert.      (line  37)
 * -exclude-list exclude disk files from inserting: SetInsert. (line  44)
 * -f follow symbolic links on disk:      SetInsert.           (line  22)
@@ -1990,7 +1998,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -graft-points enable target=source pathspecs: SetInsert.    (line  28)
 * -gui increase frequency of pacifier messages: Miscellaneous.
                                                               (line  29)
-* -hard-disk-boot El Torito boot image emulation: Bootable.   (line  74)
+* -hard-disk-boot El Torito boot image emulation: Bootable.   (line  81)
 * -help list supported options:          Miscellaneous.       (line  21)
 * -hfs-bless HFS+ blessing ppc_bootdir:  SetExtras.           (line 201)
 * -hfs-bless-by HFS+ blessing:           SetExtras.           (line 191)
@@ -2053,7 +2061,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -mips-boot MIPS Big Endian boot image: SystemArea.          (line 257)
 * -mipsel-boot MIPS Little Endian boot image: SystemArea.     (line 263)
 * -N omit version number in ISO file names: SetCompl.         (line  64)
-* -no-emul-boot El Torito boot image emulation: Bootable.     (line  77)
+* -no-emul-boot El Torito boot image emulation: Bootable.     (line  84)
 * -no-pad do not add zeros to ISO tree:  SetProduct.          (line  93)
 * -o set output file address:            SetProduct.          (line   8)
 * -old-exclude exclude disk files from inserting: SetInsert.  (line  42)
@@ -2134,17 +2142,17 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Block address, set sorting weight, --sort-weight-patterns: SetProduct.
                                                               (line  76)
 * Bootability, boot catalog hidden, --boot-catalog-hide: Bootable.
-                                                              (line 112)
+                                                              (line 119)
 * Bootability, boot catalog name, -c, -eltorito-catalog: Bootable.
-                                                              (line 105)
+                                                              (line 112)
 * Bootability, boot image emulation, -hard-disk-boot: Bootable.
-                                                              (line  74)
+                                                              (line  81)
 * Bootability, boot image load size, -boot-load-size: Bootable.
-                                                              (line  63)
+                                                              (line  70)
 * Bootability, boot image patching, --grub2-boot-info: Bootable.
-                                                              (line 100)
+                                                              (line 107)
 * Bootability, boot image patching, -boot-info-table: Bootable.
-                                                              (line  95)
+                                                              (line 102)
 * Bootability, bootable MBR partition, --mbr-force-bootable: SystemArea.
                                                               (line 139)
 * Bootability, control, --grub2-sparc-core: SystemArea.       (line 283)
@@ -2153,6 +2161,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Bootability, control, -b, -eltorito-boot: Bootable.         (line  38)
 * Bootability, control, -B, -sparc-boot: SystemArea.          (line 268)
 * Bootability, control, -e:              Bootable.            (line  53)
+* Bootability, control, -eltorito-platform: Bootable.         (line  63)
 * Bootability, control, -hppa-bootloader: SystemArea.         (line 295)
 * Bootability, control, -hppa-cmdline:   SystemArea.          (line 289)
 * Bootability, control, -hppa-hdrversion: SystemArea.         (line 303)
@@ -2162,9 +2171,9 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Bootability, control, -mips-boot:      SystemArea.          (line 257)
 * Bootability, control, -mipsel-boot:    SystemArea.          (line 263)
 * Bootability, El Torito section id string, -eltorito-id: Bootable.
-                                                              (line  84)
-* Bootability, El Torito selection criteria, -eltorito-selcrit: Bootable.
                                                               (line  91)
+* Bootability, El Torito selection criteria, -eltorito-selcrit: Bootable.
+                                                              (line  98)
 * Bootability, fill System Area e.g. by MBR, -G, --embedded-boot, -generic-boot: SystemArea.
                                                               (line  68)
 * Bootability, for CHRP, -chrp-boot-part: SystemArea.         (line 241)
@@ -2182,7 +2191,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
                                                               (line 108)
 * Bootability, next entry, -eltorito-alt-boot: Bootable.      (line  47)
 * Bootability, no boot image emulation, -no-emul-boot: Bootable.
-                                                              (line  77)
+                                                              (line  84)
 * Bootability, partitions like with isohybrid, -part_like_isohybrid: SystemArea.
                                                               (line 120)
 * Bootability, patch System Area partition table, --protective-msdos-label: SystemArea.
@@ -2352,24 +2361,24 @@ Node: SetExtras21966
 Node: SetHide32539
 Node: ImageId33843
 Node: Bootable38125
-Node: SystemArea43896
-Node: Charset61048
-Node: Jigdo62073
-Node: Miscellaneous66350
-Node: Examples67995
-Node: ExSimple68489
-Node: ExGraft68972
-Node: ExMkisofs70272
-Node: ExGrowisofs71538
-Node: ExIncBackup72728
-Node: ExIncBckAcc75889
-Node: ExBootable77578
-Node: Files81760
-Node: Environ82855
-Node: Seealso83626
-Node: Bugreport84277
-Node: Legal84870
-Node: CommandIdx85767
-Node: ConceptIdx101342
+Node: SystemArea44351
+Node: Charset61503
+Node: Jigdo62528
+Node: Miscellaneous66805
+Node: Examples68450
+Node: ExSimple68944
+Node: ExGraft69427
+Node: ExMkisofs70727
+Node: ExGrowisofs71993
+Node: ExIncBackup73183
+Node: ExIncBckAcc76344
+Node: ExBootable78033
+Node: Files82215
+Node: Environ83310
+Node: Seealso84081
+Node: Bugreport84732
+Node: Legal85325
+Node: CommandIdx86222
+Node: ConceptIdx101870
 
 End Tag Table
