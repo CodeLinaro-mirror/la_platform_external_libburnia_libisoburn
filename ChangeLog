@@ -5,6 +5,7 @@ SVN trunk (to become libisoburn-1.4.8 or higher)
 * Bug fix: -read_fs "norock" did not prevent reading of root Rock Ridge info
 * Bug fix: Mix of absolute and relative disk paths could cause SIGSEGV with
            pattern expansion
+* Bug fix: --mbr-force-bootable did not get into effect with -append_partition
 * New -find tests -maxdepth and -mindepth
 * New commands -update_lxi and -update_li
 * New API calls isoburn_igopt_set_iso_mbr_part_type(),
