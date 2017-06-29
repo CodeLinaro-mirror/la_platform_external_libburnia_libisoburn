@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.4.7, Jun 03, 2017"
+@c man .TH XORRISOFS 1 "Version 1.4.7, Jun 29, 2017"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1646,6 +1646,10 @@ MBR partition of type other than 0xee or 0xef.
 If no such partition exists, then no bootflag is set, unless
 @minus{}@minus{}mbr-force-bootable forces creation of a dummy partition
 of type 0x00 which covers only the first block of the ISO image.
+@*
+If no bootable MBR is indicated by other options and a partition gets created
+by -append_partition, then @minus{}@minus{}mbr-force-bootable causes a
+bootflag like it would do with e.g. @minus{}@minus{}protective-msdos-label.
 @c man .TP
 @item -partition_offset 2kb_block_adr
 @kindex -partition_offset   Make mountable by partition 1
