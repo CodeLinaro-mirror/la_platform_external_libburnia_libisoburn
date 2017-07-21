@@ -1180,7 +1180,7 @@ int Xorriso_mount(struct XorrisO *xorriso, char *dev, int adr_mode,
      if(WIFEXITED(status) && WEXITSTATUS(status) != 0) {
        sprintf(xorriso->info_text,
                "-mount : mount command failed with exit value %d",
-               (int) WEXITSTATUS(ret));
+               (int) WEXITSTATUS(status));
        Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
        ret= 0; goto ex;
      }
