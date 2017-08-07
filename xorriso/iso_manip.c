@@ -4008,7 +4008,7 @@ int Xorriso_hfsplus_file_creator_type(struct XorrisO *xorriso, char *path,
  int ret;
  IsoNode *node;
 
- if(in_node == NULL && !(flag * 1)) {
+ if(in_node == NULL && !(flag & 1)) {
    ret= Xorriso_node_from_path(xorriso, NULL, path, &node, 0);
    if(ret <= 0)
      return(ret);
