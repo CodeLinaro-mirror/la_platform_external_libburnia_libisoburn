@@ -59,6 +59,22 @@ count_lines()
 }
 
 #############################################
+# copied from releng/inc/releng_getopts.inc which is not included here.
+boldify() {
+ if which tput >/dev/null 2>&1
+ then
+   tput smso || dummy_variable=1
+ fi
+}
+
+unboldify() {
+ if which tput >/dev/null 2>&1
+ then
+   tput rmso || dummy_variable=1
+ fi
+}
+
+#############################################
 print_usage()
 {
 cat << HLP
@@ -162,9 +178,9 @@ fi
          *)
            exit_value=2
 	   printf "done in ${TS} sec. "
-           which tput >/dev/null 2>&1 && tput smso
+           boldify
            printf "FAIL -> EXIT CODE $RET"
-           which tput >/dev/null 2>&1 && tput rmso
+           unboldify
            echo
            ;;
     esac
@@ -236,10 +252,10 @@ fi
  fi
  
  #
- which tput >/dev/null 2>&1 && tput smso
+ boldify
  echo # | tee -a ${CLOG}
  echo "${SELF}: Leaving the following cruft in ${GEN_DATA_DIR}:" # | tee -a ${CLOG}
- which tput >/dev/null 2>&1 && tput rmso
+ unboldify
  ls -lth "${GEN_DATA_DIR}" # | tee -a ${CLOG}
 
  # Fin

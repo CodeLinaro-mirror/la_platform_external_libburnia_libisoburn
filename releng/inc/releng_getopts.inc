@@ -43,12 +43,18 @@ EOF
 
 #############################################
 boldify() {
- if which tput >/dev/null 2>&1; then tput smso; fi
+ if which tput >/dev/null 2>&1
+ then
+   tput smso || dummy_variable=1
+ fi
 }
 
 #############################################
 unboldify() {
- if which tput >/dev/null 2>&1; then tput rmso; fi
+ if which tput >/dev/null 2>&1
+ then
+   tput rmso || dummy_variable=1
+ fi
 }
 
 #############################################
