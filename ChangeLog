@@ -1,4 +1,4 @@
-SVN trunk (to become libisoburn-1.4.8 or higher)
+libisoburn-1.4.8.tar.gz  Tue Sep 12 2017
 ===============================================================================
 * Bug fix: -as mkisofs -no-emul-boot without -boot-load-size defaulted to
            size 4, instead of full boot image size
@@ -17,7 +17,6 @@ SVN trunk (to become libisoburn-1.4.8 or higher)
 * New -as mkisofs option -iso_mbr_part_type
 * New -as mkisofs option -eltorito-platform
 * Properly refusing on Pseudo Overwritable formatted BD-R
-
 
 libisoburn-1.4.6.tar.gz  Fri Sep 16 2016
 ===============================================================================

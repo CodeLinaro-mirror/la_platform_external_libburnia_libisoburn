@@ -18180,8 +18180,7 @@ releng/run_all_auto
 releng/inc/releng_getopts.inc
 Bug fix: ./run_all_auto aborted on kojipkgs.fedoraproject.org on tput attempt. Thanks Robert Scheck.
 
-
-14 Aug 2017  []
+14 Aug 2017  [e8b387c]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
@@ -18193,9 +18192,62 @@ Updated change log and web page
            Regression by libisofs 1.4.4.
 
 
+2017.08.24.102256  [e74b04a]
+xorriso/iso_img.c
+Issue iso_mbr_part_type info with -report_system_area "cmd" and "as_mkisofs"
+
+2017.08.24.102427  [047b8db]
+xorriso/write_run.c
+Accept partition interval strings of type "imported_iso" for multi-session
+
+06 Sep 2017  [650c015]
+doc/faq.wiki
+doc/partition_offset.wiki
+doc/qemu_xorriso.wiki
+Updated libisoburn doc/*.wiki files by current publicly shown files
+
+2017.09.09.142818  [ea8a759]
+xorriso/iso_img.c
+Made sure only legal ECMA-119 timestrings come
+from -report_system_area as_mkisofs
+
+2017.09.10.164942  [3813a74]
+xorriso/iso_img.c
+Prevented in -report_system_area "as_mkisofs" a confusion
+about -appended_part_as_gpt and -part_like_isohybrid
+
+2017.09.12.143001  [19e1303]
+configure.ac
+README
+libisoburn/libisoburn.h
+xorriso/README_gnu_xorriso
+xorriso/xorriso.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_main.c
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+frontend/xorriso-tcltk
+xorriso/xorriso_timestamp.h
+xorriso/xorriso.texi 
+xorriso/xorriso.1 
+xorriso/xorriso.info 
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.1
+xorriso/xorrisofs.info
+xorriso/xorrecord.texi
+xorriso/xorrecord.1
+xorriso/xorrecord.info
+Version leap to libisoburn-1.4.8
+
   []
->>> doc/faq.wiki
->>> Prepared some of the documentation for move to dev.lovelyhq.com
+ChangeLog
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+----------------------------------- release - xorriso-1.4.8 - 2017.09.12.143001
+
+
 
   []
 ChangeLog
@@ -18203,7 +18255,14 @@ xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.4.7 - 
+------------------------------------ cycle  - xorriso-1.4.9 - 
+  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.4.9 - 
 
 
 **********************************************************************
