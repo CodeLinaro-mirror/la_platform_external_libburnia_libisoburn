@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.4.7, Jun 29, 2017"
+.TH XORRISO 1 "Version 1.4.8, Sep 12, 2017"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -4119,10 +4119,11 @@ drive can be "indev" or "outdev" to indicate already acquired drives,
 or it can be the path of a not yet acquired drive.
 Prefix "stdio:" for non\-MMC drives is not mandatory.
 .br
-entity must be either "sbsector" with the superblock sector address as id,
+For entity and id, see also command \-load. They must be either "sbsector" with
+the superblock sector address as id,
 or "track" with a track number as id, or "session" with a session number,
-or "volid" with a search pattern for the volume id, or "auto" with any text
-as id. 
+or "volid" with a search pattern for the volume id, or "auto" with which
+any text as id mounts the first track of the last session.
 .br
 path will be used as mount point and must already exist as a directory on disk.
 .br
