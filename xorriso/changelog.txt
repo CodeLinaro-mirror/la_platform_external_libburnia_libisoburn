@@ -18240,14 +18240,67 @@ xorriso/xorrecord.1
 xorriso/xorrecord.info
 Version leap to libisoburn-1.4.8
 
-  []
+12 Sep 2017  [0e85c8c]
 ChangeLog
 xorriso/changelog.txt
 Documented changes and release timestamp
 
+12 Sep 2017  [5d5e7be]
+libisoburn/libisoburn.h
+Making a forgotten version leap change in libisoburn.h
+
+12 Sep 2017  [8c4f8da]
+releng/releng_generated_data/placeholder
+Making a directory which was not copied from SVN to git
+
+
 ----------------------------------- release - xorriso-1.4.8 - 2017.09.12.143001
+* Bug fix: -as mkisofs -no-emul-boot without -boot-load-size defaulted to size 4
+* Bug fix: -read_fs "norock" did not prevent reading of root Rock Ridge
+* Bug fix: Mix of absolute and relative disk paths could cause SIGSEGV with
+           pattern expansion
+* Bug fix: --mbr-force-bootable did not get into effect with -append_partition
+* Bug fix: Exit value of failed -mount command was reported as 0
+* Bug fix: -boot_image actions "keep" and "patch" did not work any more.
+           Regression by libisofs 1.4.4.
+* New -find tests -maxdepth and -mindepth
+* New commands -update_lxi and -update_li
+* Properly refusing on Pseudo Overwritable formatted BD-R
+* New API calls isoburn_igopt_set_iso_mbr_part_type(),
+  isoburn_igopt_get_iso_mbr_part_type()
+* New -boot_image bootspec iso_mbr_part_type=
+* New -as mkisofs option -iso_mbr_part_type
+* New -as mkisofs option -eltorito-platform
 
 
+2017.09.13.094536  [bc544e0]
+configure.ac
+libisoburn/libisoburn.h
+xorriso/README_gnu_xorriso
+xorriso/xorriso.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_main.c
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+frontend/xorriso-tcltk
+xorriso/xorriso_timestamp.h
+xorriso/xorriso.texi 
+xorriso/xorriso.1 
+xorriso/xorriso.info 
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.1
+xorriso/xorrisofs.info
+xorriso/xorrecord.texi
+xorriso/xorrecord.1
+xorriso/xorrecord.info
+Version leap to libisoburn-1.4.9
+
+13 Sep 2017  []
+ChangeLog
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+------------------------------------ cycle  - xorriso-1.4.9 - 2017.09.13.094536
 
   []
 ChangeLog
