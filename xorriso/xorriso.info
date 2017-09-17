@@ -371,7 +371,7 @@ firmware and the involved boot loaders, e.g.  GRUB2 or ISOLINUX. A MBR
 contains boot code and a partition table.  The new MBR of a follow-up
 session can get in effect only on overwriteable media.
 MBR is read by PC-BIOS when booting from USB stick or hard disk, and by
-PowerPC CHRP or PReP when booting.  An MBR partiton with type 0xee
+PowerPC CHRP or PReP when booting.  An MBR partition with type 0xee
 indicates the presence of GPT.
 Emulation -as mkisofs supports the example options out of the ISOLINUX
 wiki, the options used in GRUB script grub-mkrescue, and the example in
@@ -5771,54 +5771,54 @@ Node: Media6346
 Node: Methods9033
 Node: Drives11619
 Node: Extras15561
-Node: Processing20029
-Node: Dialog23664
-Node: Commands25353
-Node: ArgSort27030
-Node: AqDrive28524
-Node: Loading32638
-Node: Insert52745
-Node: SetInsert64248
-Node: Manip73680
-Node: CmdFind83639
-Node: Filter102411
-Node: Writing107033
-Node: SetWrite117189
-Node: Bootable141948
-Node: Jigdo168120
-Node: Charset172379
-Node: Exception175708
-Node: DialogCtl181837
-Node: Inquiry184439
-Node: Navigate193323
-Node: Verify201618
-Node: Restore211496
-Node: Emulation220109
-Node: Scripting230568
-Node: Frontend238351
-Node: Examples247977
-Node: ExDevices249155
-Node: ExCreate249816
-Node: ExDialog251116
-Node: ExGrowing252387
-Node: ExModifying253196
-Node: ExBootable253706
-Node: ExCharset254261
-Node: ExPseudo255157
-Node: ExCdrecord256084
-Node: ExMkisofs256404
-Node: ExGrowisofs257761
-Node: ExException258915
-Node: ExTime259373
-Node: ExIncBackup259831
-Node: ExRestore263857
-Node: ExRecovery264803
-Node: Files265375
-Node: Environ266709
-Node: Seealso267418
-Node: Bugreport268135
-Node: Legal268726
-Node: CommandIdx269738
-Node: ConceptIdx287072
+Node: Processing20030
+Node: Dialog23665
+Node: Commands25354
+Node: ArgSort27031
+Node: AqDrive28525
+Node: Loading32639
+Node: Insert52746
+Node: SetInsert64249
+Node: Manip73681
+Node: CmdFind83640
+Node: Filter102412
+Node: Writing107034
+Node: SetWrite117190
+Node: Bootable141949
+Node: Jigdo168121
+Node: Charset172380
+Node: Exception175709
+Node: DialogCtl181838
+Node: Inquiry184440
+Node: Navigate193324
+Node: Verify201619
+Node: Restore211497
+Node: Emulation220110
+Node: Scripting230569
+Node: Frontend238352
+Node: Examples247978
+Node: ExDevices249156
+Node: ExCreate249817
+Node: ExDialog251117
+Node: ExGrowing252388
+Node: ExModifying253197
+Node: ExBootable253707
+Node: ExCharset254262
+Node: ExPseudo255158
+Node: ExCdrecord256085
+Node: ExMkisofs256405
+Node: ExGrowisofs257762
+Node: ExException258916
+Node: ExTime259374
+Node: ExIncBackup259832
+Node: ExRestore263858
+Node: ExRecovery264804
+Node: Files265376
+Node: Environ266710
+Node: Seealso267419
+Node: Bugreport268136
+Node: Legal268727
+Node: CommandIdx269739
+Node: ConceptIdx287073
 
 End Tag Table
