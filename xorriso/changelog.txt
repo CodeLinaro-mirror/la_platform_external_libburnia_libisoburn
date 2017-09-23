@@ -18295,12 +18295,33 @@ xorriso/xorrecord.1
 xorriso/xorrecord.info
 Version leap to libisoburn-1.4.9
 
-13 Sep 2017  []
+13 Sep 2017  [187d796]
 ChangeLog
 xorriso/changelog.txt
-Documented changes and release timestamp
+Updated change log and web page
 
 ------------------------------------ cycle  - xorriso-1.4.9 - 2017.09.13.094536
+
+
+17 Sep 2017  [2e560d1]
+xorriso/xorriso.texi 
+xorriso/xorriso.1 
+xorriso/xorriso.info 
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.1
+xorriso/xorrisofs.info
+Corrected spelling errors found by lintian
+
+  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.4.9 - 2017.09.23.074650
+* Bug fix: Reading beyond array end for HFS+ production caused SIGSEGV with
+           FreeBSD 11 CLANG -O2. Thanks ASX of GhostBSD.
+
 
   []
 ChangeLog
@@ -18309,6 +18330,8 @@ xorriso/changelog.txt
 Updated change log and web page
 
 ------------------------------------ cycle  - xorriso-1.4.9 - 
+
+
   []
 ChangeLog
 xorriso/xorriso_eng.html
