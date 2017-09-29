@@ -237,12 +237,14 @@ nodist_pkgconfig_DATA = \
 man_MANS = \
 	xorriso/xorriso.1 \
 	xorriso/xorrisofs.1 \
-	xorriso/xorrecord.1
+	xorriso/xorrecord.1 \
+	xorriso/xorriso-tcltk.1
 
 info_TEXINFOS = \
 	xorriso/xorriso.texi \
 	xorriso/xorrisofs.texi \
-	xorriso/xorrecord.texi
+	xorriso/xorrecord.texi \
+	xorriso/xorriso-tcltk.texi
 
 # To have a file in releng_generated_data. If the directory itself is listed
 # in Makefile.am EXTRA_DIST, then its .svn subdir gets into the tarball.

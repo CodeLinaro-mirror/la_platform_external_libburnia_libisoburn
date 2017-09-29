@@ -314,12 +314,14 @@ indent: $(indent_files)
 man_MANS = \
 	xorriso/xorriso.1 \
 	xorriso/xorrisofs.1 \
-	xorriso/xorrecord.1
+	xorriso/xorrecord.1 \
+	xorriso/xorriso-tcltk.1
 
 info_TEXINFOS = \
 	xorriso/xorriso.texi \
 	xorriso/xorrisofs.texi \
-	xorriso/xorrecord.texi
+	xorriso/xorrecord.texi \
+	xorriso/xorriso-tcltk.texi
 
 EXTRA_DIST = \
 	xorriso.pc.in \
