@@ -325,8 +325,11 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, char *show_adr,
      aquire_flag|= 512;
    if(!(xorriso->do_aaip & 1))
      aquire_flag|= 32;
-   if((xorriso->ino_behavior & (1 | 2)) && !(xorriso->do_aaip & (4 | 32)))
+   if((xorriso->ino_behavior & (1 | 2)) && !(xorriso->do_aaip & (4 | 32))) {
      aquire_flag|= 64;
+   } else if(xorriso->do_aaip & 1024) {
+     aquire_flag|= 1024;
+   }
    if(flag & 128)
      aquire_flag|= 256;
    burn_preset_device_open(xorriso->drives_exclusive |

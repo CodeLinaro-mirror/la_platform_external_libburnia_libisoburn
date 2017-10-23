@@ -2189,10 +2189,13 @@ int Xorriso_option_xattr(struct XorrisO *xorriso, char *mode, int flag)
 {
  int ret;
 
+ xorriso->do_aaip&= ~(4 | 8 | 1024);
  if(strcmp(mode, "off")==0)
-   xorriso->do_aaip&= ~12;
- else if(strcmp(mode, "on")==0)
+   ;
+ else if(strcmp(mode, "on") == 0 || strcmp(mode, "user") == 0)
    xorriso->do_aaip|= (4 | 8);
+ else if(strcmp(mode, "any")==0)
+   xorriso->do_aaip|= (4 | 8 | 1024);
  else {
    sprintf(xorriso->info_text, "-xattr: unknown mode '%s'", mode);
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);

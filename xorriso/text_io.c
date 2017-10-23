@@ -3696,7 +3696,9 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
  is_default= ((xorriso->do_aaip & (2 | 8)) == 0);
- sprintf(line,"-xattr %s\n", (xorriso->do_aaip & 4 ? "on" : "off"));
+ sprintf(line,"-xattr %s\n", (xorriso->do_aaip & 4 ?
+                                xorriso->do_aaip & 1024 ? "any" : "on"
+                              : "off"));
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
  is_default= ((xorriso->do_aaip & (16 | 32 | 64)) == 0);

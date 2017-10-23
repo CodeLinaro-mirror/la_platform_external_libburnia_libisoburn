@@ -1593,10 +1593,13 @@ int Xorriso_option_follow(struct XorrisO *xorriso, char *mode, int flag);
 /* Command -for_backup is a shortcut for
      Xorriso_option_hardlinks(xorriso, "on", 0);
      Xorriso_option_acl(xorriso, "on", 0);
-     Xorriso_option_xattr(xorriso, "on", 0);
+     Xorriso_option_xattr(xorriso, "any", 0);
      Xorriso_option_md5(xorriso, "on", 0);
 */
 /* @since 0.4.0 */
+/* xattr "any"
+   @since 1.5.0
+*/
 
 /* Command -fs */
 /* @since 0.1.0 */

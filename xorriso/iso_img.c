@@ -47,6 +47,8 @@ int Xorriso_set_ignore_aclea(struct XorrisO *xorriso, int flag)
  hflag= (~xorriso->do_aaip) & 1;
  if((xorriso->ino_behavior & (1 | 2)) && !(xorriso->do_aaip & (4 | 16)))
    hflag|= 2; 
+ if(xorriso->do_aaip & 1024)
+   hflag|= 8;
  iso_image_set_ignore_aclea(volume, hflag);
  return(1);
 }
