@@ -617,7 +617,7 @@ int Xorriso_genisofs_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "-omit-version-number", "-rational-rock", "-rock", "-translation-table",
     "-untranslated-filenames", "-verbose", "-version", "-g", "-h",
     "-no-mac-files", "-chrp-boot",
-    "--hardlinks", "--acl", "--xattr", "--md5", "--for_backup",
+    "--hardlinks", "--acl", "--xattr", "--xattr-any", "--md5", "--for_backup",
     "--protective-msdos-label", "--boot-catalog-hide", "--no-emul-toc",
     "--emul-toc", "-disallow_dir_id_ext", "--old-empty",
     "--old-root-no-md5", "--old-root-devno", "--old-root-no-ino",
@@ -830,6 +830,7 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 "  --hardlinks                 Record eventual hard link relations of files",
 "  --acl                       Record eventual ACLs of files",
 "  --xattr                     Record eventual user space xattr of files",
+"  --xattr-any                 Record xattr of any namespace, not only user.",
 "  --md5                       Compute and record MD5 checksums of data files",
 "  --scdbackup_tag PATH NAME   With --md5 record a scdbackup checksum tag",
 "  --for_backup                Use all options which improve backup fidelity",
@@ -1552,6 +1553,8 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
      Xorriso_option_acl(xorriso, "on", 0);
    } else if(strcmp(argpt, "--xattr")==0) {
      Xorriso_option_xattr(xorriso, "on", 0);
+   } else if(strcmp(argpt, "--xattr-any")==0) {
+     Xorriso_option_xattr(xorriso, "any", 0);
    } else if(strcmp(argpt, "--md5")==0) {
      Xorriso_option_md5(xorriso, "on", 0);
    } else if(strcmp(argpt, "--scdbackup_tag")==0) {
@@ -1982,6 +1985,7 @@ not_enough_args:;
    } else if(strcmp(argpt, "--hardlinks")==0 ||
              strcmp(argpt, "--acl")==0 ||
              strcmp(argpt, "--xattr")==0 ||
+             strcmp(argpt, "--xattr-any")==0 ||
              strcmp(argpt, "--md5")==0 ||
              strcmp(argpt, "--for_backup")==0) {
      /* was already handled in first argument scan */;
