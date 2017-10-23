@@ -6,7 +6,7 @@
 /*
   libisofs related functions of libisoburn.
 
-  Copyright 2007 - 2011  Vreixo Formoso Lopes <metalpain2002@yahoo.es>
+  Copyright 2007 - 2017  Vreixo Formoso Lopes <metalpain2002@yahoo.es>
                          Thomas Schmitt <scdbackup@gmx.net>
   Provided under GPL version 2 or later.
 */
@@ -143,7 +143,7 @@ int isoburn_read_image(struct burn_drive *d,
                        struct isoburn_read_opts *read_opts, 
                        IsoImage **image)
 {
- int ret, int_num, dummy;
+ int ret, int_num, dummy, ignore_aclea= 0;
  IsoReadOpts *ropts= NULL;
  IsoReadImageFeatures *features= NULL;
  uint32_t ms_block;
@@ -188,11 +188,11 @@ create_blank_image:;
        isoburn_report_iso_error(ret, "Cannot create image", 0, "FATAL", 0);
        goto ex;
      }
-     iso_image_set_ignore_aclea(*image,
-                         (!!(read_opts->noacl)) | ((!!read_opts->noea) << 1) );
      new_image= *image;
    } else {
      /* Blank new image for the drive */
+     if(o->image != NULL)
+       ignore_aclea= iso_image_get_ignore_aclea(o->image);
      iso_image_unref(o->image);
      ret = iso_image_new("ISOIMAGE", &o->image);
      if (ret < 0) {
@@ -203,9 +203,7 @@ create_blank_image:;
        *image = o->image;
        iso_image_ref(*image); /*protects object from premature free*/
      }
-     iso_image_set_ignore_aclea(o->image,
-                         (!!(read_opts->noacl)) | ((!!read_opts->noea) << 1) );
-
+     iso_image_set_ignore_aclea(o->image, ignore_aclea);
      ret= isoburn_root_defaults(o->image, 0);
      if(ret <= 0)
        goto ex;

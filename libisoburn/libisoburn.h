@@ -249,7 +249,7 @@ void isoburn_version(int *major, int *minor, int *micro);
 */
 #define isoburn_libisofs_req_major  1
 #define isoburn_libisofs_req_minor  4
-#define isoburn_libisofs_req_micro  8
+#define isoburn_libisofs_req_micro  9
 
 /** The minimum version of libburn to be used with this version of libisoburn
     at compile time.
@@ -440,7 +440,7 @@ int isoburn_drive_scan_and_grab(struct burn_drive_info *drive_infos[],
                   bit4= do not emulate table of content on overwriteable media
                   bit5= ignore ACL from external filesystems
                   bit6= ignore POSIX Extended Attributes from external
-                        filesystems
+                        filesystems (xattr)
                   bit7= pretend read-only profile and scan for table of content
                   bit8= re-assess already acquired (*drive_infos)[0] rather
                         than acquiring adr
@@ -449,6 +449,9 @@ int isoburn_drive_scan_and_grab(struct burn_drive_info *drive_infos[],
                         Do not demand a valid superblock at LBA 0, ignore it in
                         favor of one at LBA 32, and scan until end of medium.
                         @since 1.2.6
+                 bit10= if not bit6: accept all xattr namespaces from external
+                                     filesystems, not only "user.".
+                        @since 1.5.0
     @return       1 = success , 0 = drive not found , <0 = other error
 
     Please excuse the typo "aquire" in the function name.
