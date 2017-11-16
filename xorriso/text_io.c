@@ -3934,7 +3934,7 @@ int Xorriso_pacifier_callback(struct XorrisO *xorriso, char *what_done,
            "Thank you for being patient for");
  } else if(todo<=0.0) {
    if(count<10000000)
-     sprintf(count_text, "%.f", (double) count);
+     sprintf(count_text, "%7.f", (double) count);
    else
      Sfile_scale((double) count, count_text, 7, 1e5, 1);
    sprintf(xorriso->info_text, "%s %s%s in",
