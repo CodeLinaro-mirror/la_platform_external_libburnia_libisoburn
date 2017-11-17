@@ -3,6 +3,10 @@ git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
 ===============================================================================
 * Bug fix: Reading beyond array end for HFS+ production caused SIGSEGV with
            FreeBSD 11 CLANG -O2. Thanks ASX of GhostBSD.
+* New bit10 of isoburn_drive_aquire() to accept all xattr namespaces
+* New -xattr mode "any" to process all xattr namespaces of local filesystem
+* New -as mkisofs option --xattr-any
+* New -as mkisofs options -uid and -gid
 
 libisoburn-1.4.8.tar.gz  Tue Sep 12 2017
 ===============================================================================
