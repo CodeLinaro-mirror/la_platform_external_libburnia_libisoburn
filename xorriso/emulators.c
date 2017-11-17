@@ -806,6 +806,8 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 "                              Disable deep directory relocation (violates ISO9660)",
 "  -hide-rr-moved              Relocate deep directories to /.rr_moved",
 "  -rr_reloc_dir NAME          Set deep directory relocation target in root",
+"  -uid uid                    Make the owner of all files this uid.",
+"  -gid gid                    Make the group owner of all files this gid.",
 "  -o FILE, -output FILE       Set output file name",
 "  -m GLOBFILE, -exclude GLOBFILE",
 "                              Exclude file name",
@@ -2258,6 +2260,22 @@ rr_reloc_dir:;
 
    } else if(strcmp(argpt, "-gui") == 0) {
      /* was already handled in first argument scan */;
+
+   } else if(strcmp(argpt, "-uid") == 0) {
+     if(i + 1 >= argc)
+       goto not_enough_args;
+     i++;
+     ret= Xorriso_option_uid(xorriso, argv[i], 0);
+     if(ret <= 0)
+       goto problem_handler_2;
+
+   } else if(strcmp(argpt, "-gid") == 0) {
+     if(i + 1 >= argc)
+       goto not_enough_args;
+     i++;
+     ret= Xorriso_option_gid(xorriso, argv[i], 0);
+     if(ret <= 0)
+       goto problem_handler_2;
 
    } else if(argpt[0]=='-' && argpt[1]!=0) {
      ret= Xorriso_genisofs_fused_options(xorriso, whom, argv[i] + 1,

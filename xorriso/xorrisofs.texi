@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.4.9, Oct 10, 2017"
+@c man .TH XORRISOFS 1 "Version 1.4.9, Nov 17, 2017"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -594,6 +594,20 @@ them roughly in the same order if the write method of modifying is applied.
 Like @minus{}@minus{}sort-weight-list , but expanding the iso_rr_paths as
 shell parser patterns and applying @minus{}@minus{}sort-weight to each
 matching file.
+@c man .TP
+@item -uid number|name
+@kindex -uid   ownership for all files
+@cindex Ownership, for all files, -uid
+Use the given number or locally existing user name as owner id of all files
+and directories in the emerging filesystem.
+Empty name or name "-" revoke this feature.
+@c man .TP
+@item -gid number|name
+@kindex -gid   group assignment for all files
+@cindex Group, for all files, -gid
+Use the given number or locally existing group name as group id of all files
+and directories in the emerging filesystem.
+Empty name or name "-" revoke this feature.
 @c man .TP
 @item -dir-mode mode
 @kindex -dir-mode   permissions for all directories

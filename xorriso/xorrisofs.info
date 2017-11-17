@@ -394,6 +394,14 @@ File: xorrisofs.info,  Node: SetProduct,  Next: SetCompl,  Prev: SetInsert,  Up:
 --sort-weight-patterns disk_path
      Like --sort-weight-list , but expanding the iso_rr_paths as shell
      parser patterns and applying --sort-weight to each matching file.
+-uid number|name
+     Use the given number or locally existing user name as owner id of
+     all files and directories in the emerging filesystem.  Empty name
+     or name "-" revoke this feature.
+-gid number|name
+     Use the given number or locally existing group name as group id of
+     all files and directories in the emerging filesystem.  Empty name
+     or name "-" revoke this feature.
 -dir-mode mode
      Set the access permissions for all directories in the image to the
      given mode which is either an octal number beginning with "0" or a
@@ -1941,7 +1949,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * --norock disable Rock Ridge production: SetExtras.          (line  28)
 * --no_rc do not execute startup files:  Miscellaneous.       (line  18)
 * --old-empty old block addresses for empty files: SetProduct.
-                                                              (line  97)
+                                                              (line 105)
 * --old-root-devno enable disk idevno with -old-root: SetInsert.
                                                               (line  84)
 * --old-root-no-ino disable disk ino with -old-root: SetInsert.
@@ -1991,7 +1999,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -D allow deep directory hierachies:    SetExtras.           (line  60)
 * -d omit trailing dot in ISO file names: SetCompl.           (line  50)
 * -dev set path for loading existing ISO image: Loading.      (line  23)
-* -dir-mode permissions for all directories: SetProduct.      (line  79)
+* -dir-mode permissions for all directories: SetProduct.      (line  87)
 * -disable-deep-relocation allow deep directory hierachies: SetExtras.
                                                               (line  72)
 * -disallow_dir_id_ext enforce ISO level 1 directory names: SetCompl.
@@ -2008,13 +2016,14 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -exclude exclude disk files from inserting: SetInsert.      (line  37)
 * -exclude-list exclude disk files from inserting: SetInsert. (line  44)
 * -f follow symbolic links on disk:      SetInsert.           (line  22)
-* -file-mode permissions for all data files: SetProduct.      (line  84)
+* -file-mode permissions for all data files: SetProduct.      (line  92)
 * -file_name_limit curbs length of file names: SetExtras.     (line  49)
 * -follow-links follow symbolic links on disk: SetInsert.     (line  26)
 * -full-iso9660-filenames allow 31 characters in ISO file names: SetCompl.
                                                               (line  59)
 * -G Fill System Area e.g. by MBR:       SystemArea.          (line  68)
 * -generic-boot Fill System Area e.g. by MBR: SystemArea.     (line  77)
+* -gid group assignment for all files:   SetProduct.          (line  83)
 * -graft-points enable target=source pathspecs: SetInsert.    (line  28)
 * -gui increase frequency of pacifier messages: Miscellaneous.
                                                               (line  29)
@@ -2082,7 +2091,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -mipsel-boot MIPS Little Endian boot image: SystemArea.     (line 266)
 * -N omit version number in ISO file names: SetCompl.         (line  64)
 * -no-emul-boot El Torito boot image emulation: Bootable.     (line  86)
-* -no-pad do not add zeros to ISO tree:  SetProduct.          (line  93)
+* -no-pad do not add zeros to ISO tree:  SetProduct.          (line 101)
 * -o set output file address:            SetProduct.          (line   8)
 * -old-exclude exclude disk files from inserting: SetInsert.  (line  42)
 * -old-root enable incremental insertion: SetInsert.          (line  60)
@@ -2094,7 +2103,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line  21)
 * -p set Preparer Id:                    ImageId.             (line  47)
 * -P set Publisher Id:                   ImageId.             (line  28)
-* -pad add 300 KiB of zeros to ISO tree: SetProduct.          (line  86)
+* -pad add 300 KiB of zeros to ISO tree: SetProduct.          (line  94)
 * -partition_cyl_align Image size alignment: SystemArea.      (line 178)
 * -partition_hd_cyl MBR heads per cylinder: SystemArea.       (line 161)
 * -partition_offset Make mountable by partition 1: SystemArea.
@@ -2126,6 +2135,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -transparent-compression enable recognition of zisofs files: SetInsert.
                                                               (line  53)
 * -U very relaxed filename rules:        SetCompl.            (line  27)
+* -uid ownership for all files:          SetProduct.          (line  79)
 * -untranslated-filenames very relaxed filename rules: SetCompl.
                                                               (line  34)
 * -untranslated_name_len untranslated file names: SetCompl.   (line  36)
@@ -2246,6 +2256,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * GPT, mark appended partitions, -appended_part_as_gpt: SystemArea.
                                                               (line 209)
 * GPT, _definition:                      SystemArea.          (line  13)
+* Group, for all files, -gid:            SetProduct.          (line  83)
 * HFS+, enables production:              SetExtras.           (line 164)
 * HFS+, issue blessing ppc_bootdir, -hfs-bless: SetExtras.    (line 215)
 * HFS+, issue blessing, -hfs-bless-by:   SetExtras.           (line 205)
@@ -2327,15 +2338,16 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
                                                               (line 150)
 * Options, list, -help:                  Miscellaneous.       (line  21)
 * Output file, set address, -o, -output: SetProduct.          (line   8)
-* Padding, 300 KiB, -pad:                SetProduct.          (line  86)
-* Padding, disable, --old-empty:         SetProduct.          (line  97)
-* Padding, disable, -no-pad:             SetProduct.          (line  93)
+* Ownership, for all files, -uid:        SetProduct.          (line  79)
+* Padding, 300 KiB, -pad:                SetProduct.          (line  94)
+* Padding, disable, --old-empty:         SetProduct.          (line 105)
+* Padding, disable, -no-pad:             SetProduct.          (line 101)
 * pathspec, enable target=source, -graft-points: SetInsert.   (line  28)
 * pathspec, read list of, --quoted_path_list: SetInsert.      (line  12)
 * pathspec, read list of, -path-list:    SetInsert.           (line   8)
 * pathspec, _definition:                 Insert.              (line  11)
-* Permissions, for all data files, -file-mode: SetProduct.    (line  84)
-* Permissions, for all directories, -dir-mode: SetProduct.    (line  79)
+* Permissions, for all data files, -file-mode: SetProduct.    (line  92)
+* Permissions, for all directories, -dir-mode: SetProduct.    (line  87)
 * Preparer Id, set, -p:                  ImageId.             (line  47)
 * Problems, reporting:                   Bugreport.           (line   6)
 * Program version, report, -version:     Miscellaneous.       (line  43)
@@ -2377,29 +2389,29 @@ Node: Options6762
 Node: Loading7489
 Node: SetInsert9789
 Node: SetProduct14198
-Node: SetCompl19374
-Node: SetExtras21966
-Node: SetHide33260
-Node: ImageId34564
-Node: Bootable38846
-Node: SystemArea45132
-Node: Charset62498
-Node: Jigdo63523
-Node: Miscellaneous67800
-Node: Examples69445
-Node: ExSimple69939
-Node: ExGraft70422
-Node: ExMkisofs71722
-Node: ExGrowisofs72988
-Node: ExIncBackup74178
-Node: ExIncBckAcc77339
-Node: ExBootable79028
-Node: Files83210
-Node: Environ84305
-Node: Seealso85076
-Node: Bugreport85727
-Node: Legal86320
-Node: CommandIdx87217
-Node: ConceptIdx102938
+Node: SetCompl19769
+Node: SetExtras22361
+Node: SetHide33655
+Node: ImageId34959
+Node: Bootable39241
+Node: SystemArea45527
+Node: Charset62893
+Node: Jigdo63918
+Node: Miscellaneous68195
+Node: Examples69840
+Node: ExSimple70334
+Node: ExGraft70817
+Node: ExMkisofs72117
+Node: ExGrowisofs73383
+Node: ExIncBackup74573
+Node: ExIncBckAcc77734
+Node: ExBootable79423
+Node: Files83605
+Node: Environ84700
+Node: Seealso85471
+Node: Bugreport86122
+Node: Legal86715
+Node: CommandIdx87612
+Node: ConceptIdx103479
 
 End Tag Table
