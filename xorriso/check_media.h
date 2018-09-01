@@ -85,10 +85,10 @@ char *Spotlist__quality_name(int quality, char name[80], int bad_limit,
 #define Xorriso_read_quality_partiaL      0x50000000
 #define Xorriso_read_quality_valiD        0x40000000
 #define Xorriso_read_quality_untesteD     0x3fffffff
-#define Xorriso_read_quality_invaliD      0x3ffffffe
-#define Xorriso_read_quality_tao_enD      0x28000000
-#define Xorriso_read_quality_off_tracK    0x20000000
-#define Xorriso_read_quality_md5_mismatcH 0x10000000
+#define Xorriso_read_quality_md5_mismatcH 0x38000000
+#define Xorriso_read_quality_invaliD      0x30000000
+#define Xorriso_read_quality_tao_enD      0x20000000
+#define Xorriso_read_quality_off_tracK    0x10000000
 #define Xorriso_read_quality_unreadablE   0x00000000
 
 

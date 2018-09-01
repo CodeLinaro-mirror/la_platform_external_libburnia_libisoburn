@@ -228,14 +228,14 @@ char *Spotlist__quality_name(int quality, char name[80], int bad_limit,
    strcat(name, "valid");
  else if(quality == Xorriso_read_quality_untesteD)
    strcat(name, "untested");
+ else if(quality == Xorriso_read_quality_md5_mismatcH)
+   strcat(name, "md5_mismatch");
  else if(quality == Xorriso_read_quality_invaliD)
    strcat(name, "invalid");
  else if(quality == Xorriso_read_quality_tao_enD)
    strcat(name, "tao_end");
  else if(quality == Xorriso_read_quality_off_tracK)
    strcat(name, "off_track");
- else if(quality == Xorriso_read_quality_md5_mismatcH)
-   strcat(name, "md5_mismatch");
  else if(quality == Xorriso_read_quality_unreadablE)
    strcat(name, "unreadable");
  else
@@ -678,14 +678,14 @@ int Xorriso_check_media_setup_job(struct XorrisO *xorriso,
        xorriso->check_media_bad_limit= Xorriso_read_quality_valiD;
      else if(strcmp(argv[i] + 10, "untested") == 0)
        xorriso->check_media_bad_limit= Xorriso_read_quality_untesteD;
+     else if(strcmp(argv[i] + 10, "md5_mismatch") == 0)
+       xorriso->check_media_bad_limit= Xorriso_read_quality_md5_mismatcH;
      else if(strcmp(argv[i] + 10, "invalid") == 0)
        xorriso->check_media_bad_limit= Xorriso_read_quality_invaliD;
      else if(strcmp(argv[i] + 10, "tao_end") == 0)
        xorriso->check_media_bad_limit= Xorriso_read_quality_tao_enD;
      else if(strcmp(argv[i] + 10, "off_track") == 0)
        xorriso->check_media_bad_limit= Xorriso_read_quality_off_tracK;
-     else if(strcmp(argv[i] + 10, "md5_mismatch") == 0)
-       xorriso->check_media_bad_limit= Xorriso_read_quality_md5_mismatcH;
      else if(strcmp(argv[i] + 10, "unreadable") == 0)
        xorriso->check_media_bad_limit= Xorriso_read_quality_unreadablE;
      else

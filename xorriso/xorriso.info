@@ -3903,7 +3903,7 @@ transmission errors.
      bad_limit=threshold
           sets the highest quality which shall be considered as damage.
           Choose one of "good", "md5_match", "slow", "partial", "valid",
-          "untested", "invalid", "tao_end", "off_track", "md5_mismatch",
+          "untested", "md5_mismatch", "invalid", "tao_end", "off_track",
           "unreadable".
           "valid" and "invalid" are qualities imported from a sector_map
           file.  "tao_end" and "off_track" are intentionally not
@@ -3911,7 +3911,9 @@ transmission errors.
           from a partially readable chunk.  They are supposed to be ok
           but stem from a suspicious neighborhood.
           "md5_match" and "md5_mismatch" regions overlap with regions of
-          other quality.
+          other quality.  The former is a strong confirmation for
+          quality, the latter only tells that one or more blocks of the
+          region must be wrong.
      slow_limit=threshold
           sets the time threshold for a single read chunk to be
           considered slow.  This may be a fractional number like 0.1 or
@@ -5174,7 +5176,7 @@ For mounting 'xorriso' generated ISO 9660 images (-t iso9660)
 Libreadline, a comfortable input line facility
      readline(3)
 Other programs which produce ISO 9660 images
-     mkisofs(8), genisoimage(8)
+     mkisofs(8), genisoimage(1)
 Other programs which burn sessions to optical media
      growisofs(1), cdrecord(1), wodim(1), cdrskin(1)
 ACL and xattr
@@ -5266,8 +5268,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -cdx sets working directory on disk:   Navigate.            (line  15)
 * -changes_pending overrides change status: Writing.          (line  12)
 * -charset sets input/output character set: Charset.          (line  54)
-* -check_md5 verifies file checksum:     Verify.              (line 164)
-* -check_md5_r verifies file tree checksums: Verify.          (line 178)
+* -check_md5 verifies file checksum:     Verify.              (line 166)
+* -check_md5_r verifies file tree checksums: Verify.          (line 180)
 * -check_media reads media block by block: Verify.            (line  21)
 * -check_media_defaults sets -check_media options: Verify.    (line  40)
 * -chgrp sets group in ISO image:        Manip.               (line  49)
@@ -5763,8 +5765,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Verify, compare ISO and disk file, -compare: Navigate.      (line 131)
 * Verify, compare ISO and disk tree, -compare_r: Navigate.    (line 143)
 * Verify, compare ISO and disk, -compare_l: Navigate.         (line 147)
-* Verify, file checksum, -check_md5:     Verify.              (line 164)
-* Verify, file tree checksums, -check_md5_r: Verify.          (line 178)
+* Verify, file checksum, -check_md5:     Verify.              (line 166)
+* Verify, file tree checksums, -check_md5_r: Verify.          (line 180)
 * Verify, preset -check_media, -check_media_defaults: Verify. (line  40)
 * Write, block size, -dvd_obs:           SetWrite.            (line 330)
 * Write, bootability, -boot_image:       Bootable.            (line  75)
@@ -5825,33 +5827,33 @@ Node: DialogCtl183562
 Node: Inquiry186164
 Node: Navigate195048
 Node: Verify203505
-Node: Restore213383
-Node: Emulation221996
-Node: Scripting232455
-Node: Frontend240238
-Node: Examples249864
-Node: ExDevices251042
-Node: ExCreate251703
-Node: ExDialog253003
-Node: ExGrowing254274
-Node: ExModifying255083
-Node: ExBootable255593
-Node: ExCharset256148
-Node: ExPseudo257044
-Node: ExCdrecord257971
-Node: ExMkisofs258291
-Node: ExGrowisofs259648
-Node: ExException260802
-Node: ExTime261260
-Node: ExIncBackup261718
-Node: ExRestore265744
-Node: ExRecovery266690
-Node: Files267262
-Node: Environ268596
-Node: Seealso269305
-Node: Bugreport270022
-Node: Legal270613
-Node: CommandIdx271625
-Node: ConceptIdx288959
+Node: Restore213528
+Node: Emulation222141
+Node: Scripting232600
+Node: Frontend240383
+Node: Examples250009
+Node: ExDevices251187
+Node: ExCreate251848
+Node: ExDialog253148
+Node: ExGrowing254419
+Node: ExModifying255228
+Node: ExBootable255738
+Node: ExCharset256293
+Node: ExPseudo257189
+Node: ExCdrecord258116
+Node: ExMkisofs258436
+Node: ExGrowisofs259793
+Node: ExException260947
+Node: ExTime261405
+Node: ExIncBackup261863
+Node: ExRestore265889
+Node: ExRecovery266835
+Node: Files267407
+Node: Environ268741
+Node: Seealso269450
+Node: Bugreport270167
+Node: Legal270758
+Node: CommandIdx271770
+Node: ConceptIdx289104
 
 End Tag Table
