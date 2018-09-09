@@ -1648,7 +1648,12 @@ static int Xorriso_scan_report_lines(struct XorrisO *xorriso,
  int appended_as_gpt= 0, have_prep= 0, did_sysarea= 0, cared_for_apm= 0;
  int cared_for_sparc= 0, have_hfsplus= 0;
  int have_sysarea= 0, ptable_killer, imported_iso, have_alpha_ldr_path= 0;
- int have_protective_msdos= 0, appended_partition= 0, part_like_isohybrid= 0;
+ int have_protective_msdos= 0, part_like_isohybrid= 0;
+
+#ifdef Not_any_more_because_padding_is_now_after_partitions
+ int appended_partition= 0;
+#endif
+
  int iso_mbr_part_type= -1;
  unsigned int prev_pltf= 0;
  unsigned long int sa_options= 0, partno, id_tag, perms, start_cyl, num_blocks;
@@ -2079,7 +2084,11 @@ static int Xorriso_scan_report_lines(struct XorrisO *xorriso,
                                imported_iso);
          if(partno >= 1 && (int) partno <= mbr_count)
            mbrpts[partno - 1].appended= 1;
+
+#ifdef Not_any_more_because_padding_is_now_after_partitions
          appended_partition= 1;
+#endif
+
        }
      } else if(part_type == 0x41 && have_prep) {
        if(mkisofs) {
@@ -2192,7 +2201,11 @@ static int Xorriso_scan_report_lines(struct XorrisO *xorriso,
                                imported_iso);
          Xorriso_record_cmd_linE
          buf[0]= 0;
+
+#ifdef Not_any_more_because_padding_is_now_after_partitions
          appended_partition= 1;
+#endif
+
        }
 
        /* Check for isohybri-ish MBR and GPT mix */
@@ -2520,7 +2533,11 @@ static int Xorriso_scan_report_lines(struct XorrisO *xorriso,
                                  mbrpts[i].block_count - 1,
                                  "d", imported_iso);
            Xorriso_record_cmd_linE
+
+#ifdef Not_any_more_because_padding_is_now_after_partitions
            appended_partition= 1;
+#endif
+
            buf[0]= 0;
          }
        }
@@ -2668,6 +2685,8 @@ after_el_torito:
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
  }
 
+#ifdef Not_any_more_because_padding_is_now_after_partitions
+
  if(appended_partition) {
    if(mkisofs)
      sprintf(buf, "-no-pad");
@@ -2675,6 +2694,8 @@ after_el_torito:
      sprintf(buf, "-padding 0");
    Xorriso_record_cmd_linE
  }
+
+#endif /* Not_any_more_because_padding_is_now_after_partitions */
 
  ret= 1;
 ex:
