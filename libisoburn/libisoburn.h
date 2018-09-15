@@ -5,7 +5,7 @@
 /*
   Lower level API definition of libisoburn.
 
-  Copyright 2007-2017 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
+  Copyright 2007-2018 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
                   and Thomas Schmitt <scdbackup@gmx.net>
   Provided under GPL version 2 or later.
 */
@@ -248,16 +248,16 @@ void isoburn_version(int *major, int *minor, int *micro);
     @since 0.1.0
 */
 #define isoburn_libisofs_req_major  1
-#define isoburn_libisofs_req_minor  4
-#define isoburn_libisofs_req_micro  9
+#define isoburn_libisofs_req_minor  5
+#define isoburn_libisofs_req_micro  0
 
 /** The minimum version of libburn to be used with this version of libisoburn
     at compile time.
     @since 0.1.0
 */
 #define isoburn_libburn_req_major  1
-#define isoburn_libburn_req_minor  4
-#define isoburn_libburn_req_micro  8
+#define isoburn_libburn_req_minor  5
+#define isoburn_libburn_req_micro  0
 
 /** The minimum compile time requirements of libisoburn towards libjte are
     the same as of a suitable libisofs towards libjte.
@@ -311,8 +311,8 @@ int isoburn_libburn_req(int *major, int *minor, int *micro);
     @since 0.1.0
 */
 #define isoburn_header_version_major  1
-#define isoburn_header_version_minor  4
-#define isoburn_header_version_micro  9
+#define isoburn_header_version_minor  5
+#define isoburn_header_version_micro  0
 /** Note:
     Above version numbers are also recorded in configure.ac because libtool
     wants them as parameters at build time.
