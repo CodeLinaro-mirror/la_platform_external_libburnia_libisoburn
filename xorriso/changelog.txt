@@ -18430,7 +18430,7 @@ Bug fix: Multi-session emulation was not recognized with non-zero partition offs
 xorriso/configure_ac.txt
 Preferring Linux include file sys/xattr.h over attr/attr.h
 
-Aug 08 2018  []
+Aug 08 2018  [675f9fe]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
@@ -18443,7 +18443,57 @@ libburn:
 * Bug fix: SIGSEGV could happen if a track ended by reaching its fixed size
            while the track source still was willing to deliver bytes
 
+2018.09.01.191851  [92665c8]
+xorriso/drive_mgt.c
+xorriso/check_media.h
+xorriso/check_media.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+Corrected rank of -checkmedia quality "md5_mismatch"
 
+2018.09.09.125911  [7add413]
+xorriso/iso_img.c
+Adapted -report_system_area perception of appended partitions to changes in libisofs
+
+2018.09.09.130316  [8765230]
+xorriso/iso_img.c
+Letting -report_system_area propose --mbr-force-bootable more often
+
+2018.09.12.113255  [c30c89d]
+xorriso/iso_img.c
+Improved in -report_system_area recognition of appended GPT partitions
+
+2018.09.15.133001  [f0b6ea7]
+configure.ac
+README
+libisoburn/libisoburn.h
+xorriso/README_gnu_xorriso
+xorriso/xorriso.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_main.c
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+frontend/xorriso-tcltk
+xorriso/xorriso_timestamp.h
+xorriso/xorriso.texi 
+xorriso/xorriso.1 
+xorriso/xorriso.info 
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.1
+xorriso/xorrisofs.info
+xorriso/xorrecord.texi
+xorriso/xorrecord.1
+xorriso/xorrecord.info
+Version leap to libisoburn-1.5.0
+
+15 Sep 2018  []
+ChangeLog
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+----------------------------------- release - xorriso-1.5.0 - 2018.09.15.133001
 
   []
 ChangeLog
@@ -18451,7 +18501,7 @@ xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.4.9 - 
+------------------------------------ cycle  - xorriso-1.5.1 - 
 
   []
 ChangeLog
@@ -18459,7 +18509,7 @@ xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.4.9 - 
+------------------------------------ cycle  - xorriso-1.5.1 - 
 
 
 **********************************************************************

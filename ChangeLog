@@ -1,5 +1,4 @@
-git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
-(to become libisoburn-1.5.0 or higher)
+libisoburn-1.5.0.tar.gz  Sat Sep 15 2018
 ===============================================================================
 * Bug fix: Multi-session emulation was not recognized with non-zero partition
            offset
