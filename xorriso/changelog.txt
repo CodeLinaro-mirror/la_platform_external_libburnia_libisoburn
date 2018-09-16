@@ -18486,14 +18486,55 @@ xorriso/xorrisofs.info
 xorriso/xorrecord.texi
 xorriso/xorrecord.1
 xorriso/xorrecord.info
+xorriso/xorriso-tcltk.texi   (should have been done)
+xorriso/xorriso-tcltk.1      (should have been done) 
+xorriso/xorriso-tcltk.info   (should have been done) 
 Version leap to libisoburn-1.5.0
 
-15 Sep 2018  []
+15 Sep 2018  [cb4ac1c]
 ChangeLog
 xorriso/changelog.txt
 Documented changes and release timestamp
 
 ----------------------------------- release - xorriso-1.5.0 - 2018.09.15.133001
+
+
+2018.09.16.145527  [08355f7]
+configure.ac
+libisoburn/libisoburn.h
+xorriso/README_gnu_xorriso
+xorriso/xorriso.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_main.c
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+frontend/xorriso-tcltk
+xorriso/xorriso_timestamp.h
+xorriso/xorriso.texi 
+xorriso/xorriso.1 
+xorriso/xorriso.info 
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.1
+xorriso/xorrisofs.info
+xorriso/xorrecord.texi
+xorriso/xorrecord.1
+xorriso/xorrecord.info
+xorriso/xorriso-tcltk.texi 
+xorriso/xorriso-tcltk.1 
+xorriso/xorriso-tcltk.info 
+Made number transition to 1.5.1
+
+2018.09.16.150917  [c2b33f4]
+xorriso/opts_p_z.c
+xorriso/emulators.c
+Updated copyright messages
+
+  []
+ChangeLog
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.5.1 - 2018.09.16.150917
 
   []
 ChangeLog
