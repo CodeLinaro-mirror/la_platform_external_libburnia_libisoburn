@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.5.1, Sep 16, 2018"
+@c man .TH XORRISO 1 "Version 1.5.1, Sep 24, 2018"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1191,9 +1191,9 @@ See also commands -getfattr, -setfattr and above paragraph about xattr.
 @*
 Modes "on" and "user" read and write only attributes from namespace "user".
 @*
-Mode "any" processes attributes of all namespaces. This might need adminstrator
-privileges, even if the owner of the disk file tries to read or write the
-attributes.
+Mode "any" processes attributes of all namespaces. This might need
+administrator privileges, even if the owner of the disk file tries to read or
+write the attributes.
 @*
 Note that xattr from namespace "isofs." are never read from disk or restored
 to disk. Further it is not possible to set them via xorriso xattr manipulation

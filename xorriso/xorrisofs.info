@@ -614,7 +614,7 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
 --xattr-any
 
      Enable recording and loading of GNU/Linux or FreeBSD extended
-     attributes in all namespaces.  This might need adminstrator
+     attributes in all namespaces.  This might need administrator
      privileges, even if the owner of the disk file tries to read the
      attributes.
 --md5
@@ -2391,27 +2391,27 @@ Node: SetInsert9789
 Node: SetProduct14198
 Node: SetCompl19769
 Node: SetExtras22361
-Node: SetHide33655
-Node: ImageId34959
-Node: Bootable39241
-Node: SystemArea45527
-Node: Charset62893
-Node: Jigdo63918
-Node: Miscellaneous68195
-Node: Examples69840
-Node: ExSimple70334
-Node: ExGraft70817
-Node: ExMkisofs72117
-Node: ExGrowisofs73383
-Node: ExIncBackup74573
-Node: ExIncBckAcc77734
-Node: ExBootable79423
-Node: Files83605
-Node: Environ84700
-Node: Seealso85471
-Node: Bugreport86122
-Node: Legal86715
-Node: CommandIdx87612
-Node: ConceptIdx103479
+Node: SetHide33656
+Node: ImageId34960
+Node: Bootable39242
+Node: SystemArea45528
+Node: Charset62894
+Node: Jigdo63919
+Node: Miscellaneous68196
+Node: Examples69841
+Node: ExSimple70335
+Node: ExGraft70818
+Node: ExMkisofs72118
+Node: ExGrowisofs73384
+Node: ExIncBackup74574
+Node: ExIncBckAcc77735
+Node: ExBootable79424
+Node: Files83606
+Node: Environ84701
+Node: Seealso85472
+Node: Bugreport86123
+Node: Legal86716
+Node: CommandIdx87613
+Node: ConceptIdx103480
 
 End Tag Table

@@ -856,7 +856,7 @@ activate them only after image loading.
      Modes "on" and "user" read and write only attributes from namespace
      "user".
      Mode "any" processes attributes of all namespaces.  This might need
-     adminstrator privileges, even if the owner of the disk file tries
+     administrator privileges, even if the owner of the disk file tries
      to read or write the attributes.
      Note that xattr from namespace "isofs."  are never read from disk
      or restored to disk.  Further it is not possible to set them via
@@ -5812,48 +5812,48 @@ Node: Commands25598
 Node: ArgSort27275
 Node: AqDrive28769
 Node: Loading32883
-Node: Insert54149
-Node: SetInsert65652
-Node: Manip75084
-Node: CmdFind85184
-Node: Filter104113
-Node: Writing108735
-Node: SetWrite118891
-Node: Bootable143650
-Node: Jigdo169845
-Node: Charset174104
-Node: Exception177433
-Node: DialogCtl183562
-Node: Inquiry186164
-Node: Navigate195048
-Node: Verify203505
-Node: Restore213528
-Node: Emulation222141
-Node: Scripting232600
-Node: Frontend240383
-Node: Examples250009
-Node: ExDevices251187
-Node: ExCreate251848
-Node: ExDialog253148
-Node: ExGrowing254419
-Node: ExModifying255228
-Node: ExBootable255738
-Node: ExCharset256293
-Node: ExPseudo257189
-Node: ExCdrecord258116
-Node: ExMkisofs258436
-Node: ExGrowisofs259793
-Node: ExException260947
-Node: ExTime261405
-Node: ExIncBackup261863
-Node: ExRestore265889
-Node: ExRecovery266835
-Node: Files267407
-Node: Environ268741
-Node: Seealso269450
-Node: Bugreport270167
-Node: Legal270758
-Node: CommandIdx271770
-Node: ConceptIdx289104
+Node: Insert54150
+Node: SetInsert65653
+Node: Manip75085
+Node: CmdFind85185
+Node: Filter104114
+Node: Writing108736
+Node: SetWrite118892
+Node: Bootable143651
+Node: Jigdo169846
+Node: Charset174105
+Node: Exception177434
+Node: DialogCtl183563
+Node: Inquiry186165
+Node: Navigate195049
+Node: Verify203506
+Node: Restore213529
+Node: Emulation222142
+Node: Scripting232601
+Node: Frontend240384
+Node: Examples250010
+Node: ExDevices251188
+Node: ExCreate251849
+Node: ExDialog253149
+Node: ExGrowing254420
+Node: ExModifying255229
+Node: ExBootable255739
+Node: ExCharset256294
+Node: ExPseudo257190
+Node: ExCdrecord258117
+Node: ExMkisofs258437
+Node: ExGrowisofs259794
+Node: ExException260948
+Node: ExTime261406
+Node: ExIncBackup261864
+Node: ExRestore265890
+Node: ExRecovery266836
+Node: Files267408
+Node: Environ268742
+Node: Seealso269451
+Node: Bugreport270168
+Node: Legal270759
+Node: CommandIdx271771
+Node: ConceptIdx289105
 
 End Tag Table

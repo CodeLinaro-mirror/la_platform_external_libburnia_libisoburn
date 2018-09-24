@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.5.1, Sep 16, 2018"
+@c man .TH XORRISOFS 1 "Version 1.5.1, Sep 24, 2018"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -937,7 +937,7 @@ restore them on the same systems when extracting files from the ISO image.
 @cindex xattr, record and load, @minus{}@minus{}xattr-any
 @*
 Enable recording and loading of GNU/Linux or FreeBSD extended attributes in
-all namespaces. This might need adminstrator privileges, even if the owner
+all namespaces. This might need administrator privileges, even if the owner
 of the disk file tries to read the attributes.
 @c man .TP
 @item @minus{}@minus{}md5
