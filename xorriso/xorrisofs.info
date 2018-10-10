@@ -2139,9 +2139,9 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -untranslated-filenames very relaxed filename rules: SetCompl.
                                                               (line  34)
 * -untranslated_name_len untranslated file names: SetCompl.   (line  36)
-* -v enable verbous messages:            Miscellaneous.       (line  38)
+* -v enable verbose messages:            Miscellaneous.       (line  38)
 * -V set Volume Id:                      ImageId.             (line  13)
-* -verbose enable verbous messages:      Miscellaneous.       (line  41)
+* -verbose enable verbose messages:      Miscellaneous.       (line  41)
 * -version report program version:       Miscellaneous.       (line  43)
 * -volid set Volume Id:                  ImageId.             (line  23)
 * -volset set Volume Set Id:             ImageId.             (line  25)

@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.5.1, Sep 24, 2018"
+.TH XORRISO 1 "Version 1.5.1, Oct 08, 2018"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -5287,7 +5287,7 @@ Record format is: timestamp start_lba size volume\-id
 The first three items are single words, the rest of the line is the volume ID.
 .TP
 \fB\-scsi_log\fR "on"|"off"
-Mode "on" enables very verbous logging of SCSI commands and drive replies.
+Mode "on" enables very verbose logging of SCSI commands and drive replies.
 Logging messages get printed to stderr, not to any of the \fBxorriso\fR
 output channels.
 .br
@@ -5870,7 +5870,7 @@ growisofs has excellent burn capabilities with DVD and BD.
 It does not emulate session history on overwriteable media, though.
 .SS
 .B Adjust thresholds for verbosity, exit value and program abort
-Be quite verbous, exit 32 if severity "FAILURE" was encountered,
+Be quite verbose, exit 32 if severity "FAILURE" was encountered,
 do not abort prematurely but forcibly go on until the end of commands.
 .br
 $ xorriso ... \\

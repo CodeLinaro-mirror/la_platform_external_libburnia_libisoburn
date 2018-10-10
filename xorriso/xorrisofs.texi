@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.5.1, Sep 24, 2018"
+@c man .TH XORRISOFS 1 "Version 1.5.1, Oct 08, 2018"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2146,13 +2146,13 @@ normally appear on stderr. -log-file with empty text as disk_path re-enables
 output to stderr.
 @c man .TP
 @item -v
-@kindex -v   enable verbous messages
+@kindex -v   enable verbose messages
 @cindex Verbosity, high, -v, -verbose
 @*
 Enable the output of informational program messages.
 @c man .TP
 @item -verbose
-@kindex -verbose   enable verbous messages
+@kindex -verbose   enable verbose messages
 Alias of -v.
 @c man .TP
 @item -version

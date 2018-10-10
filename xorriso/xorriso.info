@@ -4426,7 +4426,7 @@ File: xorriso.info,  Node: Scripting,  Next: Frontend,  Prev: Emulation,  Up: Co
      The first three items are single words, the rest of the line is the
      volume ID.
 -scsi_log "on"|"off"
-     Mode "on" enables very verbous logging of SCSI commands and drive
+     Mode "on" enables very verbose logging of SCSI commands and drive
      replies.  Logging messages get printed to stderr, not to any of the
      'xorriso' output channels.
      A special property of this command is that the first -scsi_log
@@ -4931,7 +4931,7 @@ File: xorriso.info,  Node: ExException,  Next: ExTime,  Prev: ExGrowisofs,  Up: 
 10.12 Adjust thresholds for verbosity, exit value and program abort
 ===================================================================
 
-Be quite verbous, exit 32 if severity "FAILURE" was encountered, do not
+Be quite verbose, exit 32 if severity "FAILURE" was encountered, do not
 abort prematurely but forcibly go on until the end of commands.
 
    $ xorriso ...  \

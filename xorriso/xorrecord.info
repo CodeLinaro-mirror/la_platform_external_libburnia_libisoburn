@@ -479,7 +479,7 @@ File: xorrecord.info,  Node: Verbous,  Next: NonCdrecord,  Prev: SetBurn,  Up: O
      Log SCSI commands and drive replies to standard error.  This might
      be of interest if *xorrecord* and a particular drive or medium do
      not cooperate as expected, or if you just want to know how libburn
-     interacts with the drive.  To understand this extremely verbous
+     interacts with the drive.  To understand this extremely verbose
      log, one needs to read SCSI specs SPC, SBC, and MMC.
      Please do not add such a log to a bug report on the first hand,
      unless you want to point out a particular deviation from said
