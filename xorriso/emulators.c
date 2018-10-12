@@ -1330,7 +1330,7 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
  char *sfe= NULL, *adr= NULL, ra_text[80], *pathspec= NULL, *sort_file= NULL;
  char *ept, *add_pt, *eff_path= NULL, *indev= NULL, msc[80], *cpt;
  char *old_root= NULL, *argpt, *hargv[1];
- char *boot_path, partno_text[8], *iso_rr_pt, *disk_pt, *rpt, *wpt;
+ char *boot_path, partno_text[24], *iso_rr_pt, *disk_pt, *rpt, *wpt;
  char *rm_merge_args[3], *rr_reloc_dir_pt= NULL;
  char *sort_weight_args[4], *bless_args[6], *sa_path;
 
