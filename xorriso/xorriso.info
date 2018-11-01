@@ -3914,6 +3914,13 @@ transmission errors.
           other quality.  The former is a strong confirmation for
           quality, the latter only tells that one or more blocks of the
           region must be wrong.
+          By default bad_limit is set higher than md5_mismatch, so that
+          mismatches are classified as quality class "0" rather than
+          "-".  This means that the sectors of a MD5 mismatch range are
+          recorded in the sector_map as successfully read, if the drive
+          handed them out at all.  Set "bad_limit=md5_mismatch" to let
+          the sector_map record the whole mismatching range as yet not
+          retrieved.
      slow_limit=threshold
           sets the time threshold for a single read chunk to be
           considered slow.  This may be a fractional number like 0.1 or
@@ -5268,8 +5275,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -cdx sets working directory on disk:   Navigate.            (line  15)
 * -changes_pending overrides change status: Writing.          (line  12)
 * -charset sets input/output character set: Charset.          (line  54)
-* -check_md5 verifies file checksum:     Verify.              (line 166)
-* -check_md5_r verifies file tree checksums: Verify.          (line 180)
+* -check_md5 verifies file checksum:     Verify.              (line 173)
+* -check_md5_r verifies file tree checksums: Verify.          (line 187)
 * -check_media reads media block by block: Verify.            (line  21)
 * -check_media_defaults sets -check_media options: Verify.    (line  40)
 * -chgrp sets group in ISO image:        Manip.               (line  49)
@@ -5765,8 +5772,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Verify, compare ISO and disk file, -compare: Navigate.      (line 131)
 * Verify, compare ISO and disk tree, -compare_r: Navigate.    (line 143)
 * Verify, compare ISO and disk, -compare_l: Navigate.         (line 147)
-* Verify, file checksum, -check_md5:     Verify.              (line 166)
-* Verify, file tree checksums, -check_md5_r: Verify.          (line 180)
+* Verify, file checksum, -check_md5:     Verify.              (line 173)
+* Verify, file tree checksums, -check_md5_r: Verify.          (line 187)
 * Verify, preset -check_media, -check_media_defaults: Verify. (line  40)
 * Write, block size, -dvd_obs:           SetWrite.            (line 330)
 * Write, bootability, -boot_image:       Bootable.            (line  75)
@@ -5827,33 +5834,33 @@ Node: DialogCtl183563
 Node: Inquiry186165
 Node: Navigate195049
 Node: Verify203506
-Node: Restore213529
-Node: Emulation222142
-Node: Scripting232601
-Node: Frontend240384
-Node: Examples250010
-Node: ExDevices251188
-Node: ExCreate251849
-Node: ExDialog253149
-Node: ExGrowing254420
-Node: ExModifying255229
-Node: ExBootable255739
-Node: ExCharset256294
-Node: ExPseudo257190
-Node: ExCdrecord258117
-Node: ExMkisofs258437
-Node: ExGrowisofs259794
-Node: ExException260948
-Node: ExTime261406
-Node: ExIncBackup261864
-Node: ExRestore265890
-Node: ExRecovery266836
-Node: Files267408
-Node: Environ268742
-Node: Seealso269451
-Node: Bugreport270168
-Node: Legal270759
-Node: CommandIdx271771
-Node: ConceptIdx289105
+Node: Restore213977
+Node: Emulation222590
+Node: Scripting233049
+Node: Frontend240832
+Node: Examples250458
+Node: ExDevices251636
+Node: ExCreate252297
+Node: ExDialog253597
+Node: ExGrowing254868
+Node: ExModifying255677
+Node: ExBootable256187
+Node: ExCharset256742
+Node: ExPseudo257638
+Node: ExCdrecord258565
+Node: ExMkisofs258885
+Node: ExGrowisofs260242
+Node: ExException261396
+Node: ExTime261854
+Node: ExIncBackup262312
+Node: ExRestore266338
+Node: ExRecovery267284
+Node: Files267856
+Node: Environ269190
+Node: Seealso269899
+Node: Bugreport270616
+Node: Legal271207
+Node: CommandIdx272219
+Node: ConceptIdx289553
 
 End Tag Table
