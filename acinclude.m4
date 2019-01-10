@@ -1,3 +1,8 @@
+dnl Copyright (C) 2008 - 2019 Thomas Schmitt <scdbackup@gmx.net>
+dnl Copyright (C) 2000-2002, 2007-2009 Free Software Foundation, Inc.
+dnl Provided under GPL version 2 or later.
+
+
 AC_DEFUN([LIBBURNIA_SET_FLAGS],
 [
 case $target_os in

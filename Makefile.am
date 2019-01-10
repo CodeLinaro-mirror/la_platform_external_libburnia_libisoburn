@@ -1,4 +1,8 @@
 
+# Copyright (C) 2006 - 2008 Vreixo Formoso <metalpain2002@yahoo.es>
+# Copyright (C) 2008 - 2019 Thomas Schmitt <scdbackup@gmx.net>
+# Provided under GPL version 2 or later.
+ 
 # ts A90315 : LIBBURNIA_PKGCONFDIR is defined OS specific in acinclude.m4
 # was: pkgconfigdir=$(libdir)/pkgconfig
 pkgconfigdir=$(LIBBURNIA_PKGCONFDIR)
