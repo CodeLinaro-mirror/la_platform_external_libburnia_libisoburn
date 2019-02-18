@@ -4,7 +4,7 @@
    a command line oriented batch and dialog tool which creates, loads,
    manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2018 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2019 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -642,7 +642,13 @@ int Xorriso_truncate_path_comps(struct XorrisO *xorriso, char *path,
 int Xorriso_graftable_pathspec(struct XorrisO *xorriso, char *in_pathspec,
                                char *pathspec, int flag);
 
+int Xorriso_parse_guid(struct XorrisO *xorriso, char *text,
+                       uint8_t guid[16], int flag);
+
 int Xorriso_parse_gpt_guid(struct XorrisO *xorriso, char *text, int flag);
+
+int Xorriso_parse_type_guid(struct XorrisO *xorriso, char *text,
+                            uint8_t guid[16], int *mbr_type, int flag);
 
 int Xorriso_format_guid(struct XorrisO *xorriso, uint8_t guid[16], char *line,
                         int flag);
