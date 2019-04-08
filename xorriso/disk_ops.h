@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2010 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2019 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -44,6 +44,17 @@ int Xorriso_format_ls_l(struct XorrisO *xorriso, struct stat *stbuf, int flag);
 */
 int Xorriso_lsx_filev(struct XorrisO *xorriso, char *wd, 
                       int filec, char **filev, off_t boss_mem, int flag);
+
+/* @param flag bit0= do not only sum up sizes but also print subdirs
+               bit1= this is a recursion
+               bit2= do not report result by Xorriso_result()
+   @return <=0 error , 1 ok , 2 could not open directory
+*/
+int Xorriso_show_dux_subs(struct XorrisO *xorriso,
+                      char *abs_path, char *rel_path, off_t *size,
+                      off_t boss_mem,
+                      struct LinkiteM *link_stack,
+                      int flag);
 
 /*
    @param flag >>> bit0= remove whole sub tree: rm -r
