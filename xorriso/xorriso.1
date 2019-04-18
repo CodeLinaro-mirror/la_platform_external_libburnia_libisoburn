@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.5.1, Feb 16, 2019"
+.TH XORRISO 1 "Version 1.5.1, Apr 15, 2019"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1018,6 +1018,14 @@ lowercase letters. This is compatible to default GNU/Linux mount behavior.
 .br
 Mode "uppercase" is like "stripped" but maps lowercase letters to uppercase,
 if any occur despite the prescriptions of ECMA\-119.
+.TP
+\fB\-iso_nowtime\fR "dynamic"|timestring
+Choose whether to use the current time ("dynamic") or a fixed time point
+for timestamps of ISO 9660 nodes without a disk source file and as default
+for superblock timestamps.
+.br
+If a timestring is given, then it is used for such timestamps. For the formats
+of time strings see command \fB\-alter_date\fR.
 .TP
 \fB\-disk_dev_ino\fR "on"|"ino_only"|"off"
 Enable or disable processing of recorded file identification numbers
@@ -6138,7 +6146,8 @@ It is supposed to be either undefined or to contain a decimal number
 which tells the seconds since january 1st 1970. If it contains a number,
 then it is used as time value to set the default of
 \-volume date "uuid", sets \-boot_image "any" "gpt_disk_guid=" to
-"volume_date_uuid", and \-volume_date "all_file_dates" to "set_to_mtime",
+"volume_date_uuid", \-volume_date "all_file_dates" to "set_to_mtime",
+and \-iso_nowtime to "=$SOURCE_DATE_EPOCH".
 .br
 Startup files and program options can override the effect of SOURCE_DATE_EPOCH.
 .br

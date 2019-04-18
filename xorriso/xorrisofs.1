@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISOFS 1 "Version 1.5.1, Feb 16, 2019"
+.TH XORRISOFS 1 "Version 1.5.1, Apr 15, 2019"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -2133,6 +2133,8 @@ then it is used as time value to set the default of
 \-\-modification\-date=.
 \-\-gpt_disk_guid defaults to "modification\-date".
 The default of \-\-set_all_file_dates is then "set_to_mtime".
+Further the "now" time for ISO nodes without disk source is then set to
+the SOURCE_DATE_EPOCH value.
 .br
 Startup files and program options can override the effect of SOURCE_DATE_EPOCH.
 .SS 

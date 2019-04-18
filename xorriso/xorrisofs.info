@@ -1865,7 +1865,9 @@ is supposed to be either undefined or to contain a decimal number which
 tells the seconds since january 1st 1970.  If it contains a number, then
 it is used as time value to set the default of --modification-date=.
 --gpt_disk_guid defaults to "modification-date".  The default of
---set_all_file_dates is then "set_to_mtime".
+--set_all_file_dates is then "set_to_mtime".  Further the "now" time for
+ISO nodes without disk source is then set to the SOURCE_DATE_EPOCH
+value.
 Startup files and program options can override the effect of
 SOURCE_DATE_EPOCH.
 
@@ -2427,10 +2429,10 @@ Node: ExIncBckAcc78902
 Node: ExBootable80607
 Node: Files84789
 Node: Environ85884
-Node: Seealso86655
-Node: Bugreport87306
-Node: Legal87899
-Node: CommandIdx88796
-Node: ConceptIdx104663
+Node: Seealso86757
+Node: Bugreport87408
+Node: Legal88001
+Node: CommandIdx88898
+Node: ConceptIdx104765
 
 End Tag Table

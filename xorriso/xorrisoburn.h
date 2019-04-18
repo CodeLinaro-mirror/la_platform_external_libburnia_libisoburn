@@ -661,5 +661,7 @@ int Xorriso_format_guid(struct XorrisO *xorriso, uint8_t guid[16], char *line,
 
 int Xorriso_make_guid(struct XorrisO *xorriso, char *line, int flag);
 
+int Xorriso_set_libisofs_now(struct XorrisO *xorriso, int flag);
+
 #endif /* Xorrisoburn_includeD */
 

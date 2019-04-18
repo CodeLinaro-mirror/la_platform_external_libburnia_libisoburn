@@ -1001,3 +1001,18 @@ int Xorriso_make_guid(struct XorrisO *xorriso, char *line, int flag)
  return(ret);
 }
 
+
+int Xorriso_set_libisofs_now(struct XorrisO *xorriso, int flag)
+{
+ int ret;
+ time_t now;
+
+ if(xorriso->do_override_now_time) {
+   now= xorriso->now_time_override;
+   ret= iso_nowtime(&now, 1);
+ } else {
+   ret= iso_nowtime(&now, 0);
+ }
+ return(ret);
+}
+

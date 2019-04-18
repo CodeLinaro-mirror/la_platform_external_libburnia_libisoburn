@@ -3213,6 +3213,14 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
+ is_default= (xorriso->do_override_now_time);
+ if(xorriso->do_override_now_time)
+   sprintf(line, "-iso_nowtime =%.f\n", (double) xorriso->now_time_override);
+ else
+   sprintf(line, "-iso_nowtime dynamic\n");
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso, filter, fp, flag & 2);
+
  is_default= (xorriso->do_iso_rr_pattern==1);
  sprintf(line,"-iso_rr_pattern %s\n",
          (xorriso->do_iso_rr_pattern == 1 ? "on" :
