@@ -340,6 +340,7 @@ int Xorriso_auto_format(struct XorrisO *xorriso, int flag)
        Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
        return(ret);
      }
+     burn_drive_re_assess(drive, 0);
    }
  }
  return(1);
