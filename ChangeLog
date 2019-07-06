@@ -1,7 +1,13 @@
 git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
 (to become libisoburn-1.5.2 or higher)
 ===============================================================================
-- no novelties yet -
+* New API calls isoburn_igopt_set_part_type_guid(),
+  isoburn_igopt_get_part_type_guid(), isoburn_igopt_set_iso_type_guid(),
+  isoburn_igopt_get_iso_type_guid()
+* Enabled GPT type GUIDs with -append_partition,
+  -boot_image any iso_mbr_part_type=, and -as mkisofs -iso_mbr_part_type
+* Made libisoburn and GNU xorriso ready for building out-of-source.
+  Thanks Ross Burton.
 
 libisoburn-1.5.0.tar.gz  Sat Sep 15 2018
 ===============================================================================
