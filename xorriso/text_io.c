@@ -4707,3 +4707,27 @@ char *Xorriso_esc_filepath(struct XorrisO *xorriso,
  return(out_text);
 }
 
+
+/* @param flag bit=add to existing info_text
+*/
+int Xorriso_set_info_text(struct XorrisO *xorriso, char *text,
+                          size_t trunc_len, int flag)
+{
+ size_t offst= 0, maxl;
+
+ maxl= sizeof(xorriso->info_text) - 1;
+ if(flag & 1)
+   offst= strlen(xorriso->info_text);
+ if(offst >= maxl)
+   return(0);
+ maxl-= offst;
+ if(maxl > trunc_len)
+   maxl= trunc_len;
+ strncpy(xorriso->info_text + offst, text, maxl + 1);
+ if(strlen(text) > maxl) {
+   strcpy(xorriso->info_text + offst + maxl - 12, "#[truncated]");
+   return(2);
+ }
+ return(1);
+}
+ 
