@@ -694,7 +694,7 @@ int Xorriso_option_rollback(struct XorrisO *xorriso, int flag)
  ret= Xorriso_give_up_drive(xorriso, 1|8);
  if(ret<=0)
    goto ex;
- xorriso->image_start_mode&= ~(1<<31); /* reactivate eventual -load address */
+ xorriso->image_start_mode&= ~(1u<<31); /* reactivate eventual -load address */
  ret= Xorriso_option_dev(xorriso, indev, 1|4);
 ex:;
  Xorriso_free_meM(indev);

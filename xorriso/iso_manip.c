@@ -1584,7 +1584,7 @@ ex:;
  if(sub_path!=NULL)
    free(sub_path);
  Xorriso_findi_iter(xorriso, (IsoDir *) victim_node, &mem, &iter,
-                    &node_array, &node_count, &node_idx, &node, (1<<31));
+                    &node_array, &node_count, &node_idx, &node, (1u<<31));
  return(ret);
 } 
 
@@ -2582,7 +2582,7 @@ cannot_iter:;
    }
  }
 
- if(flag&(1<<31)) {
+ if(flag&(1u<<31)) {
    if(*node_count>=0 && *node_array!=NULL) {
      for(i= 0; i<*node_count; i++)
        iso_node_unref((*node_array)[i]);
@@ -2597,7 +2597,7 @@ cannot_iter:;
    }
  }
 
- if(flag&(1|(1<<31))) 
+ if(flag&(1|(1u<<31))) 
    return(1);
  if(*node_count>=0) {
    /* return next node_array element */
@@ -3545,7 +3545,7 @@ ex:;
  Xorriso_process_msg_queues(xorriso,0);
 
  Xorriso_findi_iter(xorriso, dir_node, &mem, &iter, &node_array, &node_count,
-                    &node_idx, &node, (1<<31));
+                    &node_idx, &node, (1u<<31));
  if(ret<=0)
    return(ret);
  if(deleted)
