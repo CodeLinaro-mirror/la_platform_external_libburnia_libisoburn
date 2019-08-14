@@ -1034,8 +1034,7 @@ int Xorriso_genisofs_hide_list(struct XorrisO *xorriso, char *whom,
  }
  ret= 1;
 ex:;
- if(flag & 1)
-   Xorriso_read_lines(xorriso, fp, &linecount, &argc, &argv, 2);
+ Xorriso_read_lines(xorriso, fp, &linecount, &argc, &argv, 2);
  if(fp != NULL && fp != stdin)
    fclose(fp);
  if(ret<=0)

@@ -218,8 +218,7 @@ ex:;
  xorriso->allow_graft_points= allow_graft_points_mem;
  Sfile_make_argv("", "", &argc, &argv, 2);
  Xorriso_free_meM(pathspec);
- if(flag & 1)
-   Xorriso_read_lines(xorriso, fp, &linecount, &argc, &argv, 2);
+ Xorriso_read_lines(xorriso, fp, &linecount, &argc, &argv, 2);
 
  if(fp != NULL && fp != stdin)
    fclose(fp);
