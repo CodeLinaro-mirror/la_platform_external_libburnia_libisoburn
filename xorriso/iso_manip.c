@@ -871,6 +871,13 @@ int Xorriso_graft_in(struct XorrisO *xorriso, void *boss_iter,
  apt= npt= path;
 
  if(!(flag & (1 | 1024))) {
+   if(disk_path[0] == 0) {
+     Xorriso_msgs_submit(xorriso, 0, "/", 0, "ERRFILE", 0);
+     sprintf(xorriso->info_text,
+            "Will not graft-in the whole local filesystem by path '/'");
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+     {ret= 0; goto ex;}
+   }
    ret= lstat(disk_path, &stbuf);
    if(ret!=-1) {
      if(S_ISDIR(stbuf.st_mode))
