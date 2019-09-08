@@ -541,7 +541,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "close","close_damaged",
     "commit_eject","compliance","copyright_file",
     "dev","dialog","disk_dev_ino","disk_pattern","displacement",
-    "dummy","dvd_obs","early_stdio_test","ecma119_map","eject",
+    "drive_access","dummy","dvd_obs","early_stdio_test","ecma119_map","eject",
     "iso_nowtime","iso_rr_pattern","file_name_limit","follow","format","fs",
     "gid","grow_blindly","hardlinks",
     "hfsplus","history","indev","in_charset","joliet",
@@ -684,17 +684,20 @@ int Xorriso_cmd_sorting_rank(struct XorrisO *xorriso,
    "print", "print_info", "print_mark", "prompt", "sleep",
    "sh_style_result",
 
+   "* Influencing opening of drives:",
+   "drive_access","drive_class","early_stdio_test",
+
    "* Drive and media related inquiry actions (1):",
    "devices", "device_links",
    "mount_opts", "mount_cmd", "session_string",
 
    "* Influencing the behavior of image loading:",
    "read_speed", "load", "displacement", "read_fs",
-   "drive_class", "assert_volid", "in_charset",
+   "assert_volid", "in_charset",
    "auto_charset", "hardlinks", "acl", "xattr", "md5", "for_backup",
    "ecma119_map",
    "disk_dev_ino", "rom_toc_scan", "calm_drive", "ban_stdio_write",
-   "early_stdio_test", "data_cache_size",
+   "data_cache_size",
    "scsi_dev_family", "iso_nowtime",
 
    "* Character sets:",
@@ -1254,6 +1257,10 @@ next_command:;
  } else if(strcmp(cmd,"disk_pattern")==0) {
    (*idx)++;
    ret= Xorriso_option_disk_pattern(xorriso, arg1, 0);
+
+ } else if(strcmp(cmd,"drive_access")==0) {
+   (*idx)++;
+   ret= Xorriso_option_drive_access(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"drive_class")==0) {
    (*idx)+= 2;
