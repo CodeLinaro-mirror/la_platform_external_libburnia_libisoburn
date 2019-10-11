@@ -1428,7 +1428,7 @@ File: xorriso.info,  Node: SetInsert,  Next: Manip,  Prev: Insert,  Up: Commands
      While command -split_size is set larger than 0 such a directory
      with split file pieces will be recognized and handled like a
      regular file by commands -compare* , -update*, and in overwrite
-     situations.  There are -ossirox parameters "concat_split_on" and
+     situations.  There are -osirrox parameters "concat_split_on" and
      "concat_split_off" which control the handling when files get
      restored to disk.
      In order to be recognizable, the names of the part files have to

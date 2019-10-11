@@ -2681,7 +2681,7 @@ int Xorriso_option_cpx(struct XorrisO *xorriso, int argc, char **argv,
      /* only allow directories if they actually represent split data files */
      ret= 0;
      if(xorriso->do_concat_split)
-       ret= Xorriso_is_split(xorriso, eff_origin, NULL, 0);
+       ret= Xorriso_is_split(xorriso, eff_origin, NULL, 4);
      if(ret<0)
        goto problem_handler;
      if(ret==0) {

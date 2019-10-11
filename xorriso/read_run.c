@@ -2,7 +2,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2015 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2019 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -1062,7 +1062,7 @@ int Xorriso_restore_disk_object(struct XorrisO *xorriso,
 
  if(LIBISO_ISDIR(node) && xorriso->do_concat_split)
    leaf_is_split= Xorriso_identify_split(xorriso, img_path, node,
-                                      &split_parts, &split_count, &stbuf, 1|2);
+                                    &split_parts, &split_count, &stbuf, 1 | 4);
  if(leaf_is_split) {
    /* map all files in directory img_path into regular file disk_path */
 
@@ -1437,7 +1437,7 @@ much_too_long:;
      source_is_dir= 1;
    source_is_split= 0;
    if(source_is_dir)
-     source_is_split= Xorriso_is_split(xorriso, img_path, node, 1|2);
+     source_is_split= Xorriso_is_split(xorriso, img_path, node, 1 | 2 | 4);
    if(source_is_split)
      do_not_dive= 1;
 
@@ -1627,7 +1627,7 @@ int Xorriso_restore(struct XorrisO *xorriso,
      ret= 0; goto ex;
    }
    if(is_dir && xorriso->do_concat_split)
-     leaf_is_split= Xorriso_is_split(xorriso, img_path, node, 1|2);
+     leaf_is_split= Xorriso_is_split(xorriso, img_path, node, 1 | 2 | 4);
  }
  for(npt= apt; !done; apt= npt+1) {
    npt= strchr(apt, '/');
