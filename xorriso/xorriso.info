@@ -6,7 +6,7 @@ images with Rock Ridge extensions.
 
    Copyright (C) 2007 - 2019 Thomas Schmitt
 
-     Permission is granted to distrubute this text freely.
+     Permission is granted to distribute this text freely.
 INFO-DIR-SECTION Archiving
 START-INFO-DIR-ENTRY
 * Xorriso: (xorriso).           Burns ISO 9660 on CD, DVD, BD.
@@ -15,7 +15,7 @@ END-INFO-DIR-ENTRY
 
 File: xorriso.info,  Node: Top,  Next: Overview,  Up: (dir)
 
-GNU xorriso 1.5.1
+GNU xorriso 1.5.2
 *****************
 
 xorriso - creates, loads, manipulates and writes ISO 9660 filesystem

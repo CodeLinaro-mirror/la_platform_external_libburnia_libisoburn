@@ -3,9 +3,9 @@ xorrisofs.texi.
 
 xorrisofs - Emulation of ISO 9660 program mkisofs by program xorriso
 
-   Copyright (C) 2011 - 2017 Thomas Schmitt
+   Copyright (C) 2011 - 2019 Thomas Schmitt
 
-     Permission is granted to distrubute this text freely.
+     Permission is granted to distribute this text freely.
 INFO-DIR-SECTION Archiving
 START-INFO-DIR-ENTRY
 * Xorrisofs: (xorrisofs).           Emulates ISO 9660 program mkisofs
@@ -14,7 +14,7 @@ END-INFO-DIR-ENTRY
 
 File: xorrisofs.info,  Node: Top,  Next: Overview,  Up: (dir)
 
-xorrisofs 1.5.1
+xorrisofs 1.5.2
 ***************
 
 xorrisofs - Emulation of ISO 9660 program mkisofs by program xorriso
