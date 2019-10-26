@@ -1,6 +1,10 @@
-git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
-(to become libisoburn-1.5.2 or higher)
+libisoburn-1.5.2.tar.gz  Sat Oct 26 2019
 ===============================================================================
+* Bug fix: -disk_pattern on -add ./ -- mistook "./" for the root directory
+  Thanks JBThiel.
+* Bug fix: -disk_pattern on -add "" -- yielded SIGSEGV
+* Bug fix: -osirrox "concat_split_on" worked only together with -split_size
+           larger than 0. Thanks William Willems.
 * New API calls isoburn_igopt_set_part_type_guid(),
   isoburn_igopt_get_part_type_guid(), isoburn_igopt_set_iso_type_guid(),
   isoburn_igopt_get_iso_type_guid()
