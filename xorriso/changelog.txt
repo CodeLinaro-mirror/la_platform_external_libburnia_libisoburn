@@ -18851,7 +18851,7 @@ xorriso/xorriso-tcltk.1
 xorriso/xorriso-tcltk.info
 Version leap to libisoburn-1.5.2
 
-26 Oct 2019  []
+26 Oct 2019  [74d9160]
 ChangeLog
 xorriso/changelog.txt
 Documented changes and release timestamp
@@ -18873,6 +18873,39 @@ Documented changes and release timestamp
   -boot_image any iso_mbr_part_type=, and -as mkisofs -iso_mbr_part_type
 * Made libisoburn and GNU xorriso ready for building out-of-source.
   Thanks Ross Burton.
+
+
+2019.10.27.154326  [614e36f]
+configure.ac
+libisoburn/libisoburn.h
+xorriso/README_gnu_xorriso
+xorriso/xorriso.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_main.c
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+frontend/xorriso-tcltk
+xorriso/xorriso_timestamp.h
+xorriso/xorriso.texi 
+xorriso/xorriso.1 
+xorriso/xorriso.info 
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.1
+xorriso/xorrisofs.info
+xorriso/xorrecord.texi
+xorriso/xorrecord.1
+xorriso/xorrecord.info
+xorriso/xorriso-tcltk.texi 
+xorriso/xorriso-tcltk.1 
+xorriso/xorriso-tcltk.info 
+Made number transition to 1.5.3
+
+27 Oct 2019  []
+ChangeLog
+xorriso/changelog.txt
+Updated change log
+
+------------------------------------ cycle  - xorriso-1.5.3 - 2019.10.27.154326
 
 
   []
