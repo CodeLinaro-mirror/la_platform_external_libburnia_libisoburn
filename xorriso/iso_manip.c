@@ -285,7 +285,7 @@ ex:;
 /*
    @param boss_iter Opaque handle to be forwarded to actions in ISO image
                     Set to NULL if calling this function without having
-                    a boss iterator objetc.
+                    a boss iterator object.
    @param node      Pointer to pointer to existing node,
                     *node is set to NULL, if the node gets removed.
    @param flag bit0= source is directory
@@ -1694,7 +1694,7 @@ int Xorriso_rename(struct XorrisO *xorriso, void *boss_iter,
    {ret= 0; goto ex;}
  }
 
- /* Check whether destination exists and may be not overwriteable */
+ /* Check whether destination exists and may be not overwritable */
  ret= Xorriso_overwrite_dest(xorriso, boss_iter,
                              eff_dest, dest_ret, "Renaming", 0);
  if(ret <= 0)

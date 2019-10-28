@@ -135,7 +135,7 @@ static void check_compatibility()
  int lib_major, lib_minor, lib_micro;
 
 /* First an ugly compile time check for header version compatibility.
-   If everthing matches, then no C code is produced. In case of mismatch,
+   If everything matches, then no C code is produced. In case of mismatch,
    intentionally faulty C code will be inserted.
 */
 /* The minimum requirement of xorriso towards the libisoburn header
@@ -155,7 +155,7 @@ static void check_compatibility()
       error: 'INTENTIONAL_ABORT_OF_COMPILATION__HEADERFILE_xorriso_dot_h_TOO_OLD__SEE_xorriso_main_dot_c' undeclared (first use in this function)
       error: 'XORRISO_MISCONFIGURATION_' undeclared (first use in this function)
 */
-/* The indendation is an advise of man gcc to help old compilers ignoring */
+/* The indentation is an advise of man gcc to help old compilers ignoring */
  #if Xorriso_req_majoR > Xorriso_header_version_majoR
  #define Xorriso_dot_h_too_olD 1
  #endif

@@ -33,7 +33,7 @@ can be configured and built. It is not mandatory that libisoburn is already
 installed. The tests may use an installed xorriso program as well as a
 freshly built one.
 
-The test scripts explicitely demand /bin/bash as interpreter, although they
+The test scripts explicitly demand /bin/bash as interpreter, although they
 would run on certain other shells too. If you get an error message like
   ./run_all_auto: not found
 then consider to install /bin/bash.
@@ -188,7 +188,7 @@ Known to be suitable are the following shells
   Solaris:   /bin/bash , /bin/i86/ksh93
 In general, the shell should have Bourne shell ancestry.
 
-The script does not choose an interpreter explicitely and is safe to be run
+The script does not choose an interpreter explicitly and is safe to be run
 inline:
   . ./change_shell_to_use
 One may set any interpreter path by running a sub shell and changing its

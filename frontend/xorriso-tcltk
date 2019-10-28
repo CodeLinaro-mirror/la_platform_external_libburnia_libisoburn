@@ -108,7 +108,7 @@ set reply_pipe_adr ""
 
 # The command to send (or the command most recently sent)
 set cmdline ""
-# Wether to clear the cmdline after sending
+# Whether to clear the cmdline after sending
 set cmdline_clear true
 # Command counter
 set cmd_sent 0
@@ -182,7 +182,7 @@ set pre_msglist ""
 # Whether overwriting of files in the ISO model is allowed
 set overwrite_iso_files 1
 
-# If overwrite_iso_files is 1: Wether overwriting of ISO directories is allowed
+# If overwrite_iso_files is 1: Whether overwriting of ISO directories is allowed
 set overwrite_iso_dirs 0
 
 # Whether overwriting of files on disk is allowed
@@ -248,7 +248,7 @@ proc init_frontend_named_pipes {cmd_pipe reply_pipe} {
   set cmd_conn [open $cmd_pipe w]
   set reply_conn [open $reply_pipe r]
 
-  # Note: disencouraged flags would be necessary for opening idle fifo
+  # Note: dissuaded flags would be necessary for opening idle fifo
   # set reply_conn [open $reply_pipe {RDONLY NONBLOCK}]
 
 }
@@ -920,7 +920,7 @@ proc effectuate_permission_policy {} {
 # and implement the quoting rules of xorriso input and output.
 # Lines which are supposed to consist of several words get sent to
 # xorriso command -msg_op. The result lines of this command encode
-# the words unambigously in one or more text lines.
+# the words unambiguously in one or more text lines.
 # This is supposed to be safe for even the weirdest file names.
 # Only NUL characters cannot be part of names.
 
@@ -3519,7 +3519,7 @@ set isolist_lines 8
 # Whether the message box shall export its selection to the whole X display
 set export_msg_selection true
 
-# Wether the item lists shall export their selection
+# Whether the item lists shall export their selection
 set export_selection false
 
 # The number of lines in the display of the help texts
@@ -4333,7 +4333,7 @@ proc bind_help {to_what help_name} {
 }
 
 
-# Create a "/" button and wire it with variable, fileystem type, and help text.
+# Create a "/" button and wire it with variable, filesystem type,and help text.
 #
 proc create_browser_button {button_name var_name which_fs help_name} {
   global have_bwidget
@@ -4609,7 +4609,7 @@ standard error. Else it must not yet exist or be a writable data file.
 The \"Log pipes\" switch controls whether all xorriso commands and replies
 shall be logged to standard error or to the file that has been given
 with program argument --pipe_log_file.
-Caution: This log is verbous.
+Caution: This log is verbose.
 
 The item \"Set pipe log address\" pops up a file tree browser window
 which asks for the target of pipe logging . Address \"-\" means
@@ -5396,7 +5396,7 @@ proc make_text_shellsafe {text} {
 }
 
 
-# Count the number of newline chracters in text.
+# Count the number of newline characters in text.
 #
 proc count_newlines {text} {
   set rest $text

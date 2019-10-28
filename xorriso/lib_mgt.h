@@ -22,7 +22,7 @@
 /* The library which does MMC optical drive operations */
 #include <libburn/libburn.h>
 
-/* The library which enhances overwriteable media with ISO 9660 multi-session
+/* The library which enhances overwritable media with ISO 9660 multi-session
    capabilities via the method invented by Andy Polyakov for growisofs */
 #include <libisoburn/libisoburn.h>
 

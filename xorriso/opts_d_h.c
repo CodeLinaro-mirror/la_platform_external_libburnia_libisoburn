@@ -62,11 +62,11 @@ int Xorriso_option_data_cache_size(struct XorrisO *xorriso, char *num_tiles,
 /** @param flag bit0= use as indev
                 bit1= use as outdev
                 bit2= do not -reassure
-                bit3= regard overwriteable media as blank
+                bit3= regard overwritable media as blank
                 bit4= if the drive is a regular disk file: truncate it to
                       the write start address
                 bit5= do not print toc of acquired drive
-                bit6= do not calm down drive after aquiring it
+                bit6= do not calm down drive after acquiring it
     @return <=0 error , 1 success, 2 revoked by -reassure
 */
 int Xorriso_option_dev(struct XorrisO *xorriso, char *in_adr, int flag)
@@ -1796,7 +1796,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "  -rom_toc_scan \"on\"|\"force\"|\"off\"[:\"emul_on\"|\"emul_off\"]",
 "                [:\"emul_wide\"|\"emul_narrow\"]",
 "                 Enable scanning for ISO sessions on read-only drives/media",
-"                 and on overwriteable media with emulated TOC.",
+"                 and on overwritable media with emulated TOC.",
 "  -calm_drive \"in\"|\"out\"|\"all\"|\"on\"|\"off\"",
 "                 Reduce drive noise until it gets actually used again.",
 "  -assert_volid pattern severity",
@@ -1989,7 +1989,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "",
 "  -list_delimiter text   Set the list delimiter to be used instead of \"--\"",
 "                 It has to be a single word, must not be empty, not longer",
-"                 than 80 characters, may mot contain quotation marks.",
+"                 than 80 characters, may not contain quotation marks.",
 "",
 "Manipulation commands:",
 "disk_path is a path to an object in the local filesystem tree.",
@@ -2362,7 +2362,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "  -as cdrecord [-help|-v|dev=|speed=|blank=|fs=|-eject|-atip|padsize=|-multi]",
 "               path|-",
 "              Perform some cdrecord gestures, eventually write at most one",
-"              data track to blank, appendable or overwriteable media.",
+"              data track to blank, appendable or overwritable media.",
 "  -pacifier \"xorriso\"|\"cdrecord\"|\"mkisofs\"",
 "              Choose format of UPDATE pacifier during write operations.",
 "",

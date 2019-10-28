@@ -116,7 +116,7 @@ int Xorriso_lst_append_binary(struct Xorriso_lsT **entry,
 /** Destroy a single list item and connect its eventual list neighbors.
     @param lstring  pointer to the pointer to be freed and set to NULL
     @param flag     unused yet, submit 0
-    @return 0= *lstring was alredy NULL, 1= ok
+    @return 0= *lstring was already NULL, 1= ok
 */
 int Xorriso_lst_destroy(struct Xorriso_lsT **lstring, int flag);
 

@@ -34,8 +34,8 @@ int Xorriso_detach_libraries(struct XorrisO *xorriso, int flag);
 
 int Xorriso_create_empty_iso(struct XorrisO *xorriso, int flag);
 
-/* @param flag bit0=aquire as isoburn input drive
-               bit1=aquire as libburn output drive (as isoburn drive if bit0)
+/* @param flag bit0=acquire as isoburn input drive
+               bit1=acquire as libburn output drive (as isoburn drive if bit0)
    @return <=0 failure , 1=success , 2=neither readable or writeable
 */
 int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, char *show_adr,

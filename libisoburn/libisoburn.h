@@ -93,13 +93,13 @@ the setup for several alternative image generation strategies.
 
 Growing:
 If input and output drive are the same, then isoburn_prepare_disc() is to
-be used. It will lead to an add-on session on appendable or overwriteable
+be used. It will lead to an add-on session on appendable or overwritable
 media with existing ISO image. With blank media it will produce a first
 session.
 
 Modifying:
 If the output drive is not the input drive, and if it bears blank media
-or overwriteable without a valid ISO image, then one may produce a consolidated
+or overwritable without a valid ISO image, then one may produce a consolidated
 image with old and new data. This will copy file data from an eventual input
 drive with valid image, add any newly introduced data from the local
 filesystem, and produce a first session on output media.
@@ -206,7 +206,7 @@ int isoburn_initialize(char msg[1024], int flag);
     @param flag Bitfield for control purposes. Unused yet. Submit 0.
     @return 1= library can work for caller
             0= library is not usable in some aspects. Caller must restrict
-               itself to an earlier API version or must not use this libray
+               itself to an earlier API version or must not use this library
                at all.
 */
 int isoburn_is_compatible(int major, int minor, int micro, int flag);
@@ -322,7 +322,7 @@ int isoburn_libburn_req(int *major, int *minor, int *micro);
 /** Usage discussion:
 
 Some developers of the libburnia project have differing
-opinions how to ensure the compatibility of libaries
+opinions how to ensure the compatibility of libraries
 and applications.
 
 It is about whether to use at compile time and at runtime
@@ -429,7 +429,7 @@ int isoburn_drive_scan_and_grab(struct burn_drive_info *drive_infos[],
                   to a file object.
     @param flag   bit0= attempt to load the disc tray.
                         Else: failure if not loaded.
-                  bit1= regard overwriteable media as blank
+                  bit1= regard overwritable media as blank
                   bit2= if the drive is a regular disk file:
                         truncate it to the write start address when writing
                         begins
@@ -437,7 +437,7 @@ int isoburn_drive_scan_and_grab(struct burn_drive_info *drive_infos[],
                         table of content by scanning for ISO image headers.
                         (depending on media type and drive this might
                          help or it might make the resulting toc even worse)
-                  bit4= do not emulate table of content on overwriteable media
+                  bit4= do not emulate table of content on overwritable media
                   bit5= ignore ACL from external filesystems
                   bit6= ignore POSIX Extended Attributes from external
                         filesystems (xattr)
@@ -568,9 +568,9 @@ int isoburn_set_msc1(struct burn_drive *d, int adr_mode, char *adr_value,
 /* ----------------------------------------------------------------------- */
 /* 
 
-  Wrappers for emulation of TOC on overwriteable media
+  Wrappers for emulation of TOC on overwritable media
 
-  Media which match the overwriteable usage model lack of a history of sessions
+  Media which match the overwritable usage model lack of a history of sessions
   and tracks. libburn will not even hand out a burn_disc object for them and
   always declare them blank. libisoburn checks for a valid ISO filesystem
   header at LBA 0 and eventually declares them appendable.
@@ -579,7 +579,7 @@ int isoburn_set_msc1(struct burn_drive *d, int adr_mode, char *adr_value,
   and their LBAs, as it is possible with true multi-session media.
 
   The following wrappers add the capability to obtain a session and track TOC
-  from emulated multi-session images on overwriteables if the first session
+  from emulated multi-session images on overwritables if the first session
   was written by libisoburn-0.1.6 or later (i.e. with a header copy at LBA 32).
 
   Be aware that the structs emitted by these isoburn calls are not compatible
@@ -950,7 +950,7 @@ int isoburn_ropt_get_default_perms(struct isoburn_read_opts *o,
     gets loaded.
     Above call isoburn_ropt_set_default_perms() automatically adds
     x-permissions to r-permissions for directories. This call here may
-    be done afterwards to set independend permissions for directories,
+    be done afterwards to set independent permissions for directories,
     especially to override the automatically added x-permissions.
     @since 0.1.0
     @param o    The option set to work on
@@ -1005,9 +1005,9 @@ int isoburn_ropt_get_auto_incharset(struct isoburn_read_opts *o, int *mode);
     @since 0.6.6
     @param o                  The option set to work on
     @param displacement       0 or a positive number
-    @param displacement_sign  Determines wether to add or subtract displacement
-                              to block addresses before applying them to the
-                              storage object for reading:
+    @param displacement_sign  Determines whether to add or subtract
+                              displacement to block addresses before applying
+                              them to the storage object for reading:
                               +1 = add , -1= subtract , else keep unaltered
 */
 int isoburn_ropt_set_displacement(struct isoburn_read_opts *o,
@@ -1048,7 +1048,7 @@ int isoburn_ropt_get_truncate_mode(struct isoburn_read_opts *o,
                                    int *mode, int *length);
 
 
-/** After calling function isoburn_read_image() there are informations
+/** After calling function isoburn_read_image() there are information
     available in the option set.
     This info can be obtained as bits in parameter has_what. Like:
       joliet_available = (has_what & isoburn_ropt_has_joliet);
@@ -1172,7 +1172,7 @@ int isoburn_igopt_get_level(struct isoburn_imgen_opts *o, int *level);
                  See also libisofs.h  iso_write_opts_set_record_md5()
            bit9= no_emul_toc
                  @since 0.5.8
-                 On overwriteable media or random access files do not write
+                 On overwritable media or random access files do not write
                  the first session to LBA 32 and do not copy the first 64kB
                  of the first session to LBA 0, but rather write the first
                  session to LBA 0 directly.
@@ -1472,7 +1472,7 @@ int isoburn_igopt_get_over_ugid(struct isoburn_imgen_opts *o,
                                int *replace_uid, int *replace_gid,
                                uid_t *uid, gid_t *gid);
 
-/** Set the charcter set to use for representing RR filenames in the image.
+/** Set the character set to use for representing RR filenames in the image.
     @since 0.1.0
     @param o              The option set to work on
     @param output_charset Set this to NULL to use the default output charset.
@@ -1963,7 +1963,7 @@ int isoburn_igopt_set_part_type_guid(struct isoburn_imgen_opts *opts,
            16 flag bits of the images of the corresponding partition.
     @param valids
             The array elements 0 to num_entries - 1 will get filled by 1 or 0
-            to indicate whether the corresponding type_guids elemet is valid.
+            to indicate whether the corresponding type_guids element is valid.
     @return
            <0 = error
             0 = no partition image set
@@ -2482,7 +2482,7 @@ int isoburn_disc_track_lba_nwa(struct burn_drive *d, struct burn_write_opts *o,
 
 
 /** Obtain the size which was attributed to an emulated appendable on actually
-    overwriteable media. This value is supposed to be <= 2048 * nwa as of
+    overwritable media. This value is supposed to be <= 2048 * nwa as of
     isoburn_disc_track_lba_nwa().
     @since 0.1.0
     @param d     The drive holding the medium.
@@ -2628,7 +2628,7 @@ int isoburn_set_truncate(struct burn_drive *drive, int flag);
 
 
 /** Start writing of the new session.
-    This call is asynchrounous. I.e. it returns quite soon and the progress has
+    This call is asynchronous. I.e. it returns quite soon and the progress has
     to be watched by a loop with call burn_drive_get_status() until
     BURN_DRIVE_IDLE is returned.
     Wrapper for: burn_disc_write()
@@ -2727,7 +2727,7 @@ void isoburn_finish(void);
 */
 
 
-/** Inquire wether the medium needs emulation or would be suitable for
+/** Inquire whether the medium needs emulation or would be suitable for
     generic multi-session via libburn.
     @since 0.1.0
     @param d  The drive to inquire

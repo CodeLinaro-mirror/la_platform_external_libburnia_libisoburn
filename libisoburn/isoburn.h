@@ -21,7 +21,7 @@
 #endif
 #endif
 
-/* For emulated TOC of overwriteable media.
+/* For emulated TOC of overwritable media.
    Provides minimal info for faking a struct burn_toc_entry.
 */
 struct isoburn_toc_entry {
@@ -29,7 +29,7 @@ struct isoburn_toc_entry {
  int track_no; /* point */
  int start_lba;
  int track_blocks;
- char *volid; /* For caching a volume id from emulated toc on overwriteables */
+ char *volid; /* For caching a volume id from emulated toc on overwritables */
 
  struct isoburn_toc_entry *next;
 };
@@ -92,7 +92,7 @@ struct isoburn {
  int fabricated_msc2;
  
 
- /* The nwa to be used for a first session on the present kind of overwriteable
+ /* The nwa to be used for a first session on the present kind of overwritable
     media (usually Libisoburn_overwriteable_starT, but might be forced to 0)
  */
  int zero_nwa;
@@ -118,11 +118,11 @@ struct isoburn {
  int media_read_error;
 
  /* Eventual emulated table of content read from the chain of ISO headers
-    on overwriteable media.
+    on overwritable media.
  */ 
  struct isoburn_toc_entry *toc;
 
- /* Indicator wether the most recent burn run worked :
+ /* Indicator whether the most recent burn run worked :
     -1 = undetermined, ask libburn , 0 = failure , 1 = success
     To be inquired by isoburn_drive_wrote_well()
  */
@@ -427,7 +427,7 @@ struct isoburn_imgen_opts {
      */
     unsigned int file_md5 :2;
 
-    /* On overwriteable media or random access files do not write the first
+    /* On overwritable media or random access files do not write the first
        session to LBA 32, but rather to LBA 0 directly.
      */
     unsigned int no_emul_toc :1;
@@ -693,7 +693,7 @@ struct isoburn_imgen_opts {
     int efi_boot_part_flag;
 
     /* Disk file paths of prepared images which shall be appended
-       after the ISO image and described by partiton table entries in a MBR.
+       after the ISO image and described by partition table entries in a MBR.
        NULL means unused.
     */
     char *appended_partitions[Libisoburn_max_appended_partitionS];
@@ -764,7 +764,7 @@ struct isoburn_imgen_opts {
 };
 
 
-/* Alignment for session starts on overwriteable media.
+/* Alignment for session starts on overwritable media.
    (Increased from 16 to 32 blocks for aligning to BD-RE clusters.)
 */
 #define Libisoburn_nwa_alignemenT 32
@@ -804,7 +804,7 @@ struct isoburn_imgen_opts {
                                    ((off_t) (Libisoburn_target_head_sizE/2048))
 
 
-/* Wrappers for emulation of TOC on overwriteable media */
+/* Wrappers for emulation of TOC on overwritable media */
 
 struct isoburn_toc_track {
  /* Either track or toc_entry are supposed to be NULL */

@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISOFS 1 "Version 1.5.3, Oct 27, 2019"
+.TH XORRISOFS 1 "Version 1.5.3, Oct 28, 2019"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -167,7 +167,7 @@ If they are missing then a new image is composed from scratch.
 .TP
 \fB\-M\fR disk_path
 Set the path from which to load the existing ISO image directory tree
-on which to base the upcomming directory tree as add\-on session.
+on which to base the upcoming directory tree as add\-on session.
 The path must lead to a random\-access readable file object.
 On GNU/Linux: regular data files or block device files.
 .br
@@ -1737,7 +1737,7 @@ This example works for multi\-session media only:
 CD\-R[W], DVD\-R[W], DVD+R, BD\-R.
 Add cdrskin option \-\-grow_overwriteable_iso
 to all \-as cdrecord runs
-in order to enable multi\-session emulation on overwriteable media.
+in order to enable multi\-session emulation on overwritable media.
 .br
 The first session is written like this:
 .br
@@ -1882,7 +1882,7 @@ it is possible to access the session trees which represent the older backup
 versions. With CD media, GNU/Linux mount accepts session numbers directly by
 its option "session=".
 .br
-Multi\-session media and most overwriteable media written by xorriso can tell
+Multi\-session media and most overwritable media written by xorriso can tell
 the sbsectors of their sessions by xorriso option \-toc:
 .br
   $ xorriso \-dev /dev/sr0 \-toc

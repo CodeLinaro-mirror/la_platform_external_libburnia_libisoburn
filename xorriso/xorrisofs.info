@@ -184,7 +184,7 @@ then a new image is composed from scratch.
 
 -M disk_path
      Set the path from which to load the existing ISO image directory
-     tree on which to base the upcomming directory tree as add-on
+     tree on which to base the upcoming directory tree as add-on
      session.  The path must lead to a random-access readable file
      object.  On GNU/Linux: regular data files or block device files.
      A special kind of pseudo disk_path has the form "/dev/fd/"number.
@@ -1531,8 +1531,8 @@ File: xorrisofs.info,  Node: ExMkisofs,  Next: ExGrowisofs,  Prev: ExGraft,  Up:
 
 This example works for multi-session media only: CD-R[W], DVD-R[W],
 DVD+R, BD-R. Add cdrskin option --grow_overwriteable_iso to all -as
-cdrecord runs in order to enable multi-session emulation on
-overwriteable media.
+cdrecord runs in order to enable multi-session emulation on overwritable
+media.
 The first session is written like this:
 
    $ xorrisofs -graft-points \
@@ -1650,7 +1650,7 @@ MD5 sums against the current file content on hard disk.
 or NetBSD it is possible to access the session trees which represent the
 older backup versions.  With CD media, GNU/Linux mount accepts session
 numbers directly by its option "session=".
-Multi-session media and most overwriteable media written by xorriso can
+Multi-session media and most overwritable media written by xorriso can
 tell the sbsectors of their sessions by xorriso option -toc:
 
    $ xorriso -dev /dev/sr0 -toc
@@ -2017,11 +2017,11 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -chrp-boot CHRP partition:             SystemArea.          (line 267)
 * -chrp-boot-part CHRP partition:        SystemArea.          (line 258)
 * -copyright set Copyright File path:    ImageId.             (line  66)
-* -D allow deep directory hierachies:    SetExtras.           (line  60)
+* -D allow deep directory hierarchies:   SetExtras.           (line  60)
 * -d omit trailing dot in ISO file names: SetCompl.           (line  50)
 * -dev set path for loading existing ISO image: Loading.      (line  23)
 * -dir-mode permissions for all directories: SetProduct.      (line  87)
-* -disable-deep-relocation allow deep directory hierachies: SetExtras.
+* -disable-deep-relocation allow deep directory hierarchies: SetExtras.
                                                               (line  72)
 * -disallow_dir_id_ext enforce ISO level 1 directory names: SetCompl.
                                                               (line  23)
@@ -2408,31 +2408,31 @@ Node: Insert3770
 Node: Xorriso5616
 Node: Options6762
 Node: Loading7489
-Node: SetInsert9531
-Node: SetProduct13940
-Node: SetCompl19511
-Node: SetExtras22103
-Node: SetHide33398
-Node: ImageId34702
-Node: Bootable38984
-Node: SystemArea45270
-Node: Charset63502
-Node: Jigdo64527
-Node: Miscellaneous68804
-Node: Examples70449
-Node: ExSimple70943
-Node: ExGraft71426
-Node: ExMkisofs72726
-Node: ExGrowisofs74535
-Node: ExIncBackup75725
-Node: ExIncBckAcc78902
-Node: ExBootable80607
-Node: Files84789
-Node: Environ85884
-Node: Seealso86757
-Node: Bugreport87408
-Node: Legal88001
-Node: CommandIdx88898
-Node: ConceptIdx104765
+Node: SetInsert9530
+Node: SetProduct13939
+Node: SetCompl19510
+Node: SetExtras22102
+Node: SetHide33397
+Node: ImageId34701
+Node: Bootable38983
+Node: SystemArea45269
+Node: Charset63501
+Node: Jigdo64526
+Node: Miscellaneous68803
+Node: Examples70448
+Node: ExSimple70942
+Node: ExGraft71425
+Node: ExMkisofs72725
+Node: ExGrowisofs74533
+Node: ExIncBackup75723
+Node: ExIncBckAcc78899
+Node: ExBootable80604
+Node: Files84786
+Node: Environ85881
+Node: Seealso86754
+Node: Bugreport87405
+Node: Legal87998
+Node: CommandIdx88895
+Node: ConceptIdx104763
 
 End Tag Table

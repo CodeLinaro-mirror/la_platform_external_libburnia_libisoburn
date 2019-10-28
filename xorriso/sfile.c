@@ -330,7 +330,7 @@ char *Sfile_datestr(time_t tim, short int flag)
 
 int Sfile_scale(double value, char *result, int siz, double thresh, int flag)
 /*
- bit0= eventually ommit 'b'
+ bit0= omit 'b' if it would elsewise be appended
  bit1= make text as short as possible
  bit2= no fraction (if it would fit at all)
 */

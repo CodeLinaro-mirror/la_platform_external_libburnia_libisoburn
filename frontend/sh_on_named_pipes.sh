@@ -43,7 +43,7 @@ export normal_end=0
 # ---------------- An interpreter for quoted xorriso replies ----------------
 
 # xorriso commands like -lsl wrap filenames into quotation marks in order
-# to unambigously represent any character byte except the 0-byte.
+# to unambiguously represent any character byte except the 0-byte.
 # This piece of code parses input strings into words by letting xorriso
 # command -msg_op "parse_silently" do the hard work.
 # The input strings should be composed by concatenating input lines with

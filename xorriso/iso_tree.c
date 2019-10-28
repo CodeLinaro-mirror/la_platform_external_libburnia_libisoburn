@@ -303,7 +303,7 @@ int Xorriso_fake_stbuf(struct XorrisO *xorriso, char *path, struct stat *stbuf,
 
  /* >>> With directories this should be : number of subdirs + 2 */
  /* >>> ??? How to obtain RR hardlink number for other types ? */
- /* This may get overriden farther down */
+ /* This may get overridden farther down */
  stbuf->st_nlink= 1;
 
  stbuf->st_uid= iso_node_get_uid(*node);
@@ -2078,7 +2078,7 @@ ex:;
 
 /* @param flag bit0= a match count !=1 is a FAILURE event
                bit1= with bit0 tolerate 0 matches if pattern is a constant
-               bit2= do not issue debug messages about temporay memory needs
+               bit2= do not issue debug messages about temporary memory needs
                bit3= do not add unresolved pattern to filev
 */
 int Xorriso_expand_pattern(struct XorrisO *xorriso,

@@ -1929,7 +1929,7 @@ if (0) {
      fprintf(stderr, "   stop\n");
      fprintf(stderr, "     perform Xorriso_stop_msg_watcher()\n");
    } else {
-     fprintf(stderr, "xorriso -test: unknwon mode: %s\n", arg1);
+     fprintf(stderr, "xorriso -test: unknown mode: %s\n", arg1);
    }
    ret= 0;
 }

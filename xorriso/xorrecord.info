@@ -148,7 +148,7 @@ File: xorrecord.info,  Node: Options,  Next: Examples,  Prev: Xorriso,  Up: Top
 * DriveAddr::           Drive addressing
 * Inquire::             Inquiring drive and media
 * SetBurn::             Settings for the burn run
-* Verbous::             Program version and verbosity
+* Verbose::             Program version and verbosity
 * NonCdrecord::         Options not compatible to cdrecord
 
 
@@ -241,14 +241,14 @@ File: xorrecord.info,  Node: Inquire,  Next: SetBurn,  Prev: DriveAddr,  Up: Opt
      with non-zero exit value.
 
 
-File: xorrecord.info,  Node: SetBurn,  Next: Verbous,  Prev: Inquire,  Up: Options
+File: xorrecord.info,  Node: SetBurn,  Next: Verbose,  Prev: Inquire,  Up: Options
 
 5.3 Settings for the burn run
 =============================
 
      A burn run requires exactly one track source address argument,
      which tells from where to read the data which shall be put into the
-     upcomming session.  The medium state must be either blank or
+     upcoming session.  The medium state must be either blank or
      appendable.
      Track source may be "-" for standard input or the address of a
      readable file of any type except directories.  Nearly all media
@@ -296,7 +296,7 @@ blank=mode
 
      deformat
      Like blank=all but with the additional ability to blank
-     overwriteable DVD-RW. This will destroy their formatting and make
+     overwritable DVD-RW. This will destroy their formatting and make
      them sequentially recordable.
      (Note: blank=deformat is not an original cdrecord options)
 
@@ -304,7 +304,7 @@ blank=mode
      deformat_quickest
      Like blank=deformat but blanking DVD-RW only minimally.  This is
      faster than full blanking but yields media incapable of writing
-     tracks of unpredicatable size.  Multi-session will not be possible
+     tracks of unpredictable size.  Multi-session will not be possible
      either.
      (Note: blank=deformat_quickest is not an original cdrecord option.)
 
@@ -341,7 +341,7 @@ blank=mode
      a special way by the filesystem formatter program.  mkisofs,
      genisoimage, and xorrisofs expect particular info about the
      situation which can be retrieved by 'xorrecord' option -msinfo.
-     With overwriteable DVD or BD media, -multi cannot mark the end of
+     With overwritable DVD or BD media, -multi cannot mark the end of
      the session.  So when adding a new session, this end has to be
      determined from the payload.  Currently only ISO-9660 filesystems
      can be used that way.  See option *-grow_overwriteable_iso*.
@@ -457,7 +457,7 @@ minbuf=percentage
      Eject the drive tray after alll other work is done.
 
 
-File: xorrecord.info,  Node: Verbous,  Next: NonCdrecord,  Prev: SetBurn,  Up: Options
+File: xorrecord.info,  Node: Verbose,  Next: NonCdrecord,  Prev: SetBurn,  Up: Options
 
 5.4 Program version and verbosity
 =================================
@@ -491,7 +491,7 @@ File: xorrecord.info,  Node: Verbous,  Next: NonCdrecord,  Prev: SetBurn,  Up: O
      Afterwards end emulation without performing any drive operation.
 
 
-File: xorrecord.info,  Node: NonCdrecord,  Next: ExDevices,  Prev: Verbous,  Up: Options
+File: xorrecord.info,  Node: NonCdrecord,  Next: ExDevices,  Prev: Verbose,  Up: Options
 
 5.5 Options not compatible to cdrecord
 ======================================
@@ -527,7 +527,7 @@ drive_scsi_dev_family=sr|scd|sg|default
      well be given as /dev/sr* but will nevertheless get used as
      /dev/sg*.
 --grow_overwriteable_iso
-     Enable emulation of multi-session writing on overwriteable media
+     Enable emulation of multi-session writing on overwritable media
      which contain an ISO 9660 filesystem.  This emulation is learned
      from growisofs -M but adapted to the usage model of
      xorrecord -msinfo
@@ -539,10 +539,10 @@ drive_scsi_dev_family=sr|scd|sg|default
      results if ISO 9660 filesystem images are to be written.  This
      option implies option -isosize and therefore demands that the track
      source is a ISO 9660 filesystem image.
-     With overwriteable media and no option blank=fast|all present it
+     With overwritable media and no option blank=fast|all present it
      expands an eventual ISO 9660 filesystem on media.  It is assumed
      that this image's inner size description points to the end of the
-     valuable data.  Overwriteable media with a recognizable ISO 9660
+     valuable data.  Overwritable media with a recognizable ISO 9660
      size will be regarded as appendable rather than as blank.  I.e.
      options -msinfo and -toc will work.  -toc will always show a single
      session with its size increasing with every added ISO 9660 image.
@@ -914,7 +914,7 @@ File: xorrecord.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -data explicitly announce a data track: SetBurn.            (line 157)
 * -dummy control write simulation:       SetBurn.             (line 106)
 * -eject finally eject drive tray:       SetBurn.             (line 214)
-* -help print sparse overview of options: Verbous.            (line  30)
+* -help print sparse overview of options: Verbose.            (line  30)
 * -immed keep drive buffer hungry:       SetBurn.             (line 208)
 * -inq inquire drive identifiers:        Inquire.             (line   8)
 * -isosize obtain track size from ISO 9660 superblock: SetBurn.
@@ -927,9 +927,9 @@ File: xorrecord.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -sao explicitly set write type SAO/DAO: SetBurn.            (line 168)
 * -tao explicitly set write type TAO:    SetBurn.             (line 162)
 * -toc inquire medium content:           Inquire.             (line  22)
-* -v increase program verbosity:         Verbous.             (line  16)
-* -V log SCSI command transactions to stderr: Verbous.        (line  20)
-* -version report emulation and xorriso version: Verbous.     (line   8)
+* -v increase program verbosity:         Verbose.             (line  16)
+* -V log SCSI command transactions to stderr: Verbose.        (line  20)
+* -version report emulation and xorriso version: Verbose.     (line   8)
 * -waiti access drive only after stdin delivers data: SetBurn.
                                                               (line 113)
 * blank= make media re-usabable or format media: SetBurn.     (line  28)
@@ -988,13 +988,13 @@ File: xorrecord.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * multi-session info, retrieve, -msinfo: Inquire.             (line  43)
 * Multi-session, emulate ISO 9660, --grow_overwriteable_iso: NonCdrecord.
                                                               (line  37)
-* Options, overview, -help:              Verbous.             (line  30)
+* Options, overview, -help:              Verbose.             (line  30)
 * Overwritable media, _definiton:        Standards.           (line  30)
 * Padding, at end of track, padsize=:    SetBurn.             (line 144)
 * Padding, disable, -nopad:              SetBurn.             (line 151)
 * Padding, insufficient old, -pad:       SetBurn.             (line 153)
 * Problems, reporting:                   Bugreport.           (line   6)
-* SCSI commands, log, -V:                Verbous.             (line  20)
+* SCSI commands, log, -V:                Verbose.             (line  20)
 * Sequentially recordable media, _definiton: Standards.       (line  25)
 * Session, _definiton:                   Standards.           (line  12)
 * Speed, set for writing, speed=:        SetBurn.             (line 189)
@@ -1004,9 +1004,9 @@ File: xorrecord.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Track, _definiton:                     Standards.           (line  13)
 * Transaction size, set, dvd_obs=:       NonCdrecord.         (line  74)
 * Tray, eject, -eject:                   SetBurn.             (line 214)
-* Verbosity, increase, -v:               Verbous.             (line  16)
-* Verbosity, SCSI commands, -V:          Verbous.             (line  20)
-* Version, report, -version:             Verbous.             (line   8)
+* Verbosity, increase, -v:               Verbose.             (line  16)
+* Verbosity, SCSI commands, -V:          Verbose.             (line  20)
+* Version, report, -version:             Verbose.             (line   8)
 * Write simulation , control, -dummy:    SetBurn.             (line 106)
 * Write start address, set, write_start_address=: NonCdrecord.
                                                               (line 127)
@@ -1032,23 +1032,23 @@ Node: Options5885
 Node: DriveAddr6253
 Node: Inquire7618
 Node: SetBurn10487
-Node: Verbous21115
-Node: NonCdrecord22665
-Node: Examples30478
-Node: ExDevices31139
-Node: ExMedium31357
-Node: ExBlank31620
-Node: ExFormat31841
-Node: ExDeformat32359
-Node: ExIsoSingle32626
-Node: ExIsoMulti32910
-Node: ExIsoFly34654
-Node: ExAfio35846
-Node: Files36844
-Node: Seealso37400
-Node: Bugreport37763
-Node: Legal38354
-Node: CommandIdx39283
-Node: ConceptIdx42846
+Node: Verbose21111
+Node: NonCdrecord22661
+Node: Examples30471
+Node: ExDevices31132
+Node: ExMedium31350
+Node: ExBlank31613
+Node: ExFormat31834
+Node: ExDeformat32352
+Node: ExIsoSingle32619
+Node: ExIsoMulti32903
+Node: ExIsoFly34647
+Node: ExAfio35839
+Node: Files36837
+Node: Seealso37393
+Node: Bugreport37756
+Node: Legal38347
+Node: CommandIdx39276
+Node: ConceptIdx42839
 
 End Tag Table

@@ -3916,7 +3916,7 @@ int Xorriso_pacifier_reset(struct XorrisO *xorriso, int flag)
 /* This call is to be issued by long running workers in short intervals.
    It will check whether enough time has elapsed since the last pacifier
    message and eventually issue an update message.
-   @param what_done  A sparse description of the action, preferrably in past
+   @param what_done  A sparse description of the action, preferably in past
                      tense. E.g. "done" , "files added".
    @param count The number of objects processed so far.
                 Is ignored if <=0.
