@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRECORD 1 "Version 1.5.3, Oct 28, 2019"
+@c man .TH XORRECORD 1 "Version 1.5.3, Oct 30, 2019"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -558,7 +558,7 @@ will work only if the program's fifo size is at least 64k. See option fs=.
 @item padsize=size
 @kindex padsize=   add bytes to end of track
 @cindex Padding, at end of track, padsize=
-Add the given amount of trailing zeros to the upcomming track.
+Add the given amount of trailing zeros to the upcoming track.
 This feature can be disabled by size 0. Default is 300 kB in order to
 work around a problem with GNU/Linux which often fails to read the last few
 blocks of a CD track which was written in write mode TAO. TAO is used

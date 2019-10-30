@@ -384,12 +384,12 @@ tsize=size
      this option will work only if the program's fifo size is at least
      64k.  See option fs=.
 padsize=size
-     Add the given amount of trailing zeros to the upcomming track.
-     This feature can be disabled by size 0.  Default is 300 kB in order
-     to work around a problem with GNU/Linux which often fails to read
-     the last few blocks of a CD track which was written in write mode
-     TAO. TAO is used by 'xorrecord' if the track size cannot be
-     predicted or if the CD medium is not blank but appendable.
+     Add the given amount of trailing zeros to the upcoming track.  This
+     feature can be disabled by size 0.  Default is 300 kB in order to
+     work around a problem with GNU/Linux which often fails to read the
+     last few blocks of a CD track which was written in write mode TAO.
+     TAO is used by 'xorrecord' if the track size cannot be predicted or
+     if the CD medium is not blank but appendable.
 -nopad
      The same as padsize=0.
 -pad
