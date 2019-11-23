@@ -1065,8 +1065,8 @@ char *Text_shellsafe(char *in_text, char *out_text, int flag)
    } else {
      if(w + 3 > limit) {
 overflow:;
-       strncpy(out_text, "'xorriso: TEXT MUCH TOO LONG ...   ",33);
- break;
+       strcpy(out_text, "'xorriso: TEXT MUCH TOO LONG ... '");
+       return(out_text);
      }
      out_text[w++]= in_text[i];
    }

@@ -2497,25 +2497,22 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
  };
 
  char *tpt= NULL;
- int i,pass;
+ int i;
 
  Xorriso_restxt(xorriso,"\n"); 
  sprintf(xorriso->result_line,"usage: %s [settings|actions]\n",
          xorriso->progname); 
  Xorriso_result(xorriso,0);
  Xorriso_restxt(xorriso,"\n"); 
- for(pass=0;pass<1;pass++) {
-   for(i=0;1;i++) {
-     if(pass==0)
-       tpt= text[i];
-     
-     if(strcmp(tpt,"@ENDE_OF_HELPTEXT_(HOPEFULLY_UNIQUELY_SILLY_TEXT)@")==0)
-   break;
-     sprintf(xorriso->result_line,"%s\n",tpt);
-     Xorriso_result(xorriso,0);
-     if(xorriso->request_to_abort)
-       return(1);
-   }
+ for(i=0;1;i++) {
+   tpt= text[i];
+   
+   if(strcmp(tpt,"@ENDE_OF_HELPTEXT_(HOPEFULLY_UNIQUELY_SILLY_TEXT)@")==0)
+ break;
+   sprintf(xorriso->result_line,"%s\n",tpt);
+   Xorriso_result(xorriso,0);
+   if(xorriso->request_to_abort)
+     return(1);
  }
  Xorriso_restxt(xorriso,"\n"); 
  return(1);
