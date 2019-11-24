@@ -37,16 +37,16 @@ dnl Libtool versioning
 dnl Generate libisoburn.so.1.x.y
 dnl SONAME will become LT_CURRENT - LT_AGE
 dnl 
-dnl ts B91026
+dnl ts B91123
 dnl ### This is the release version 1.5.2 = libisoburn.so.1.109.0
 dnl This is the development version after above stable release
-dnl LT_CURRENT++, LT_AGE++ have not happened yet.
-dnl ### LT_CURRENT++, LT_AGE++ has happened meanwhile.
+dnl ### LT_CURRENT++, LT_AGE++ have not happened yet.
+dnl LT_CURRENT++, LT_AGE++ has happened meanwhile.
 dnl
-dnl SONAME = 110 - 109 = 1 . Library name = libisoburn.so.1.109.0
+dnl SONAME = 111 - 110 = 1 . Library name = libisoburn.so.1.110.0
 LT_RELEASE=$ISOBURN_MAJOR_VERSION.$ISOBURN_MINOR_VERSION
-LT_CURRENT=110
-LT_AGE=109
+LT_CURRENT=111
+LT_AGE=110
 LT_REVISION=0
 LT_CURRENT_MINUS_AGE=`expr $LT_CURRENT - $LT_AGE`
 
@@ -276,11 +276,11 @@ AC_SUBST(ZLIB_DEF)
 
 dnl ts B00928
 AC_ARG_ENABLE(libjte,
-[  --enable-libjte         Enable use of libjte by xorriso, default=yes],
+[  --enable-libjte         Enable use of libjte >= 2.0 by xorriso, default=yes],
                , enable_libjte=yes)
 if test "x$enable_libjte" = xyes; then
     LIBJTE_DEF="-DXorriso_with_libjtE"
-    AC_CHECK_HEADER(libjte/libjte.h, AC_CHECK_LIB(jte, libjte_new, , LIBJTE_DEF= ), LIBJTE_DEF= )
+    AC_CHECK_HEADER(libjte/libjte.h, AC_CHECK_LIB(jte, libjte_set_checksum_algorithm, , LIBJTE_DEF= ), LIBJTE_DEF= )
 else
     LIBJTE_DEF=
 fi

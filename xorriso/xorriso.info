@@ -3184,18 +3184,22 @@ symbolic file addresses.  The .template file contains the compressed ISO
 image with reference tags instead of the content bytes of the listed
 files.
 Input for this process are the normal arguments for a 'xorriso' session
-on a blank -outdev, and a .md5 file which lists those data files which
-may be listed in the .jigdo file and externally referenced in the
-.template file.  Each designated file is represented in the .md5 file by
-a single text line:
-MD5 as 32 hex digits, 2 blanks, size as 12 decimal digits or blanks, 2
+on a blank -outdev, and a checksum file which lists those data files
+which may be listed in the .jigdo file and externally referenced in the
+.template file.  Each designated file is represented in the checksum
+file by a single text line:
+Checksum as hex digits, 2 blanks, size as 12 decimal digits or blanks, 2
 blanks, symbolic file address
-The file address in an .md5 line has to bear the same basename as the
-disk_path of the file which it shall match.  The directory path of the
-file address is decisive for To=From mapping, not for file recognition.
-After To=From mapping, the file address gets written into the .jigdo
-file.  Jigdo restore tools will convert these addresses into really
-reachable data source addresses from which they can read.
+The kind of checksum is chosen by -jigdo "checksum_algorithm" with
+values "md5" (32 hex digits) or "sha256" (64 hex digits).  It will also
+be used for the file address lines in the .jigdo file.  The default is
+"md5".
+The file address in a checksum file line has to bear the same basename
+as the disk_path of the file which it shall match.  The directory path
+of the file address is decisive for To=From mapping, not for file
+recognition.  After To=From mapping, the file address gets written into
+the .jigdo file.  Jigdo restore tools will convert these addresses into
+really reachable data source addresses from which they can read.
 If the list of jigdo parameters is not empty, then 'xorriso' will refuse
 to write to non-blank targets, it will disable multi-session emulation,
 and padding will be counted as part of the ISO image.
@@ -3207,6 +3211,11 @@ and padding will be counted as part of the ISO image.
      they are recognized by the -as mkisofs emulation command.
      Parameter *clear* with any value empties the whole list.  No .jigdo
      and .template file will be produced.
+     *checksum_algorithm* chooses the checksum algorithm which shall be
+     used for the data file entries in the .jigdo file and is expected
+     in the checksum file.  Permissible are "md5" or "sha256".  Default
+     is "md5".
+     Alias: -jigdo-checksum-algorithm
      *template_path* sets the disk_path for the .template file with the
      holed and compressed ISO image copy.
      Alias: -jigdo-template
@@ -3214,7 +3223,11 @@ and padding will be counted as part of the ISO image.
      checksums and download addresses for filling the holes in
      .template.
      Alias: -jigdo-jigdo
-     *md5_path* sets the disk_path where to find the .md5 input file.
+     *checksum_path* sets the disk_path where to find the checksum file
+     with symbolic file addresses and checksums according to
+     *checksum_algorithm*.
+     Alias: md5_path
+     Alias: -checksum-list
      Alias: -md5-list
      *min_size* sets the minimum size for a data file to be listed in
      the .jigdo file and being a hole in the .template file.
@@ -3223,17 +3236,20 @@ and padding will be counted as part of the ISO image.
      with the absolute disk_path of any data file.  A match causes the
      file to stay in .template in any case.
      Alias: -jigdo-exclude
-     *demand_md5* adds a regular expression pattern which will get
+     *demand_checksum* adds a regular expression pattern which will get
      compared with the absolute disk_path of any data file that was not
-     found in the .md5 list.  A match causes a MISHAP event.
+     found in the checksum list file as of "checksum_path".  A match
+     causes a MISHAP event.
+     Alias: demand_md5
+     Alias: -jigdo-force-checksum
      Alias: -jigdo-force-md5
      *mapping* adds a string pair of the form To=From to the parameter
      list.  If a data file gets listed in the .jigdo file, then it is
-     referred by the file address from its line in the .md5 file.  This
-     file address gets checked whether it begins with the From string.
-     If so, then this string will be replaced by the To string and a ':'
-     character, before it goes into the .jigdo file.  The From string
-     should end by a '/' character.
+     referred by the file address from its line in the checksum file.
+     This file address gets checked whether it begins with the From
+     string.  If so, then this string will be replaced by the To string
+     and a ':' character, before it goes into the .jigdo file.  The From
+     string should end by a '/' character.
      Alias: -jigdo-map
      *compression* chooses one of "bzip2" or "gzip" for the compression
      of the template file.  The jigdo file is put out uncompressed.
@@ -5408,7 +5424,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -iso_nowtime fixed "now" time for ISO 9660 objects: Loading.
                                                               (line 217)
 * -iso_rr_pattern controls pattern expansion: Manip.          (line  10)
-* -jigdo clears JTE or or adds parameter to JTE: Jigdo.       (line  33)
+* -jigdo clears JTE or or adds parameter to JTE: Jigdo.       (line  37)
 * -joliet enables production of Joliet tree: SetWrite.        (line  10)
 * -launch_frontend starts frontend program at pipes: Frontend.
                                                               (line 141)
@@ -5703,7 +5719,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Interval reader for system area and partitions: Bootable.   (line  32)
 * ISO 9660, _definition:                 Model.               (line   6)
 * iso_rr_path, _definition:              Insert.              (line   7)
-* Jigdo Template Extraction, -jigdo:     Jigdo.               (line  33)
+* Jigdo Template Extraction, -jigdo:     Jigdo.               (line  37)
 * Jigdo Template Extraction, _definition: Jigdo.              (line   6)
 * LBA, _definition:                      Drives.              (line  17)
 * libisofs, fixed "now" time:            Loading.             (line 217)
@@ -5884,39 +5900,39 @@ Node: Writing110455
 Node: SetWrite120602
 Node: Bootable145360
 Node: Jigdo172315
-Node: Charset176574
-Node: Exception179903
-Node: DialogCtl186032
-Node: Inquiry188634
-Node: Navigate197516
-Node: Verify205973
-Node: Restore216444
-Node: Emulation225121
-Node: Scripting235577
-Node: Frontend243360
-Node: Examples252986
-Node: ExDevices254164
-Node: ExCreate254825
-Node: ExDialog256125
-Node: ExGrowing257396
-Node: ExModifying258205
-Node: ExBootable258715
-Node: ExCharset259270
-Node: ExPseudo260166
-Node: ExCdrecord261093
-Node: ExMkisofs261413
-Node: ExGrowisofs263310
-Node: ExException264463
-Node: ExTime264921
-Node: ExIncBackup265379
-Node: ExRestore269405
-Node: ExRecovery270351
-Node: Files270923
-Node: Environ272257
-Node: Seealso273005
-Node: Bugreport273722
-Node: Legal274313
-Node: CommandIdx275325
-Node: ConceptIdx292868
+Node: Charset177318
+Node: Exception180647
+Node: DialogCtl186776
+Node: Inquiry189378
+Node: Navigate198260
+Node: Verify206717
+Node: Restore217188
+Node: Emulation225865
+Node: Scripting236321
+Node: Frontend244104
+Node: Examples253730
+Node: ExDevices254908
+Node: ExCreate255569
+Node: ExDialog256869
+Node: ExGrowing258140
+Node: ExModifying258949
+Node: ExBootable259459
+Node: ExCharset260014
+Node: ExPseudo260910
+Node: ExCdrecord261837
+Node: ExMkisofs262157
+Node: ExGrowisofs264054
+Node: ExException265207
+Node: ExTime265665
+Node: ExIncBackup266123
+Node: ExRestore270149
+Node: ExRecovery271095
+Node: Files271667
+Node: Environ273001
+Node: Seealso273749
+Node: Bugreport274466
+Node: Legal275057
+Node: CommandIdx276069
+Node: ConceptIdx293612
 
 End Tag Table

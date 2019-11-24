@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.5.3, Oct 28, 2019"
+@c man .TH XORRISOFS 1 "Version 1.5.3, Nov 23, 2019"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2004,15 +2004,20 @@ The .template file contains the compressed ISO image with reference tags
 instead of the content bytes of the listed files.
 @*
 Input for this process are the normal arguments for a @command{xorrisofs}
-session
-with no image loaded, and a .md5 file which lists those data files which may be
+session with no image loaded, and a checksum file which lists those
+data files which may be
 listed in the .jigdo file and externally referenced in the .template file.
-Each designated file is represented in the .md5 file by a single text line:
+Each designated file is represented in the checksum file by a single text line:
 @*
-MD5 as 32 hex digits, 2 blanks, size as 12 decimal digits or blanks, 2 blanks,
+Checksum as hex digits, 2 blanks, size as 12 decimal digits or blanks, 2 blanks,
 symbolic file address
 @*
-The file address in an .md5 line has to bear the same basename as the
+The kind of checksum is chosen by -jigdo "checksum_algorithm" with values "md5"
+(32 hex digits) or "sha256" (64 hex digits).
+It will also be used for the file address lines in the .jigdo file.
+ The default is "md5".
+@*
+The file address in a checksum file line has to bear the same basename as the
 disk_path of the file which it shall match. The directory path of
 the file address is decisive for To=From mapping, not for file recognition.
 After To=From mapping, the file address gets written into the .jigdo
@@ -2024,6 +2029,12 @@ counted as part of the ISO image.
 @*
 @table @asis
 @sp 1
+@c man .TP
+@item -jigdo-checksum-algorithm "md5"|"sha256"
+@kindex -jigdo-checksum-algorithm   set data file checksum algorithm
+@cindex Jigdo Template Extraction, -jigdo-checksum-algorithm
+Set the checksum algorithm which shall be used for the data file entries
+in the .jigdo file and is expected in the checksum file. Default is "md5".
 @c man .TP
 @item -jigdo-jigdo disk_path
 @kindex -jigdo-jigdo   set name of .jigdo file
@@ -2046,16 +2057,22 @@ size may be a plain number counting bytes, or a number with appended
 letter "k", "m", "g" to count KiB (1024 bytes), MiB (1024 KiB), or
 GiB (1024 MiB).
 @c man .TP
-@item -jigdo-force-md5 disk_path_pattern
-@kindex -jigdo-force-md5   add check pattern for .md5
-@cindex Jigdo Template Extraction, -jigdo-force-md5
+@item -jigdo-force-checksum disk_path_pattern
+@kindex -jigdo-force-checksum   add check pattern for checksum file
+@cindex Jigdo Template Extraction, -jigdo-force-checksum
 adds a regular expression pattern which will get compared
-with the absolute disk_path of any data file that was not found in the .md5
-list. A match causes a MISHAP event, which normally does not abort the
+with the absolute disk_path of any data file that was not found in the
+checksum file.
+A match causes a MISHAP event, which normally does not abort the
 program run but finally causes a non-zero exit value of the program.
 @c man .TP
+@item -jigdo-force-md5 disk_path_pattern
+@kindex -jigdo-force-md5   add check pattern for checksum file
+@cindex Jigdo Template Extraction, -jigdo-force-md5
+Outdated alias of -jigdo-force-checksum.
+@c man .TP
 @item -jigdo-exclude disk_path_pattern
-@kindex -jigdo-exclude   add exclusion pattern for .md5
+@kindex -jigdo-exclude   add exclusion pattern for checksum file
 @cindex Jigdo Template Extraction, -jigdo-exclude
 Add a regular expression pattern which will get compared
 with the absolute disk_path of any data file. A match causes the file to
@@ -2066,15 +2083,21 @@ stay in .template in any case.
 @cindex Jigdo Template Extraction, -jigdo-map
 Add a string pair of the form To=From to the parameter list.
 If a data file gets listed in the .jigdo file, then it is referred by the
-file address from its line in the .md5 file. This file address gets checked
+file address from its line in the checksum file. This file address gets checked
 whether it begins with the From string. If so, then this string will be
 replaced by the To string and a ':' character, before it goes into the .jigdo
 file. The From string should end by a '/' character.
 @c man .TP
+@item -checksum-list disk_path
+@kindex -checksum-list   set path of input checksum file
+@cindex Jigdo Template Extraction, -checksum-list
+Set the disk_path where to find the checksum file file with
+symbolic file addresses and checksums according to -jigdo-checksum-algorithm.
+@c man .TP
 @item -md5-list disk_path
-@kindex -md5-list   set path of readable .md5
+@kindex -md5-list   set path of input checksum file
 @cindex Jigdo Template Extraction, -md5-list
-Set the disk_path where to find the .md5 input file.
+Outdated alias of -checksum-list.
 @c man .TP
 @item -jigdo-template-compress "gzip"|"bzip2"
 @kindex -jigdo-template-compress   choose compression algorithm
