@@ -1,7 +1,12 @@
 git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
 (to become libisoburn-1.5.4 or higher)
 ===============================================================================
-- no novelties yet -
+* Switched to usage of libjte-2.0.0
+* New -jigdo parameters "checksum_algorithm", "demand_checksum",
+  "-checksum-list"
+* New -as mkisofs options-jigdo-checksum-algorithm, "-checksum-list",
+  "-jigdo-force-checksum"
+
 
 libisoburn-1.5.2.tar.gz  Sat Oct 26 2019
 ===============================================================================
@@ -10,6 +15,7 @@ libisoburn-1.5.2.tar.gz  Sat Oct 26 2019
 * Bug fix: -disk_pattern on -add "" -- yielded SIGSEGV
 * Bug fix: -osirrox "concat_split_on" worked only together with -split_size
            larger than 0. Thanks William Willems.
+* New command -drive_access, new -as cdrecord option --drive_not_exclusive
 * New API calls isoburn_igopt_set_part_type_guid(),
   isoburn_igopt_get_part_type_guid(), isoburn_igopt_set_iso_type_guid(),
   isoburn_igopt_get_iso_type_guid()
