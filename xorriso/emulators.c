@@ -657,7 +657,7 @@ int Xorriso_genisofs_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "-alpha-boot", "-hppa-cmdline", "-hppa-kernel-32", "-hppa-kernel-64",
     "-hppa-bootloader", "-hppa-ramdisk", "-mips-boot", "-mipsel-boot",
     "-jigdo-jigdo", "-jigdo-template", "-jigdo-min-file-size",
-    "-jigdo-force-md5", "-jigdo-force-checksum", 
+    "-jigdo-force-md5", "-jigdo-force-checksum",
     "-md5-list", "-checksum-list",
     "-jigdo-exclude", "-jigdo-map",
     "-jigdo-template-compress", "-jigdo-checksum-algorithm",
@@ -2100,16 +2100,16 @@ not_enough_args:;
        goto problem_handler_2;
      file_mode= mode_or;
    } else if(strcmp(argpt, "-jigdo-jigdo") == 0 ||
-             strcmp(argpt, "-jigdo-template") == 0 ||     
-             strcmp(argpt, "-jigdo-min-file-size") == 0 ||     
-             strcmp(argpt, "-jigdo-exclude") == 0 ||     
-             strcmp(argpt, "-jigdo-force-md5") == 0 ||     
-             strcmp(argpt, "-jigdo-force-checksum") == 0 ||     
-             strcmp(argpt, "-jigdo-map") == 0 ||     
+             strcmp(argpt, "-jigdo-template") == 0 ||
+             strcmp(argpt, "-jigdo-min-file-size") == 0 ||
+             strcmp(argpt, "-jigdo-exclude") == 0 ||
+             strcmp(argpt, "-jigdo-force-md5") == 0 ||
+             strcmp(argpt, "-jigdo-force-checksum") == 0 ||
+             strcmp(argpt, "-jigdo-map") == 0 ||
              strcmp(argpt, "-jigdo-checksum-algorithm") == 0 ||
-             strcmp(argpt, "-jigdo-template-compress") == 0 ||     
-             strcmp(argpt, "-checksum_algorithm_iso") == 0 ||     
-             strcmp(argpt, "-checksum_algorithm_template") == 0 ||     
+             strcmp(argpt, "-jigdo-template-compress") == 0 ||
+             strcmp(argpt, "-checksum_algorithm_iso") == 0 ||
+             strcmp(argpt, "-checksum_algorithm_template") == 0 ||
              strcmp(argpt, "-md5-list") == 0 ||
              strcmp(argpt, "-checksum-list") == 0) {
      i++;
