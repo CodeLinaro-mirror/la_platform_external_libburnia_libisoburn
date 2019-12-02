@@ -8,10 +8,12 @@
 ( cd xorriso ; makeinfo ./xorrisofs.texi )
 ( cd xorriso ; makeinfo ./xorrecord.texi )
 ( cd xorriso ; makeinfo ./xorriso-tcltk.texi )
+( cd xorriso-dd-target ; makeinfo ./xorriso-dd-target.texi )
 
 xorriso/make_xorriso_1 -auto
 xorriso/make_xorriso_1 -auto -xorrisofs
 xorriso/make_xorriso_1 -auto -xorrecord
 xorriso/make_xorriso_1 -auto -xorriso-tcltk
+xorriso/make_xorriso_1 -auto -xorriso-dd-target
 
 

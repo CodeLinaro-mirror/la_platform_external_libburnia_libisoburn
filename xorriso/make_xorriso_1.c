@@ -7,10 +7,11 @@
    or from xorriso/xorrisofs.texi to xorriso/xorrisofs.1,
    or from xorriso/xorrecord.texi to xorriso/xorrecord.1.
    or from xorriso/xorriso-tcltk.texi to xorriso/xorriso-tcltk.1.
+   or from xorriso/xorriso-dd-target.texi to xorriso/xorriso-dd-target.1.
 
    The conversion rules are described at the beginning of xorriso/xorriso.texi
 
-   Copyright 2010 - 2011 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2010 - 2019 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 */
@@ -190,7 +191,7 @@ int Mx1_rewrap(struct Mx1 *m, char **read_pt, char **write_pt,
  strcpy(wpt, front);
  wpt+= strlen(front);
  if(l > 0)
-   strncpy(wpt, content, l);
+   memcpy(wpt, content, l);
  wpt+= l;
  strcpy(wpt, back);
  wpt+= strlen(back);
@@ -477,6 +478,7 @@ usage:;
    fprintf(stderr, "  -xorrisofs  process xorriso/xorrisofs.texi\n");
    fprintf(stderr, "  -xorrecord  process xorriso/xorrecord.texi\n");
    fprintf(stderr, "  -xorriso-tcltk  process xorriso/-xorriso-tcltk.texi\n");
+   fprintf(stderr, "  -xorriso-dd-target  process xorriso/-xorriso-dd-target.texi\n");
    exit(2);
  }
  for(i= 1; i < argc; i++) {
@@ -493,6 +495,9 @@ usage:;
    } else if(strcmp(argv[i], "-xorriso-tcltk") == 0) {
      strcpy(name_in, "xorriso/xorriso-tcltk.texi");
      strcpy(name_out, "xorriso/xorriso-tcltk.1");
+   } else if(strcmp(argv[i], "-xorriso-dd-target") == 0) {
+     strcpy(name_in, "xorriso-dd-target/xorriso-dd-target.texi");
+     strcpy(name_out, "xorriso-dd-target/xorriso-dd-target.1");
    } else {
      fprintf(stderr, "%s : unknown option %s\n", argv[0], argv[i]);
      goto usage;
