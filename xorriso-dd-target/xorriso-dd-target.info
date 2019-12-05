@@ -96,7 +96,7 @@ File: xorriso-dd-target.info,  Node: Listall,  Next: Givendevices,  Prev: Simple
 
 For the more curious user, there is option *-list_all* which prints the
 evaluation of each disk-like device that is listed by program lsblk.
-Optical drives and floppy disks are excluded, though.
+Optical drives, floppy disks, RAM block devices are excluded, though.
 Each device is shown by one line of the form
 name : advice : reasoning : info
 *name* is the device name without "/dev/" prefix.
@@ -279,6 +279,12 @@ This reason overrides any "has_XYZ-" reason.
 *looks_like_cd_drive-*
 A given device name looks like the name of an optical drive: sr[0-9]*.
 Use program *xorrecord* for this kind of devices.
+*looks_like_floppy-*
+A given device name looks like the name of a floppy disk drive:
+fd[0-9]*.
+*looks_like_ramdev-*
+A given device name looks like the name of a ram block device:
+zram[0-9]*.
 *looks_like_disk_partition-*
 A given device name looks like the name of a partition.  Expected are
 names of base devices, like "sde", not of their partitions, like "sde1".
@@ -502,18 +508,18 @@ Node: Top429
 Node: Overview996
 Node: Simplenames2788
 Node: Listall3399
-Node: Givendevices4809
-Node: Plugtest5611
-Node: Dowrite7451
-Node: Unwise8566
-Node: Reasons9922
-Node: Options12220
-Node: Examples14840
-Node: Files15013
-Node: Seealso15171
-Node: Bugreport15337
-Node: Legal15923
-Node: CommandIdx16627
-Node: ConceptIdx17674
+Node: Givendevices4825
+Node: Plugtest5627
+Node: Dowrite7467
+Node: Unwise8582
+Node: Reasons9938
+Node: Options12427
+Node: Examples15047
+Node: Files15220
+Node: Seealso15378
+Node: Bugreport15544
+Node: Legal16130
+Node: CommandIdx16834
+Node: ConceptIdx17881
 
 End Tag Table
