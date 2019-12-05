@@ -136,6 +136,9 @@ Examples:
 $ xorriso-dd-target -with_sudo sdc
 ...
 sdc : YES : usb+ has_iso9660+ has_vfat+
+$ xorriso-dd-target -with_sudo -with_vendor_model sdc
+...
+sdc : YES : usb+ has_iso9660+ has_vfat+ : Intenso Ultra Line
 $ xorriso-dd-target sdc
 sdc : NO : usb+ no_fs_while_not_su-
 
@@ -279,16 +282,16 @@ This reason overrides any "has_XYZ-" reason.
 *looks_like_cd_drive-*
 A given device name looks like the name of an optical drive: sr[0-9]*.
 Use program *xorrecord* for this kind of devices.
+*looks_like_disk_partition-*
+A given device name looks like the name of a partition.  Expected are
+names of base devices, like "sde", not of their partitions, like "sde1".
+
 *looks_like_floppy-*
 A given device name looks like the name of a floppy disk drive:
 fd[0-9]*.
 *looks_like_ramdev-*
 A given device name looks like the name of a ram block device:
 zram[0-9]*.
-*looks_like_disk_partition-*
-A given device name looks like the name of a partition.  Expected are
-names of base devices, like "sde", not of their partitions, like "sde1".
-
 *lsblk_no_size-*
 A size test is given by -max_size, -min_size, or -image_file but the
 size of the device cannot be inquired by lsblk.  This is supposed to
@@ -509,17 +512,17 @@ Node: Overview996
 Node: Simplenames2788
 Node: Listall3399
 Node: Givendevices4825
-Node: Plugtest5627
-Node: Dowrite7467
-Node: Unwise8582
-Node: Reasons9938
-Node: Options12427
-Node: Examples15047
-Node: Files15220
-Node: Seealso15378
-Node: Bugreport15544
-Node: Legal16130
-Node: CommandIdx16834
-Node: ConceptIdx17881
+Node: Plugtest5746
+Node: Dowrite7586
+Node: Unwise8701
+Node: Reasons10057
+Node: Options12546
+Node: Examples15166
+Node: Files15339
+Node: Seealso15497
+Node: Bugreport15663
+Node: Legal16249
+Node: CommandIdx16953
+Node: ConceptIdx18000
 
 End Tag Table

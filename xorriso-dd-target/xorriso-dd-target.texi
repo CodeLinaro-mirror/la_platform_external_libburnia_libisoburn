@@ -249,6 +249,12 @@ $ xorriso-dd-target -with_sudo sdc
 @*
 sdc : YES : usb+ has_iso9660+ has_vfat+
 @*
+$ xorriso-dd-target -with_sudo -with_vendor_model sdc
+@*
+ ...
+@*
+sdc : YES : usb+ has_iso9660+ has_vfat+ : Intenso Ultra Line 
+@*
 $ xorriso-dd-target sdc
 @*
 sdc : NO  : usb+ no_fs_while_not_su-
