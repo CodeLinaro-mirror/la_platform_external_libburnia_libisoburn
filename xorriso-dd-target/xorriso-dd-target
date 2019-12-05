@@ -385,10 +385,6 @@ list_devices() {
     else
       transports=$("$lsblk_cmd" -n -o TRAN /dev/"$name")
     fi
-    if test -z "$transports"
-    then
-      transports=lsblk_failed_tran
-    fi
     for trans in $transports
     do
       if test "$trans" = "usb" -o "$trans" = "mmcblk"
