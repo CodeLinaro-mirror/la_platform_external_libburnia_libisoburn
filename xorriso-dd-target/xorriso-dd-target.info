@@ -289,6 +289,8 @@ names of base devices, like "sde", not of their partitions, like "sde1".
 *looks_like_floppy-*
 A given device name looks like the name of a floppy disk drive:
 fd[0-9]*.
+*looks_like_loopdev-*
+A given device name looks like the name of a loop device: loop[0-9]*.
 *looks_like_ramdev-*
 A given device name looks like the name of a ram block device:
 zram[0-9]*.
@@ -516,13 +518,13 @@ Node: Plugtest5746
 Node: Dowrite7586
 Node: Unwise8701
 Node: Reasons10057
-Node: Options12546
-Node: Examples15166
-Node: Files15339
-Node: Seealso15497
-Node: Bugreport15663
-Node: Legal16249
-Node: CommandIdx16953
-Node: ConceptIdx18000
+Node: Options12638
+Node: Examples15258
+Node: Files15431
+Node: Seealso15589
+Node: Bugreport15755
+Node: Legal16341
+Node: CommandIdx17045
+Node: ConceptIdx18092
 
 End Tag Table
