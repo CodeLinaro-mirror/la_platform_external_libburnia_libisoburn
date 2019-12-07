@@ -6,6 +6,7 @@ git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
   "-checksum-list"
 * New -as mkisofs options-jigdo-checksum-algorithm, "-checksum-list",
   "-jigdo-force-checksum"
+* New helper script xorriso-dd-target
 
 
 libisoburn-1.5.2.tar.gz  Sat Oct 26 2019
