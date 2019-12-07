@@ -258,6 +258,14 @@ copy_files \
  frontend/grub-mkrescue-sed.sh \
  "$lone_dir"/frontend
 
+create_dir "$lone_dir"/xorriso-dd-target
+copy_files \
+ xorriso-dd-target/xorriso-dd-target \
+ xorriso-dd-target/xorriso-dd-target.texi \
+ xorriso-dd-target/xorriso-dd-target.info \
+ xorriso-dd-target/xorriso-dd-target.1 \
+ "$lone_dir"/xorriso-dd-target
+
 
 # releng
 
