@@ -387,6 +387,9 @@ plug_in_watcher() {
   show_reasons=y
   devs=$(echo -n $found_devices)
   echo >&2
+
+  # Give new device a second to settle
+  sleep 1
   return 0
 }
 
