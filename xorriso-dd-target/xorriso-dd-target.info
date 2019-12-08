@@ -241,10 +241,15 @@ with option -plug_test it will act like -dummy -DO_WRITE with this
 device, even if it looks not advisable.  I.e.  it will show the shell
 commands which the program does not dare to perform.
 Example:
-$ xorriso-dd-target -with_sudo -dummy_force sdd \
+$ xorriso-dd-target -with_sudo -list_long -dummy_force sdd \
 -image_file debian-live-10.0.0-amd64-xfce.iso
 ...
 sdd : NO : usb+ has_iso9660+ has_vfat+ has_ext2-
+NAME SIZE FSTYPE TRAN LABEL
+sdd 3.8G iso9660 usb d-live 9.5.0 xf i386
+├─sdd1 1.9G iso9660 d-live 9.5.0 xf i386
+├─sdd2 320K vfat
+└─sdd3 512M ext2
 
 
    Overriding any advice because of -dummy_force
@@ -529,14 +534,14 @@ Node: Givendevices5089
 Node: Plugtest6053
 Node: Dowrite7893
 Node: Unwise9008
-Node: Reasons10364
-Node: Options12945
-Node: Examples15747
-Node: Files15920
-Node: Seealso16078
-Node: Bugreport16244
-Node: Legal16831
-Node: CommandIdx17535
-Node: ConceptIdx18655
+Node: Reasons10532
+Node: Options13113
+Node: Examples15915
+Node: Files16088
+Node: Seealso16246
+Node: Bugreport16412
+Node: Legal16999
+Node: CommandIdx17703
+Node: ConceptIdx18823
 
 End Tag Table

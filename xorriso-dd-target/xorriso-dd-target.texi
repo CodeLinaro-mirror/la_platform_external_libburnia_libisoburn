@@ -394,13 +394,23 @@ program does not dare to perform.
 @*
 Example:
 @*
-$ xorriso-dd-target -with_sudo -dummy_force sdd \
+$ xorriso-dd-target -with_sudo -list_long -dummy_force sdd \
 @*
     -image_file debian-live-10.0.0-amd64-xfce.iso
 @*
  ...
 @*
 sdd : NO  : usb+ has_iso9660+ has_vfat+ has_ext2- 
+@*
+NAME    SIZE FSTYPE  TRAN LABEL
+@*
+sdd     3.8G iso9660 usb  d-live 9.5.0 xf i386
+@*
+├─sdd1  1.9G iso9660      d-live 9.5.0 xf i386
+@*
+├─sdd2  320K vfat         
+@*
+└─sdd3  512M ext2         
 @*
  
 @*

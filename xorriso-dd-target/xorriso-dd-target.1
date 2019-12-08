@@ -286,13 +286,23 @@ program does not dare to perform.
 .br
 Example:
 .br
-$ xorriso\-dd\-target \-with_sudo \-dummy_force sdd \\
+$ xorriso\-dd\-target \-with_sudo \-list_long \-dummy_force sdd \\
 .br
     \-image_file debian\-live\-10.0.0\-amd64\-xfce.iso
 .br
  ...
 .br
 sdd : NO  : usb+ has_iso9660+ has_vfat+ has_ext2\- 
+.br
+NAME    SIZE FSTYPE  TRAN LABEL
+.br
+sdd     3.8G iso9660 usb  d\-live 9.5.0 xf i386
+.br
+├─sdd1  1.9G iso9660      d\-live 9.5.0 xf i386
+.br
+├─sdd2  320K vfat         
+.br
+└─sdd3  512M ext2         
 .br
  
 .br
