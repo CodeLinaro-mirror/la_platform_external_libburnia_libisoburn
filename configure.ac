@@ -134,6 +134,23 @@ dnl Important: Must be performed _after_ TARGET_SHIZZLE
 dnl
 LIBBURNIA_SET_PKGCONFIG
 
+dnl xorriso-dd-target is addicted to the Linux kernel and util-linux lsblk
+if uname -s | grep '^Linux' >/dev/null
+then
+  XORRISO_DD_TARGET=xorriso-dd-target/xorriso-dd-target
+  XORRISO_DD_TARGET_MAN=xorriso-dd-target/xorriso-dd-target.1
+  XORRISO_DD_TARGET_TEXI=xorriso-dd-target/xorriso-dd-target.texi
+  echo "enabled  installation of xorriso-dd-target/xorriso-dd-target"
+else
+  XORRISO_DD_TARGET=
+  XORRISO_DD_TARGET_MAN=
+  XORRISO_DD_TARGET_TEXI=
+  echo "disabled installation of xorriso-dd-target/xorriso-dd-target"
+fi
+AC_SUBST(XORRISO_DD_TARGET)
+AC_SUBST(XORRISO_DD_TARGET_MAN)
+AC_SUBST(XORRISO_DD_TARGET_TEXI)
+
 AC_ARG_ENABLE(libreadline,
 [  --enable-libreadline    Enable use of libreadline by xorriso, default=yes],
                , enable_libreadline=yes)

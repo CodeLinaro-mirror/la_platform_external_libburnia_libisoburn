@@ -180,9 +180,12 @@ xorriso_make_xorriso_1_CFLAGS =
 xorriso_make_xorriso_1_LDADD =
 xorriso_make_xorriso_1_SOURCES = xorriso/make_xorriso_1.c
 
-# A Proof-of-concept for frontends
+# A Proof-of-concept for frontends, and xorriso-dd-target if on Linux kernel
 bin_SCRIPTS = \
-	frontend/xorriso-tcltk
+	frontend/xorriso-tcltk \
+	$(XORRISO_DD_TARGET)
+
+EXTRA_SCRIPTS = xorriso-dd-target/xorriso-dd-target
 
 
 ## ========================================================================= ##
@@ -242,13 +245,25 @@ man_MANS = \
 	xorriso/xorriso.1 \
 	xorriso/xorrisofs.1 \
 	xorriso/xorrecord.1 \
-	xorriso/xorriso-tcltk.1
+	xorriso/xorriso-tcltk.1 \
+	$(XORRISO_DD_TARGET_MAN)
+
+EXTRA_MANS = xorriso-dd-target/xorriso-dd-target.1
 
 info_TEXINFOS = \
 	xorriso/xorriso.texi \
 	xorriso/xorrisofs.texi \
 	xorriso/xorrecord.texi \
-	xorriso/xorriso-tcltk.texi
+	xorriso/xorriso-tcltk.texi \
+	xorriso-dd-target/xorriso-dd-target.texi
+
+# xorriso-dd-target.texi is hardcoded for now because of
+#   Makefile.am: error: texinfo file '@XORRISO_DD_TARGET_TEXI@' has
+#                       unrecognized extension
+#      $(XORRISO_DD_TARGET_TEXI)
+#
+# EXTRA_TEXINFOS = xorriso-dd-target/xorriso-dd-target.texi
+
 
 # To have a file in releng_generated_data. If the directory itself is listed
 # in Makefile.am EXTRA_DIST, then its .svn subdir gets into the tarball.
@@ -270,6 +285,7 @@ EXTRA_DIST = \
 	frontend/sh_on_named_pipes.sh \
 	frontend/xorriso_broker.sh \
 	frontend/grub-mkrescue-sed.sh \
+	xorriso-dd-target/xorriso-dd-target \
 	README \
 	AUTHORS \
 	CONTRIBUTORS \
