@@ -17,6 +17,7 @@ fi
 # (Listed with increasing priority.)
 lsblk_cmd=
 dd_cmd=
+umount_cmd=
 if test "$(whoami)" = "root"
 then
   sudo_x_dir_list="/usr/bin /bin /usr/sbin /sbin"
