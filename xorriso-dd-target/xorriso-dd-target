@@ -781,6 +781,7 @@ then
     fi
     echo "Overall available devices:" >&2
     list_all=y
+    list_long=
     show_reasons=y
     with_vendor_model=y
     list_devices >&2
