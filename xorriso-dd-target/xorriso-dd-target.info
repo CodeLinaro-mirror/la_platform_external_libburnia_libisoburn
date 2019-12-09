@@ -247,9 +247,9 @@ $ xorriso-dd-target -with_sudo -list_long -dummy_force sdd \
 sdd : NO : usb+ has_iso9660+ has_vfat+ has_ext2-
 NAME SIZE FSTYPE TRAN LABEL
 sdd 3.8G iso9660 usb d-live 9.5.0 xf i386
-├─sdd1 1.9G iso9660 d-live 9.5.0 xf i386
-├─sdd2 320K vfat
-└─sdd3 512M ext2
+|-sdd1 1.9G iso9660 d-live 9.5.0 xf i386
+|-sdd2 320K vfat
+'-sdd3 512M ext2
 
 
    Overriding any advice because of -dummy_force
@@ -534,14 +534,14 @@ Node: Givendevices5089
 Node: Plugtest6053
 Node: Dowrite7893
 Node: Unwise9008
-Node: Reasons10532
-Node: Options13113
-Node: Examples15915
-Node: Files16088
-Node: Seealso16246
-Node: Bugreport16412
-Node: Legal16999
-Node: CommandIdx17703
-Node: ConceptIdx18823
+Node: Reasons10520
+Node: Options13101
+Node: Examples15903
+Node: Files16076
+Node: Seealso16234
+Node: Bugreport16400
+Node: Legal16987
+Node: CommandIdx17691
+Node: ConceptIdx18811
 
 End Tag Table
