@@ -322,7 +322,9 @@ Please plug in the desired target device and then press the Enter key.
 @*
  
 @*
-Waiting up to 10 seconds for a new device to be listed ...
+Waiting up to 10 seconds for a new device to be listed ... found: sdd
+@*
+Now waiting 5 seconds to let it settle .........
 @*
 Found and noted as desired device:  sdd
 @*

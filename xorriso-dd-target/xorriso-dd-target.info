@@ -188,7 +188,9 @@ Step 2:
 Please plug in the desired target device and then press the Enter key.
 
 
-   Waiting up to 10 seconds for a new device to be listed ...
+   Waiting up to 10 seconds for a new device to be listed ...  found:
+sdd
+Now waiting 5 seconds to let it settle .........
 Found and noted as desired device: sdd
 
 
@@ -532,16 +534,16 @@ Node: Simplenames2792
 Node: Listall3516
 Node: Givendevices5089
 Node: Plugtest6053
-Node: Dowrite7893
-Node: Unwise9008
-Node: Reasons10520
-Node: Options13101
-Node: Examples15903
-Node: Files16076
-Node: Seealso16234
-Node: Bugreport16400
-Node: Legal16987
-Node: CommandIdx17691
-Node: ConceptIdx18811
+Node: Dowrite7954
+Node: Unwise9069
+Node: Reasons10581
+Node: Options13162
+Node: Examples15964
+Node: Files16137
+Node: Seealso16295
+Node: Bugreport16461
+Node: Legal17048
+Node: CommandIdx17752
+Node: ConceptIdx18872
 
 End Tag Table
