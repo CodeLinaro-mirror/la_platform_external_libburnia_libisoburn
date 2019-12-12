@@ -706,7 +706,14 @@ xdt_write_image() {
   else
     echo "Performing:"
     echo "  $xdt_sudo_cmd $xdt_dd_cmd if='${1}' bs=1M of=/dev/'${2}' ; sync"
-    $xdt_sudo_cmd "$xdt_dd_cmd" if="${1}" bs=1M of=/dev/"${2}" ; sync
+    $xdt_sudo_cmd "$xdt_dd_cmd" if="${1}" bs=1M of=/dev/"${2}"
+    xdt_ret="$?"
+    sync
+    if test "$xdt_ret" -ne 0
+    then
+      echo "FAILURE: $xdt_sudo_cmd $xdt_dd_cmd was not successful" >&2
+      return 18
+    fi
   fi
 
   # >>> ??? Erase possible GPT backup table at end of device ?
