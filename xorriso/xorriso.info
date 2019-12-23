@@ -2528,7 +2528,7 @@ according to the setting of command -acl.
      should be the ISO 9660 path of a file in the image which contains
      bibliographic records.  Permissible are up to 37 characters.  This
      setting gets overridden by image loading.
--preparer_id
+-preparer_id text
      Set the preparer ID string to be written with the next -commit.
      This may identify the person or other entity which controls the
      preparation of the data which shall be recorded.  Normally this
@@ -5898,41 +5898,41 @@ Node: CmdFind86904
 Node: Filter105833
 Node: Writing110455
 Node: SetWrite120602
-Node: Bootable145360
-Node: Jigdo172315
-Node: Charset177318
-Node: Exception180647
-Node: DialogCtl186776
-Node: Inquiry189378
-Node: Navigate198260
-Node: Verify206717
-Node: Restore217188
-Node: Emulation225865
-Node: Scripting236321
-Node: Frontend244104
-Node: Examples253730
-Node: ExDevices254908
-Node: ExCreate255569
-Node: ExDialog256869
-Node: ExGrowing258140
-Node: ExModifying258949
-Node: ExBootable259459
-Node: ExCharset260014
-Node: ExPseudo260910
-Node: ExCdrecord261837
-Node: ExMkisofs262157
-Node: ExGrowisofs264054
-Node: ExException265207
-Node: ExTime265665
-Node: ExIncBackup266123
-Node: ExRestore270149
-Node: ExRecovery271095
-Node: Files271667
-Node: Environ273001
-Node: Seealso273749
-Node: Bugreport274466
-Node: Legal275057
-Node: CommandIdx276069
-Node: ConceptIdx293612
+Node: Bootable145365
+Node: Jigdo172320
+Node: Charset177323
+Node: Exception180652
+Node: DialogCtl186781
+Node: Inquiry189383
+Node: Navigate198265
+Node: Verify206722
+Node: Restore217193
+Node: Emulation225870
+Node: Scripting236326
+Node: Frontend244109
+Node: Examples253735
+Node: ExDevices254913
+Node: ExCreate255574
+Node: ExDialog256874
+Node: ExGrowing258145
+Node: ExModifying258954
+Node: ExBootable259464
+Node: ExCharset260019
+Node: ExPseudo260915
+Node: ExCdrecord261842
+Node: ExMkisofs262162
+Node: ExGrowisofs264059
+Node: ExException265212
+Node: ExTime265670
+Node: ExIncBackup266128
+Node: ExRestore270154
+Node: ExRecovery271100
+Node: Files271672
+Node: Environ273006
+Node: Seealso273754
+Node: Bugreport274471
+Node: Legal275062
+Node: CommandIdx276074
+Node: ConceptIdx293617
 
 End Tag Table

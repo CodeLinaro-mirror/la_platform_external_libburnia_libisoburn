@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.5.3, Nov 23, 2019"
+@c man .TH XORRISO 1 "Version 1.5.3, Dec 23, 2019"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -3473,7 +3473,7 @@ records.
 Permissible are up to 37 characters. This setting gets overridden by
 image loading.
 @c man .TP
-@item -preparer_id
+@item -preparer_id text
 @kindex -preparer_id   sets preparer id
 @cindex Image, set preparer id, -preparer_id
 Set the preparer ID string to be written with the next -commit. This may
