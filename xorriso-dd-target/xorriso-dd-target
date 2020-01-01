@@ -861,7 +861,7 @@ xdt_main()
     xdt_decide_writing || return "$?"
   fi
   
-  if test -n "$xdt_devs"
+  if test -n "$xdt_devs_named"
   then
     return $xdt_not_advised
   fi
