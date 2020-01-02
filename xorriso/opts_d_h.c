@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2017 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2020 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -2300,6 +2300,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "           [:\"auto_chmod_on\"|\"auto_chmod_off\"]",
 "           [:\"sort_lba_on\"|\"sort_lba_off\"]",
 "           [:\"strict_acl_on\"|\"strict_acl_off\"]",
+"           [:\"check_md5_on\"|\"check_md5_off\"|\"check_md5_force\"]",
 "                 By default \"off\" the inverse operation of xorriso from ISO",
 "                 image to disk filesystem is disabled. \"on\" allows xorriso",
 "                 to create, overwrite, delete files in the disk filesystem.", 

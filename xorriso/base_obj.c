@@ -3,7 +3,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2019 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2020 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -145,7 +145,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->do_iso1999= 0;
  m->ecma119_map= 1;
  m->do_aaip= 0;
- m->do_md5= 0;
+ m->do_md5= 64;
  m->no_emul_toc= 0;
  m->do_old_empty= 0;
  m->scdbackup_tag_name[0]= 0;

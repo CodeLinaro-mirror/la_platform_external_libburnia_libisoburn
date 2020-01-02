@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2019 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2020 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -1792,7 +1792,14 @@ int Xorriso_option_osirrox(struct XorrisO *xorriso, char *mode, int flag)
      xorriso->do_strict_acl|= 1;
    else if(strncmp(cpt, "strict_acl_off", l)==0 && l >= 14)
      xorriso->do_strict_acl&= ~1;
-   else {
+   else if(strncmp(cpt, "check_md5_on", l) == 0 && l >= 12) {
+     xorriso->do_md5|= 1 << 6;
+     xorriso->do_md5&= ~(2 << 6);
+   } else if(strncmp(cpt, "check_md5_force", l)==0 && l >= 15) {
+     xorriso->do_md5|= 3 << 6;
+   } else if(strncmp(cpt, "check_md5_off", l)==0 && l >= 13) {
+     xorriso->do_md5&= ~(3 << 6);
+   } else {
 unknown_mode:;
      sprintf(xorriso->info_text, "-osirrox: unknown mode '%s'", cpt);
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);

@@ -894,6 +894,9 @@ activate them only after image loading.
      be used to avoid content reading from the image.  Only the disk
      file content will be read and compared with that MD5.  This can
      save much time if -disk_dev_ino "on" is not suitable.
+     Commands which copy whole data files from ISO to hard disk will
+     verify the copied data stream by the recorded MD5, if -osirrox
+     "check_md5_on" is set.
      At image generation time they are computed for each file which gets
      its data written into the new session.  The checksums of files
      which have their data in older sessions get copied into the new
@@ -4021,15 +4024,15 @@ Access permissions of files in the ISO image do not restrict restoring.
 The directory permissions on disk have to allow rwx.
 
 -osirrox setting[:option:...]
-     Setting "off" disables disk filesystem manipulations.  This is the
-     default unless the program was started with leafname "osirrox".
+     Setting *off* disables disk filesystem manipulations.  This is the
+     default unless the program was started with leafname *osirrox*.
      Elsewise the capability to restore files can be enabled explicitly
-     by -osirrox "on".  It can be irrevocably disabled by -osirrox
-     "banned".
-     The setting "blocked" is like "off".  But it can only be revoked by
-     setting "unblock", which elsewise is like "on".  This can be used
-     to curb command scripts which might use "on" undesiredly.
-     To enable restoring of special files by "device_files" is
+     by -osirrox *on*.  It can be irrevocably disabled by -osirrox
+     *banned*.
+     The setting *blocked* is like *off*.  But it can only be revoked by
+     setting *unblock*, which elsewise is like *on*.  This can be used
+     to curb command scripts which might use *on* undesiredly.
+     To enable restoring of special files by *device_files* is
      potentially dangerous.  The meaning of the number st_rdev (see man
      2 stat) depends much on the operating system.  Best is to restore
      device files only to the same system from where they were copied.
@@ -4038,32 +4041,39 @@ The directory permissions on disk have to allow rwx.
      Due to a bug of previous versions, device files from previous
      sessions might have been altered to major=0, minor=1.  So this
      combination does not get restored.
-     Option "concat_split_on" is default.  It enables restoring of split
+     Option *concat_split_on* is default.  It enables restoring of split
      file directories as data files if the directory contains a complete
-     collection of -cut_out part files.  With option "concat_split_off"
+     collection of -cut_out part files.  With option *concat_split_off*
      such directories are handled like any other ISO image directory.
-     Option "auto_chmod_off" is default.  If "auto_chmod_on" is set then
+     Option *auto_chmod_off* is default.  If *auto_chmod_on* is set then
      access restrictions for disk directories get circumvented if those
      directories are owned by the effective user who runs 'xorriso'.
      This happens by temporarily granting rwx permission to the owner.
-     Option "sort_lba_on" may improve read performance with optical
+     Option *sort_lba_on* may improve read performance with optical
      drives.  It can restore large numbers of hard links without
      exhausting -temp_mem_limit.  It does not preserve directory mtime
      and it needs -osirrox option auto_chmod_on in order to extract
      directories which offer no write permission.  Default is
-     "sort_lba_off".
-     Option "o_excl_on" is the default unless the program was started
+     *sort_lba_off*.
+     Option *o_excl_on* is the default unless the program was started
      with leafname "osirrox".  On GNU/Linux it tries to avoid using
      drives which are mounted or in use by other libburn programs.
-     Option "o_excl_off" on GNU/Linux enables access to such drives by
+     Option *o_excl_off* on GNU/Linux enables access to such drives by
      the equivalent of -drive_access "shared:readonly".  I.e.  drives
-     which get acquired while "o_excl_off" will refuse to get blanked,
+     which get acquired while *o_excl_off* will refuse to get blanked,
      formatted, written, or ejected.  But be aware that even harmless
      inquiries can spoil ongoing burns of CD-R[W] and DVD-R[W].
-     Option "strict_acl_off" is default.  It tolerates on FreeBSD the
+     Option *strict_acl_off* is default.  It tolerates on FreeBSD the
      presence of directory "default" ACLs in the ISO image.  With
-     "strict_acl_on" these GNU/Linux ACLs cause on FreeBSD a FAILURE
+     *strict_acl_on* these GNU/Linux ACLs cause on FreeBSD a FAILURE
      event during restore with -acl "on".
+     Option *check_md5_off* disables MD5 checking during copy to disk.
+     The default option *check_md5_on* enables it if -md5 is "on".  If a
+     data file with recorded MD5 is copied as a whole to the disk
+     filesystem, then the MD5 of the copied content gets computed and
+     compared with the recorded MD5.  A mismatch causes an error message
+     of severity SORRY. Option *check_md5_force* causes an error message
+     if -md5 is "on" but no MD5 is recorded for the data file.
 -extract iso_rr_path disk_path
      Copy the file objects at and underneath iso_rr_path to their
      corresponding addresses at and underneath disk_path.  This is the
@@ -5333,11 +5343,11 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -assert_volid rejects undesired images: Loading.            (line  84)
 * -auto_charset learns character set from image: Loading.     (line  96)
 * -backslash_codes enables backslash conversion: Scripting.   (line  71)
-* -ban_stdio_write demands real drive:   Loading.             (line 313)
+* -ban_stdio_write demands real drive:   Loading.             (line 316)
 * -biblio_file sets biblio file name:    SetWrite.            (line 250)
 * -blank erases media:                   Writing.             (line  57)
 * -boot_image controls bootability:      Bootable.            (line  75)
-* -calm_drive reduces drive activity:    Loading.             (line 303)
+* -calm_drive reduces drive activity:    Loading.             (line 306)
 * -cd sets working directory in ISO:     Navigate.            (line   7)
 * -cdx sets working directory on disk:   Navigate.            (line  15)
 * -changes_pending overrides change status: Writing.          (line  12)
@@ -5362,21 +5372,21 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -compare_l reports ISO/disk differences: Navigate.          (line 147)
 * -compare_r reports ISO/disk differences: Navigate.          (line 143)
 * -compliance controls standard compliance: SetWrite.         (line  56)
-* -concat copies ISO file content:       Restore.             (line 118)
+* -concat copies ISO file content:       Restore.             (line 125)
 * -copyright_file sets copyright file name: SetWrite.         (line 239)
-* -cpax copies files to disk:            Restore.             (line 100)
+* -cpax copies files to disk:            Restore.             (line 107)
 * -cpr inserts like with cp -r:          Insert.              (line 164)
-* -cpx copies files to disk:             Restore.             (line  89)
+* -cpx copies files to disk:             Restore.             (line  96)
 * -cp_clone copies ISO directory tree:   Insert.              (line 196)
-* -cp_rx copies file trees to disk:      Restore.             (line 103)
-* -cp_rx copies file trees to disk <1>:  Restore.             (line 111)
+* -cp_rx copies file trees to disk:      Restore.             (line 110)
+* -cp_rx copies file trees to disk <1>:  Restore.             (line 118)
 * -cut_out inserts piece of data file:   Insert.              (line 139)
-* -data_cache_size adjusts read cache size: Loading.          (line 329)
+* -data_cache_size adjusts read cache size: Loading.          (line 332)
 * -dev acquires one drive for input and output: AqDrive.      (line  12)
 * -devices gets list of drives:          Inquiry.             (line   7)
 * -device_links gets list of drives:     Inquiry.             (line  17)
 * -dialog enables dialog mode:           DialogCtl.           (line   7)
-* -disk_dev_ino fast incremental backup: Loading.             (line 223)
+* -disk_dev_ino fast incremental backup: Loading.             (line 226)
 * -disk_pattern controls pattern expansion: Insert.           (line  34)
 * -displacement compensate altered image start address: Loading.
                                                               (line  57)
@@ -5388,25 +5398,25 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -dusx show directory size on disk:     Navigate.            (line  88)
 * -dux show directory size on disk:      Navigate.            (line  84)
 * -dvd_obs set write block size:         SetWrite.            (line 330)
-* -early_stdio_test classifies stdio drives: Loading.         (line 317)
-* -ecma119_map names w/o Rock Ridge, Joliet: Loading.         (line 205)
+* -early_stdio_test classifies stdio drives: Loading.         (line 320)
+* -ecma119_map names w/o Rock Ridge, Joliet: Loading.         (line 208)
 * -eject ejects drive tray:              Writing.             (line  50)
 * -end writes pending session and ends program: Scripting.    (line 151)
 * -errfile_log logs problematic disk files: Scripting.        (line 116)
 * -error_behavior controls error workarounds: Exception.      (line  92)
 * -external_filter registers data filter: Filter.             (line  20)
 * -external_filter unregisters data filter: Filter.           (line  47)
-* -extract copies file tree to disk:     Restore.             (line  62)
-* -extract_cut copies file piece to disk: Restore.            (line  80)
-* -extract_l copies files to disk:       Restore.             (line  76)
-* -extract_single copies file to disk:   Restore.             (line  73)
-* -file_name_limit curbs length of file names: Loading.       (line 243)
+* -extract copies file tree to disk:     Restore.             (line  69)
+* -extract_cut copies file piece to disk: Restore.            (line  87)
+* -extract_l copies files to disk:       Restore.             (line  83)
+* -extract_single copies file to disk:   Restore.             (line  80)
+* -file_name_limit curbs length of file names: Loading.       (line 246)
 * -file_size_limit limits data file size: SetInsert.          (line   7)
 * -find traverses and alters ISO tree:   CmdFind.             (line   7)
 * -findx traverses disk tree:            Navigate.            (line  91)
 * -follow softlinks and mount points:    SetInsert.           (line  69)
 * -format formats media:                 Writing.             (line  87)
-* -for_backup -acl,-xattr,-hardlinks,-md5: Loading.           (line 191)
+* -for_backup -acl,-xattr,-hardlinks,-md5: Loading.           (line 194)
 * -fs sets size of fifo:                 SetWrite.            (line 396)
 * -getfacl shows ACL in ISO image:       Navigate.            (line  60)
 * -getfacl_r shows ACL in ISO image:     Navigate.            (line  66)
@@ -5422,7 +5432,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -indev acquires a drive for input:     AqDrive.             (line  23)
 * -in_charset sets input character set:  Loading.             (line  91)
 * -iso_nowtime fixed "now" time for ISO 9660 objects: Loading.
-                                                              (line 217)
+                                                              (line 220)
 * -iso_rr_pattern controls pattern expansion: Manip.          (line  10)
 * -jigdo clears JTE or or adds parameter to JTE: Jigdo.       (line  37)
 * -joliet enables production of Joliet tree: SetWrite.        (line  10)
@@ -5453,7 +5463,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -md5 controls handling of MD5 sums:    Loading.             (line 163)
 * -mkdir creates ISO directory:          Insert.              (line 177)
 * -modesty_on_drive keep drive buffer hungry: SetWrite.       (line 336)
-* -mount issues mount command for ISO session: Restore.       (line 146)
+* -mount issues mount command for ISO session: Restore.       (line 153)
 * -mount_cmd composes mount command line: Inquiry.            (line  49)
 * -mount_cmd controls mount command:     Inquiry.             (line  65)
 * -msg_op perform operations on program messages: Frontend.   (line  27)
@@ -5473,7 +5483,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -pacifier controls pacifier text form: Emulation.           (line 166)
 * -padding sets amount or mode of image padding: SetWrite.    (line 424)
 * -page set terminal geometry:           DialogCtl.           (line  18)
-* -paste_in copies file into disk file:  Restore.             (line 114)
+* -paste_in copies file into disk file:  Restore.             (line 121)
 * -pathspecs sets meaning of = with -add: SetInsert.          (line 115)
 * -path_list inserts paths from disk file: Insert.            (line  81)
 * -pkt_output consolidates text output:  Frontend.            (line   7)
@@ -5507,7 +5517,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
                                                               (line  51)
 * -rollback discards pending changes:    Writing.             (line   9)
 * -rollback_end ends program without writing: Scripting.      (line 154)
-* -rom_toc_scan searches for sessions:   Loading.             (line 275)
+* -rom_toc_scan searches for sessions:   Loading.             (line 278)
 * -rr_reloc_dir sets name of relocation directory: SetWrite.  (line 144)
 * -scdbackup_tag enables scdbackup checksum tag: Emulation.   (line 179)
 * -scsi_dev_family choose Linux device file type: AqDrive.    (line  95)
@@ -5581,8 +5591,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Appended partition, in MBR or GPT:     Bootable.            (line 282)
 * Automatic execution order, of arguments, -x: ArgSort.       (line  16)
 * Backslash Interpretation, _definition: Processing.          (line  53)
-* Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 223)
-* Backup, enable features, -for_backup:  Loading.             (line 191)
+* Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 226)
+* Backup, enable features, -for_backup:  Loading.             (line 194)
 * Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 179)
 * Blank media, _definition:              Media.               (line  29)
 * Blank, format, Immed bit, -use_immed_bit: SetWrite.         (line 374)
@@ -5621,8 +5631,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Directory, delete, -rmdir:             Manip.               (line  29)
 * disk_path, _definition:                Insert.              (line   6)
 * Drive, accessability, -drive_class:    AqDrive.             (line  43)
-* Drive, classify stdio, -early_stdio_test: Loading.          (line 317)
-* Drive, demand real MMC, -ban_stdio_write: Loading.          (line 313)
+* Drive, classify stdio, -early_stdio_test: Loading.          (line 320)
+* Drive, demand real MMC, -ban_stdio_write: Loading.          (line 316)
 * Drive, eject tray, -eject:             Writing.             (line  50)
 * Drive, for input and output, -dev:     AqDrive.             (line  12)
 * Drive, for input, -indev:              AqDrive.             (line  23)
@@ -5630,7 +5640,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, get drive list, -devices:       Inquiry.             (line   7)
 * Drive, get drive list, -device_links:  Inquiry.             (line  17)
 * Drive, list supported media, -list_profiles: Writing.       (line 176)
-* Drive, reduce activity, -calm_drive:   Loading.             (line 303)
+* Drive, reduce activity, -calm_drive:   Loading.             (line 306)
 * Drive, report SCSI commands, -scsi_log: Scripting.          (line 143)
 * Drive, write and eject, -commit_eject: Writing.             (line  53)
 * Drive, _definition:                    Drives.              (line   6)
@@ -5645,9 +5655,9 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Emulation, pacifier form, -pacifier:   Emulation.           (line 166)
 * Examples:                              Examples.            (line   6)
 * extattr, _definition:                  Extras.              (line  66)
-* File content, copy, -concat:           Restore.             (line 118)
-* File names, curb length, -file_name_limit: Loading.         (line 243)
-* File names, if neither Rock Ridge nor Joliet: Loading.      (line 205)
+* File content, copy, -concat:           Restore.             (line 125)
+* File names, curb length, -file_name_limit: Loading.         (line 246)
+* File names, if neither Rock Ridge nor Joliet: Loading.      (line 208)
 * Filter, apply to file tree, -set_filter_r: Filter.          (line  84)
 * Filter, apply to file, -set_filter:    Filter.              (line  58)
 * Filter, ban registration, -close_filter_list: Filter.       (line  50)
@@ -5670,7 +5680,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * HFS+ serial number:                    Bootable.            (line 406)
 * hidden, set in ISO image, -hide:       Manip.               (line 177)
 * HP-PA boot sector, production:         Bootable.            (line 381)
-* Image reading, cache size, -data_cache_size: Loading.       (line 329)
+* Image reading, cache size, -data_cache_size: Loading.       (line 332)
 * Image, demand volume ID, -assert_volid: Loading.            (line  84)
 * Image, discard pending changes, -rollback: Writing.         (line   9)
 * Image, filesystem to load, -read_fs:   Loading.             (line  75)
@@ -5722,7 +5732,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Jigdo Template Extraction, -jigdo:     Jigdo.               (line  37)
 * Jigdo Template Extraction, _definition: Jigdo.              (line   6)
 * LBA, _definition:                      Drives.              (line  17)
-* libisofs, fixed "now" time:            Loading.             (line 217)
+* libisofs, fixed "now" time:            Loading.             (line 220)
 * Linux device type, -scsi_dev_family:   AqDrive.             (line  95)
 * List delimiter, _definition:           Processing.          (line   9)
 * Local Character Set, _definition:      Charset.             (line  11)
@@ -5807,22 +5817,22 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Relocation directory, set name, -rr_reloc_dir: SetWrite.    (line 144)
 * Rename, in ISO image, -move:           Manip.               (line  31)
 * Rename, in ISO image, -mv:             Manip.               (line  37)
-* Restore, copy file into disk file, -paste_in: Restore.      (line 114)
-* Restore, copy file piece to disk, -extract_cut: Restore.    (line  80)
-* Restore, copy file to disk, -extract_single: Restore.       (line  73)
-* Restore, copy file tree to disk, -extract: Restore.         (line  62)
-* Restore, copy file trees to disk, -cp_rx: Restore.          (line 103)
-* Restore, copy file trees to disk, -cp_rx <1>: Restore.      (line 111)
-* Restore, copy files to disk, -cpax:    Restore.             (line 100)
-* Restore, copy files to disk, -cpx:     Restore.             (line  89)
-* Restore, copy files to disk, -extract_l: Restore.           (line  76)
+* Restore, copy file into disk file, -paste_in: Restore.      (line 121)
+* Restore, copy file piece to disk, -extract_cut: Restore.    (line  87)
+* Restore, copy file to disk, -extract_single: Restore.       (line  80)
+* Restore, copy file tree to disk, -extract: Restore.         (line  69)
+* Restore, copy file trees to disk, -cp_rx: Restore.          (line 110)
+* Restore, copy file trees to disk, -cp_rx <1>: Restore.      (line 118)
+* Restore, copy files to disk, -cpax:    Restore.             (line 107)
+* Restore, copy files to disk, -cpx:     Restore.             (line  96)
+* Restore, copy files to disk, -extract_l: Restore.           (line  83)
 * Restore, enable ISO-to-disk, -osirrox: Restore.             (line  18)
 * Result layout, more shell-like, -sh_style_result: Scripting.
                                                               (line  61)
 * Rock Ridge, _definition:               Extras.              (line   6)
 * Session, altered start address, -displacement: Loading.     (line  57)
 * Session, info string, -session_string: Inquiry.             (line  74)
-* Session, issue mount command, -mount:  Restore.             (line 146)
+* Session, issue mount command, -mount:  Restore.             (line 153)
 * Session, log when written, -session_log: Scripting.         (line 134)
 * Session, mount command line, -mount_cmd: Inquiry.           (line  49)
 * Session, mount parameters, -mount_opts: Inquiry.            (line  65)
@@ -5833,7 +5843,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * SUN SPARC boot images, activation:     Bootable.            (line 450)
 * Symbolic link, create, -lns:           Insert.              (line 181)
 * System area, _definition:              Bootable.            (line 200)
-* Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 275)
+* Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 278)
 * Table-of-content, show, -toc:          Inquiry.             (line  27)
 * Timestamps, set in ISO image, -alter_date: Manip.           (line 139)
 * Timestamps, set in ISO image, -alter_date_r: Manip.         (line 174)
@@ -5891,48 +5901,48 @@ Node: Commands25588
 Node: ArgSort27265
 Node: AqDrive28759
 Node: Loading35916
-Node: Insert55869
-Node: SetInsert67372
-Node: Manip76804
-Node: CmdFind86904
-Node: Filter105833
-Node: Writing110455
-Node: SetWrite120602
-Node: Bootable145365
-Node: Jigdo172320
-Node: Charset177323
-Node: Exception180652
-Node: DialogCtl186781
-Node: Inquiry189383
-Node: Navigate198265
-Node: Verify206722
-Node: Restore217193
-Node: Emulation225870
-Node: Scripting236326
-Node: Frontend244109
-Node: Examples253735
-Node: ExDevices254913
-Node: ExCreate255574
-Node: ExDialog256874
-Node: ExGrowing258145
-Node: ExModifying258954
-Node: ExBootable259464
-Node: ExCharset260019
-Node: ExPseudo260915
-Node: ExCdrecord261842
-Node: ExMkisofs262162
-Node: ExGrowisofs264059
-Node: ExException265212
-Node: ExTime265670
-Node: ExIncBackup266128
-Node: ExRestore270154
-Node: ExRecovery271100
-Node: Files271672
-Node: Environ273006
-Node: Seealso273754
-Node: Bugreport274471
-Node: Legal275062
-Node: CommandIdx276074
-Node: ConceptIdx293617
+Node: Insert56034
+Node: SetInsert67537
+Node: Manip76969
+Node: CmdFind87069
+Node: Filter105998
+Node: Writing110620
+Node: SetWrite120767
+Node: Bootable145530
+Node: Jigdo172485
+Node: Charset177488
+Node: Exception180817
+Node: DialogCtl186946
+Node: Inquiry189548
+Node: Navigate198430
+Node: Verify206887
+Node: Restore217358
+Node: Emulation226524
+Node: Scripting236980
+Node: Frontend244763
+Node: Examples254389
+Node: ExDevices255567
+Node: ExCreate256228
+Node: ExDialog257528
+Node: ExGrowing258799
+Node: ExModifying259608
+Node: ExBootable260118
+Node: ExCharset260673
+Node: ExPseudo261569
+Node: ExCdrecord262496
+Node: ExMkisofs262816
+Node: ExGrowisofs264713
+Node: ExException265866
+Node: ExTime266324
+Node: ExIncBackup266782
+Node: ExRestore270808
+Node: ExRecovery271754
+Node: Files272326
+Node: Environ273660
+Node: Seealso274408
+Node: Bugreport275125
+Node: Legal275716
+Node: CommandIdx276728
+Node: ConceptIdx294271
 
 End Tag Table

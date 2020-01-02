@@ -173,6 +173,8 @@ struct XorrisO { /* the global context of xorriso */
                  bit3= make file content stability check by double reading
                  bit4= use recorded MD5 as proxy of ISO file
                  bit5= with bit0: do not check tags of superblock,tree,session
+                 bit6= during extraction verify file content by recorded MD5
+                 bit7= with bit6: take lack of MD5 as error
                */
 
  int no_emul_toc; /* bit0= On overwritables: 
