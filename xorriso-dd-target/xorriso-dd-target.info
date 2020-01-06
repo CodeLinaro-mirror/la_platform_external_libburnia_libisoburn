@@ -224,8 +224,8 @@ Looking for mount points of sde:
 Unmounted: /dev/sde1
 Unmounted: /dev/sde2
 Performing:
-sudo /bin/dd if='debian-live-10.0.0-amd64-xfce.iso' bs=1M of=/dev/sde ;
-sync
+sudo /bin/dd if='debian-live-10.0.0-amd64-xfce.iso' of=/dev/sde bs=1M
+status=progress oflag=dsync ; sync
 ...  dd messages ...
 
 
@@ -263,8 +263,8 @@ AGAINST THE ADVICE BY THIS PROGRAM, a daring user could do:
 sudo /bin/umount /dev/sdd1
 sudo /bin/umount /dev/sdd2
 sudo /bin/umount /dev/sdd3
-sudo /bin/dd if='debian-live-10.0.0-amd64-xfce.iso' bs=1M of=/dev/sdd ;
-sync
+sudo /bin/dd if='debian-live-10.0.0-amd64-xfce.iso' of=/dev/sdd bs=1M
+status=progress oflag=dsync ; sync
 BE SMART. BE CAUTIOUS. BEWARE.
 
 
@@ -390,6 +390,10 @@ File: xorriso-dd-target.info,  Node: Options,  Next: Examples,  Prev: Overview, 
      In this case, to get a real write run, consider unplugging unneeded
      devices, or using option -plug_test, or a re-run with one of the
      advised device names as additional argument.
+-no_pacifier
+     Do not use dd options to print progress messages and to perform
+     synchronized output.  These options are used by default if program
+     dd offers progress messages.
 -dummy
      Report the -DO_WRITE actions but do not perform them.
 -dummy_force
@@ -478,15 +482,16 @@ File: xorriso-dd-target.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal
 * Menu:
 
 * -DO_WRITE write image file to device:  Options.              (line 48)
-* -dummy report but do not perform:      Options.              (line 55)
-* -dummy_force show raw copy commands:   Options.              (line 57)
-* -help print help text to stdout:       Options.              (line 61)
+* -dummy report but do not perform:      Options.              (line 59)
+* -dummy_force show raw copy commands:   Options.              (line 61)
+* -help print help text to stdout:       Options.              (line 65)
 * -image_file set path of disk image file: Options.            (line 45)
 * -list_all print list of disk devices:  Options.              (line 15)
 * -list_long print extra device info:    Options.              (line 18)
 * -look_for_iso demand presence of ISO 9660: Options.          (line 33)
 * -max_size set size limit for device:   Options.              (line 24)
 * -min_size set size limit for device:   Options.              (line 29)
+* -no_pacifier do not show dd progress:  Options.              (line 55)
 * -plug_test detect target device plugging: Options.           (line  7)
 * -with_sudo run lsblk, umount, dd by sudo: Options.           (line 38)
 * -with_vendor_model add drive info to advice: Options.        (line 22)
@@ -501,6 +506,7 @@ File: xorriso-dd-target.info,  Node: ConceptIdx,  Next: Top,  Prev: CommandIdx, 
 * Menu:
 
 * Bugs, reporting:                       Bugreport.            (line  6)
+* dd progress, do not show, -no_pacifier: Options.             (line 55)
 * Device info, print extra, -list_long:  Options.              (line 18)
 * Device size, set limit, -max_size:     Options.              (line 24)
 * Device size, set limit, -min_size:     Options.              (line 29)
@@ -508,12 +514,12 @@ File: xorriso-dd-target.info,  Node: ConceptIdx,  Next: Top,  Prev: CommandIdx, 
 * disk image file, set path, -image_file: Options.             (line 45)
 * disk image file, write to device, -DO_WRITE: Options.        (line 48)
 * Drive info, add to advice, -with_vendor_model: Options.      (line 22)
-* help text, print to stdout, -help:     Options.              (line 61)
+* help text, print to stdout, -help:     Options.              (line 65)
 * ISO 9660, demand presence on target, -look_for_iso: Options. (line 33)
 * lsblk, umount, dd, run by sudo, -with_sudo: Options.         (line 38)
-* only report, do not perform, -dummy:   Options.              (line 55)
+* only report, do not perform, -dummy:   Options.              (line 59)
 * Problems, reporting:                   Bugreport.            (line  6)
-* raw copy commands, show, -dummy_force: Options.              (line 57)
+* raw copy commands, show, -dummy_force: Options.              (line 61)
 * Reasons, list of:                      Reasons.              (line  6)
 * Target device, detect by plugging, -plug_test: Options.      (line  7)
 * Use case, detect intended device by plugging: Plugtest.      (line  6)
@@ -535,15 +541,15 @@ Node: Listall3516
 Node: Givendevices5089
 Node: Plugtest6053
 Node: Dowrite7954
-Node: Unwise9069
-Node: Reasons10581
-Node: Options13162
-Node: Examples15964
-Node: Files16137
-Node: Seealso16295
-Node: Bugreport16461
-Node: Legal17048
-Node: CommandIdx17752
-Node: ConceptIdx18872
+Node: Unwise9097
+Node: Reasons10637
+Node: Options13218
+Node: Examples16208
+Node: Files16381
+Node: Seealso16539
+Node: Bugreport16705
+Node: Legal17292
+Node: CommandIdx17996
+Node: ConceptIdx19189
 
 End Tag Table
