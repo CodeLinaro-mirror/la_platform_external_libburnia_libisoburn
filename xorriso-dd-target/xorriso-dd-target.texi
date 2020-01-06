@@ -649,6 +649,12 @@ If a single device name is given, do a run of -dummy -DO_WRITE even against
 the advice of this program. This probably shows you ways to shoot your own
 foot.
 @c man .TP
+@item -version
+@kindex -version  print version text to stdout
+@cindex version text, print to stdout, -version
+Print the program name, version text, and timestamp to stdout and then end
+the program.
+@c man .TP
 @item -help
 @kindex -help   print help text to stdout
 @cindex help text, print to stdout, -help

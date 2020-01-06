@@ -400,6 +400,9 @@ File: xorriso-dd-target.info,  Node: Options,  Next: Examples,  Prev: Overview, 
      If a single device name is given, do a run of -dummy -DO_WRITE even
      against the advice of this program.  This probably shows you ways
      to shoot your own foot.
+-version
+     Print the program name, version text, and timestamp to stdout and
+     then end the program.
 -help
      Print the help text to stdout and then end the program.
 
@@ -484,7 +487,7 @@ File: xorriso-dd-target.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal
 * -DO_WRITE write image file to device:  Options.              (line 48)
 * -dummy report but do not perform:      Options.              (line 59)
 * -dummy_force show raw copy commands:   Options.              (line 61)
-* -help print help text to stdout:       Options.              (line 65)
+* -help print help text to stdout:       Options.              (line 68)
 * -image_file set path of disk image file: Options.            (line 45)
 * -list_all print list of disk devices:  Options.              (line 15)
 * -list_long print extra device info:    Options.              (line 18)
@@ -493,6 +496,7 @@ File: xorriso-dd-target.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal
 * -min_size set size limit for device:   Options.              (line 29)
 * -no_pacifier do not show dd progress:  Options.              (line 55)
 * -plug_test detect target device plugging: Options.           (line  7)
+* -version print version text to stdout: Options.              (line 65)
 * -with_sudo run lsblk, umount, dd by sudo: Options.           (line 38)
 * -with_vendor_model add drive info to advice: Options.        (line 22)
 
@@ -514,7 +518,7 @@ File: xorriso-dd-target.info,  Node: ConceptIdx,  Next: Top,  Prev: CommandIdx, 
 * disk image file, set path, -image_file: Options.             (line 45)
 * disk image file, write to device, -DO_WRITE: Options.        (line 48)
 * Drive info, add to advice, -with_vendor_model: Options.      (line 22)
-* help text, print to stdout, -help:     Options.              (line 65)
+* help text, print to stdout, -help:     Options.              (line 68)
 * ISO 9660, demand presence on target, -look_for_iso: Options. (line 33)
 * lsblk, umount, dd, run by sudo, -with_sudo: Options.         (line 38)
 * only report, do not perform, -dummy:   Options.              (line 59)
@@ -529,6 +533,7 @@ File: xorriso-dd-target.info,  Node: ConceptIdx,  Next: Top,  Prev: CommandIdx, 
 * Use case, show commands for writing to a not advised device: Unwise.
                                                                (line  6)
 * Use case, write image to an advised device: Dowrite.         (line  6)
+* version text, print to stdout, -version: Options.            (line 65)
 * xorriso-dd-target, options:            Options.              (line  6)
 
 
@@ -544,12 +549,12 @@ Node: Dowrite7954
 Node: Unwise9097
 Node: Reasons10637
 Node: Options13218
-Node: Examples16208
-Node: Files16381
-Node: Seealso16539
-Node: Bugreport16705
-Node: Legal17292
-Node: CommandIdx17996
-Node: ConceptIdx19189
+Node: Examples16315
+Node: Files16488
+Node: Seealso16646
+Node: Bugreport16812
+Node: Legal17399
+Node: CommandIdx18103
+Node: ConceptIdx19369
 
 End Tag Table
