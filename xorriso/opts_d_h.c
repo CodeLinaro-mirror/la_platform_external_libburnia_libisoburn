@@ -2492,6 +2492,8 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "  @@@   aborts the current action",
 "  other aborts the current action and executes input as new command",
 "",
+"Report any bugs to bug-xorriso@gnu.org or in private to scdbackup@gmx.net .",
+"",
 
 #endif /* ! Xorriso_no_helP */
 
