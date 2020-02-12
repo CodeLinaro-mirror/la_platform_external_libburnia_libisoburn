@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO-DD-TARGET 1 "Version 1.5.3, Jan 7, 2020"
+@c man .TH XORRISO-DD-TARGET 1 "Version 1.5.3, Fep 12, 2020"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -629,6 +629,18 @@ program as superuser.
 @*
 If -DO_WRITE -with_sudo is given, then the programs umount and dd will be run
 by sudo, too.
+@c man .TP
+@item -trust_lsblk_udev
+@kindex -trust_lsblk_udev   suppress no_fs_while_not_su-
+@cindex suppress no_fs_while_not_su-, -trust_lsblk_udev
+Suppress the reason no_fs_while_not_su- if lsblk is linked with libudev.so.
+In this case it is likely that lsblk can retrieve FSTYPE even if run
+by a non-priviledged user.
+@*
+This option is intended for use by frontend programs which are certain
+that they do not encounter a udev-using version of lsblk which nevertheless
+fails to detect existing filesystems. Human users should better acquire
+superuser powers if reason no_fs_while_not_su- is reported.
 @c man .TP
 @item -image_file PATH
 @kindex -image_file   set path of disk image file

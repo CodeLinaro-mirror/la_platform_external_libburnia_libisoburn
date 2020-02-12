@@ -387,6 +387,15 @@ File: xorriso-dd-target.info,  Node: Options,  Next: Examples,  Prev: Overview, 
      need to run the whole program as superuser.
      If -DO_WRITE -with_sudo is given, then the programs umount and dd
      will be run by sudo, too.
+-trust_lsblk_udev
+     Suppress the reason no_fs_while_not_su- if lsblk is linked with
+     libudev.so.  In this case it is likely that lsblk can retrieve
+     FSTYPE even if run by a non-priviledged user.
+     This option is intended for use by frontend programs which are
+     certain that they do not encounter a udev-using version of lsblk
+     which nevertheless fails to detect existing filesystems.  Human
+     users should better acquire superuser powers if reason
+     no_fs_while_not_su- is reported.
 -image_file PATH
      Set the path of the image file which shall be written to a device.
      Its size will be set as -min_size.
@@ -491,19 +500,20 @@ File: xorriso-dd-target.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal
  [index ]
 * Menu:
 
-* -DO_WRITE write image file to device:  Options.              (line 48)
-* -dummy report but do not perform:      Options.              (line 59)
-* -dummy_force show raw copy commands:   Options.              (line 61)
-* -help print help text to stdout:       Options.              (line 68)
-* -image_file set path of disk image file: Options.            (line 45)
+* -DO_WRITE write image file to device:  Options.              (line 57)
+* -dummy report but do not perform:      Options.              (line 68)
+* -dummy_force show raw copy commands:   Options.              (line 70)
+* -help print help text to stdout:       Options.              (line 77)
+* -image_file set path of disk image file: Options.            (line 54)
 * -list_all print list of disk devices:  Options.              (line 15)
 * -list_long print extra device info:    Options.              (line 18)
 * -look_for_iso demand presence of ISO 9660: Options.          (line 33)
 * -max_size set size limit for device:   Options.              (line 24)
 * -min_size set size limit for device:   Options.              (line 29)
-* -no_pacifier do not show dd progress:  Options.              (line 55)
+* -no_pacifier do not show dd progress:  Options.              (line 64)
 * -plug_test detect target device plugging: Options.           (line  7)
-* -version print version text to stdout: Options.              (line 65)
+* -trust_lsblk_udev suppress no_fs_while_not_su-: Options.     (line 45)
+* -version print version text to stdout: Options.              (line 74)
 * -with_sudo run lsblk, umount, dd by sudo: Options.           (line 38)
 * -with_vendor_model add drive info to advice: Options.        (line 22)
 
@@ -517,21 +527,22 @@ File: xorriso-dd-target.info,  Node: ConceptIdx,  Next: Top,  Prev: CommandIdx, 
 * Menu:
 
 * Bugs, reporting:                       Bugreport.            (line  6)
-* dd progress, do not show, -no_pacifier: Options.             (line 55)
+* dd progress, do not show, -no_pacifier: Options.             (line 64)
 * Device info, print extra, -list_long:  Options.              (line 18)
 * Device size, set limit, -max_size:     Options.              (line 24)
 * Device size, set limit, -min_size:     Options.              (line 29)
 * Disk devices, print list, -list_all:   Options.              (line 15)
-* disk image file, set path, -image_file: Options.             (line 45)
-* disk image file, write to device, -DO_WRITE: Options.        (line 48)
+* disk image file, set path, -image_file: Options.             (line 54)
+* disk image file, write to device, -DO_WRITE: Options.        (line 57)
 * Drive info, add to advice, -with_vendor_model: Options.      (line 22)
-* help text, print to stdout, -help:     Options.              (line 68)
+* help text, print to stdout, -help:     Options.              (line 77)
 * ISO 9660, demand presence on target, -look_for_iso: Options. (line 33)
 * lsblk, umount, dd, run by sudo, -with_sudo: Options.         (line 38)
-* only report, do not perform, -dummy:   Options.              (line 59)
+* only report, do not perform, -dummy:   Options.              (line 68)
 * Problems, reporting:                   Bugreport.            (line  6)
-* raw copy commands, show, -dummy_force: Options.              (line 61)
+* raw copy commands, show, -dummy_force: Options.              (line 70)
 * Reasons, list of:                      Reasons.              (line  6)
+* suppress no_fs_while_not_su-, -trust_lsblk_udev: Options.    (line 45)
 * Target device, detect by plugging, -plug_test: Options.      (line  7)
 * Use case, detect intended device by plugging: Plugtest.      (line  6)
 * Use case, evaluate particular given devices: Givendevices.   (line  6)
@@ -540,7 +551,7 @@ File: xorriso-dd-target.info,  Node: ConceptIdx,  Next: Top,  Prev: CommandIdx, 
 * Use case, show commands for writing to a not advised device: Unwise.
                                                                (line  6)
 * Use case, write image to an advised device: Dowrite.         (line  6)
-* version text, print to stdout, -version: Options.            (line 65)
+* version text, print to stdout, -version: Options.            (line 74)
 * xorriso-dd-target, options:            Options.              (line  6)
 
 
@@ -556,12 +567,12 @@ Node: Dowrite7955
 Node: Unwise9336
 Node: Reasons10958
 Node: Options13539
-Node: Examples16636
-Node: Files16809
-Node: Seealso16967
-Node: Bugreport17133
-Node: Legal17720
-Node: CommandIdx18431
-Node: ConceptIdx19697
+Node: Examples17147
+Node: Files17320
+Node: Seealso17478
+Node: Bugreport17644
+Node: Legal18231
+Node: CommandIdx18942
+Node: ConceptIdx20281
 
 End Tag Table
