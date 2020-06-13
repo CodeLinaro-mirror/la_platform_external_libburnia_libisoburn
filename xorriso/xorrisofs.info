@@ -677,6 +677,12 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
      In this case they get changed by adding underscore characters and
      counting numbers.  In case of very long names, it might be
      necessary to map them to "MANGLED_...".
+     WARNING:
+     The HFS+ implementation in libisofs has a limit of 125,829,120
+     bytes for the size of the overall directory tree.  This suffices
+     for about 300,000 files of normal name length.  If the limit gets
+     exceeded, a FAILURE event will be issued and the ISO production
+     will not happen.
 -hfsplus-serial-no
      Set a string of 16 digits "0" to "9" and letters "a" to "f", which
      will be used as unique serial number of an emerging HFS+
@@ -2065,15 +2071,15 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line  29)
 * -hard-disk-boot El Torito boot image emulation: Bootable.   (line  83)
 * -help list supported options:          Miscellaneous.       (line  21)
-* -hfs-bless HFS+ blessing ppc_bootdir:  SetExtras.           (line 215)
-* -hfs-bless-by HFS+ blessing:           SetExtras.           (line 205)
+* -hfs-bless HFS+ blessing ppc_bootdir:  SetExtras.           (line 221)
+* -hfs-bless-by HFS+ blessing:           SetExtras.           (line 211)
 * -hfsplus enable production of HFS+ partition: SetExtras.    (line 164)
-* -hfsplus-block-size set APM block size: SetExtras.          (line 195)
+* -hfsplus-block-size set APM block size: SetExtras.          (line 201)
 * -hfsplus-block-size set HFS+ allocation block size: SetExtras.
-                                                              (line 191)
+                                                              (line 197)
 * -hfsplus-file-creator-type HFS+ creator-type attribute: SetExtras.
-                                                              (line 202)
-* -hfsplus-serial-no set HFS+ serial number: SetExtras.       (line 187)
+                                                              (line 208)
+* -hfsplus-serial-no set HFS+ serial number: SetExtras.       (line 193)
 * -hide keep matching files invisible in ISO tree: SetHide.   (line   8)
 * -hide-hfsplus keep matching files invisible in HFS+ tree: SetHide.
                                                               (line  25)
@@ -2300,13 +2306,13 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * GPT, _definition:                      SystemArea.          (line  13)
 * Group, for all files, -gid:            SetProduct.          (line  83)
 * HFS+, enables production:              SetExtras.           (line 164)
-* HFS+, issue blessing ppc_bootdir, -hfs-bless: SetExtras.    (line 215)
-* HFS+, issue blessing, -hfs-bless-by:   SetExtras.           (line 205)
-* HFS+, set allocation block size:       SetExtras.           (line 191)
-* HFS+, set APM block size:              SetExtras.           (line 195)
+* HFS+, issue blessing ppc_bootdir, -hfs-bless: SetExtras.    (line 221)
+* HFS+, issue blessing, -hfs-bless-by:   SetExtras.           (line 211)
+* HFS+, set allocation block size:       SetExtras.           (line 197)
+* HFS+, set APM block size:              SetExtras.           (line 201)
 * HFS+, set creator and type of file, -hfsplus-file-creator-type: SetExtras.
-                                                              (line 202)
-* HFS+, set serial number:               SetExtras.           (line 187)
+                                                              (line 208)
+* HFS+, set serial number:               SetExtras.           (line 193)
 * HFS+, _definition:                     Standards.           (line  32)
 * Hiding, from HFS+, -hide-hfsplus:      SetHide.             (line  25)
 * Hiding, from HFS+, -hide-hfsplus-list: SetHide.             (line  28)
@@ -2437,27 +2443,27 @@ Node: SetInsert9530
 Node: SetProduct13939
 Node: SetCompl19510
 Node: SetExtras22102
-Node: SetHide33397
-Node: ImageId34701
-Node: Bootable38983
-Node: SystemArea45269
-Node: Charset63501
-Node: Jigdo64526
-Node: Miscellaneous69496
-Node: Examples71141
-Node: ExSimple71635
-Node: ExGraft72118
-Node: ExMkisofs73418
-Node: ExGrowisofs75226
-Node: ExIncBackup76416
-Node: ExIncBckAcc79592
-Node: ExBootable81297
-Node: Files85479
-Node: Environ86574
-Node: Seealso87447
-Node: Bugreport88098
-Node: Legal88691
-Node: CommandIdx89588
-Node: ConceptIdx105940
+Node: SetHide33711
+Node: ImageId35015
+Node: Bootable39297
+Node: SystemArea45583
+Node: Charset63815
+Node: Jigdo64840
+Node: Miscellaneous69810
+Node: Examples71455
+Node: ExSimple71949
+Node: ExGraft72432
+Node: ExMkisofs73732
+Node: ExGrowisofs75540
+Node: ExIncBackup76730
+Node: ExIncBckAcc79906
+Node: ExBootable81611
+Node: Files85793
+Node: Environ86888
+Node: Seealso87761
+Node: Bugreport88412
+Node: Legal89005
+Node: CommandIdx89902
+Node: ConceptIdx106254
 
 End Tag Table
