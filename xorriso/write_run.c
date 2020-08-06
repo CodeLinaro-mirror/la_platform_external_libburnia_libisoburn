@@ -2890,7 +2890,7 @@ int Xorriso_update_iso_lba0(struct XorrisO *xorriso, int iso_lba, int isosize,
    return(0);
  if(flag & 1) {
    ret= Xorriso_get_drive_handles(xorriso, &dinfo, &drive,
-                                 "on attempt to learn current session lba", 1);
+                                 "on attempt to learn current session lba", 0);
    if(ret<=0)
      return(0);
    ret= isoburn_disc_get_msc1(drive, &iso_lba);
