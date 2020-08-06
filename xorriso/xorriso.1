@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.5.3, Jan 02, 2020"
+.TH XORRISO 1 "Version 1.5.3, Aug 06, 2020"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -2720,6 +2720,13 @@ with upper\-case and lower\-case letters. Therefore, file names from the iso_rr
 name tree may collide in the HFS+ name tree. In this case they get changed
 by adding underscore characters and counting numbers. In case of very long
 names, it might be necessary to map them to "MANGLED_...".
+.br
+WARNING:
+.br
+The HFS+ implementation in libisofs has a limit of 125,829,120 bytes for the
+size of the overall directory tree. This suffices for about 300,000 files
+of normal name length. If the limit gets exceeded, a FAILURE event will be
+issued and the ISO production will not happen.
 .TP
 \fB\-rockridge\fR "on"|"off"
 Mode "off" disables production of Rock Ridge information for the ISO 9660 file
