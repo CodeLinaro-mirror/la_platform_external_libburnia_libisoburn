@@ -3436,6 +3436,16 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  sprintf(line,"-read_speed %s\n", Xorriso__speedname(xorriso->read_speed));
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
+ is_default= (xorriso->read_speed_force <= 0);
+ sprintf(line,"-read_speed soft_force:%s\n",
+              xorriso->read_speed_force <= 0 ?
+                          "0" : Xorriso__speedname(xorriso->read_speed_force));
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+ is_default= (xorriso->read_speed_corr == 250000);
+ sprintf(line,"-read_speed soft_corr:%d\n", xorriso->read_speed_corr);
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
 
  is_default= !(xorriso->auto_close || xorriso->do_close);
  sprintf(line,"-close %s\n",xorriso->auto_close ? "as_needed" :
