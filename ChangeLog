@@ -8,6 +8,8 @@ git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
   "-jigdo-force-checksum"
 * New helper script xorriso-dd-target
 * New command -truncate_overwritable
+* New -read_speed prefixes "soft_force:" and "soft_corr:"
+* New -check_media option data_to="-" for standard output
 
 
 libisoburn-1.5.2.tar.gz  Sat Oct 26 2019

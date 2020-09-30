@@ -19384,7 +19384,7 @@ xorriso/xorriso.info
 xorriso/xorriso.1
 New command -truncate_overwritable
 
-20 Aug 2020  []
+20 Aug 2020  [f23b23f]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
@@ -19394,13 +19394,48 @@ Updated change log and web page
 * New command -truncate_overwritable
 
 
-  []
+2020.08.26.142853  [ffb7fe6]
+xorriso/xorriso_private.h
+xorriso/base_obj.c
+xorriso/opts_d_h.c
+xorriso/opts_p_z.c
+xorriso/drive_mgt.c
+xorriso/text_io.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+New -read_speed prefixes "soft_force:" and "soft_corr:"
+
+11 Sep 2020  [56b2d88]
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.info
+xorriso/xorrisofs.1
+Mentioned that partition_entry=gpt_basdat and -isohybrid-gpt-basdat create
+invalid GPT but also a valid MBR partition table
+
+2020.09.30.190728  [588578f]
+xorriso/opts_a_c.c
+xorriso/check_media.c
+xorriso/drive_mgt.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+New -check_media option data_to="-" for standard output
+
+30 Sep 2020  []
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.5.3 - 
+------------------------------------ cycle  - xorriso-1.5.3 - 2020.09.30.190728
+* New -read_speed prefixes "soft_force:" and "soft_corr:"
+* New -check_media option data_to="-" for standard output
+
+
   []
 ChangeLog
 xorriso/xorriso_eng.html
