@@ -3989,7 +3989,18 @@ transmission errors.
           gives the number of report list items after which to abort.
           Value -1 means unlimited item number.
      data_to=disk_path
-          copies the valid blocks to the given file.
+          copies the valid blocks to the given file, which must support
+          random access writing, unless disk_path is "-" which means
+          standard output.
+          In the latter case, patch_lba0= settings other than "off"
+          yield failure.  Further the usual result messages of
+          -check_media get redirected to the info channel.  But beware
+          of result messages from other commands.  Beware of -*dev "-"
+          which redirect standard output to standard error.  Keep the
+          run simple:
+          xorriso -indev /dev/sr0 -check_media data_to=- - | md5sum
+          xorriso -outdev /dev/sr0 -check_media data_to=- use=outdev \
+          what=disc min_lba=0 max_lba=999999 - | sha256sum
      event=severity
           sets the given severity for a problem event which shall be
           issued at the end of a check run if data blocks were
@@ -5419,8 +5430,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -cdx sets working directory on disk:   Navigate.            (line  15)
 * -changes_pending overrides change status: Writing.          (line  12)
 * -charset sets input/output character set: Charset.          (line  54)
-* -check_md5 verifies file checksum:     Verify.              (line 173)
-* -check_md5_r verifies file tree checksums: Verify.          (line 187)
+* -check_md5 verifies file checksum:     Verify.              (line 184)
+* -check_md5_r verifies file tree checksums: Verify.          (line 198)
 * -check_media reads media block by block: Verify.            (line  21)
 * -check_media_defaults sets -check_media options: Verify.    (line  40)
 * -chgrp sets group in ISO image:        Manip.               (line  49)
@@ -5923,8 +5934,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Verify, compare ISO and disk file, -compare: Navigate.      (line 131)
 * Verify, compare ISO and disk tree, -compare_r: Navigate.    (line 143)
 * Verify, compare ISO and disk, -compare_l: Navigate.         (line 147)
-* Verify, file checksum, -check_md5:     Verify.              (line 173)
-* Verify, file tree checksums, -check_md5_r: Verify.          (line 187)
+* Verify, file checksum, -check_md5:     Verify.              (line 184)
+* Verify, file tree checksums, -check_md5_r: Verify.          (line 198)
 * Verify, preset -check_media, -check_media_defaults: Verify. (line  40)
 * Write, block size, -dvd_obs:           SetWrite.            (line 336)
 * Write, bootability, -boot_image:       Bootable.            (line  75)
@@ -5985,33 +5996,33 @@ Node: DialogCtl190767
 Node: Inquiry193369
 Node: Navigate202251
 Node: Verify210708
-Node: Restore221179
-Node: Emulation230345
-Node: Scripting240801
-Node: Frontend248584
-Node: Examples258210
-Node: ExDevices259388
-Node: ExCreate260049
-Node: ExDialog261349
-Node: ExGrowing262620
-Node: ExModifying263429
-Node: ExBootable263939
-Node: ExCharset264494
-Node: ExPseudo265390
-Node: ExCdrecord266317
-Node: ExMkisofs266637
-Node: ExGrowisofs268534
-Node: ExException269687
-Node: ExTime270145
-Node: ExIncBackup270603
-Node: ExRestore274629
-Node: ExRecovery275575
-Node: Files276147
-Node: Environ277481
-Node: Seealso278229
-Node: Bugreport278946
-Node: Legal279537
-Node: CommandIdx280549
-Node: ConceptIdx298165
+Node: Restore221857
+Node: Emulation231023
+Node: Scripting241479
+Node: Frontend249262
+Node: Examples258888
+Node: ExDevices260066
+Node: ExCreate260727
+Node: ExDialog262027
+Node: ExGrowing263298
+Node: ExModifying264107
+Node: ExBootable264617
+Node: ExCharset265172
+Node: ExPseudo266068
+Node: ExCdrecord266995
+Node: ExMkisofs267315
+Node: ExGrowisofs269212
+Node: ExException270365
+Node: ExTime270823
+Node: ExIncBackup271281
+Node: ExRestore275307
+Node: ExRecovery276253
+Node: Files276825
+Node: Environ278159
+Node: Seealso278907
+Node: Bugreport279624
+Node: Legal280215
+Node: CommandIdx281227
+Node: ConceptIdx298843
 
 End Tag Table
