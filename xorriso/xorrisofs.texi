@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.5.3, Sep 11, 2020"
+@c man .TH XORRISOFS 1 "Version 1.5.3, Oct 13, 2020"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -423,6 +423,19 @@ deliver their content in uncompressed form.
 @item -transparent-compression
 @kindex -transparent-compression   enable recognition of zisofs files
 Alias of -z.
+@c man .TP
+@item --zisofs-version-2
+@kindex --zisofs-version-2   enable recognition of zisofs2 files
+@cindex zisofs2 file, enable recognition, --zisofs-version-2
+@*
+Enable the recognition and proper processing of experimental zisofs version 2
+compressed files. The Linux kernel (as of 5.9) does not yet know this format
+and will complain like
+@*
+  isofs: Unknown ZF compression algorithm: PZ
+@*
+The files will then appear as they were submitted to xorriso, i.e. with zisofs2
+header, block pointer list, and compressed data.
 @c man .TP
 @item -root iso_rr_path
 @kindex -root   redirect ISO root directory
