@@ -195,6 +195,11 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->zlib_level_default= m->zlib_level= 6;
  m->zisofs_block_size= m->zisofs_block_size_default= (1 << 15);
  m->zisofs_by_magic= 0;
+ m->zisofs_v2_enabled= 0;
+ m->zisofs_max_total_blocks= m->zisofs_max_total_blocks_default= 0x2000000;
+ m->zisofs_max_file_blocks= m->zisofs_max_file_blocks_default= 0x2000000;
+ m->zisofs_block_size= m->zisofs_block_size_default= (1 << 15);
+ m->zisofs_v2_block_size= m->zisofs_v2_block_size_default= (1 << 17);
  m->do_overwrite= 2;
  m->do_reassure= 0;
  m->drive_blacklist= NULL;
