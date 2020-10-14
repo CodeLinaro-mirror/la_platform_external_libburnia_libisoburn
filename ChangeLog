@@ -10,7 +10,8 @@ git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
 * New command -truncate_overwritable
 * New -read_speed prefixes "soft_force:" and "soft_corr:"
 * New -check_media option data_to="-" for standard output
-
+* New -zisofs parameters version_2=, block_size_v2=, max_bpt=, max_bpt_f=
+* New -as mkisofs option --zisofs-version-2
 
 libisoburn-1.5.2.tar.gz  Sat Oct 26 2019
 ===============================================================================
