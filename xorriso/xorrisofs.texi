@@ -436,6 +436,8 @@ and will complain like
 @*
 The files will then appear as they were submitted to xorriso, i.e. with zisofs2
 header, block pointer list, and compressed data.
+@*
+--zisofs-version-2 also enables -z.
 @c man .TP
 @item -root iso_rr_path
 @kindex -root   redirect ISO root directory
