@@ -2187,7 +2187,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 Set global zisofs parameters:",
 "                   level=0|...|9 , block_size=32k|64k|128k , by_magic=on|off",
 "                   version_2=off|as_needed|on , block_size_v2=32k|...|1024k",
-"                   max_bpt=1k...128g , max_bpt_f=1k...128g",
+"                   max_bpt=1k...128g , max_bpt_f=1k...128g , bpt_target=num",
 "",
 "Write-to-media commands:",
 "  -rollback      Discard the manipulated ISO image and reload it.",
