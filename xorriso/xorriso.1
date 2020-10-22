@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.5.3, Oct 16, 2020"
+.TH XORRISO 1 "Version 1.5.3, Oct 21, 2020"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -3154,9 +3154,19 @@ may further reduce the effective payload.
  "max_bpt_f="1k|...|128g sets the limit for the memory size of the block
 pointer list of a single file. max_bpt_f is never larger than max_bpt.
 If either is set to violate this rule, the other gets set to the same value.
+If both values are the same before a change by max_bpt= or max_bpt_f=, then
+both limits stick together unless the limit is decreased by max_bpt_f=.
 .br
- "default" same as "level=6:block_size=32k:by_magic=off:
-version_2=off:block_size_v2=128k:max_bpt=256m:max_bpt_f=256m".
+ "bpt_free_ratio="\-1|[0.0...1.0] sets a threshold for switching to block
+pointer discarding during compression. If less than the given fraction of the
+max_bpt_f= memory is free, then block pointers of compression filters get
+discarded after size assessment. This causes a third read run of the input
+file during the production of the ISO filesystem. Value \-1 disables this
+feature.
+.br
+ "default" is the same as "level=6:block_size=32k:by_magic=off:
+version_2=off:block_size_v2=128k:max_bpt=256m:max_bpt_f=256m:
+bpt_free_ratio=0.5".
 .TP
 \fB\-speed\fR code|number[k|m|c|d|b]
 Set the burn speed. Default is "max" (or "0") = maximum speed as announced

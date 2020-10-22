@@ -229,6 +229,9 @@ LIBISOBURN_MISCONFIGURATION_ = 0;
    xorriso->zisofs_v2_block_size= xorriso->zisofs_v2_block_size_default=
        1 << zisofs_ctrl.v2_block_size_log2;
    xorriso->zisofs_block_number_target= zisofs_ctrl.block_number_target;
+   xorriso->zisofs_bpt_discard_free_ratio=
+   xorriso->zisofs_bpt_discard_free_ratio_default=
+       zisofs_ctrl.bpt_discard_free_ratio;
  }
 
  iso_node_xinfo_make_clonable(Xorriso__mark_update_xinfo,
