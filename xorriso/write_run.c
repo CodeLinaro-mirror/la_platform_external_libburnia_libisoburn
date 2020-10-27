@@ -1017,7 +1017,8 @@ fprintf(stderr, "XORRISO_DEBUG: isoburn_igopt_set_tail_blocks(%d)\n",
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "UPDATE", 0);
    root_node= (IsoNode *) iso_image_get_root(image);
    ret= iso_node_zf_by_magic(root_node,
-             (xorriso->out_drive_handle == xorriso->in_drive_handle) | 2 | 16);
+                      (xorriso->out_drive_handle == xorriso->in_drive_handle) |
+                      2 | 16 | (xorriso->zisofs_by_magic << 8));
    if(ret<0) {
      Xorriso_report_iso_error(xorriso, "", ret,
               "Error when examining file content for zisofs headers",

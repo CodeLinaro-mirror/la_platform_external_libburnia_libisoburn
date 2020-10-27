@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.5.3, Oct 25, 2020"
+@c man .TH XORRISO 1 "Version 1.5.3, Oct 27, 2020"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -3621,11 +3621,12 @@ Parameters are:
 @*
  "by_magic=on" enables an expensive test at image generation time which checks
 files from disk whether they already are zisofs compressed, e.g. by program
-mkzftree.
+mkzftree. "by_magic=v2" enables processing of already zisofs2 compressed files
+additionally to those of zisofs version 1. "by_magic=off" disables both.
 @*
- "version_2="off|as_needed|on enables the use of experimental version zisofs2
-which can encode files of size 4 GiB or larger. The Linux kernel (as of 5.9)
-does not yet know this format and will complain like
+ "version_2="off|as_needed|on enables compression by experimental version
+zisofs2 which can encode files of size 4 GiB or larger. The Linux kernel
+(as of 5.9) does not yet know this format and will complain like
 @*
   isofs: Unknown ZF compression algorithm: PZ
 @*
