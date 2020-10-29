@@ -636,7 +636,8 @@ int Xorriso_genisofs_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "-isohybrid-gpt-basdat", "-isohybrid-gpt-hfsplus",
     "-isohybrid-apm-hfsplus", "--grub2-boot-info", "-joliet-utf16",
     "-appended_part_as_gpt", "-appended_part_as_apm", "--mbr-force-bootable",
-    "-part_like_isohybrid", "--zisofs-version-2", "--zisofs-susp-z2",
+    "-part_like_isohybrid", "--zisofs-version-2", "--zisofs2-susp-z2",
+    "--zisofs2-susp-zf",
     ""
  };
  static char arg1_options[][41]= {
@@ -949,7 +950,8 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 "  -z, -transparent-compression",
 "                              Enable transparent compression of files",
 "  --zisofs-version-2          Enable processing of zisofs version 2 files",
-"  --zisofs-susp-z2            Produce Z2 entries for version 2 instead of ZF",
+"  --zisofs2-susp-z2           Produce Z2 entries for zisofs version 2",
+"  --zisofs2-susp-zf           Produce ZF entries for zisofs version 2",
 "  -root DIR                   Set root directory for all new files and directories",
 "  -old-root DIR               Set root directory in previous session that is searched for files",
 "  --old-root-no-md5           Do not record and use MD5 with -old-root",
@@ -1605,8 +1607,10 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
      Xorriso_option_zisofs(xorriso, "by_magic=on", 0);
    } else if(strcmp(argpt, "--zisofs-version-2") == 0) {
      Xorriso_option_zisofs(xorriso, "by_magic=v2", 0);
-   } else if(strcmp(argpt, "--zisofs-susp-z2") == 0) {
+   } else if(strcmp(argpt, "--zisofs2-susp-z2") == 0) {
      Xorriso_option_zisofs(xorriso, "susp_z2=on", 0);
+   } else if(strcmp(argpt, "--zisofs2-susp-zf") == 0) {
+     Xorriso_option_zisofs(xorriso, "susp_z2=off", 0);
    } else if(strcmp(argpt, "--stdio_sync")==0) {
      if(i+1>=argc)
        goto not_enough_args;
@@ -2041,7 +2045,8 @@ not_enough_args:;
    } else if(strcmp(argpt, "-z")==0 ||
              strcmp(argpt, "-transparent-compression")==0 ||
              strcmp(argpt, "--zisofs-version-2") == 0 ||
-             strcmp(argpt, "--zisofs-susp-z2") == 0) {
+             strcmp(argpt, "--zisofs2-susp-z2") == 0 ||
+             strcmp(argpt, "--zisofs2-susp-zf") == 0) {
      /* was already handled in first argument scan */;
    } else if(strcmp(argpt, "-U") == 0 ||
              strcmp(argpt, "-untranslated-filenames") == 0) {
