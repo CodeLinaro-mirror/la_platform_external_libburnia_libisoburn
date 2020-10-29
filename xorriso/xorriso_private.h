@@ -234,6 +234,8 @@ struct XorrisO { /* the global context of xorriso */
  int64_t zisofs_block_number_target;
  double zisofs_bpt_discard_free_ratio;
  double zisofs_bpt_discard_free_ratio_default;
+ int zisofs_susp_z2;
+ int zisofs_susp_z2_default;
 
  int do_overwrite; /* 0=off, 1=on, 2=nondir */
  int do_reassure;  /* 0=off, 1=on, 2=tree */
