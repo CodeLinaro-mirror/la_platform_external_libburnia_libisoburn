@@ -278,6 +278,10 @@ File: xorrisofs.info,  Node: SetInsert,  Next: SetProduct,  Prev: Loading,  Up: 
      The files will then appear as they were submitted to xorriso, i.e.
      with zisofs2 header, block pointer list, and compressed data.
      -zisofs-version-2 also enables -z.
+-zisofs-susp-z2
+     Enable the production of SUSP entries "Z2" instead of "ZF" with
+     zisofs2 compressed files.  Unaware Linux kernels are supposed to
+     silently ignore "Z2" entries.
 -root iso_rr_path
      Insert all files under the given iso_rr_path.  If option
      -graft-points is given, then iso_rr_path is prepended to each
@@ -2003,10 +2007,10 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * --old-empty old block addresses for empty files: SetProduct.
                                                               (line 105)
 * --old-root-devno enable disk idevno with -old-root: SetInsert.
-                                                              (line  93)
+                                                              (line  97)
 * --old-root-no-ino disable disk ino with -old-root: SetInsert.
-                                                              (line  82)
-* --old-root-no-md5 disable MD5 with -old-root: SetInsert.    (line 100)
+                                                              (line  86)
+* --old-root-no-md5 disable MD5 with -old-root: SetInsert.    (line 104)
 * --protective-msdos-label Patch System Area partition table: SystemArea.
                                                               (line 143)
 * --quoted_path_list read pathspecs from disk file: SetInsert.
@@ -2022,6 +2026,8 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line  23)
 * --xattr Recording of any xattr:        SetExtras.           (line 116)
 * --xattr Recording of user xattr:       SetExtras.           (line 109)
+* --zisofs-susp-z2 produce Z2 for version 2 instead of ZF: SetInsert.
+                                                              (line  64)
 * --zisofs-version-2 enable recognition of zisofs2 files: SetInsert.
                                                               (line  55)
 * -A set Application Id:                 ImageId.             (line  34)
@@ -2155,7 +2161,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -no-pad do not add zeros to ISO tree:  SetProduct.          (line 101)
 * -o set output file address:            SetProduct.          (line   8)
 * -old-exclude exclude disk files from inserting: SetInsert.  (line  42)
-* -old-root enable incremental insertion: SetInsert.          (line  69)
+* -old-root enable incremental insertion: SetInsert.          (line  73)
 * -omit-period omit trailing dot in ISO file names: SetCompl. (line  54)
 * -omit-version-number omit version number in ISO file names: SetCompl.
                                                               (line  69)
@@ -2187,7 +2193,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -relaxed-filenames 7-bit special characters in ISO file names: SetCompl.
                                                               (line  45)
 * -rock Rock Ridge (is enabled by default): SetExtras.        (line  13)
-* -root redirect ISO root directory:     SetInsert.           (line  64)
+* -root redirect ISO root directory:     SetInsert.           (line  68)
 * -rr_reloc_dir set deep directory relocation target: SetExtras.
                                                               (line  74)
 * -sparc-boot SUN SPARC boot images:     SystemArea.          (line 298)
@@ -2335,12 +2341,12 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Hiding, from Joliet, -hide-joliet-list: SetHide.            (line  22)
 * Image size, alignment, -partition_cyl_align: SystemArea.    (line 186)
 * Incremental insertion, disable disk ino, --old-root-no-ino: SetInsert.
-                                                              (line  82)
+                                                              (line  86)
 * Incremental insertion, disable MD5, --old-root-no-md5: SetInsert.
-                                                              (line 100)
+                                                              (line 104)
 * Incremental insertion, enable disk devno, --old-root-devno: SetInsert.
-                                                              (line  93)
-* Incremental insertion, enable, -old-root: SetInsert.        (line  69)
+                                                              (line  97)
+* Incremental insertion, enable, -old-root: SetInsert.        (line  73)
 * Interval reader for system area and partitions: SystemArea. (line  24)
 * ISO 9660, _definition:                 Standards.           (line   6)
 * ISO 9660:1999, _definition:            Standards.           (line  26)
@@ -2368,7 +2374,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
                                                               (line  23)
 * ISO level, specify, -iso-level:        SetCompl.            (line   7)
 * ISO level, specify, -iso-level <1>:    SetCompl.            (line   8)
-* ISO root directory, redirect, -root:   SetInsert.           (line  64)
+* ISO root directory, redirect, -root:   SetInsert.           (line  68)
 * iso_rr_path, _definition:              Insert.              (line   8)
 * Jigdo Template Extraction, -checksum-list: Jigdo.           (line  77)
 * Jigdo Template Extraction, -checksum_algorithm_iso: Jigdo.  (line  86)
@@ -2439,6 +2445,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * xattr, record and load, --xattr-any:   SetExtras.           (line 116)
 * xorriso, mkisofs emulation:            Xorriso.             (line   6)
 * xorriso, options:                      Options.             (line   6)
+* Z2 instead of ZF for version 2, -zisofs-susp-z2: SetInsert. (line  64)
 * zisofs file, enable recognition, -z, -transparent-compression: SetInsert.
                                                               (line  47)
 * zisofs2 file, enable recognition, -zisofs-version-2: SetInsert.
@@ -2455,30 +2462,30 @@ Node: Xorriso5616
 Node: Options6762
 Node: Loading7489
 Node: SetInsert9530
-Node: SetProduct14380
-Node: SetCompl19951
-Node: SetExtras22543
-Node: SetHide34152
-Node: ImageId35456
-Node: Bootable39738
-Node: SystemArea46024
-Node: Charset64373
-Node: Jigdo65398
-Node: Miscellaneous70368
-Node: Examples72013
-Node: ExSimple72507
-Node: ExGraft72990
-Node: ExMkisofs74290
-Node: ExGrowisofs76098
-Node: ExIncBackup77288
-Node: ExIncBckAcc80464
-Node: ExBootable82169
-Node: Files86351
-Node: Environ87446
-Node: Seealso88319
-Node: Bugreport88970
-Node: Legal89563
-Node: CommandIdx90460
-Node: ConceptIdx106954
+Node: SetProduct14570
+Node: SetCompl20141
+Node: SetExtras22733
+Node: SetHide34342
+Node: ImageId35646
+Node: Bootable39928
+Node: SystemArea46214
+Node: Charset64563
+Node: Jigdo65588
+Node: Miscellaneous70558
+Node: Examples72203
+Node: ExSimple72697
+Node: ExGraft73180
+Node: ExMkisofs74480
+Node: ExGrowisofs76288
+Node: ExIncBackup77478
+Node: ExIncBckAcc80654
+Node: ExBootable82359
+Node: Files86541
+Node: Environ87636
+Node: Seealso88509
+Node: Bugreport89160
+Node: Legal89753
+Node: CommandIdx90650
+Node: ConceptIdx107287
 
 End Tag Table
