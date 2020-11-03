@@ -2990,18 +2990,29 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(xorriso->allow_restore == -1)
    sprintf(line,"-osirrox %s\n", mode_pt);
  else
-   sprintf(line,"-osirrox %s:%s:%s:%s:%s:%s:%s\n", mode_pt,
+   sprintf(line,"-osirrox %s:%s:%s:%s:%s\n", mode_pt,
          xorriso->do_concat_split ? "concat_split_on" : "concat_split_off",
          xorriso->do_auto_chmod ? "auto_chmod_on" : "auto_chmod_off",
          xorriso->do_restore_sort_lba ? "sort_lba_on" : "sort_lba_off",
-         xorriso->drives_exclusive ? "o_excl_on" : "o_excl_off",
+         xorriso->drives_exclusive ? "o_excl_on" : "o_excl_off");
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
+ is_default = ((xorriso->do_strict_acl & 1) == 0 &&
+               (xorriso->do_md5 & (64 | 128)) == 0 &&
+               xorriso->sparse_min_gap == 0);
+ sprintf(line,"-osirrox %s:%s:sparse=",
          (xorriso->do_strict_acl & 1) ? "strict_acl_on" : "strict_acl_off",
          (xorriso->do_md5 & 64) ? 
                    (xorriso->do_md5 & 128) ? "check_md5_force" : "check_md5_on"
-                                : "check_md5_off"
-        );
+                                : "check_md5_off");
+ if(xorriso->sparse_min_gap <= 0)
+   strcat(line, "off");
+ else
+   Sfile_off_t_text(line  + strlen(line), xorriso->sparse_min_gap, 0);
+ strcat(line, "\n");
  if(!(is_default && no_defaults))
-   Xorriso_status_result(xorriso,filter,fp,flag&2);
+   Xorriso_status_result(xorriso, filter, fp, flag & 2);
 
  is_default= (xorriso->mount_opts_flag == 0);
   sprintf(line,"-mount_opts %s\n",

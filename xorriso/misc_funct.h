@@ -1,11 +1,12 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2019 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2020 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
-   This file contains declarations of cellaneous helper functions of xorriso.
+   This file contains declarations of miscellaneous helper functions of
+   xorriso.
 */
 
 
@@ -113,6 +114,14 @@ int Xorriso__exchange_prefix(char *source_prefix, char *target_prefix,
    @param flag  bit0= structured text format (else hex string)
 */
 int Xorriso__format_guid(uint8_t guid[16], char *text, int flag);
+
+/* @param cpt    start of keyword=value string
+   @param key_l  length from cpt of keyword= string
+   @param l      length from cpt up to end of value string
+   @param num    result
+*/
+int Xorriso__parse_size_param(char *cpt, int key_l, int l, double *num);
+
 
 #endif /* ! Xorriso_pvt_misc_includeD */
 

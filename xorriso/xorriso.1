@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.5.3, Oct 27, 2020"
+.TH XORRISO 1 "Version 1.5.3, Nov 02, 2020"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -5004,6 +5004,21 @@ MD5 of the copied content gets computed and compared with the recorded MD5.
 A mismatch causes an error message of severity SORRY.
 Option \fBcheck_md5_force\fR causes an error message if  \-md5 is "on"
 but no MD5 is recorded for the data file. 
+.br
+Option \fBsparse=\fR controls production of sparse files during
+extraction of files from the ISO filesystem.
+Default is \fBsparse=off\fR.
+.br
+A positive number like in \fBsparse=1m\fR sets the minimum requirement
+for the length of a sequence of 0\-bytes which shall be represented by a gap.
+This saves disk space if the disk filesystem supports sparse files.
+A gap gets created by help of lseek(2) if a sequence of read buffers, which
+contain only 0\-bytes, bears at least the minimum amount of bytes. Expect
+read buffers to be in the size range of 32k or 64k.
+.br
+Command \-paste_in creates gaps only if the writing begins at or after the end
+of the existing disk file. So the sequence of \-paste_in commands matters.
+Command \-concat does not create sparse files.
 .TP
 \fB\-extract\fR iso_rr_path disk_path
 Copy the file objects at and underneath iso_rr_path to their corresponding
