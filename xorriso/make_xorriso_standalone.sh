@@ -118,6 +118,7 @@ copy_files \
  COPYING \
  ChangeLog \
  INSTALL \
+ NEWS \
  acinclude.m4 \
  aclocal.m4 \
  bootstrap \
