@@ -3,6 +3,8 @@ git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
 ===============================================================================
 * Bug fix: -report_system_area as_mkisofs misrepresented GPT with appended
            partition and forced boot flag as -part_like_isohybrid
+* Bug fix: Boot catalog could get a wrong name if cat_path= is explicitely 
+           given but not containing a slash character
 * Switched to usage of libjte-2.0.0
 * New -jigdo parameters "checksum_algorithm", "demand_checksum",
   "-checksum-list"
@@ -16,6 +18,7 @@ git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
   bpt_target=, bpt_free_ratio=, by_magic=v2, susp_z2=
 * New -as mkisofs options --zisofs-version-2, --zisofs2-susp-z2,
   --zisofs2-susp-zf
+* New -osirrox option sparse= controls extraction into sparse files
 * Enabled recognition of zisofs by magic without zlib support
 
 libisoburn-1.5.2.tar.gz  Sat Oct 26 2019

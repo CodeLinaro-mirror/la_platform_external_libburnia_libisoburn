@@ -19564,7 +19564,7 @@ xorriso/xorrisofs.info
 xorriso/xorrisofs.1
 Changed --zisofs-susp-z2 to --zisofs2-susp-z2, added --zisofs2-susp-zf
 
-2020.10.31.195038  []
+2020.10.31.195038  [66fe150]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
@@ -19576,6 +19576,48 @@ Updated change log and web page
 * Enabled recognition of zisofs by magic without zlib support
 * Bug fix: -report_system_area as_mkisofs misrepresented GPT with appended
            partition and forced boot flag as -part_like_isohybrid
+
+
+2020.11.03.082729  [05de7ec]
+xorriso/xorriso_private.h
+xorriso/base_obj.c
+xorriso/opts_d_h.c
+xorriso/opts_i_o.c
+xorriso/opts_p_z.c
+xorriso/read_run.c
+xorriso/text_io.c
+xorriso/misc_funct.h
+xorriso/misc_funct.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+New -osirrox option sparse= controls extraction into sparse files
+
+2020.11.07.113931  [6fa5f97]
+xorriso/xorrisoburn.h
+xorriso/iso_manip.c
+xorriso/write_run.c
+Bug fix: Boot catalog could get a wrong name if cat_path= is explicitely given
+but not containing a slash character
+
+13 Nov 2020  [fc2a2d4]
++ NEWS
+Added a NEWS file to please automake without --foreign. Thanks Felipe Franciosi.
+
+13 Nov 2020  [d9176df]
+xorriso/make_xorriso_standalone.sh
+Added NEWS to GNU xorriso
+
+2020.11.14.083425  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.5.3 - 2020.11.14.083425
+* New -osirrox option sparse= controls extraction into sparse files
+* Bug fix: Boot catalog could get a wrong name if cat_path= is explicitely
+           given but not containing a slash character
 
 
   []
