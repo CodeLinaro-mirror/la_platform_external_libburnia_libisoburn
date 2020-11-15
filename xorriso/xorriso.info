@@ -3289,7 +3289,9 @@ Examples:
      EBD0A0A2-B9E5-4433-87C0-68B6B72699C7.  It will be used if the
      partition is mentioned in GPT. In MBR,
      C12A7328-F81F-11D2-BA4B-00A0C93EC93B will be mapped to 0xef.  Any
-     other GUID will be mapped to 0x83.
+     other GUID will be mapped to 0x83.  In APM,
+     48465300-0000-11AA-AA11-00306543ECAC will be mapped to partition
+     type "Apple_HFS", any other to "Data".
      If some other command causes the production of GPT, then the
      appended partitions will be mentioned there too.
      The disk_path must provide the necessary data bytes at commit time.
@@ -6003,7 +6005,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Session, _definition:                  Model.               (line   6)
 * Sorting order, for -x, -list_arg_sorting: ArgSort.          (line  26)
 * SUN Disk Label, production:            Bootable.            (line 373)
-* SUN SPARC boot images, activation:     Bootable.            (line 452)
+* SUN SPARC boot images, activation:     Bootable.            (line 454)
 * Symbolic link, create, -lns:           Insert.              (line 181)
 * System area, _definition:              Bootable.            (line 200)
 * Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 299)
@@ -6072,40 +6074,40 @@ Node: Filter107267
 Node: Writing111889
 Node: SetWrite124144
 Node: Bootable153144
-Node: Jigdo180229
-Node: Charset185232
-Node: Exception188561
-Node: DialogCtl194690
-Node: Inquiry197292
-Node: Navigate206174
-Node: Verify214881
-Node: Restore226030
-Node: Emulation236013
-Node: Scripting246469
-Node: Frontend254252
-Node: Examples263878
-Node: ExDevices265056
-Node: ExCreate265717
-Node: ExDialog267017
-Node: ExGrowing268288
-Node: ExModifying269097
-Node: ExBootable269607
-Node: ExCharset270162
-Node: ExPseudo271058
-Node: ExCdrecord271985
-Node: ExMkisofs272305
-Node: ExGrowisofs274202
-Node: ExException275355
-Node: ExTime275813
-Node: ExIncBackup276271
-Node: ExRestore280297
-Node: ExRecovery281243
-Node: Files281815
-Node: Environ283149
-Node: Seealso283897
-Node: Bugreport284614
-Node: Legal285205
-Node: CommandIdx286217
-Node: ConceptIdx303833
+Node: Jigdo180352
+Node: Charset185355
+Node: Exception188684
+Node: DialogCtl194813
+Node: Inquiry197415
+Node: Navigate206297
+Node: Verify215004
+Node: Restore226153
+Node: Emulation236136
+Node: Scripting246592
+Node: Frontend254375
+Node: Examples264001
+Node: ExDevices265179
+Node: ExCreate265840
+Node: ExDialog267140
+Node: ExGrowing268411
+Node: ExModifying269220
+Node: ExBootable269730
+Node: ExCharset270285
+Node: ExPseudo271181
+Node: ExCdrecord272108
+Node: ExMkisofs272428
+Node: ExGrowisofs274325
+Node: ExException275478
+Node: ExTime275936
+Node: ExIncBackup276394
+Node: ExRestore280420
+Node: ExRecovery281366
+Node: Files281938
+Node: Environ283272
+Node: Seealso284020
+Node: Bugreport284737
+Node: Legal285328
+Node: CommandIdx286340
+Node: ConceptIdx303956
 
 End Tag Table
