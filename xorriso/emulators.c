@@ -734,7 +734,7 @@ int Xorriso_genisofs_ignore(struct XorrisO *xorriso, char *whom,
    "-cache-inodes", "-check-oldnames",
    "-L", "-no-bak", "-no-cache-inodes",
    "-no-split-symlink-components", "-no-split-symlink-fields", "-nobak",
-   "-force-rr", "-T",
+   "-force-rr", "-T", "-translation-table",
    "-no-iso-translate",
    ""
  };
