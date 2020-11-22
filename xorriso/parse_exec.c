@@ -544,7 +544,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "drive_access","dummy","dvd_obs","early_stdio_test","ecma119_map","eject",
     "iso_nowtime","iso_rr_pattern","file_name_limit","follow","format","fs",
     "gid","grow_blindly","hardlinks",
-    "hfsplus","history","indev","in_charset","joliet",
+    "hfsplus","history","indev","in_charset","joliet","joliet_map",
     "list_delimiter","list_extras","list_profiles","local_charset",
     "mark","md5","mount_opts","modesty_on_drive",
     "not_leaf","not_list","not_mgt",
@@ -695,7 +695,7 @@ int Xorriso_cmd_sorting_rank(struct XorrisO *xorriso,
    "read_speed", "load", "displacement", "read_fs",
    "assert_volid", "in_charset",
    "auto_charset", "hardlinks", "acl", "xattr", "md5", "for_backup",
-   "ecma119_map",
+   "ecma119_map", "joliet_map",
    "disk_dev_ino", "rom_toc_scan", "calm_drive", "ban_stdio_write",
    "data_cache_size",
    "scsi_dev_family", "iso_nowtime",
@@ -1429,6 +1429,10 @@ next_command:;
  } else if(strcmp(cmd,"joliet")==0) {
    (*idx)++;
    ret= Xorriso_option_joliet(xorriso, arg1, 0);
+
+ } else if(strcmp(cmd,"joliet_map")==0) {
+   (*idx)++;
+   ret= Xorriso_option_joliet_map(xorriso, arg1, 0);
 
  } else if(strcmp(cmd, "launch_frontend") == 0) {
    ret= Xorriso_option_launch_frontend(xorriso, argc, argv, idx, 0);

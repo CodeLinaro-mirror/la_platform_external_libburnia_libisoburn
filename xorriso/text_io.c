@@ -3781,6 +3781,15 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
+ is_default= (xorriso->joliet_map == 1);
+ sprintf(line, "-joliet_map ");
+ if(xorriso->joliet_map == 0)
+   strcat(line, "unmapped\n");
+ else
+   strcat(line, "stripped\n"); 
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
  is_default= (xorriso->scdbackup_tag_name[0] == 0 &&
               xorriso->scdbackup_tag_listname[0] == 0);
  sprintf(line, "-scdbackup_tag ");

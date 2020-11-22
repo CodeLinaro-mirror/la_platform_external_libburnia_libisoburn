@@ -577,6 +577,10 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, char *show_adr,
    ext|= isoburn_ropt_map_lowercase;
  else
    ext|= isoburn_ropt_map_stripped;
+ if(xorriso->joliet_map == 0)
+   ext|= isoburn_ropt_joliet_unmapped;
+ else
+   ext|= isoburn_ropt_joliet_stripped;
 
  isoburn_ropt_set_extensions(ropts, ext);
 
