@@ -275,7 +275,8 @@ displacement_rollover:;
  iso_read_opts_set_no_md5(ropts, int_num);
  if(read_opts->do_ecma119_map)
    iso_read_opts_set_ecma119_map(ropts, read_opts->map_mode);
- iso_read_opts_set_joliet_map(ropts, read_opts->joliet_stripped);
+ if(read_opts->do_joliet_map)
+   iso_read_opts_set_joliet_map(ropts, read_opts->joliet_map_mode);
  iso_read_opts_set_new_inos(ropts, read_opts->noino);
 
  iso_read_opts_set_no_joliet(ropts, read_opts->nojoliet);

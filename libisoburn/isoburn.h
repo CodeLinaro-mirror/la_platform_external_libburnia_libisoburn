@@ -326,7 +326,8 @@ struct isoburn_read_opts {
     unsigned int do_ecma119_map:1; /* call iso_read_opts_set_ecma119_map() */
     unsigned int map_mode:2;       /* argument for do_ecma119_map */
 
-    unsigned int joliet_stripped:1; /* for iso_read_opts_set_joliet_map */ 
+    unsigned int do_joliet_map:1;   /* call iso_read_opts_set_joliet_map() */
+    unsigned int joliet_map_mode:1; /* for iso_read_opts_set_joliet_map */ 
 
     /* ts A90121 */
     unsigned int noaaip:1;   /* Do not read AAIP for ACL and EA */

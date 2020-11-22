@@ -909,7 +909,11 @@ int isoburn_ropt_get_data_cache(struct isoburn_read_opts *o,
                                     or ".;1"
                      2 = uppercase: Like stripped, but map {a-z} to {A-Z}
                      3 = lowercase: Like stripped, but map {A-Z} to {a-z}
-              bit14= joliet_stripped
+              bit14= do_joliet_map
+                     @since 1.5.4
+                     Set iso_read_opts_set_joliet_map() to joliet_map_mode
+                     rather than relying on the default setting of libisofs.
+              bit15= joliet_map_mode
                      @since 1.5.4
                      How to convert Joliet file names.
                      0 = unmapped:  Take name as recorded in Joliet directory
@@ -934,7 +938,8 @@ int isoburn_ropt_get_data_cache(struct isoburn_read_opts *o,
 #define isoburn_ropt_map_stripped  ( 2048 | 4096 )
 #define isoburn_ropt_map_uppercase ( 2048 | 8192 ) 
 #define isoburn_ropt_map_lowercase ( 2048 | 12288 )
-#define isoburn_ropt_joliet_stripped  16384
+#define isoburn_ropt_joliet_unmapped  ( 16384 | 0)
+#define isoburn_ropt_joliet_stripped  ( 16384 | 32768)
 
 int isoburn_ropt_set_extensions(struct isoburn_read_opts *o, int ext);
 int isoburn_ropt_get_extensions(struct isoburn_read_opts *o, int *ext);
