@@ -909,6 +909,14 @@ int isoburn_ropt_get_data_cache(struct isoburn_read_opts *o,
                                     or ".;1"
                      2 = uppercase: Like stripped, but map {a-z} to {A-Z}
                      3 = lowercase: Like stripped, but map {A-Z} to {a-z}
+              bit14= joliet_stripped
+                     @since 1.5.4
+                     How to convert Joliet file names.
+                     0 = unmapped:  Take name as recorded in Joliet directory
+                                    record (not suitable for writing them to
+                                    a new ISO filesystem)
+                     1 = stripped:  strip off trailing ";1" or ".;1"
+
     @return    1 success, <=0 failure
 */
 #define isoburn_ropt_norock         1
@@ -926,6 +934,7 @@ int isoburn_ropt_get_data_cache(struct isoburn_read_opts *o,
 #define isoburn_ropt_map_stripped  ( 2048 | 4096 )
 #define isoburn_ropt_map_uppercase ( 2048 | 8192 ) 
 #define isoburn_ropt_map_lowercase ( 2048 | 12288 )
+#define isoburn_ropt_joliet_stripped  16384
 
 int isoburn_ropt_set_extensions(struct isoburn_read_opts *o, int ext);
 int isoburn_ropt_get_extensions(struct isoburn_read_opts *o, int *ext);
