@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2014 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2020 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -105,6 +105,7 @@ int Sfile_sep_make_argv(char *progname, char *line, char *separators,
 int Sfile_decode_datestr(struct tm *reply, char *text, int flag);
 
 int Sfile_off_t_text(char text[80], off_t num, int flag);
+int Sfile_text_to_off_t(char *text, off_t *num, int flag);
 
 int Sfile_leafname(char *path, char leafname[SfileadrL], int flag);
 

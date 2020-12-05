@@ -221,6 +221,7 @@ Xorriso_option_errfile_log;
 Xorriso_option_error_behavior;
 Xorriso_option_external_filter;
 Xorriso_option_extract;
+Xorriso_option_extract_boot_images;
 Xorriso_option_extract_cut;
 Xorriso_option_file_name_limit;
 Xorriso_option_file_size_limit;

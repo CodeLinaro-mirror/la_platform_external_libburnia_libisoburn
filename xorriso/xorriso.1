@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.5.3, Nov 20, 2020"
+.TH XORRISO 1 "Version 1.5.3, Nov 30, 2020"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -5131,6 +5131,43 @@ word are used as arguments with the program start. Example:
 
 The further parameters in all modes are the iso_rr_paths of data files.
 Their content gets concatenated in the copy.
+.TP
+\fB\-extract_boot_images\fR disk_path
+Copy boot equipment to disk, which is not necessarily represented as data files
+in the ISO filesystem. The data get written into various files in a disk
+directory, which may already exist or of which the parent must exist so that
+it can get created.
+.br
+Files may be missing if their corresponding information is
+not present in the ISO filesystem. Existing files do not get overwritten but
+rather cause a failure event.
+.br
+The same data may appear in different files. E.g. the El Torito boot image for
+EFI is often the same data as the EFI partition in MBR or GPT.
+.br
+File "eltorito_catalog.img" contains the El Torito Boot Catalog.
+.br
+Files "eltorito_img*_*.img" contain El Torito Boot images. The first "*" gives
+the image number, the second "*" gives the type: "bios", "mac", "ppc", "uefi",
+or a hex number.
+.br
+File "mbr_code_isohybrid.img" contains the ISOLINUX MBR template.
+.br
+File "mbr_code_grub2.img" contains the GRUB2 MBR template.
+.br
+File "systemarea.img" contains the whole 32 KiB of System Area if not all zero.
+.br
+Files "mbr_part*_efi.img" contain EFI partition images from the MBR partition
+table. The "*" text part gives the partition number.
+.br
+Files "mbr_part*_prep.img" contain PReP partition images.
+.br
+Files "gpt_part*_efi.img" contain EFI partition images from GPT.
+.br
+Files "gpt_part*_hfsplus.img" contain HFS+ partition images from GPT.
+To avoid extracting the whole HFS+ aspect of hybrid ISO filesystems, the
+partition image is extracted only if it has less than half of the size of
+the ISO filesystem or if the partition is outside the ISO filesystem.
 .TP
 \fB\-mount\fR drive entity id path
 Produce the same line as \-mount_cmd and then execute it as external program run
