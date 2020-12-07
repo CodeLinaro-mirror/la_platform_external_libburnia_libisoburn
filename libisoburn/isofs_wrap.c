@@ -6,8 +6,8 @@
 /*
   libisofs related functions of libisoburn.
 
-  Copyright 2007 - 2017  Vreixo Formoso Lopes <metalpain2002@yahoo.es>
-                         Thomas Schmitt <scdbackup@gmx.net>
+  Copyright 2007 - 2009  Vreixo Formoso Lopes <metalpain2002@yahoo.es>
+  Copyright 2007 - 2020  Thomas Schmitt <scdbackup@gmx.net>
   Provided under GPL version 2 or later.
 */
 
@@ -332,6 +332,8 @@ displacement_rollover:;
  read_opts->hasIso1999 = iso_read_image_features_has_iso1999(features);
  read_opts->hasElTorito = iso_read_image_features_has_eltorito(features);
  read_opts->size = iso_read_image_features_get_size(features);
+ read_opts->tree_loaded = iso_read_image_features_tree_loaded(features);
+ read_opts->rr_loaded = iso_read_image_features_rr_loaded(features);
  ret= 1;
 ex:;
  if(msg != NULL)

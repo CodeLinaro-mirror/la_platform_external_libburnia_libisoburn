@@ -7,7 +7,7 @@
   Class core of libisoburn.
 
   Copyright 2007 - 2009 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
-  Copyright 2007 - 2019 Thomas Schmitt <scdbackup@gmx.net>
+  Copyright 2007 - 2020 Thomas Schmitt <scdbackup@gmx.net>
 
   Provided under GPL version 2 or later.
 */
@@ -1102,6 +1102,15 @@ int isoburn_ropt_get_size_what(struct isoburn_read_opts *o,
  *size= o->size;
  *has_what= (!!o->hasRR) | ((!!o->hasJoliet)<<1) |
             ((!!o->hasIso1999)<<2) | ((!!o->hasElTorito)<<3); 
+ return(1);
+}
+
+
+int isoburn_ropt_get_tree_loaded(struct isoburn_read_opts *o,
+                                 int *tree, int *rr)
+{
+ *tree= o->tree_loaded;
+ *rr= o->rr_loaded;
  return(1);
 }
 
