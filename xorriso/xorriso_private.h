@@ -241,6 +241,7 @@ struct XorrisO { /* the global context of xorriso */
  int do_overwrite; /* 0=off, 1=on, 2=nondir */
  int do_reassure;  /* 0=off, 1=on, 2=tree */
 
+ uint32_t isofs_size;   /* Size of loaded ISO filesystem */
  int isofs_has_what;    /* bit0= hasRR
                            bit1= hasJoliet
                            bit2= hasIso1999
