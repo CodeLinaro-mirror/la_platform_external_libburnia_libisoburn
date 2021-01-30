@@ -19736,7 +19736,7 @@ xorriso-dd-target/xorriso-dd-target.1
 xorriso-dd-target/xorriso-dd-target.info
 Version leap to libisoburn-1.5.4
 
-30 Jan 2021  []
+30 Jan 2021  [ac4048d]
 ChangeLog
 xorriso/changelog.txt
 Documented changes and release timestamp
@@ -19766,6 +19766,43 @@ Documented changes and release timestamp
 * New API call isoburn_ropt_get_tree_loaded()
 * New command -joliet_map
 * New command -extract_boot_images
+
+
+2021.01.30.200107  [f51499c]
+configure.ac
+libisoburn/libisoburn.h
+xorriso/README_gnu_xorriso
+xorriso/xorriso.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_main.c
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+frontend/xorriso-tcltk
+xorriso-dd-target/xorriso-dd-target
+xorriso/xorriso_timestamp.h
+xorriso/xorriso.texi 
+xorriso/xorriso.1 
+xorriso/xorriso.info 
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.1
+xorriso/xorrisofs.info
+xorriso/xorrecord.texi
+xorriso/xorrecord.1
+xorriso/xorrecord.info
+xorriso/xorriso-tcltk.texi
+xorriso/xorriso-tcltk.1
+xorriso/xorriso-tcltk.info
+xorriso-dd-target/xorriso-dd-target.texi
+xorriso-dd-target/xorriso-dd-target.1
+xorriso-dd-target/xorriso-dd-target.info
+Version leap to libisoburn-1.5.5
+
+30 Jan 2021  []
+ChangeLog
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.5.3 - 2021.01.30.200107
 
 
   []

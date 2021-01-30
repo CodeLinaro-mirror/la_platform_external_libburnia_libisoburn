@@ -1,3 +1,8 @@
+git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
+(to become libisoburn-1.5.6 or higher)
+===============================================================================
+- no novelties yet -
+
 libisoburn-1.5.4.tar.gz  Sat Jan 30 2021
 ===============================================================================
 * Bug fix: -report_system_area as_mkisofs misrepresented GPT with appended
