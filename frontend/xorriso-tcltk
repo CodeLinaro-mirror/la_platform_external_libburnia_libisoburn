@@ -1,7 +1,7 @@
 #!/usr/bin/wish 
 #
 # xorriso-tcltk
-# Copyright (C) 2012 - 2019
+# Copyright (C) 2012 - 2021
 # Thomas Schmitt <scdbackup@gmx.net>, libburnia project.
 # Provided under BSD license: Use, modify, and distribute as you like.
 #
@@ -23,7 +23,7 @@
 # And, well, a graphical widget set would be nice.
 
 
-set own_version "1.5.3"
+set own_version "1.5.4"
 
 # Minimum version of xorriso to be used as backend process.
 # Older versions of xorriso do not offer commands -msg_op and -launch_frontend
