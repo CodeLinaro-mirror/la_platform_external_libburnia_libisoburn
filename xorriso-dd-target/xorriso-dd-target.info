@@ -178,7 +178,7 @@ Caused by option -plug_test: Attempt to find the desired device by
 watching it appear after being plugged in.
 Step 1:
 Please make sure that the desired target device is plugged _out_ now.
-If it is currently plugged in, make sure to unmount all its fileystems
+If it is currently plugged in, make sure to unmount all its filesystems
 and then unplug it.
 Press the Enter key when ready.
 
@@ -563,16 +563,16 @@ Node: Simplenames2789
 Node: Listall3513
 Node: Givendevices5086
 Node: Plugtest6050
-Node: Dowrite7955
-Node: Unwise9336
-Node: Reasons10958
-Node: Options13539
-Node: Examples17147
-Node: Files17320
-Node: Seealso17478
-Node: Bugreport17644
-Node: Legal18231
-Node: CommandIdx18942
-Node: ConceptIdx20281
+Node: Dowrite7956
+Node: Unwise9337
+Node: Reasons10959
+Node: Options13540
+Node: Examples17148
+Node: Files17321
+Node: Seealso17479
+Node: Bugreport17645
+Node: Legal18232
+Node: CommandIdx18943
+Node: ConceptIdx20282
 
 End Tag Table

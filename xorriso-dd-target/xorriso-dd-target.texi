@@ -305,7 +305,7 @@ Step 1:
 @*
 Please make sure that the desired target device is plugged _out_ now.
 @*
-If it is currently plugged in, make sure to unmount all its fileystems
+If it is currently plugged in, make sure to unmount all its filesystems
 @*
 and then unplug it.
 @*
