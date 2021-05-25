@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2020 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2021 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -3060,6 +3060,18 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  is_default= ((xorriso->system_area_options & (1 << 15)) == 0);
  sprintf(line, "-boot_image any mbr_force_bootable=%s\n",
          (xorriso->system_area_options & (1 << 15)) ? "on" : "off");
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
+ is_default= ((xorriso->system_area_options & (1 << 16)) == 0);
+ sprintf(line, "-boot_image any gpt_iso_bootable=%s\n",
+         (xorriso->system_area_options & (1 << 16)) ? "on" : "off");
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso,filter,fp,flag&2);
+
+ is_default= ((xorriso->system_area_options & (1 << 17)) == 0);
+ sprintf(line, "-boot_image any gpt_iso_not_ro=%s\n",
+         (xorriso->system_area_options & (1 << 17)) ? "on" : "off");
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 

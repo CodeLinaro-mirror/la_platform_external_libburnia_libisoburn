@@ -3214,6 +3214,16 @@ Examples:
      If no bootable MBR is indicated and a partition gets created by
      -append_partition, then mbr_force_bootable="on" causes a bootflag
      like it would do with a bootable MBR.
+     *gpt_iso_bootable=*on causes bit 2 of the GPT partition flags to be
+     set for the ISO 9660 partition if such a GPT partition emerges.
+     This bit is specified as "Legacy BIOS bootable" but its true
+     significance is unclear.  Some GPT-aware BIOS might want to see it
+     in some partition.  Mode "off" revokes this setting.
+     *gpt_iso_not_ro=*on causes bit 60 of the GPT partition flags to be
+     not set for the ISO 9660 partition if such a GPT partition emerges.
+     This bit is specified as "Read-only" and thus appropriate.  But it
+     is unusual in GPT disk partitions.  Mode "off" revokes this setting
+     and causes the read-only bit to be set.
      *mips_path=*iso_rr_path declares a data file in the image to be a
      MIPS Big Endian boot file and causes production of a MIPS Big
      Endian Volume Header.  This is mutually exclusive with production
@@ -5536,7 +5546,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -alter_date sets timestamps in ISO image: Manip.            (line 139)
 * -alter_date_r sets timestamps in ISO image: Manip.          (line 174)
 * -append_partition adds arbitrary file after image end: Bootable.
-                                                              (line 423)
+                                                              (line 433)
 * -application_id sets application id:   SetWrite.            (line 197)
 * -application_use sets application use field: SetWrite.      (line 272)
 * -as emulates mkisofs or cdrecord:      Emulation.           (line  13)
@@ -5787,10 +5797,10 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * ACL, show in ISO image, -getfacl:      Navigate.            (line  60)
 * ACL, show in ISO image, -getfacl_r:    Navigate.            (line  66)
 * ACL, _definition:                      Extras.              (line  50)
-* APM block size:                        Bootable.            (line 414)
+* APM block size:                        Bootable.            (line 424)
 * APM, _definition:                      Extras.              (line  42)
 * Appendable media, _definition:         Media.               (line  38)
-* Appended Filesystem Image, -append_partition: Bootable.     (line 423)
+* Appended Filesystem Image, -append_partition: Bootable.     (line 433)
 * Appended partition, in APM:            Bootable.            (line 291)
 * Appended partition, in MBR or GPT:     Bootable.            (line 284)
 * Automatic execution order, of arguments, -x: ArgSort.       (line  16)
@@ -5818,7 +5828,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Cylinder alignment, _definition:       Bootable.            (line 340)
 * Cylinder size, _definition:            Bootable.            (line 325)
 * Damaged track and session, close, -close_damaged: Writing.  (line 205)
-* DEC Alpha SRM boot sector, production: Bootable.            (line 400)
+* DEC Alpha SRM boot sector, production: Bootable.            (line 410)
 * Delete, from ISO image, -rm:           Manip.               (line  20)
 * Delete, from ISO image, -rm_r:         Manip.               (line  26)
 * Delete, ISO directory, -rmdir:         Manip.               (line  29)
@@ -5874,6 +5884,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Filter, _definition:                   Filter.              (line   6)
 * Frontend program, start at pipes, -launch_frontend: Frontend.
                                                               (line 141)
+* GPT Legacy BIOS bootable flag, set for ISO: Bootable.       (line 362)
+* GPT read-only flag, do not set for ISO: Bootable.           (line 367)
 * GPT, control GUID, -boot_image gpt_disk_guid=: Bootable.    (line 225)
 * GPT, _definition:                      Extras.              (line  39)
 * Group, global in ISO image, -gid:      SetWrite.            (line 293)
@@ -5881,10 +5893,10 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Group, in ISO image, -chgrp_r:         Manip.               (line  53)
 * Growing, _definition:                  Methods.             (line  20)
 * Hard links, control handling, -hardlinks: Loading.          (line 128)
-* HFS+ allocation block size:            Bootable.            (line 411)
-* HFS+ serial number:                    Bootable.            (line 408)
+* HFS+ allocation block size:            Bootable.            (line 421)
+* HFS+ serial number:                    Bootable.            (line 418)
 * hidden, set in ISO image, -hide:       Manip.               (line 177)
-* HP-PA boot sector, production:         Bootable.            (line 383)
+* HP-PA boot sector, production:         Bootable.            (line 393)
 * Image reading, cache size, -data_cache_size: Loading.       (line 362)
 * Image, demand volume ID, -assert_volid: Loading.            (line 105)
 * Image, discard pending changes, -rollback: Writing.         (line   9)
@@ -5949,7 +5961,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Media, format, -format:                Writing.             (line  87)
 * Media, list formats, -list_formats:    Writing.             (line 128)
 * Media, list write speeds, -list_speeds: Writing.            (line 139)
-* MIPS boot file, activation:            Bootable.            (line 362)
+* MIPS boot file, activation:            Bootable.            (line 372)
 * mkisofs, Emulation:                    Emulation.           (line  17)
 * Modifying, _definition:                Methods.             (line  28)
 * Multi-session media, _definition:      Media.               (line   7)
@@ -6047,8 +6059,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Session, select as input, -load:       Loading.             (line  54)
 * Session, _definition:                  Model.               (line   6)
 * Sorting order, for -x, -list_arg_sorting: ArgSort.          (line  26)
-* SUN Disk Label, production:            Bootable.            (line 373)
-* SUN SPARC boot images, activation:     Bootable.            (line 454)
+* SUN Disk Label, production:            Bootable.            (line 383)
+* SUN SPARC boot images, activation:     Bootable.            (line 464)
 * Symbolic link, create, -lns:           Insert.              (line 181)
 * System area, _definition:              Bootable.            (line 200)
 * Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 308)
@@ -6117,40 +6129,40 @@ Node: Filter107719
 Node: Writing112341
 Node: SetWrite124596
 Node: Bootable153596
-Node: Jigdo180804
-Node: Charset185807
-Node: Exception189136
-Node: DialogCtl195265
-Node: Inquiry197867
-Node: Navigate206749
-Node: Verify215456
-Node: Restore226605
-Node: Emulation238304
-Node: Scripting248760
-Node: Frontend256543
-Node: Examples266169
-Node: ExDevices267347
-Node: ExCreate268008
-Node: ExDialog269308
-Node: ExGrowing270579
-Node: ExModifying271388
-Node: ExBootable271898
-Node: ExCharset272453
-Node: ExPseudo273349
-Node: ExCdrecord274276
-Node: ExMkisofs274596
-Node: ExGrowisofs276493
-Node: ExException277646
-Node: ExTime278104
-Node: ExIncBackup278562
-Node: ExRestore282588
-Node: ExRecovery283534
-Node: Files284106
-Node: Environ285440
-Node: Seealso286188
-Node: Bugreport286905
-Node: Legal287496
-Node: CommandIdx288508
-Node: ConceptIdx306333
+Node: Jigdo181477
+Node: Charset186480
+Node: Exception189809
+Node: DialogCtl195938
+Node: Inquiry198540
+Node: Navigate207422
+Node: Verify216129
+Node: Restore227278
+Node: Emulation238977
+Node: Scripting249433
+Node: Frontend257216
+Node: Examples266842
+Node: ExDevices268020
+Node: ExCreate268681
+Node: ExDialog269981
+Node: ExGrowing271252
+Node: ExModifying272061
+Node: ExBootable272571
+Node: ExCharset273126
+Node: ExPseudo274022
+Node: ExCdrecord274949
+Node: ExMkisofs275269
+Node: ExGrowisofs277166
+Node: ExException278319
+Node: ExTime278777
+Node: ExIncBackup279235
+Node: ExRestore283261
+Node: ExRecovery284207
+Node: Files284779
+Node: Environ286113
+Node: Seealso286861
+Node: Bugreport287578
+Node: Legal288169
+Node: CommandIdx289181
+Node: ConceptIdx307006
 
 End Tag Table
