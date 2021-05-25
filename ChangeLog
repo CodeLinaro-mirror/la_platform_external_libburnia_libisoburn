@@ -1,7 +1,9 @@
 git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
 (to become libisoburn-1.5.6 or higher)
 ===============================================================================
-- no novelties yet -
+* New -boot_image settings gpt_iso_bootable= and gpt_iso_not_ro=
+* New -as mkisofs options --gpt-iso-bootable and --gpt-iso-not-ro
+* Bug fix: False -status failure with -boot_image --interval:appended_partition
 
 libisoburn-1.5.4.tar.gz  Sat Jan 30 2021
 ===============================================================================

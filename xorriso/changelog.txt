@@ -19817,15 +19817,83 @@ Updated change log and web page
   zisofs an unreadable filesystem after the warning "Calculated and
   written ECMA-119 tree end differ"
 
-2021.02.03.115443  []
+2021.02.03.115443  [aa1a008]
 xorriso/changelog.txt
 xorriso/xorriso_timestamp.h
-Updated change log and web page
+Updated change log
 
 ------------------------------------ cycle  - xorriso-1.5.3 - 2021.02.03.115443
 Heuristic correction of bug fix in021.02.01.174513 which led to contrary
 miscalculations.
+As of 06 Feb 2021 the reason for the need of this bug fix has been found.
+Without it, the block padding in SUSP continuation area are predicted twice,
+causing double predicted size.
 
+------------------------------ release - xorriso-1.5.4.pl01 - 2021.02.06.113001
+Regrettably did not get the bug fix due to a mistake during its production.
+
+------------------------------ release - xorriso-1.5.4.pl02 - 2021.02.06.123001
+* Bug fix in libisofs:
+  Large amounts of AAIP data or many long file names could cause with
+  zisofs an unreadable filesystem after the warning "Calculated and
+  written ECMA-119 tree end differ"
+
+
+07 Feb 2021  [be21a63]
+xorriso-dd-target/xorriso-dd-target.sig
+Updated xorriso-dd-target.sig
+
+2021.03.12.083144  [a514680]
+acinclude.m4
+Made optional the use of libcam and thus SCSI passthrough on GNU/FreeBSD systems
+
+12 Mar 2021  [c9e7fe8]
+xorriso-dd-target/xorriso-dd-target.texi
+xorriso-dd-target/xorriso-dd-target.1
+xorriso-dd-target/xorriso-dd-target.info
+Fixed a man page typo found by lintian
+
+2021.04.04.181609  [e3df757]
+xorriso/iso_img.c
+Avoided to override EFI type GUID by output of -report_system_area as_mkisofs
+
+2021.05.25.191333  [a1f9d03]
+libisoburn/libisoburn.h
+libisoburn/isoburn.c
+New isoburn_igopt_set_system_area() option bits 16: GPT "Legacy BIOS bootable"
+and 17: GPT writable
+
+2021.05.25.191826  [db5d4eb]
+xorriso/opts_a_c.c
+xorriso/opts_d_h.c
+xorriso/iso_img.c
+xorriso/text_io.c
+xorriso/xorriso.texi 
+xorriso/xorriso.1 
+xorriso/xorriso.info 
+New -boot_image settings gpt_iso_bootable= and gpt_iso_not_ro=
+
+2021.05.25.192155  [23d0d8e]
+xorriso/emulators.c
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.1
+xorriso/xorrisofs.info
+New -as mkisofs options --gpt-iso-bootable and --gpt-iso-not-ro
+
+2021.05.25.195904  [e9cbf38]
+xorriso/iso_img.c
+Bug fix: False -status failure with -boot_image --interval:appended_partition
+
+25 May 2021  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.5.5 - 2021.05.25.195904
+* New -boot_image settings gpt_iso_bootable= and gpt_iso_not_ro=
+* New -as mkisofs options --gpt-iso-bootable and --gpt-iso-not-ro
+* Bug fix: False -status failure with -boot_image --interval:appended_partition
 
 
   []
@@ -19834,8 +19902,7 @@ xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.5.3 - 
-
+------------------------------------ cycle  - xorriso-1.5.5 - 
 
   []
 ChangeLog
@@ -19843,7 +19910,7 @@ xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.5.3 - 
+------------------------------------ cycle  - xorriso-1.5.5 - 
 
 
 **********************************************************************
