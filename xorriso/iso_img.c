@@ -426,7 +426,11 @@ int Xorriso_boot_item_status(struct XorrisO *xorriso, char *cat_path,
    }
 
    file_size= 0;
-   ret= Xorriso_iso_lstat(xorriso, bin_path, &stbuf, 2 | 4);
+   if(strncmp(bin_path, "--interval:appended_partition_", 30) == 0) {
+     ret= -1;
+   } else {
+     ret= Xorriso_iso_lstat(xorriso, bin_path, &stbuf, 2 | 4);
+   }
    if(ret == 0) {
      file_size= ((stbuf.st_size / (off_t) 512) +
                 !!(stbuf.st_size % (off_t) 512)) * 512;
