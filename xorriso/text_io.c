@@ -2915,7 +2915,7 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
- is_default= (xorriso->img_read_error_mode==2);
+ is_default= (xorriso->img_read_error_mode == 1);
  treatment= "best_effort";
  if(xorriso->img_read_error_mode==1)
    treatment= "failure";
@@ -2999,7 +2999,7 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
  is_default = ((xorriso->do_strict_acl & 1) == 0 &&
-               (xorriso->do_md5 & (64 | 128)) == 0 &&
+               (xorriso->do_md5 & (64 | 128)) == 64 &&
                xorriso->sparse_min_gap == 0);
  sprintf(line,"-osirrox %s:%s:sparse=",
          (xorriso->do_strict_acl & 1) ? "strict_acl_on" : "strict_acl_off",
