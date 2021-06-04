@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.5.5, May 25, 2021"
+@c man .TH XORRISO 1 "Version 1.5.5, Jun 04, 2021"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -643,6 +643,11 @@ given as program arguments and command
 @strong{-x}
 is among them.
 @*
+The list of all current settings can be inquired by command -status "long".
+Command -status "short" lists a handful of fundamental settings and all
+settings which are not default at program start.
+@c man .PP
+@sp 1
 @cindex List delimiter, _definition
 Commands consist of a command word,
 followed by zero or more parameter words. If the list of parameter words

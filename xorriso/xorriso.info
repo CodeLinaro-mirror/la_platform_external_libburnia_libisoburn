@@ -430,11 +430,15 @@ File: xorriso.info,  Node: Processing,  Next: Dialog,  Prev: Extras,  Up: Top
 Commands are either actions which happen immediately or settings which
 influence following actions.  So their sequence does matter, unless they
 are given as program arguments and command *-x* is among them.
-Commands consist of a command word, followed by zero or more parameter
-words.  If the list of parameter words is of variable length (indicated
-by "[...]"  or "[***]") then it must be terminated by either the *list
-delimiter*, occur at the end of the argument list, or occur at the end
-of an input line.
+The list of all current settings can be inquired by command -status
+"long".  Command -status "short" lists a handful of fundamental settings
+and all settings which are not default at program start.
+
+   Commands consist of a command word, followed by zero or more
+parameter words.  If the list of parameter words is of variable length
+(indicated by "[...]"  or "[***]") then it must be terminated by either
+the *list delimiter*, occur at the end of the argument list, or occur at
+the end of an input line.
 
    At program start the list delimiter is the string "--".  This may be
 changed with the -list_delimiter command in order to allow "--" as
@@ -5804,7 +5808,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Appended partition, in APM:            Bootable.            (line 291)
 * Appended partition, in MBR or GPT:     Bootable.            (line 284)
 * Automatic execution order, of arguments, -x: ArgSort.       (line  16)
-* Backslash Interpretation, _definition: Processing.          (line  53)
+* Backslash Interpretation, _definition: Processing.          (line  57)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 256)
 * Backup, enable features, -for_backup:  Loading.             (line 215)
 * Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 179)
@@ -5951,7 +5955,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * LBA, _definition:                      Drives.              (line  17)
 * libisofs, fixed "now" time:            Loading.             (line 250)
 * Linux device type, -scsi_dev_family:   AqDrive.             (line  95)
-* List delimiter, _definition:           Processing.          (line   9)
+* List delimiter, _definition:           Processing.          (line  13)
 * Local Character Set, _definition:      Charset.             (line  11)
 * MBR bootable/active flag, enforce:     Bootable.            (line 351)
 * MBR, set, -boot_image system_area=:    Bootable.            (line 200)
@@ -5994,7 +5998,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Pathspec, _definition:                 SetInsert.           (line 117)
 * Pattern expansion, for disk paths, -disk_pattern: Insert.   (line  34)
 * Pattern expansion, for ISO paths, -iso_rr_pattern: Manip.   (line  10)
-* Pattern expansion, _definition:        Processing.          (line  25)
+* Pattern expansion, _definition:        Processing.          (line  29)
 * Permissions, in ISO image, -chmod:     Manip.               (line  55)
 * Permissions, in ISO image, -chmod_r:   Manip.               (line  66)
 * PReP partition, _definition:           Bootable.            (line 300)
@@ -6029,7 +6033,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Program, show current settings, -status: Scripting.         (line  44)
 * Program, status history, -status_history_max: Scripting.    (line  52)
 * Program, wait a time span, -sleep:     Scripting.           (line 113)
-* Quoted input, _definition:             Processing.          (line  47)
+* Quoted input, _definition:             Processing.          (line  51)
 * Read, set speed, -read_speed:          Loading.             (line  11)
 * Recovery, retrieve blocks, -check_media: Verify.            (line  21)
 * Relocation directory, set name, -rr_reloc_dir: SetWrite.    (line 150)
@@ -6116,53 +6120,53 @@ Node: Methods9025
 Node: Drives11611
 Node: Extras15552
 Node: Processing20264
-Node: Dialog23899
-Node: Commands25588
-Node: ArgSort27265
-Node: AqDrive28759
-Node: Loading35916
-Node: Insert57755
-Node: SetInsert69258
-Node: Manip78690
-Node: CmdFind88790
-Node: Filter107719
-Node: Writing112341
-Node: SetWrite124596
-Node: Bootable153596
-Node: Jigdo181477
-Node: Charset186480
-Node: Exception189809
-Node: DialogCtl195938
-Node: Inquiry198540
-Node: Navigate207422
-Node: Verify216129
-Node: Restore227278
-Node: Emulation238977
-Node: Scripting249433
-Node: Frontend257216
-Node: Examples266842
-Node: ExDevices268020
-Node: ExCreate268681
-Node: ExDialog269981
-Node: ExGrowing271252
-Node: ExModifying272061
-Node: ExBootable272571
-Node: ExCharset273126
-Node: ExPseudo274022
-Node: ExCdrecord274949
-Node: ExMkisofs275269
-Node: ExGrowisofs277166
-Node: ExException278319
-Node: ExTime278777
-Node: ExIncBackup279235
-Node: ExRestore283261
-Node: ExRecovery284207
-Node: Files284779
-Node: Environ286113
-Node: Seealso286861
-Node: Bugreport287578
-Node: Legal288169
-Node: CommandIdx289181
-Node: ConceptIdx307006
+Node: Dialog24101
+Node: Commands25790
+Node: ArgSort27467
+Node: AqDrive28961
+Node: Loading36118
+Node: Insert57957
+Node: SetInsert69460
+Node: Manip78892
+Node: CmdFind88992
+Node: Filter107921
+Node: Writing112543
+Node: SetWrite124798
+Node: Bootable153798
+Node: Jigdo181679
+Node: Charset186682
+Node: Exception190011
+Node: DialogCtl196140
+Node: Inquiry198742
+Node: Navigate207624
+Node: Verify216331
+Node: Restore227480
+Node: Emulation239179
+Node: Scripting249635
+Node: Frontend257418
+Node: Examples267044
+Node: ExDevices268222
+Node: ExCreate268883
+Node: ExDialog270183
+Node: ExGrowing271454
+Node: ExModifying272263
+Node: ExBootable272773
+Node: ExCharset273328
+Node: ExPseudo274224
+Node: ExCdrecord275151
+Node: ExMkisofs275471
+Node: ExGrowisofs277368
+Node: ExException278521
+Node: ExTime278979
+Node: ExIncBackup279437
+Node: ExRestore283463
+Node: ExRecovery284409
+Node: Files284981
+Node: Environ286315
+Node: Seealso287063
+Node: Bugreport287780
+Node: Legal288371
+Node: CommandIdx289383
+Node: ConceptIdx307208
 
 End Tag Table
