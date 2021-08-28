@@ -676,5 +676,10 @@ int Xorriso_set_libisofs_now(struct XorrisO *xorriso, int flag);
 int Xorriso_obtain_indev_readsize(struct XorrisO *xorriso, uint32_t *blocks,
                                   int flag);
 
+/* Frontend to isoburn_conv_name_chars() */
+int Xorriso_conv_name_chars(struct XorrisO *xorriso, char *name,
+                            char **result, size_t *result_len,
+                            int name_space, int flag);
+
 #endif /* Xorrisoburn_includeD */
 
