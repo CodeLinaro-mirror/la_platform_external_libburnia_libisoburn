@@ -2321,7 +2321,7 @@ int Xorriso_prescan_args(struct XorrisO *xorriso, int argc, char **argv,
      ret= Xorriso_option_no_rc(xorriso, 0);
      if(ret<=0)
        error_seen= 1;
-     {ret= 1; goto ex;}
+
    } else if(xorriso->argument_emulation == 1) { /* mkisofs emulation */
      if(xorriso->dev_fd_1 < 0)
        goto protect_stdout;
