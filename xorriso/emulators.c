@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2020 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2021 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -81,13 +81,14 @@ int Xorriso_cdrskin_help(struct XorrisO *xorriso, int flag)
 "\t-pad\t\tpadsize=30k",
 "\t-nopad\t\tDo not pad",
 "\tminbuf=\t\tKeep drive buffer hungry",
-"\tmodesty_on_drive=\tLike minbuf=, but with more parameters",
 "\t-immed\t\tEquivalent to minbuf=75",
+"\tmodesty_on_drive=\tLike minbuf=, but with more parameters",
 "\t--grow_overwriteable_iso\temulate multi-session on DVD+RW, BD-RE",
 "\twrite_start_address=#\t\twrite to byte address on DVD+RW, BD-RE",
 "\tstream_recording=on|number\ttry to get full speed on DVD-RAM, BD",
 "\tuse_immed_bit=on|off|default\tcontrol use of Immed bit",
 "\tdvd_obs=default|32k|64k\t\tbytes per DVD/BD write operation",
+"\t--obs_pad\t\tpad DVD DAO and stdio to full 32k or 64k",
 "\tstdio_sync=on|off|end|number\twhether to fsync output to \"stdio:\"",
 "\t--no_rc\t\tDo not execute xorriso startup files",
 "\t-help\t\tprint this text to stderr and exit emulation",
@@ -290,6 +291,8 @@ no_volunteer:;
              strncmp(argpt, "dvd_obs=", 8)==0) {
      cpt= strchr(argpt, '=') + 1;
      Xorriso_option_dvd_obs(xorriso, cpt, 0);
+   } else if(strcmp(argv[i], "--obs_pad") == 0) {    /* intentional: argv[i] */
+     xorriso->do_obs_pad= 1;
    } else if(strcmp(argpt, "-eject")==0) {
      do_eject= 1;
    } else if(strncmp(argpt, "-fs=", 4)==0 || strncmp(argpt, "fs=", 3)==0) {
