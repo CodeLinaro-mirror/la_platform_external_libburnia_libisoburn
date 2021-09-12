@@ -186,7 +186,8 @@ int Xorriso_make_write_options(
 #endif
    burn_write_opts_set_dvd_obs(*burn_options, xorriso->dvd_obs);
  burn_write_opts_set_obs_pad(*burn_options, !!xorriso->do_obs_pad);
-
+ burn_write_opts_set_bdr_obs_exempt(*burn_options,
+                                    !!xorriso->bdr_obs_exempt);
  burn_write_opts_set_stdio_fsync(*burn_options, xorriso->stdio_sync);
  burn_write_opts_set_underrun_proof(*burn_options, 1);
  return(1);

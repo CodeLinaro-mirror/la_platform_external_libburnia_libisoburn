@@ -265,6 +265,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->do_stream_recording= 0;
  m->dvd_obs= 0;
  m->do_obs_pad= 0;
+ m->bdr_obs_exempt= 0;
  m->modesty_on_drive= 0;
  m->min_buffer_usec= 5000;
  m->max_buffer_usec= 25000;

@@ -3537,6 +3537,20 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  sprintf(line,"-dvd_obs %s\n", mode);
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
+ is_default= (xorriso->do_obs_pad == 0);
+ strcpy(mode, "no_obs_pad");
+ if(xorriso->do_obs_pad)
+   strcpy(mode, "obs_pad");
+ sprintf(line,"-dvd_obs %s\n", mode);
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso, filter, fp, flag & 2);
+ is_default= (xorriso->bdr_obs_exempt == 0);
+ strcpy(mode, "no_bdr_obs_exempt");
+ if(xorriso->bdr_obs_exempt)
+   strcpy(mode, "bdr_obs_exempt");
+ sprintf(line,"-dvd_obs %s\n", mode);
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso, filter, fp, flag & 2);
 
  is_default= (xorriso->use_immed_bit == 0);
  strcpy(line, "-use_immed_bit ");
