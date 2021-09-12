@@ -89,6 +89,7 @@ int Xorriso_cdrskin_help(struct XorrisO *xorriso, int flag)
 "\tuse_immed_bit=on|off|default\tcontrol use of Immed bit",
 "\tdvd_obs=default|32k|64k\t\tbytes per DVD/BD write operation",
 "\t--obs_pad\t\tpad DVD DAO and stdio to full 32k or 64k",
+"\t--bdr_obs_exempt\tpossibly exempt BD-R from padding to full 64k",
 "\tstdio_sync=on|off|end|number\twhether to fsync output to \"stdio:\"",
 "\t--no_rc\t\tDo not execute xorriso startup files",
 "\t-help\t\tprint this text to stderr and exit emulation",
@@ -293,6 +294,9 @@ no_volunteer:;
      Xorriso_option_dvd_obs(xorriso, cpt, 0);
    } else if(strcmp(argv[i], "--obs_pad") == 0) {    /* intentional: argv[i] */
      xorriso->do_obs_pad= 1;
+   } else if(strcmp(argv[i], "--bdr_obs_exempt") == 0) {
+                                                     /* intentional: argv[i] */
+     xorriso->bdr_obs_exempt= 1;
    } else if(strcmp(argpt, "-eject")==0) {
      do_eject= 1;
    } else if(strncmp(argpt, "-fs=", 4)==0 || strncmp(argpt, "fs=", 3)==0) {

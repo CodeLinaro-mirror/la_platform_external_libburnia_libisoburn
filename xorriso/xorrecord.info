@@ -571,14 +571,22 @@ dvd_obs="default"|"32k"|"64k"
      latency problems.  The default depends on media type, option
      stream_recording=, and on compile time options.
 -obs_pad
-     Pad the data of last write operation of a DVD-R[W] DAO session or
-     stdio: pseudo-drive up to the full size of an output chunk.  This
-     padding has to be applied automatically to the other DVD and BD
-     media types, where it causes e.g.  ISO images to have trailing
-     unclaimed blocks.  .br Use this option if there is the suspicion
-     that DAO sessions abort with your kernel and/or DVD drive, if their
-     size is not a multiple of 16 blocks.  .br This option may also get
-     enabled at compile time of libburn.
+     Pad the data of the last write operation of a DVD-R[W] DAO session,
+     or BD-R session, or stdio: pseudo-drive session up to the full size
+     of an output chunk.  This padding has to be applied automatically
+     to the other DVD and BD media types, where it causes e.g.  ISO
+     images to have trailing unclaimed blocks.  Whether it is applied
+     automatically to BD-R depends on option --bdr_obs_exempt.  .br Use
+     this option if there is the suspicion that DVD-R[W] DAO or BD-R
+     sessions abort with your kernel and/or DVD drive, if their size is
+     not a multiple of 16 blocks.  .br This option may also get enabled
+     at compile time of libburn.
+-bdr_obs_exempt
+     Exempt BD-R media from automatic unconditional transaction end
+     padding, provided that this padding is not requested by -obs_pad
+     and that no stream_recording is requested.
+     This is a new feature introduced with version 1.5.6.  It might
+     become default in later versions.
 modesty_on_drive=parameter[:parameters]
      Control whether the drive buffer shall be kept from getting
      completely filled.  Parameter "on" (or "1") keeps the program from
@@ -910,6 +918,8 @@ File: xorrecord.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
  [index ]
 * Menu:
 
+* --bdr_obs_exempt write transaction end padding: NonCdrecord.
+                                                              (line  92)
 * --devices get list of drives:          DriveAddr.           (line   8)
 * --drive_not_exclusive use drive even if busy: NonCdrecord.  (line  12)
 * --grow_overwriteable_iso emulate ISO 9660 multi-session: NonCdrecord.
@@ -929,7 +939,7 @@ File: xorrecord.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -inq inquire drive identifiers:        Inquire.             (line   8)
 * -isosize obtain track size from ISO 9660 superblock: SetBurn.
                                                               (line 137)
-* -modesty_on_drive keep drive buffer hungry: NonCdrecord.    (line  90)
+* -modesty_on_drive keep drive buffer hungry: NonCdrecord.    (line  98)
 * -msinfo retrieve multi-session info:   Inquire.             (line  43)
 * -multi keep media appendable after burn run: SetBurn.       (line  89)
 * -nopad disable adding of bytes to end of track: SetBurn.    (line 151)
@@ -951,13 +961,13 @@ File: xorrecord.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * minbuf= keep drive buffer hungry:      SetBurn.             (line 205)
 * padsize= add bytes to end of track:    SetBurn.             (line 144)
 * speed= set write speed:                SetBurn.             (line 189)
-* stdio_sync= control stdio buffer:      NonCdrecord.         (line 142)
+* stdio_sync= control stdio buffer:      NonCdrecord.         (line 150)
 * stream_recording= try to get full speed on DVD-RAM, BD: NonCdrecord.
                                                               (line  64)
 * tsize= set a fixed track size:         SetBurn.             (line 126)
-* use_immed_bit= control use of Immed bit: NonCdrecord.       (line 127)
+* use_immed_bit= control use of Immed bit: NonCdrecord.       (line 135)
 * write_start_address= set block address for write start: NonCdrecord.
-                                                              (line 136)
+                                                              (line 144)
 
 
 File: xorrecord.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
@@ -969,7 +979,7 @@ File: xorrecord.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Menu:
 
 * Accessing drive, wait for stdin, -waiti: SetBurn.           (line 113)
-* Blank, format, Immed bit, use_immed_bit=: NonCdrecord.      (line 127)
+* Blank, format, Immed bit, use_immed_bit=: NonCdrecord.      (line 135)
 * Bugs, reporting:                       Bugreport.           (line   6)
 * Data track, announce, -data:           SetBurn.             (line 157)
 * Defect management, control, stream_recording=: NonCdrecord. (line  64)
@@ -1012,22 +1022,24 @@ File: xorrecord.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Track size, obtain from ISO 9660, -isosize: SetBurn.        (line 137)
 * Track size, set fixed, tsize=:         SetBurn.             (line 126)
 * Track, _definiton:                     Standards.           (line  13)
+* Transaction end padding, BD-R, -bdr_obs_exempt: NonCdrecord.
+                                                              (line  92)
+* Transaction end padding, enforce, -obs_pad: NonCdrecord.    (line  81)
 * Transaction size, set, dvd_obs=:       NonCdrecord.         (line  74)
-* Transaction size, set, dvd_obs= <1>:   NonCdrecord.         (line  81)
 * Tray, eject, -eject:                   SetBurn.             (line 214)
 * Verbosity, increase, -v:               Verbose.             (line  16)
 * Verbosity, SCSI commands, -V:          Verbose.             (line  20)
 * Version, report, -version:             Verbose.             (line   8)
 * Write simulation , control, -dummy:    SetBurn.             (line 106)
 * Write start address, set, write_start_address=: NonCdrecord.
-                                                              (line 136)
+                                                              (line 144)
 * Write type, SAO/DAO, -dao:             SetBurn.             (line 172)
 * Write type, SAO/DAO, -sao:             SetBurn.             (line 168)
 * Write type, TAO, -tao:                 SetBurn.             (line 162)
-* Write, buffer syncing, stdio_sync=:    NonCdrecord.         (line 142)
+* Write, buffer syncing, stdio_sync=:    NonCdrecord.         (line 150)
 * Write, drive buffer, -immed:           SetBurn.             (line 208)
 * Write, drive buffer, minbuf=:          SetBurn.             (line 205)
-* Write, drive buffer, modesty_on_drive=: NonCdrecord.        (line  90)
+* Write, drive buffer, modesty_on_drive=: NonCdrecord.        (line  98)
 * xorriso, mkisofs emulation:            Xorriso.             (line   6)
 * xorriso, options:                      Options.             (line   6)
 
@@ -1045,21 +1057,21 @@ Node: Inquire7618
 Node: SetBurn10487
 Node: Verbose21111
 Node: NonCdrecord22661
-Node: Examples31044
-Node: ExDevices31705
-Node: ExMedium31923
-Node: ExBlank32186
-Node: ExFormat32407
-Node: ExDeformat32925
-Node: ExIsoSingle33192
-Node: ExIsoMulti33476
-Node: ExIsoFly35220
-Node: ExAfio36412
-Node: Files37410
-Node: Seealso37966
-Node: Bugreport38329
-Node: Legal38920
-Node: CommandIdx39849
-Node: ConceptIdx43485
+Node: Examples31491
+Node: ExDevices32152
+Node: ExMedium32370
+Node: ExBlank32633
+Node: ExFormat32854
+Node: ExDeformat33372
+Node: ExIsoSingle33639
+Node: ExIsoMulti33923
+Node: ExIsoFly35667
+Node: ExAfio36859
+Node: Files37857
+Node: Seealso38413
+Node: Bugreport38776
+Node: Legal39367
+Node: CommandIdx40296
+Node: ConceptIdx44068
 
 End Tag Table
