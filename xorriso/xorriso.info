@@ -170,6 +170,11 @@ unformatted by -blank "deformat".
 Regular files and block devices are handled as overwritable media.
 Pipes and other writeable file types are handled as blank multi-session
 media.
+The program growisofs formats by default BD-R to be pseudo-overwritable
+(POW). xorriso will classify them as
+Media current: is unsuitable , is POW formatted
+and will refuse to write to them or to obtain multi-session information
+from them.
 
    These media can assume several states in which they offer different
 capabilities.
@@ -282,9 +287,9 @@ character device.  E.g.
 By default xorriso will try to map the given address to /dev/hd* and
 /dev/sr*.  The command -scsi_dev_family can redirect the mapping from sr
 to scd or sg.  The latter does not suffer from the concurrency problems
-which plague /dev/sr of Linux kernels since version 3.  But it does not
-yield the same addresses which are used by mount(8) or by open(2) for
-read(2).
+which plagued /dev/sr of Linux kernels since version 3 up to 5.5.  But
+it does not yield the same addresses which are used by mount(8) or by
+open(2) for read(2).
 On FreeBSD the device files have names like
 -dev /dev/cd0
 On NetBSD:
@@ -5831,7 +5836,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * ACL, _definition:                      Extras.              (line  50)
 * APM block size:                        Bootable.            (line 424)
 * APM, _definition:                      Extras.              (line  42)
-* Appendable media, _definition:         Media.               (line  38)
+* Appendable media, _definition:         Media.               (line  43)
 * Appended Filesystem Image, -append_partition: Bootable.     (line 433)
 * Appended partition, in APM:            Bootable.            (line 291)
 * Appended partition, in MBR or GPT:     Bootable.            (line 284)
@@ -5840,7 +5845,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 256)
 * Backup, enable features, -for_backup:  Loading.             (line 215)
 * Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 179)
-* Blank media, _definition:              Media.               (line  29)
+* Blank media, _definition:              Media.               (line  34)
 * Blank, format, Immed bit, -use_immed_bit: SetWrite.         (line 457)
 * Blind growing, _definition:            Methods.             (line  41)
 * Bootability, control, -boot_image:     Bootable.            (line  75)
@@ -5853,7 +5858,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Character Set, of terminal, -local_charset: Charset.        (line  57)
 * Character Set, _definition:            Charset.             (line   6)
 * CHRP partition, _definition:           Bootable.            (line 296)
-* Closed media, _definition:             Media.               (line  44)
+* Closed media, _definition:             Media.               (line  49)
 * Comment, #:                            Scripting.           (line 156)
 * Control, signal handling, -signal_handling: Exception.      (line  66)
 * Create, new ISO image, _definition:    Methods.             (line   7)
@@ -6101,6 +6106,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Timestamps, set in ISO image, -alter_date_r: Manip.         (line 174)
 * Tree, disk, traverse, -findx:          Navigate.            (line  91)
 * Tree, ISO, traverse and alter, -find:  CmdFind.             (line   7)
+* Unsuitable media states, _definition:  Media.               (line  25)
 * UTF-16, for Joliet paths, -compliance: SetWrite.            (line 114)
 * Verify, check blocks, -check_media:    Verify.              (line  21)
 * Verify, compare ISO and disk file, -compare: Navigate.      (line 131)
@@ -6144,57 +6150,57 @@ Node: Top415
 Node: Overview1405
 Node: Model3441
 Node: Media6344
-Node: Methods9025
-Node: Drives11611
-Node: Extras15552
-Node: Processing20264
-Node: Dialog24101
-Node: Commands25790
-Node: ArgSort27467
-Node: AqDrive28961
-Node: Loading36118
-Node: Insert57957
-Node: SetInsert69460
-Node: Manip79424
-Node: CmdFind89524
-Node: Filter108453
-Node: Writing113075
-Node: SetWrite125330
-Node: Bootable155181
-Node: Jigdo183062
-Node: Charset188065
-Node: Exception191394
-Node: DialogCtl197523
-Node: Inquiry200125
-Node: Navigate209007
-Node: Verify217714
-Node: Restore228863
-Node: Emulation240979
-Node: Scripting251435
-Node: Frontend259218
-Node: Examples268844
-Node: ExDevices270022
-Node: ExCreate270683
-Node: ExDialog271983
-Node: ExGrowing273254
-Node: ExModifying274063
-Node: ExBootable274573
-Node: ExCharset275128
-Node: ExPseudo276024
-Node: ExCdrecord276951
-Node: ExMkisofs277271
-Node: ExGrowisofs279168
-Node: ExException280321
-Node: ExTime280779
-Node: ExIncBackup281237
-Node: ExRestore285263
-Node: ExRecovery286209
-Node: Files286781
-Node: Environ288115
-Node: Seealso288863
-Node: Bugreport289580
-Node: Legal290171
-Node: CommandIdx291183
-Node: ConceptIdx309008
+Node: Methods9265
+Node: Drives11851
+Node: Extras15803
+Node: Processing20515
+Node: Dialog24352
+Node: Commands26041
+Node: ArgSort27718
+Node: AqDrive29212
+Node: Loading36369
+Node: Insert58208
+Node: SetInsert69711
+Node: Manip79675
+Node: CmdFind89775
+Node: Filter108704
+Node: Writing113326
+Node: SetWrite125581
+Node: Bootable155432
+Node: Jigdo183313
+Node: Charset188316
+Node: Exception191645
+Node: DialogCtl197774
+Node: Inquiry200376
+Node: Navigate209258
+Node: Verify217965
+Node: Restore229114
+Node: Emulation241230
+Node: Scripting251686
+Node: Frontend259469
+Node: Examples269095
+Node: ExDevices270273
+Node: ExCreate270934
+Node: ExDialog272234
+Node: ExGrowing273505
+Node: ExModifying274314
+Node: ExBootable274824
+Node: ExCharset275379
+Node: ExPseudo276275
+Node: ExCdrecord277202
+Node: ExMkisofs277522
+Node: ExGrowisofs279419
+Node: ExException280572
+Node: ExTime281030
+Node: ExIncBackup281488
+Node: ExRestore285514
+Node: ExRecovery286460
+Node: Files287032
+Node: Environ288366
+Node: Seealso289114
+Node: Bugreport289831
+Node: Legal290422
+Node: CommandIdx291434
+Node: ConceptIdx309259
 
 End Tag Table
