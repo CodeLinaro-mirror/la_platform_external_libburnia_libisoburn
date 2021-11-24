@@ -908,6 +908,9 @@ int Xorriso_sieve_dispose(struct XorrisO *xorriso, int flag);
     "Modif. Time  :" up to 1 result from -pvd_info
                      argv[0]= YYYYMMDDhhmmsscc
                      (Note: prefix is "Modif. Time  : ")
+    "Overburnt by :" up to 2 results from -toc
+                     argv[0]= number of readable blocks beyond ATIP leadout
+                     (Note: only reported with overburnt CD-RW)
     "PVD address  :" up to 1 result from -pvd_info
                      argv[0]= block address with "s" appended
     "Preparer Id  :" up to 1 result from -pvd_info

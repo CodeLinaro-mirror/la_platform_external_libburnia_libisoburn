@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2020 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2021 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -1059,7 +1059,7 @@ int Xorriso_toc(struct XorrisO *xorriso, int flag)
  char *book_name;
  int num_data_from_format= 0;
  char *sno = NULL;
- int sno_len, i, is_bdr_pow= 0;
+ int sno_len, i, is_bdr_pow= 0, overburn_blocks= 0;
 
  ret= Xorriso_get_drive_handles(xorriso, &dinfo, &drive,
                                 "on attempt to print Table Of Content",
@@ -1238,7 +1238,11 @@ int Xorriso_toc(struct XorrisO *xorriso, int flag)
        goto ex;
      ret= burn_drive_get_start_end_lba(drive, &start_lba, &end_lba, 0);
      if(s == BURN_DISC_FULL && ret == 1) {
-       lba= end_lba - 2;
+       if(lba > end_lba - 2) {
+         overburn_blocks= lba - end_lba + 2;
+       } else {
+         lba= end_lba - 2;
+       }
      } else {
        if(ret == 1 && end_lba  - 2 > lba) {
          sprintf(xorriso->info_text,
@@ -1261,6 +1265,10 @@ int Xorriso_toc(struct XorrisO *xorriso, int flag)
    sprintf(respt, "Media blocks : %d readable , %d %s , %d overall\n",
                   num_data, (int) num_free, num_free_text, lba);
    Xorriso_toc_line(xorriso, flag & 8);
+   if(overburn_blocks > 0) {
+     sprintf(respt, "Overburnt by : %d blocks\n", overburn_blocks);
+     Xorriso_toc_line(xorriso, flag & 8);
+   }
  }
 
  if(s == BURN_DISC_BLANK) {
