@@ -5,6 +5,13 @@ git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
 * Bug fix: -no_rc prevented pre-scanning of arguments for stdio output and
            others. Introduced by mistake in a62f6af5, 2011.10.18.162119.
 * Bug fix: -not_leaf and -not_paths were not applied to -extract and alike
+* Bug fix: -report_system_area cmd misperceived -part_like_isohybrid with
+           -isohybrid-gpt-basdat
+* Bug fix: -report_system_area cmd misperceived combination of isohybrid and
+           appended partition in GPT
+* Bug fix: -as mkisofs option -part_like_isohybrid did not cause a MBR
+           partition table if the partitions are data files in the ISO
+           rather than appended
 * New -boot_image settings gpt_iso_bootable= and gpt_iso_not_ro=
 * New -as mkisofs options --gpt-iso-bootable and --gpt-iso-not-ro
 * New -as cdrecord option --obs_pad. Automatic no_emul_toc with -as cdrecord.

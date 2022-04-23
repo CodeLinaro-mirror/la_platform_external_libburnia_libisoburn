@@ -721,6 +721,19 @@ False -status failure with -boot_image --interval:appended_partition
 <LI>
 -not_leaf and -not_paths were not applied to -extract and alike
 </LI>
+<LI>
+-report_system_area cmd misperceived -part_like_isohybrid with
+-isohybrid-gpt-basdat
+</LI>
+<LI>
+-report_system_area cmd misperceived combination of isohybrid and
+appended partition in GPT
+</LI>
+<LI>
+-as mkisofs option -part_like_isohybrid did not cause a MBR
+partition table if the partitions are data files in the ISO
+rather than appended
+</LI>
 <!-- 
 <LI>- none yet -</LI>
  -->

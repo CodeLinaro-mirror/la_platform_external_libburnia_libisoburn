@@ -19989,7 +19989,7 @@ Bug fix: -not_leaf and -not_paths were not applied to -extract and alike
 xorriso/opts_p_z.c
 Fixed a message about -paste_bin from and to paths
 
-13 Sep 2021  []
+13 Sep 2021  [0ba1396]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
@@ -20001,6 +20001,41 @@ Updated change log and web page
 * Bug fix: -not_leaf and -not_paths were not applied to -extract and alike
 
 
+25 Sep 2021  [6b0bb9e]
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+Mentioned in man page the classification of BD-R POW as unsuitable medium state
+
+2021.11.24.115053  [e651cb5]
+xorriso/xorriso.h
+xorriso/drive_mgt.c
+xorriso/text_io.c
+New -toc output line "Overburnt by :"
+
+2022.04.22.113132  [7d79692]
+xorriso/iso_img.c
+Bug fix: -report_system_area cmd misperceived -part_like_isohybrid with
+         -isohybrid-gpt-basdat
+
+2022.04.22.113324  [ac7cdfa]
+xorriso/iso_img.c
+Bug fix: -report_system_area cmd misperceived combination of isohybrid and
+         appended partition in GPT
+
+22 Apr 2022  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.5.5 - 2022.04.22.113324
+* Bug fix: -report_system_area cmd misperceived -part_like_isohybrid with
+           -isohybrid-gpt-basdat
+* Bug fix: -report_system_area cmd misperceived combination of isohybrid and
+           appended partition in GPT
+
+
   []
 ChangeLog
 xorriso/xorriso_eng.html
@@ -20008,6 +20043,7 @@ xorriso/changelog.txt
 Updated change log and web page
 
 ------------------------------------ cycle  - xorriso-1.5.5 - 
+
 
   []
 ChangeLog
