@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.5.5, Sep 13, 2021"
+.TH XORRISO 1 "Version 1.5.5, Apr 26, 2022"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1393,14 +1393,16 @@ iso_rr_paths are derived by exchanging disk_prefix by iso_rr_prefix before
 pattern expansion happens. The current \-cdi directory has no influence.
 .TP
 \fB\-cut_out\fR disk_path byte_offset byte_count iso_rr_path
-Map a byte interval of a regular disk file into a regular file in the ISO
-image.
-This may be necessary if the disk file is larger than a single medium, or if
-it exceeds the traditional limit of 2 GiB \- 1 for old operating systems,
-or the limit of 4 GiB \- 1 for newer ones. Only the newest Linux kernels
-seem to read properly files >= 4 GiB \- 1.
+Map a byte interval of a regular disk file or of a device file into a regular
+file in the ISO image. The file depicted by disk_path has to support random
+read access.
 .br
-A clumsy remedy for this limit is to backup file pieces and to concatenate
+Cutting out a byte interval may be necessary if the disk file is larger than
+a single medium, or if it exceeds the traditional limit of 2 GiB \- 1 for old
+operating systems, or the limit of 4 GiB \- 1 for newer ones. Contemporary
+Linux kernels are able to read properly files >= 4 GiB \- 1.
+.br
+A clumsy remedy for such limits is to backup file pieces and to concatenate
 them at restore time. A well tested chopping size is 2047m.
 It is permissible to request a higher byte_count than available. The
 resulting file will be truncated to the correct size of a final piece.
@@ -1425,7 +1427,14 @@ reside in the same ISO directory with no other files, and if the names look
 like above, then their ISO directory will be recognized and handled like a
 regular file. This affects commands \-compare*, \-update*, and overwrite
 situations.
+.br
 See command \-split_size for details.
+.br
+Another use case is copying the content of a device file as interval or as
+a whole into the emerging ISO filesystem. The fact that the byte_count is
+allowed to be unreasonably high enables copying of a whole device:
+.br
+ \-cut_out /dev/sdd3 0 1000g /content_of_sdd3
 .TP
 \fB\-cpr\fR disk_path [***] iso_rr_path
 Insert the given files or directory trees from filesystem 
@@ -2908,7 +2917,7 @@ Both words then stem from a reserved subset of UCS\-2.
 .br
 "rec_mtime" records with non\-RockRidge directory entries the disk file's
 mtime and not the creation time of the image. This applies to the ECMA\-119
-tree (plain ISO 9660), to Joliet, and to ISO 9660:1999. "rec_time" is
+tree (plain ISO 9660), to Joliet, and to ISO 9660:1999. "rec_mtime" is
 default. If disabled, it gets automatically re\-enabled by \-as mkisofs emulation
 when a pathspec is encountered.
 .br
@@ -6551,7 +6560,7 @@ Thomas Schmitt <scdbackup@gmx.net>
 .br
 for libburnia\-project.org
 .SH COPYRIGHT
-Copyright (c) 2007 \- 2021 Thomas Schmitt
+Copyright (c) 2007 \- 2022 Thomas Schmitt
 .br
 Permission is granted to distribute this text freely. It shall only be
 modified in sync with the technical properties of \fBxorriso\fR.
