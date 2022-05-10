@@ -29,7 +29,7 @@ fi
 
 # xorriso binary is not needed for that particular test
 SAMPLE_CODE_DIR=codesamples
-CC=g++
+CC=${CC:-g++}
 
 # check compiler
 if ! which "${CC}" >/dev/null 2>&1; then

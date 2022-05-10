@@ -141,8 +141,9 @@ All general options are accepted.
 ./auto_cxx
   Not included in GNU xorriso.
   Exercises inclusion of xorriso/xorriso.h and libisoburn/libisoburn.h
-  in C++ programs and linking of the libraries. It might be necessary
-  to set compiler options by shell variable CFLAGS before running the test.
+  in C++ programs and linking of the libraries. It is possible to override the
+  use of g++ as compiler by shell variable CC. It might be necessary to set
+  compiler options by shell variable CFLAGS before running the test.
   It might be necessary to hand over the install directory of libburn and
   libisofs in shell variable LD_LIBRARY_PATH.
   E.g. if on FreeBSD the include headers libisofs.h , libburn.h are not found:
