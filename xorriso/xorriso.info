@@ -4354,8 +4354,10 @@ The directory permissions on disk have to allow rwx.
      to set ownership and group as in ISO image.
 -paste_in iso_rr_path disk_path byte_offset byte_count
      Read the content of a ISO data file and write it into a data file
-     on disk beginning at the byte_offset.  Write at most byte_count
-     bytes.  This is the inverse of command -cut_out.
+     or device file on disk beginning at the byte_offset.  Write at most
+     byte_count bytes.  The file depicted by disk_path has to support
+     random write access.
+     This is the inverse of command -cut_out.
 -concat mode [target | lim prog [args [...]] lim] iso_rr_path [***]
      Copy the data content of one or more data files of the ISO image
      into a disk file object, into a file descriptor, or start a program
@@ -5626,7 +5628,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -compare_l reports ISO/disk differences: Navigate.          (line 147)
 * -compare_r reports ISO/disk differences: Navigate.          (line 143)
 * -compliance controls standard compliance: SetWrite.         (line  62)
-* -concat copies ISO file content:       Restore.             (line 146)
+* -concat copies ISO file content:       Restore.             (line 148)
 * -copyright_file sets copyright file name: SetWrite.         (line 245)
 * -cpax copies files to disk:            Restore.             (line 128)
 * -cpr inserts like with cp -r:          Insert.              (line 171)
@@ -5662,7 +5664,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -external_filter unregisters data filter: Filter.           (line  47)
 * -extract copies file tree to disk:     Restore.             (line  90)
 * -extract_boot_images copies boot equipment to disk: Restore.
-                                                              (line 174)
+                                                              (line 176)
 * -extract_cut copies file piece to disk: Restore.            (line 108)
 * -extract_l copies files to disk:       Restore.             (line 104)
 * -extract_single copies file to disk:   Restore.             (line 101)
@@ -5720,7 +5722,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -md5 controls handling of MD5 sums:    Loading.             (line 184)
 * -mkdir creates ISO directory:          Insert.              (line 184)
 * -modesty_on_drive keep drive buffer hungry: SetWrite.       (line 419)
-* -mount issues mount command for ISO session: Restore.       (line 202)
+* -mount issues mount command for ISO session: Restore.       (line 204)
 * -mount_cmd composes mount command line: Inquiry.            (line  49)
 * -mount_cmd controls mount command:     Inquiry.             (line  65)
 * -msg_op perform operations on program messages: Frontend.   (line  27)
@@ -5913,7 +5915,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Emulation, pacifier form, -pacifier:   Emulation.           (line 166)
 * Examples:                              Examples.            (line   6)
 * extattr, _definition:                  Extras.              (line  66)
-* File content, copy, -concat:           Restore.             (line 146)
+* File content, copy, -concat:           Restore.             (line 148)
 * File names, curb length, -file_name_limit: Loading.         (line 276)
 * File names, if Joliet is loaded:       Loading.             (line 242)
 * File names, if neither Rock Ridge nor Joliet: Loading.      (line 229)
@@ -6080,7 +6082,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Rename, in ISO image, -move:           Manip.               (line  31)
 * Rename, in ISO image, -mv:             Manip.               (line  37)
 * Restore, copy boot equipment to disk, -extract_boot_images: Restore.
-                                                              (line 174)
+                                                              (line 176)
 * Restore, copy file into disk file, -paste_in: Restore.      (line 142)
 * Restore, copy file piece to disk, -extract_cut: Restore.    (line 108)
 * Restore, copy file to disk, -extract_single: Restore.       (line 101)
@@ -6096,7 +6098,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Rock Ridge, _definition:               Extras.              (line   6)
 * Session, altered start address, -displacement: Loading.     (line  78)
 * Session, info string, -session_string: Inquiry.             (line  74)
-* Session, issue mount command, -mount:  Restore.             (line 202)
+* Session, issue mount command, -mount:  Restore.             (line 204)
 * Session, log when written, -session_log: Scripting.         (line 134)
 * Session, mount command line, -mount_cmd: Inquiry.           (line  49)
 * Session, mount parameters, -mount_opts: Inquiry.            (line  65)
@@ -6182,32 +6184,32 @@ Node: Inquiry200783
 Node: Navigate209665
 Node: Verify218372
 Node: Restore229521
-Node: Emulation241637
-Node: Scripting252093
-Node: Frontend259876
-Node: Examples269502
-Node: ExDevices270680
-Node: ExCreate271341
-Node: ExDialog272641
-Node: ExGrowing273912
-Node: ExModifying274721
-Node: ExBootable275231
-Node: ExCharset275786
-Node: ExPseudo276682
-Node: ExCdrecord277609
-Node: ExMkisofs277929
-Node: ExGrowisofs279826
-Node: ExException280979
-Node: ExTime281437
-Node: ExIncBackup281895
-Node: ExRestore285921
-Node: ExRecovery286867
-Node: Files287439
-Node: Environ288773
-Node: Seealso289521
-Node: Bugreport290238
-Node: Legal290829
-Node: CommandIdx291841
-Node: ConceptIdx309666
+Node: Emulation241729
+Node: Scripting252185
+Node: Frontend259968
+Node: Examples269594
+Node: ExDevices270772
+Node: ExCreate271433
+Node: ExDialog272733
+Node: ExGrowing274004
+Node: ExModifying274813
+Node: ExBootable275323
+Node: ExCharset275878
+Node: ExPseudo276774
+Node: ExCdrecord277701
+Node: ExMkisofs278021
+Node: ExGrowisofs279918
+Node: ExException281071
+Node: ExTime281529
+Node: ExIncBackup281987
+Node: ExRestore286013
+Node: ExRecovery286959
+Node: Files287531
+Node: Environ288865
+Node: Seealso289613
+Node: Bugreport290330
+Node: Legal290921
+Node: CommandIdx291933
+Node: ConceptIdx309758
 
 End Tag Table
