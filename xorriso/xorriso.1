@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.5.5, May 30, 2022"
+.TH XORRISO 1 "Version 1.5.5, Jun 02, 2022"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1422,6 +1422,10 @@ E.g:
 .br
  /file/part_3_of_3_at_4094m_with_2047m_of_5753194821
 .br
+If the directory /file does no yet exist, then its permissions are not taken
+from directory /my/disk but rather from /my/disk/file with additional
+x\-permission for those who have r\-permission.
+.br
 While command \-split_size is set larger than 0, and if all pieces of a file
 reside in the same ISO directory with no other files, and if the names look
 like above, then their ISO directory will be recognized and handled like a
@@ -1690,6 +1694,9 @@ Default is 0 which will exclude files larger than \-file_size_limit by a
 FAILURE event.
 A well tested \-split_size is 2047m. Sizes above \-file_size_limit are not
 permissible.
+.br
+The newly created ISO directory inherits its permissions from the data file
+with additional x\-permission for those who have r\-permission.
 .br
 While command \-split_size is set larger than 0 such a directory with split
 file pieces will be recognized and handled like a regular file by commands
