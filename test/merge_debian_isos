@@ -623,7 +623,7 @@ if "$XORRISO" \
 then
   echo "Run of xorriso program completed without error indication." >&2
 else
-  echo "--- Run of xorriso program ends with problem indication." >&2
+  echo "--- Run of xorriso program ended with problem indication." >&2
   cleanup_and_end 4
 fi
 
