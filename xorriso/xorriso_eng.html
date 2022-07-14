@@ -513,18 +513,27 @@ files or trees to disk:
 <DD>(Released 06 Feb 2021)</DD>
 <DD><A HREF="xorriso-1.5.4.pl02.tar.gz.sig">xorriso-1.5.4.pl02.tar.gz.sig</A></DD>
 <DD>
-(detached GPG signature for verification by
-<KBD>gpg --with-fingerprint --verify xorriso-1.5.4.pl02.tar.gz.sig xorriso-1.5.4.pl02.tar.gz</KBD>
+(detached GPG signature for verification by either
 <BR>
-which should confirm
+<KBD>wget https://ftp.gnu.org/gnu/gnu-keyring.gpg</KBD>
+<BR>
+<KBD>gpg --with-fingerprint --keyring ./gnu-keyring.gpg --verify xorriso-1.5.4.pl02.tar.gz.sig</KBD>
+<BR>
+or
+<BR>
+<KBD>gpg --keyserver keyserver.ubuntu.com --recv-keys ABC0A854</KBD>
+<BR>
+<KBD>gpg --with-fingerprint --verify xorriso-1.5.4.pl02.tar.gz.sig</KBD>
+<BR>
+Both should confirm
+<BR>
 <KBD>gpg: Good signature from "Thomas Schmitt &lt;scdbackup@gmx.net&gt;"</KBD>
 <BR>
 <KBD>
 Primary key fingerprint: 44BC 9FD0 D688 EB00 7C4D  D029 E9CB DFC0 ABC0 A854
 </KBD>
+)
 <BR>
-after <KBD>gpg --keyserver keys.gnupg.net --recv-keys ABC0A854</KBD>
-).
 </DD>
 <DD>
 Also on <A HREF="http://www.gnu.org/prep/ftp.html">
