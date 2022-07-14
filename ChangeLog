@@ -12,11 +12,15 @@ git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
 * Bug fix: -as mkisofs option -part_like_isohybrid did not cause a MBR
            partition table if the partitions are data files in the ISO
            rather than appended
+* Bug fix: Split file directories (-split_size) were created with wrong
+           permissions
 * New -boot_image settings gpt_iso_bootable= and gpt_iso_not_ro=
 * New -as mkisofs options --gpt-iso-bootable and --gpt-iso-not-ro
 * New -as cdrecord option --obs_pad. Automatic no_emul_toc with -as cdrecord.
 * New parameters "obs_pad" and "bdr_obs_exempt" for -dvd_obs
 * New -as cdrecord option --bdr_obs_exempt
+* Allowed lseekable device files with -cut_out.
+  Proof-of-concept by Ivan Shmakov on bugs.debian.org. (Closes: #1010098)
 
 
 libisoburn-1.5.4.tar.gz  Sat Jan 30 2021
