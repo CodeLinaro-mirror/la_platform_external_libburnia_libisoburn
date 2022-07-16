@@ -80,6 +80,7 @@ usage() {
   echo "                    debian-11.2.0-amd64-DVD-[12345].iso" >&2
   echo "This leads to the first two steps of the xorriso-dd-target device" >&2
   echo "plug dialog. See: https://wiki.debian.org/XorrisoDdTarget" >&2
+  echo 'Finally input "yes" is required to authorize xorriso under sudo.' >&2
   echo "  rmdir merge_mount" >&2
 }
 
