@@ -1310,7 +1310,7 @@ int isoburn_igopt_get_extensions(struct isoburn_imgen_opts *o, int *ext);
                  prefixed ES fields. This saves 5 to 10 bytes per file and
                  might avoid problems with readers which only accept RRIP.
                  SUSP-1.10 allows it, SUSP-1.12 frowns on it.
-          bit12= only_iso_numbers
+          bit12= only_iso_versions
                  Same as bit1 omit_version_number but restricted to the names
                  in the eventual Joliet tree.
                  @since 0.5.4
@@ -2446,6 +2446,30 @@ int isoburn_set_read_pacifier(struct burn_drive *drive,
 */ 
 int isoburn_get_img_partition_offset(struct burn_drive *drive,
                                      uint32_t *block_offset_2k);
+
+/** Assess features of the importable directory trees and an estimation of the
+    write options which would cause the recognized features.
+    @since 1.5.6
+    @param d               The drive with the ISO filesystem
+    @param read_opts       The read options which would be used by
+                           isoburn_read_image()
+    @param features        Returned information which may be inquired by
+                           iso_read_image_features_*() or by
+                           iso_read_image_feature_named().
+                           Dispose by iso_read_image_features_destroy() when
+                           no longer needed.
+    @param imgen_opts      Returned set of write options which were derived
+                           from the features.
+                           Dispose by isoburn_igopt_destroy when no longer
+                           needed.
+    @param flag            Bitfield for control purposes, submit 0 for now.
+    @return                1= success, <= 0 = error
+*/
+int isoburn_assess_written_features(struct burn_drive *d,
+                                    struct isoburn_read_opts *read_opts,
+                                    IsoReadImageFeatures **features,
+                                    struct isoburn_imgen_opts **imgen_opts,
+                                    int flag);
 
 
 /** Set the IsoImage to be used with a drive. This eventually releases

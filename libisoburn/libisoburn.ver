@@ -1,6 +1,7 @@
 LIBISOBURN1 {
 global:
 isoburn_activate_session;
+isoburn_assess_written_features;
 isoburn_attach_image;
 isoburn_attach_start_lba;
 isoburn_conv_name_chars;
