@@ -3857,6 +3857,14 @@ File: xorriso.info,  Node: Inquiry,  Next: Navigate,  Prev: DialogCtl,  Up: Comm
      which are necessary to produce the found equipment.  The intended
      use case is to use the mounted filesystem as input tree together
      with the printed options.
+     If CHRP equipment is detected, then modes *cmd* and *as_mkisofs*
+     issue some of the relaxation commands or options which get detected
+     by command *-assess_indev_features*.  This happens because CHRP
+     firmware reads file paths from file /ppc/bootinfo.txt and tries to
+     find them case-insensitively in the ECMA-119 tree without using
+     Rock Ridge.  If such a path has actually forbidden properties, like
+     the name "powerpc-ieee1275", then the relaxations are needed to
+     bring it unmangled into the ECMA-119 tree.
 -report_system_area mode
      With mode *plain* print a report about the information found in the
      System Area of the loaded ISO image.  The report consists of zero
@@ -5808,7 +5816,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -reassure enables confirmation question: DialogCtl.         (line  29)
 * -report_about controls verbosity:      Exception.           (line  53)
 * -report_el_torito shows Boot Catalog:  Inquiry.             (line 150)
-* -report_system_area shows MBR, GPT, and alike: Inquiry.     (line 172)
+* -report_system_area shows MBR, GPT, and alike: Inquiry.     (line 180)
 * -return_with controls exit value:      Exception.           (line  38)
 * -rm deletes files from ISO image:      Manip.               (line  20)
 * -rmdir deletes ISO directory:          Manip.               (line  29)
@@ -6004,7 +6012,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Image, set volume timestamp, -volume_date: SetWrite.        (line 211)
 * Image, show Boot Catalog:              Inquiry.             (line 150)
 * Image, show id strings, -pvd_info:     Inquiry.             (line 142)
-* Image, show MBR, GPT, and alike, -pvd_info: Inquiry.        (line 172)
+* Image, show MBR, GPT, and alike, -pvd_info: Inquiry.        (line 180)
 * Image, _definition:                    Model.               (line   9)
 * Input Character Set, _definition:      Charset.             (line  25)
 * Insert, enable overwriting, -overwrite: SetInsert.          (line 139)
@@ -6223,35 +6231,35 @@ Node: Charset189084
 Node: Exception192413
 Node: DialogCtl198542
 Node: Inquiry201144
-Node: Navigate211859
-Node: Verify220566
-Node: Restore231715
-Node: Emulation243923
-Node: Scripting254379
-Node: Frontend262162
-Node: Examples271788
-Node: ExDevices272966
-Node: ExCreate273627
-Node: ExDialog274927
-Node: ExGrowing276198
-Node: ExModifying277007
-Node: ExBootable277517
-Node: ExCharset278072
-Node: ExPseudo278968
-Node: ExCdrecord279895
-Node: ExMkisofs280215
-Node: ExGrowisofs282112
-Node: ExException283265
-Node: ExTime283723
-Node: ExIncBackup284181
-Node: ExRestore288207
-Node: ExRecovery289153
-Node: Files289725
-Node: Environ291059
-Node: Seealso291807
-Node: Bugreport292524
-Node: Legal293115
-Node: CommandIdx294127
-Node: ConceptIdx312025
+Node: Navigate212402
+Node: Verify221109
+Node: Restore232258
+Node: Emulation244466
+Node: Scripting254922
+Node: Frontend262705
+Node: Examples272331
+Node: ExDevices273509
+Node: ExCreate274170
+Node: ExDialog275470
+Node: ExGrowing276741
+Node: ExModifying277550
+Node: ExBootable278060
+Node: ExCharset278615
+Node: ExPseudo279511
+Node: ExCdrecord280438
+Node: ExMkisofs280758
+Node: ExGrowisofs282655
+Node: ExException283808
+Node: ExTime284266
+Node: ExIncBackup284724
+Node: ExRestore288750
+Node: ExRecovery289696
+Node: Files290268
+Node: Environ291602
+Node: Seealso292350
+Node: Bugreport293067
+Node: Legal293658
+Node: CommandIdx294670
+Node: ConceptIdx312568
 
 End Tag Table

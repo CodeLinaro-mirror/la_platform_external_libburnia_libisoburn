@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.5.5, Sep 18, 2022"
+@c man .TH XORRISO 1 "Version 1.5.5, Oct 06, 2022"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -5244,6 +5244,14 @@ Mode @strong{as_mkisofs} tries to print the @strong{xorriso -as mkisofs}
 options, which are necessary to produce the found equipment.
 The intended use case is to use the mounted filesystem as input tree
 together with the printed options.
+@*
+If CHRP equipment is detected, then modes @strong{cmd} and @strong{as_mkisofs}
+issue some of the relaxation commands or options which get detected by
+command @strong{-assess_indev_features}. This happens because CHRP firmware
+reads file paths from file /ppc/bootinfo.txt and tries to find them
+case-insensitively in the ECMA-119 tree without using Rock Ridge. If such a
+path has actually forbidden properties, like the name "powerpc-ieee1275", then
+the relaxations are needed to bring it unmangled into the ECMA-119 tree.
 @c man .TP
 @item -report_system_area mode
 @kindex -report_system_area  shows MBR, GPT, and alike
