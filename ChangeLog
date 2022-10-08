@@ -19,6 +19,7 @@ git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
 * New -as cdrecord option --obs_pad. Automatic no_emul_toc with -as cdrecord.
 * New parameters "obs_pad" and "bdr_obs_exempt" for -dvd_obs
 * New -as cdrecord option --bdr_obs_exempt
+* New command -assess_indev_features
 * Allowed lseekable device files with -cut_out.
   Proof-of-concept by Ivan Shmakov on bugs.debian.org. (Closes: #1010098)
 
