@@ -390,13 +390,13 @@ xorriso(1), xorriso-dd-target(1)
 @cindex Bugs, reporting
 @cindex Problems, reporting
 To report bugs, request help, or suggest enhancements for
-@command{xorriso-dd-target}, 
+@command{merge_debian_isos}, 
 please send electronic mail to the public list @email{bug-xorriso@@gnu.org}.
 If more privacy is desired, mail to @email{scdbackup@@gmx.net}.
 @*
 @sp 1
 Please describe what you expect the program to do, the program arguments
-which you used, the messages of @command{xorriso-dd-target}, and the
+which you used, the messages of @command{merge_debian_isos}, and the
 undesirable outcome of your program run.
 @*
 @sp 1

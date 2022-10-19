@@ -264,12 +264,12 @@ File: merge_debian_isos.info,  Node: Bugreport,  Next: Legal,  Prev: Seealso,  U
 ****************
 
 To report bugs, request help, or suggest enhancements for
-'xorriso-dd-target', please send electronic mail to the public list
+'merge_debian_isos', please send electronic mail to the public list
 <bug-xorriso@gnu.org>.  If more privacy is desired, mail to
 <scdbackup@gmx.net>.
 
    Please describe what you expect the program to do, the program
-arguments which you used, the messages of 'xorriso-dd-target', and the
+arguments which you used, the messages of 'merge_debian_isos', and the
 undesirable outcome of your program run.
 
    Expect to get asked more questions before solutions can be proposed.
