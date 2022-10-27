@@ -14,6 +14,9 @@ git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
            rather than appended
 * Bug fix: Split file directories (-split_size) were created with wrong
            permissions
+* Bug fix: libisofs did not mark clones of imported files as imported.
+           This could cause that original and clone occupy data storage
+           in the newly written session. Thanks to Ivan Shmakov.
 * New -boot_image settings gpt_iso_bootable= and gpt_iso_not_ro=
 * New -as mkisofs options --gpt-iso-bootable and --gpt-iso-not-ro
 * New -as cdrecord option --obs_pad. Automatic no_emul_toc with -as cdrecord.

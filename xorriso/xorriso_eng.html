@@ -743,6 +743,11 @@ appended partition in GPT
 partition table if the partitions are data files in the ISO
 rather than appended
 </LI>
+<LI>
+libisofs did not mark clones of imported files as imported.
+This could cause that original and clone occupy data storage
+in the newly written session. Thanks to Ivan Shmakov.
+</LI>
 <!-- 
 <LI>- none yet -</LI>
  -->
