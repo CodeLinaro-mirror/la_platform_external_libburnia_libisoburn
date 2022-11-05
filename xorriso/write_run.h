@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2010 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2022 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -37,8 +37,11 @@ int Xorriso_sanitize_image_size(struct XorrisO *xorriso,
 
 int Xorriso_auto_format(struct XorrisO *xorriso, int flag);
 
-int Xorriso_set_system_area(struct XorrisO *xorriso, struct burn_drive *drive,
-                            IsoImage *img, struct isoburn_imgen_opts *sopts,
+int Xorriso_set_system_area(struct XorrisO *xorriso,
+                            struct burn_drive *in_drive,
+                            struct burn_drive *out_drive,
+                            IsoImage *img,
+                            struct isoburn_imgen_opts *sopts,
                             int flag);
 
 int Xorriso_check_burn_abort(struct XorrisO *xorriso, int flag);
