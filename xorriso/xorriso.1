@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.5.5, Oct 06, 2022"
+.TH XORRISO 1 "Version 1.5.5, Nov 09, 2022"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -2026,6 +2026,33 @@ Matches files of the given type:
 and "Xotic" which matches what is not matched by the other types.
 .br
 Only the first letter is interpreted.  E.g.: \-find / \-type d
+.br
+\fB\-size\fR [+-][=]number[cwbdksmg] :
+Matches files with matching relation to the given size number.
+.br
+The prefix defines the desired relation:
+.br
+No prefix or prefix "=" means: File must have exactly the given size. 
+.br
+Prefix "+" means: File must be larger than given size.
+.br
+Prefix "+=" means: File must be larger than or equal to given size limit.
+.br
+Prefix "\-" means: File must be smaller than given size limit.
+.br
+Prefix "\-=" means: File must be smaller than or equal to given size limit.
+.br
+Suffixes are peculiar to stay compatible with program "find":
+.br
+No suffix means blocks of 512 bytes, "c" means single bytes, "w" means 2 bytes,
+"b" means 512 bytes.
+The suffixes "k", "M", and "G" mean 1024, 1024k, and 1024M respectively.
+As usual with xorriso, the suffixes "d" and "s" mean 512 and 2048 and all
+suffixes are recognized as both, uppercase and lowercase letters.
+.br
+E.g. match files larger or equal 4 GiB:
+.br
+ \-size +=4g
 .br
 \fB\-maxdepth\fR number :
 Matches only files which are at most at the given depth level relative to

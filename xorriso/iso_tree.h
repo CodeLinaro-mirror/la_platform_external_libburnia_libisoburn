@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2016 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2022 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -71,6 +71,8 @@ int Xorriso_obtain_pattern_files_i(
        int *filec, char **filev, int count_limit, off_t *mem,
        int *dive_count, int flag);
 
+int Xorriso__get_file_size(IsoNode *node, off_t *size, int flag);
+ 
 int Xorriso__start_end_lbas(IsoNode *node,
                             int *lba_count, int **start_lbas, int **end_lbas,
                             off_t **section_sizes, off_t *size, int flag);

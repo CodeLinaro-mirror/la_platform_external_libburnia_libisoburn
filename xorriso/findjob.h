@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2016 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2022 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -55,6 +55,8 @@ struct ExprtesT {
   24= -name_limit_blocker int *arg1
   25= -maxdepth int *arg1
   26= -mindepth int *arg1
+  27= -size off_t *arg1 int *arg2 (0=test for equal, -1=smaller, 1=larger,
+                                   -2=smaller_or_equal , 2=larger_or_equal)
  */
  int test_type;
 
@@ -244,6 +246,9 @@ int Findjob_set_commit_filter_2(struct FindjoB *o, int flag);
 
 int Findjob_set_num_filter(struct FindjoB *o, int test_type,
                            int num1, int num2, int flag);
+
+int Findjob_set_size_filter(struct FindjoB *o, int test_type,
+                            off_t num1, int num2, int flag);
 
 int Findjob_set_lba_range(struct FindjoB *o, int start_lba, int count, 
                           int flag);

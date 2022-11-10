@@ -1745,6 +1745,27 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Commands
           "pipe", "file", "link", "socket", "eltorito", and "Xotic"
           which matches what is not matched by the other types.
           Only the first letter is interpreted.  E.g.: -find / -type d
+     -size [+-][=]number[cwbdksmg] :
+          Matches files with matching relation to the given size number.
+
+          The prefix defines the desired relation:
+          No prefix or prefix "=" means: File must have exactly the
+          given size.
+          Prefix "+" means: File must be larger than given size.
+          Prefix "+=" means: File must be larger than or equal to given
+          size limit.
+          Prefix "-" means: File must be smaller than given size limit.
+          Prefix "-=" means: File must be smaller than or equal to given
+          size limit.
+          Suffixes are peculiar to stay compatible with program "find":
+          No suffix means blocks of 512 bytes, "c" means single bytes,
+          "w" means 2 bytes, "b" means 512 bytes.  The suffixes "k",
+          "M", and "G" mean 1024, 1024k, and 1024M respectively.  As
+          usual with xorriso, the suffixes "d" and "s" mean 512 and 2048
+          and all suffixes are recognized as both, uppercase and
+          lowercase letters.
+          E.g.  match files larger or equal 4 GiB:
+          -size +=4g
      -maxdepth number :
           Matches only files which are at most at the given depth level
           relative to the iso_rr_path where -find starts.  That path
@@ -6222,44 +6243,44 @@ Node: Insert58208
 Node: SetInsert70325
 Node: Manip80442
 Node: CmdFind90542
-Node: Filter109471
-Node: Writing114093
-Node: SetWrite126348
-Node: Bootable156200
-Node: Jigdo184081
-Node: Charset189084
-Node: Exception192413
-Node: DialogCtl198542
-Node: Inquiry201144
-Node: Navigate212402
-Node: Verify221109
-Node: Restore232258
-Node: Emulation244466
-Node: Scripting254922
-Node: Frontend262705
-Node: Examples272331
-Node: ExDevices273509
-Node: ExCreate274170
-Node: ExDialog275470
-Node: ExGrowing276741
-Node: ExModifying277550
-Node: ExBootable278060
-Node: ExCharset278615
-Node: ExPseudo279511
-Node: ExCdrecord280438
-Node: ExMkisofs280758
-Node: ExGrowisofs282655
-Node: ExException283808
-Node: ExTime284266
-Node: ExIncBackup284724
-Node: ExRestore288750
-Node: ExRecovery289696
-Node: Files290268
-Node: Environ291602
-Node: Seealso292350
-Node: Bugreport293067
-Node: Legal293658
-Node: CommandIdx294670
-Node: ConceptIdx312568
+Node: Filter110569
+Node: Writing115191
+Node: SetWrite127446
+Node: Bootable157298
+Node: Jigdo185179
+Node: Charset190182
+Node: Exception193511
+Node: DialogCtl199640
+Node: Inquiry202242
+Node: Navigate213500
+Node: Verify222207
+Node: Restore233356
+Node: Emulation245564
+Node: Scripting256020
+Node: Frontend263803
+Node: Examples273429
+Node: ExDevices274607
+Node: ExCreate275268
+Node: ExDialog276568
+Node: ExGrowing277839
+Node: ExModifying278648
+Node: ExBootable279158
+Node: ExCharset279713
+Node: ExPseudo280609
+Node: ExCdrecord281536
+Node: ExMkisofs281856
+Node: ExGrowisofs283753
+Node: ExException284906
+Node: ExTime285364
+Node: ExIncBackup285822
+Node: ExRestore289848
+Node: ExRecovery290794
+Node: Files291366
+Node: Environ292700
+Node: Seealso293448
+Node: Bugreport294165
+Node: Legal294756
+Node: CommandIdx295768
+Node: ConceptIdx313666
 
 End Tag Table
