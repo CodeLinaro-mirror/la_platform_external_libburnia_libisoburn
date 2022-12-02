@@ -17,12 +17,14 @@ git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
 * Bug fix: libisofs did not mark clones of imported files as imported.
            This could cause that original and clone occupy data storage
            in the newly written session. Thanks to Ivan Shmakov.
+* Bug fix: Partition offset was preserved from -indev rather than from -outdev
 * New -boot_image settings gpt_iso_bootable= and gpt_iso_not_ro=
 * New -as mkisofs options --gpt-iso-bootable and --gpt-iso-not-ro
 * New -as cdrecord option --obs_pad. Automatic no_emul_toc with -as cdrecord.
 * New parameters "obs_pad" and "bdr_obs_exempt" for -dvd_obs
 * New -as cdrecord option --bdr_obs_exempt
 * New command -assess_indev_features
+* New -find test -size
 * Allowed lseekable device files with -cut_out.
   Proof-of-concept by Ivan Shmakov on bugs.debian.org. (Closes: #1010098)
 
