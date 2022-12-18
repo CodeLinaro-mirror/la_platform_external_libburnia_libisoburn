@@ -751,6 +751,14 @@ in the newly written session. Thanks to Ivan Shmakov.
 <LI>
 Partition offset was preserved from -indev rather than from -outdev
 </LI>
+<LI>
+libisofs could misrepresent Rock Ridge information if many symbolic links
+or AAIP data were recorded in a directory
+</LI>
+<LI>
+Data files named /boot.catalog or ./boot.cat could be left out of
+the emerging ISO if the boot catalog was set to be hidden
+</LI>
 <!-- 
 <LI>- none yet -</LI>
  -->
@@ -904,7 +912,7 @@ scdbackup, multi volume CD/DVD/BD backup</A></DD>
 <BR>
 Legal statement: This website does not serve any commercial purpose.
 <BR><BR>
-Copyright &copy; 2008 - 2021 Thomas Schmitt.
+Copyright &copy; 2008 - 2022 Thomas Schmitt.
 <BR>
 This text is freely distributable. It shall only be modified in sync with
 the factual properties of xorriso and its public storage locations.
