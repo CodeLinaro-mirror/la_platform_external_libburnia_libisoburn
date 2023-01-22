@@ -6,7 +6,7 @@
   Lower level API definition of libisoburn.
 
   Copyright 2007-2009 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
-  Copyright 2007-2022 Thomas Schmitt <scdbackup@gmx.net>
+  Copyright 2007-2023 Thomas Schmitt <scdbackup@gmx.net>
   Provided under GPL version 2 or later.
 */
 
@@ -2183,6 +2183,48 @@ int isoburn_igopt_set_gpt_guid(struct isoburn_imgen_opts *opts,
 int isoburn_igopt_get_gpt_guid(struct isoburn_imgen_opts *opts,
                                uint8_t guid[16], int *mode);
 
+/** Set the maximum number of SUSP CE entries and thus continuation areas.
+    Each continuation area can hold at most 2048 bytes of SUSP data (Rock Ridge
+    or AAIP). The first area can be smaller. There might be some waste at the
+    end of each area.
+    When the maximum number is exceeded during ISO filesystem production
+    then possibly xattr and ACL get removed or error ISO_TOO_MANY_CE gets
+    reported and filesystem production is prevented.
+    Files with 32 or more CE entries do not show up in mounted filesystems on
+    Linux. So the default setting is 31 with drop mode 2. If a higher limit is
+    chosen and 31 gets surpassed, then a warning message gets reported.
+    @since 1.5.6
+    @param opts
+           The option set to be inquired.
+    @param num
+           The maximum number of CE entries per file.
+           Not more than 100000 may be set here.
+           0 gets silently mapped to 1,because the root directory needs one CE.
+    @param flag
+           bit0-bit3 = Drop mode: What to do with AAIP data on too many CE:
+                     0 = throw ISO_TOO_MANY_CE, without dropping anything
+                     1 = permanently drop non-isofs fattr from IsoNode and
+                         retry filesystem production
+                     2 = drop ACL if dropping non-isofs fattr does not suffice
+    @return
+           <=0 = error, 1 = success
+*/
+int isoburn_igopt_set_max_ce_entries(struct isoburn_imgen_opts *opts,
+                                     uint32_t num, int flag);
+
+/** Inquire the current setting of isoburn_igopt_().
+    @since 1.5.6
+    @param opts
+           The option set to be inquired.
+    @param num
+           Returns the current setting
+    @param max_ce_flag
+           Returns the current flag setting
+    @return
+           <=0 = error, 1 = success
+*/
+int isoburn_igopt_get_max_ce_entries(struct isoburn_imgen_opts *opts,
+                                     uint32_t *num, int *max_ce_flag);
 
 /** Set a name for the system area. This setting is ignored unless system area
     type 3 "SUN Disk Label" is in effect by iso_write_opts_set_system_area().
