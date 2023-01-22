@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.5.5, Jan 10, 2023"
+.TH XORRISO 1 "Version 1.5.5, Jan 15, 2023"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -2975,11 +2975,36 @@ do not understand Rock Ridge.
 of [0,31] to files with no own data content. The new way is to have
 a dedicated block to which all such files will point.
 .br
+"max_ce_entries="number sets the maximum number of SUSP CE entries and thus
+continuation areas. Each continuation area can hold at most 2048 bytes of
+SUSP data (Rock Ridge or AAIP). The first area can be smaller. There might
+be some waste at the end of each area.
+When the maximum number is exceeded during ISO filesystem production
+then either xattr and ACL get dropped from the affected file or an error
+gets reported and image production is prevented.
+.br
+Linux silently ignores a file when encountering its 32th CE entry.
+(Workaround is to mount the filesystem with option "norock".)
+So the default setting is 31. Minimum is 1, maximum is 100000.
+If a limit higher than 31 is chosen and 31 gets surpassed, then a warning
+message gets reported.
+.br
+"max_ce_drop="mode sets the behavior when the limit of max_ce_entries= is
+surpassed. Mode "off" causes an error message and prevents image production.
+Mode "xattr" and "xattr_acl" report a warning, delete from the affected
+file all xattr of namespaces other than "isofs", and then try again.
+If this still surpasses the limit, then mode "xattr_acl" deletes all ACL from
+the file and retries.
+If this still surpasses the limit, then an error message gets reported and
+image production is prevented.
+.br
 Default setting is
 .br
- "clear:only_iso_version:deep_paths:long_paths:no_j_force_dots:
+ "clear:iso_9660_level=3:only_iso_version:deep_paths:long_paths:
 .br
- always_gmt:old_rr".
+ no_j_force_dots:always_gmt:rec_mtime:old_rr:max_ce_entries=31:
+.br
+ max_ce_drop=xattr_acl"
 .br
 Note: The term "ECMA\-119 name" means the plain ISO 9660 names and attributes
 which get visible if the reader ignores Rock Ridge.

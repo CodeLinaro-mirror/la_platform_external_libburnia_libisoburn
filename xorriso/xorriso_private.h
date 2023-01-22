@@ -2,7 +2,7 @@
 /* Command line oriented batch and dialog tool which creates, loads,
    manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2021 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2023 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -557,6 +557,10 @@ struct XorrisO { /* the global context of xorriso */
  /* See libisoburn.h isoburn_igopt_set_gpt_guid() */
  uint8_t gpt_guid[16];
  int gpt_guid_mode;
+
+ /* See libisoburn.h isoburn_igopt_set_max_ce_entries() */
+ uint32_t max_ce_entries;
+ uint32_t max_ce_entries_flag;
 
  /* Eventual name of the non-ISO aspect of the image. E.g. SUN ASCII label.
  */
