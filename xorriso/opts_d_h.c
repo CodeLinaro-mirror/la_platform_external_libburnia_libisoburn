@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2022 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2023 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -2041,6 +2041,10 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "  -toc           Show media specific tables of content (sessions).",
 "  -toc_of \"in\"|\"out\"|\"all\"[\":short\"]",
 "                 Show -toc of either input drive or output drive or both.",
+"",
+"  -assess_indev_features \"plain\"|\"cmd\"|\"as_mkisofs\"|\"replay\"",
+"                 Inspect the filesystem on -indev for features like ISO level,",
+"                 Rock Ridge, or file name relaxations.",
 "",
 "  -mount_cmd drive entity id path",
 "                 Print to result channel a command suitable to mount the",
