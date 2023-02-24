@@ -2372,6 +2372,10 @@ File: xorriso.info,  Node: Writing,  Next: SetWrite,  Prev: Filter,  Up: Command
      any case the result may not be smaller than "new".  Numbers may
      have a unit suffix: "d"=512, "k"=1024, "s"=2048, "m"=1024k,
      "g"=1024m.
+     Normally the volume descriptors at block 16 ff.  have to be
+     readable.  Only with entity "lba" or "sbsector" and adjust mode
+     "new" it is possible to address a session if block 16 ff.  yields
+     no valid volume descriptors.
      Examples:
      Activate session 4 and enable overwriting of the blocks of younger
      sessions:
@@ -5710,7 +5714,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -chown_r sets ownership in ISO image:  Manip.               (line  47)
 * -clone copies ISO directory tree:      Insert.              (line 195)
 * -close controls media closing:         SetWrite.            (line 505)
-* -close_damaged closes damaged track and session: Writing.   (line 205)
+* -close_damaged closes damaged track and session: Writing.   (line 209)
 * -close_filter_list bans filter registration: Filter.        (line  50)
 * -commit writes pending ISO image:      Writing.             (line  27)
 * -commit_eject writes and ejects:       Writing.             (line  53)
@@ -5963,7 +5967,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Create, new ISO image, _definition:    Methods.             (line   7)
 * Cylinder alignment, _definition:       Bootable.            (line 340)
 * Cylinder size, _definition:            Bootable.            (line 325)
-* Damaged track and session, close, -close_damaged: Writing.  (line 205)
+* Damaged track and session, close, -close_damaged: Writing.  (line 209)
 * DEC Alpha SRM boot sector, production: Bootable.            (line 410)
 * Delete, from ISO image, -rm:           Manip.               (line  20)
 * Delete, from ISO image, -rm_r:         Manip.               (line  26)
@@ -6265,42 +6269,42 @@ Node: Manip80374
 Node: CmdFind90474
 Node: Filter110498
 Node: Writing115120
-Node: SetWrite127375
-Node: Bootable158650
-Node: Jigdo186531
-Node: Charset191534
-Node: Exception194863
-Node: DialogCtl200992
-Node: Inquiry203594
-Node: Navigate214852
-Node: Verify223559
-Node: Restore234708
-Node: Emulation246916
-Node: Scripting257372
-Node: Frontend265155
-Node: Examples274781
-Node: ExDevices275959
-Node: ExCreate276620
-Node: ExDialog277920
-Node: ExGrowing279191
-Node: ExModifying280000
-Node: ExBootable280510
-Node: ExCharset281065
-Node: ExPseudo281961
-Node: ExCdrecord282888
-Node: ExMkisofs283208
-Node: ExGrowisofs285105
-Node: ExException286258
-Node: ExTime286716
-Node: ExIncBackup287174
-Node: ExRestore291200
-Node: ExRecovery292146
-Node: Files292718
-Node: Environ294052
-Node: Seealso294800
-Node: Bugreport295517
-Node: Legal296108
-Node: CommandIdx297120
-Node: ConceptIdx315018
+Node: SetWrite127614
+Node: Bootable158889
+Node: Jigdo186770
+Node: Charset191773
+Node: Exception195102
+Node: DialogCtl201231
+Node: Inquiry203833
+Node: Navigate215091
+Node: Verify223798
+Node: Restore234947
+Node: Emulation247155
+Node: Scripting257611
+Node: Frontend265394
+Node: Examples275020
+Node: ExDevices276198
+Node: ExCreate276859
+Node: ExDialog278159
+Node: ExGrowing279430
+Node: ExModifying280239
+Node: ExBootable280749
+Node: ExCharset281304
+Node: ExPseudo282200
+Node: ExCdrecord283127
+Node: ExMkisofs283447
+Node: ExGrowisofs285344
+Node: ExException286497
+Node: ExTime286955
+Node: ExIncBackup287413
+Node: ExRestore291439
+Node: ExRecovery292385
+Node: Files292957
+Node: Environ294291
+Node: Seealso295039
+Node: Bugreport295756
+Node: Legal296347
+Node: CommandIdx297359
+Node: ConceptIdx315257
 
 End Tag Table
