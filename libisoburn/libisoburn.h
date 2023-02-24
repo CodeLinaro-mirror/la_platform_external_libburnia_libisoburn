@@ -725,6 +725,9 @@ void isoburn_toc_disc_free(struct isoburn_toc_disc *disc);
                  1= copy volume id to info (info needs 33 bytes)
                  2= @since 0.2.2 :
                     copy 64 kB header to info (needs 65536 bytes) 
+                bit12= @since 1.5.6 :
+                       Read even if the start of multi-session emulation 
+                       yielded a read error
                 bit13= @since 0.2.2:
                        Do not read head from medium but use first 64 kB from
                        info.
