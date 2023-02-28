@@ -3797,7 +3797,7 @@ wrong_adjust:;
           "libisofs_rlsb32_checksum_tag_v1 pos=%d range_start=0 range_size=%d",
              i, i);
      sprintf(checksum_pt + strlen(checksum_pt),
-             " session_start=%d md5=0123456789abcdef0123456789abcdef self=0123456789abcdef0123456789abcdef",
+             " session_start=%d md5=0123456789abcdef0123456789abcdef self=0123456789abcdef0123456789abcdef\n",
              iso_lba);
    }
  } else {
