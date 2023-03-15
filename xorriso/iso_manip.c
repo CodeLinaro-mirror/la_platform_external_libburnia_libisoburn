@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2022 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2023 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -490,7 +490,7 @@ cannot_lstat:;
    source_is_link= S_ISLNK(stbuf.st_mode);
    if(xorriso->do_follow_links && source_is_link) {
      /* Xorriso_hop_link checks for wide link loops */
-     ret= Xorriso_hop_link(xorriso, srcpt, &own_link_stack, &hstbuf, 0);
+     ret= Xorriso_hop_link(xorriso, srcpt, &own_link_stack, &hstbuf, 8);
      if(ret<0)
        goto was_problem;
      if(ret==1) {
@@ -502,6 +502,7 @@ cannot_lstat:;
        if(lstat(srcpt, &stbuf)==-1)
          goto cannot_lstat;
      } else {
+       Xorriso_msgs_submit(xorriso, 0, srcpt, 0, "ERRFILE", 0);
        if(Xorriso_eval_problem_status(xorriso, 0, 1|2)<0)
          {ret= 0; goto was_problem;} 
        ret= Xorriso_resolve_link(xorriso, srcpt, link_target, 1);
