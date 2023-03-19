@@ -759,6 +759,13 @@ or AAIP data were recorded in a directory
 Data files named /boot.catalog or ./boot.cat could be left out of
 the emerging ISO if the boot catalog was set to be hidden
 </LI>
+<LI>
+-toc reported wrong track LBA with overwritable media with
+unrecognized content (pseudo-closed)
+</LI>
+<LI>
+-find test -has_xattr matched "isofs." attributes in -xattr mode "any"
+</LI>
 <!-- 
 <LI>- none yet -</LI>
  -->
@@ -787,6 +794,9 @@ New command -assess_indev_features
 <LI>
 New -find test -size
 </LI>
+<LI>
+New -compliance rules max_ce_entries=, max_ce_drop=
+</LI>
 <!-- 
 <LI>- none yet -</LI>
  -->
@@ -813,7 +823,7 @@ installation see README)
 </DD>
 <DD>
 <A HREF="xorriso-1.5.5.tar.gz">xorriso-1.5.5.tar.gz</A>
-(2720 KiB).
+(2780 KiB).
 </DD>
 <DT>A dynamically linked development version of xorriso can be obtained
 from repositories of
