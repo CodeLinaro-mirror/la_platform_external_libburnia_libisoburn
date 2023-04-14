@@ -115,6 +115,19 @@ Directory ./merge_mount/ will be created if not yet existing.
    merge_debian_isos merged.iso merge_mount/iso \
 debian-11.2.0-amd64-DVD-[12345].iso
 
+
+
+   Expect to see some harmless warnings like
+
+   xorriso : WARNING : -volid text does not comply to ISO 9660 / ECMA
+119 rules
+
+   libisofs: WARNING : Cannot add /debian to Joliet tree.  Symlinks can
+only be added to a Rock Ridge tree.
+
+   libisofs: WARNING : Image size exceeds 1024 cylinders.  Cannot align
+partition.
+
 
 File: merge_debian_isos.info,  Node: ExXorriso,  Next: ExOptical,  Prev: ExPlain,  Up: Examples
 
@@ -331,16 +344,16 @@ Node: Overview1014
 Node: Options3381
 Node: Examples3771
 Node: ExPlain4196
-Node: ExXorriso4548
-Node: ExOptical5342
-Node: ExDdTarget6126
-Node: ExStdio7649
-Node: Files8561
-Node: Environ8717
-Node: Seealso9782
-Node: Bugreport9931
-Node: Legal10516
-Node: CommandIdx11344
-Node: ConceptIdx11491
+Node: ExXorriso4870
+Node: ExOptical5664
+Node: ExDdTarget6448
+Node: ExStdio7971
+Node: Files8883
+Node: Environ9039
+Node: Seealso10104
+Node: Bugreport10253
+Node: Legal10838
+Node: CommandIdx11666
+Node: ConceptIdx11813
 
 End Tag Table
