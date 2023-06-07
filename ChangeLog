@@ -1,5 +1,4 @@
-git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
-(to become libisoburn-1.5.6 or higher)
+libisoburn-1.5.6.tar.gz  Wed Jun 07 2023
 ===============================================================================
 * Bug fix: False -status failure with -boot_image --interval:appended_partition
 * Bug fix: -no_rc prevented pre-scanning of arguments for stdio output and
@@ -41,7 +40,6 @@ git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
 * New -compliance rules max_ce_entries=, max_ce_drop=
 * Allowed lseekable device files with -cut_out.
   Proof-of-concept by Ivan Shmakov on bugs.debian.org. (Closes: #1010098)
-
 
 libisoburn-1.5.4.tar.gz  Sat Jan 30 2021
 ===============================================================================
