@@ -1,0 +1,54 @@
+/*
+ * Copyright 2025 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+cc_binary_host {
+    name: "xorriso",
+    defaults: ["libburnia_defaults"],
+    // From ../Makefile.am
+    srcs: [
+        "sfile.c",
+        "aux_objects.c",
+        "findjob.c",
+        "check_media.c",
+        "misc_funct.c",
+        "text_io.c",
+        "match.c",
+        "emulators.c",
+        "disk_ops.c",
+        "cmp_update.c",
+        "parse_exec.c",
+        "opts_a_c.c",
+        "opts_d_h.c",
+        "opts_i_o.c",
+        "opts_p_z.c",
+        "base_obj.c",
+        "lib_mgt.c",
+        "sort_cmp.c",
+        "drive_mgt.c",
+        "iso_img.c",
+        "iso_tree.c",
+        "iso_manip.c",
+        "write_run.c",
+        "read_run.c",
+        "filters.c",
+        "xorriso_main.c",
+    ],
+    static_libs: [
+        "libisoburn",
+        "libisofs",
+        "libburn",
+    ],
+}
