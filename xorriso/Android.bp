@@ -52,4 +52,5 @@ cc_binary_host {
         "libburn",
     ],
     stl: "none",
+    visibility: ["//packages/modules/Virtualization/build/debian:__subpackages__"],
 }
