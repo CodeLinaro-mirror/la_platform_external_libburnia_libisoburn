@@ -45,6 +45,7 @@ cc_defaults {
         "-Wno-char-subscripts",
         "-DHAVE_STDINT_H",
     ],
+    stl: "none",
     visibility: ["//external/libburnia:__subpackages__"],
 }
 
@@ -62,5 +63,6 @@ cc_library_host_static {
         "libisofs",
     ],
     export_include_dirs: ["."],
+    stl: "none",
     visibility: ["//external/libburnia:__subpackages__"],
 }
