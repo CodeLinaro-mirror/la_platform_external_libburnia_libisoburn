@@ -51,4 +51,7 @@ cc_binary_host {
         "libisofs",
         "libburn",
     ],
+    stl: "none",
+    static_executable: true,
+    visibility: ["//packages/modules/Virtualization/build/debian:__subpackages__"],
 }
