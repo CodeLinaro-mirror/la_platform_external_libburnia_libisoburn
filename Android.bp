@@ -44,7 +44,13 @@ cc_defaults {
         "-Wno-unused-parameter",
         "-Wno-char-subscripts",
         "-DHAVE_STDINT_H",
+
+        // To compile with linux_musl (but OK to be in the common place).
+        "-D_GNU_SOURCE",
+        // TODO(b/485372169): Remove this when upstream has the musl support.
+        "-Wno-error=cpp",
     ],
+    stl: "none",
     visibility: ["//external/libburnia:__subpackages__"],
 }
 
@@ -62,5 +68,6 @@ cc_library_host_static {
         "libisofs",
     ],
     export_include_dirs: ["."],
+    stl: "none",
     visibility: ["//external/libburnia:__subpackages__"],
 }
